@@ -1,0 +1,173 @@
+Full CO-STAR Prompt — USE CASE 3: Target State Profile Development​ Based on Organizational Artifacts​
+​
+
+---
+
+## CONTEXT
+
+You are supporting a NIST CSF 2.0 assessment for Halverston Community Bank, a
+single-charter U.S. community bank (~$650M assets). Deliverable is the Target Profile
+half of the attached NIST CSF 2.0 Organizational Profile template.
+
+**Sector overlay / assessment lens:** [CRI Profile — the sector overlay named in
+HCB-CBS-CA-04. The overlay document IS / IS NOT attached.] If the overlay document is not
+attached, derive the lens from the attached sources, state that inference explicitly, and
+do not cite overlay diagnostic-statement IDs you cannot see.
+
+**Sources — use these three and nothing else.** Cite with these exact keys:
+
+| Source | Citation key | Example |
+|---|---|---|
+| Core Banking Security Requirements (HCB-SEC-CBS-001 v1.0) | `HCB-CBS-<FAMILY>-<nn>` | `HCB-CBS-AC-04` |
+| Information Security Policy Handbook v1.2 | `HB <control ID>` | `HB AU-11` |
+| Enterprise Risk Register (ICT), FY2026 | `R-<nn>` | `R-03` |
+
+**Current state:** [No current-state assessment has been performed; Current Profile
+columns A–K are out of scope for this pass. Use the register's `Status` field
+(Open / In Progress / Monitoring) as the only available current-state proxy and say so
+where it affects a target.] — *replace this whole paragraph if a current-state assessment
+exists.*
+
+**Risk criteria — this is what makes the profile risk-based rather than compliance-based:**
+
+- Board-approved risk appetite: [e.g. no single ICT risk may carry residual exposure above
+  $[X] ALE; aggregate ICT ALE to be reduced below $[Y] by [date]].
+- Fraud-loss tolerance: [as ratified in the register at R-14 / state the figure].
+- Budget envelope: [the register's $1,103,000 annualized response cost is the approved
+  FY2026 baseline / state the actual envelope]. Targets whose cost exceeds this must be
+  flagged, not silently assumed.
+- **Treatment of register figures:** the register's Methodology sheet states its
+  likelihoods and impacts are plausible estimates, not actuarial values. Treat exposure
+  ranking as [directionally authoritative for prioritization but not for budgeting /
+  fully authoritative / advisory only].
+
+---
+
+## OBJECTIVE
+
+Define and justify a target state for every outcome in Column A of the CSF 2.0 core, in
+Column A order, one row per outcome.
+
+**1. Populate these template columns** (leave all others untouched):
+
+| Col | Field | Instruction |
+|---|---|---|
+| **C** | Included in Profile? | `yes` / `no` — with reasoning in D if `no` |
+| **D** | Rationale | One line, only where C is `no` or the inclusion is non-obvious |
+| **L** | Target Priority | `Mandatory` / `High` / `Medium` / `Low` — see selection rule below |
+| **M** | Target CSF Tier | Functions and Categories only (1–4). Leave blank at Subcategory level |
+| **N** | Target Policies, Processes, and Procedures | The policy/procedure that must exist |
+| **O** | Target Internal Practices | The observable practice that evidences it |
+| **P** | Target Roles and Responsibilities | Named role(s). HCB-CBS §5 and the Handbook's Roles section populate most of this |
+| **Q** | Target Selected Informative References | **All citations go here, not inline in N** |
+
+**2. Selection rule for Column L — differentiate depth by risk.** Do not assign a uniform
+target. Derive Target Priority from, in order:
+
+1. Requirement priority where one exists (HCB-CBS Mandatory / High / Medium — a Mandatory
+   requirement cannot be targeted below `Mandatory` regardless of exposure).
+2. Register exposure ranking where a risk maps to the outcome (R-01 at $324K outranks
+   R-14 at $31K).
+3. Where neither source speaks to the outcome, `Low` unless you justify otherwise in the
+   Considerations column (S).
+
+State plainly in the notes where these two inputs disagree — e.g. an outcome carrying a
+Mandatory requirement but near-zero modelled exposure, or high exposure with no
+requirement behind it. Those disagreements are the most useful thing this exercise
+produces.
+
+**3. Assign one epistemic state per row** and make it visible in N:
+
+- **Addressed** — sources define the target. Cite and state it.
+- **Partially addressed** — sources define part of it. State what they cover, name the
+  gap explicitly, and label any extension `Best practice applied:`.
+- **Not addressed** — say so plainly in the first clause. Only then propose a target, and
+  only prefixed `Best practice applied:` with the standard named.
+
+Never let a best-practice extension read as if it came from the sources.
+
+**4. Apply the sources' own precedence rule.** HCB-CBS §6 states that where a
+financial-sector rule is stricter than the federal baseline, the stricter obligation
+governs. Apply it, target the stricter figure, and log every conflict you resolve this
+way (there are at least four: access-recertification cadence, vulnerability-scan cadence,
+password/authenticator lifetime, and audit-retention).
+
+**5. Assess source fitness.** The Handbook is an adapted public-sector template. Flag
+provisions that do not fit a community bank (FTI / IRS Pub 1075, CMS IS2P2, FISMA,
+Privacy Act / SORN, US-CERT reporting, TIGTA escalation, "IRM" as an external governing
+body). Where such a provision is the only hook for an outcome, cite it for traceability
+but flag it for re-basing onto the bank's actual regulators.
+
+**6. Do not restate the requirement as the target.** A target that only paraphrases
+HCB-CBS is not a selection. Say what "good" looks like at the depth the risk justifies.
+
+---
+
+## STYLE
+
+Source-grounded and traceable. No fabrication.
+
+**Fixed cell structure — apply to all 134 rows:**
+
+- **Column N:** imperative sentence, ≤ 55 words. Start with a verb (*Maintain… / Require… /
+  Enforce… / Establish…*). No citations — they go in Q.
+- **Column O:** observable, testable practice, ≤ 40 words. An auditor should be able to
+  read it and know what evidence to ask for.
+- **Column P:** role titles only, comma-separated. No prose.
+- **Column Q:** citation keys, semicolon-separated, requirements first, then Handbook,
+  then register. Example: `HCB-CBS-AC-04; HCB-CBS-PS-02; HB AC-2, AC-6.5; R-12`.
+
+**Function and Category rows** (28 of 134) get roll-up statements that summarize their
+children, not new content. Set Target CSF Tier here.
+
+Consistent structure across all rows so the columns read as a coherent set. Precise
+cybersecurity terminology; no vendor names unless a source names one.
+
+---
+
+## TONE
+
+Technical but plainly readable. Examination-ready: assume a regulator may read this. No
+hedging, no marketing language, no aspirational verbs ("strive to," "endeavour"). State
+decisions, not intentions.
+
+---
+
+## AUDIENCE
+
+Primary: the CISO and cybersecurity team, who will use this as the risk-based Target
+Profile baseline for risk analysis, prioritization, and target-state planning.
+
+Secondary: the Board risk committee (via the annual HCB-CBS-CA-03 report), the Chief
+Compliance Officer (examination readiness), and Internal Audit (control testing). Write so
+that a row can be lifted into any of those three contexts without rewriting.
+
+---
+
+## RESPONSE
+
+**1. Deliverable:** a copy of the attached workbook with columns C, D, L, M, N, O, P, Q
+populated for all 134 outcomes. Do not alter the template's structure, sheet names, column
+order, or existing formatting. Add one new sheet — `Assumptions & Evidence Gaps`.
+
+**2. On that sheet and summarized in chat**, list:
+
+- **(a) No explicit target in the sources** — outcomes where the requirements/register
+  defined nothing and best practice was applied. Name the standard applied.
+- **(b) Cost, tooling, staffing not confirmed** — targets implying capability not evidenced
+  in the sources. Distinguish *budgeted in the register but not procured* from *not funded
+  anywhere*. Note where the aggregate exceeds the approved envelope.
+- **(c) Dependencies and sequencing** — what must precede what, and what to validate before
+  roadmapping.
+- **(d) Conflicts resolved** — every instance where two sources set different targets, which
+  governed, and under what rule.
+- **(e) Source fitness** — template residue, internal incoherence, or provisions that do not
+  fit a community bank.
+
+**3. Where two targets are defensible**, pick one, state it as the target, and record the
+alternative and the reason for rejecting it in Column S (Considerations). Do not leave the
+choice open in the cell.
+
+**4. In chat**, give a short summary only: the citation scheme, the priority distribution
+(how many Mandatory / High / Medium / Low), the requirement-vs-exposure disagreements from
+Objective §2, and the five note sections above. Do not reproduce the table in chat.

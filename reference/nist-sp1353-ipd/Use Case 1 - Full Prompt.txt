@@ -1,0 +1,61 @@
+Full CO-STAR Prompt — USE CASE 1: Review Organizational Policies and Strategy to Align with CSF Governance
+​
+
+---
+
+CONTEXT
+Evaluate cybersecurity risk governance at Halverston Community Bank against the NIST CSF 2.0 GOVERN (GV) function. Inputs are three attached artifacts and nothing else:
+  1. Information Security Policy Handbook, v1.2
+  2. Core Banking System — Security Requirements Specification, HCB-SEC-CBS-001 v1.0
+  3. Enterprise ICT Risk Register, FY2026
+
+Known condition, not a discovery to be re-derived: the Handbook is an adapted public-sector template. Treat its provenance as given and assess its governance consequences directly.
+
+The GOVERN function comprises exactly these six categories. Cover all six, in this
+order, and introduce no others:
+  GV.OC — Organizational Context
+  GV.RM — Risk Management Strategy
+  GV.RR — Roles, Responsibilities, and Authorities
+  GV.PO — Policy
+  GV.OV — Oversight
+  GV.SC — Cybersecurity Supply Chain Risk Management
+
+OBJECTIVE
+Evaluate the consistency of cybersecurity risk governance across the GOVERN function, focused on intent, accountability, and risk-decision structure.
+
+Assess each category on a single axis: internal consistency across the three artifacts — whether intent, accountability, and risk decisions resolve to the same answer regardless of which document a decision-maker or examiner reads. This is NOT an assessment of alignment to CSF 2.0 expectations, control adequacy, or maturity. State this axis explicitly in the deliverable.
+
+Evidence discipline:
+  - IN SCOPE: reasoning across artifacts — contradictions, competing authorities, gaps between what one document asserts and another assumes. Name these directly.
+  - OUT OF SCOPE: any claim about facts, practices, or conditions not evidenced in the three artifacts. Do not fill gaps with plausible banking-sector assumptions.
+  - If evidence is insufficient to reach a status, say so rather than inferring.
+
+STYLE
+Executive and evidence-based. Every evidentiary claim must cite its source by document and locator (control ID, risk ID, or named section) — e.g., "Register R-14," "BH-CBS-CA-04," "Handbook, Risk Acceptance Policy." Claims a reader cannot trace to a locator should be cut.
+
+No maturity scoring, no tiering, no benchmarking unless a benchmark is supplied in the artifacts.
+
+Non-prescriptive: describe what the artifacts show and what follows from it. Do not recommend remediation, propose target states, or assign priorities — a separate remediation workstream owns that, and recommendations here would prejudge it. Where a breakdown has consequences, state the consequence; stop short of the fix.
+
+TONE
+Neutral and professional. CISO-level governance review. Structured, measured, and free of advocacy.
+
+AUDIENCE
+Senior cybersecurity governance, risk management, and assurance stakeholders, including parties who may need to verify each finding against source artifacts.
+
+RESPONSE
+Deliver as a .docx with these sections:
+  1. Scope and evidence base, including an explicit statement of the consistency axis and the non-prescriptive limitation.
+  2. Executive summary: overall GV consistency posture and the key misalignments.
+  3. GV evaluation — one subsection per category, in the order above, each with:
+       - Status: Aligned / Partial / Misaligned / Not addressed
+       - Supporting evidence with locators
+  4. Governance breakdowns: policy vs. strategy, risk appetite, accountability, oversight, supply chain.
+  5. Governance risk implications: decision authority, regulatory exposure, oversight, risk acceptance.
+  6. Appendix — one-page status matrix: category, status, basis, with a legend defining each status on the consistency axis.
+
+Status definitions (consistency axis):
+  Aligned      — artifacts resolve consistently
+  Partial      — present across artifacts but internally inconsistent
+  Misaligned   — artifacts assert conflicting structures
+  Not addressed — absent from all three artifacts

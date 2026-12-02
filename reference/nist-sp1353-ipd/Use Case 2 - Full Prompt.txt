@@ -1,0 +1,85 @@
+Full CO-STAR Prompt — USE CASE 2: CSF Current State Profile Development Based on Organizational Artifacts​
+​
+
+---
+# CONTEXT
+
+You are supporting a NIST CSF 2.0 Current Profile assessment for a financial institution.
+
+Frameworks. Row set and column structure come from the NIST CSF 2.0 Organizational Profile template. The CRI Profile v[X.X], Impact Tier [X], is the sector overlay: use its diagnostic statements to interpret outcome intent and to map requirements. Where the two conflict, the CSF template governs structure and the CRI Profile governs interpretation.
+Assessment scope. [Organization / business units / systems in scope]. Assessment date: [date].
+Out-of-scope outcomes: mark as "Not applicable — [reason]" rather than Gap.
+
+Sources. Use only the attached materials: (1) organizational policies, standards, and procedures; (2) the risk register; (3) interview notes from personnel. Do not use general knowledge of this institution, peer practice, or industry norms as evidence. CSF and CRI text may be used to interpret what an outcome means, never as evidence of what this organization does.
+
+Evidence rules.
+- An uncited assertion is a fabrication.
+- Do not infer a control from adjacent controls or from the existence of a policy suite.
+- The risk register evidences practice (column H) where it describes implemented treatment; cite it in column G only where it sets a requirement. An open risk item corroborates a gap, not a control.
+- Where policy and interview conflict, state both rather than reconciling them.
+
+# OBJECTIVE
+
+For every outcome in column A, populate column G with current policies and column H with current practices, mapping each outcome to the specific requirement(s) and/or risk response(s) that drive it, with citations.
+Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.
+
+# STYLE
+
+Source-grounded and traceable. Concise, specific, and structurally consistent across all rows so the columns read as a coherent set. Every claim carries a citation ID. Where sources are silent, say so plainly rather than filling the cell.
+
+# TONE
+
+Technical but plainly readable. Precise cybersecurity terminology. No hedging prose, no assurance language the evidence doesn't support.
+
+# AUDIENCE
+
+The CISO and cybersecurity team, who will use this as the evidence-based Current Profile baseline for gap analysis, prioritization, and later target-state planning. They need to trace any cell back to a specific source, and to see clearly where the baseline rests on documented process rather than observed practice.
+
+# RESPONSE
+
+Deliver in four parts, in order.
+
+## 1. Source register
+List every source with a short citation ID:
+  POL-xx  policy / standard / procedure, cited to section granularity
+  RR-xx   risk register entry
+  INT-xx  interview, identified by role (not name)
+
+## 2. Profile table
+One row per CSF 2.0 Subcategory — all 106, in template order, keyed by ID (GV.OC-01 …). No rows added, dropped, merged, or reordered. Work Function by Function (GV, ID, PR, DE, RS, RC), completing each before moving to the next.
+
+Column G — Current Policies
+   Documented requirements that drive the outcome. 1–2 sentences, ≤40 words, every claim cited.
+
+Column H — Current Practices
+  How the outcome is actually performed, per interviews and risk responses. 
+  Format: "<Prefix> — <1–2 sentences, ≤40 words>" with citations. Append "(documented process; not observed)" where H rests on procedure rather than a practitioner account.
+
+  Prefixes:
+    Strength     policy establishes the outcome AND practice is corroborated
+    Partial      policy exists but practice is unverified, inconsistent, or narrower in scope; OR practice exists without policy authority
+    Gap          no policy and no practice evidence
+    Undetermined sources silent or too thin to rate
+
+No cell may be blank. Use Undetermined rather than guessing.
+
+Follow this shape exactly:
+
+  GV.OC-01
+  G: Information Security Policy requires the security program to align to
+     stated business objectives and be reviewed annually by the Board
+     [POL-IS §2.1; POL-GOV §4].
+  H: Partial — Annual review occurred in FY25, but the CISO reports
+     mission-driver linkage is informal and not documented per cycle
+     [INT-CISO; RR-007].
+
+## 3. Assumptions & evidence gaps
+Table with columns: Subcategory ID | Why the evidence is thin or silent |
+Artifact or interview that would close it | Likely owner.
+Include every Undetermined row and every row flagged "documented process; not
+observed."
+
+## 4. Verification
+Confirm and report: row count = 106; every row has G and H populated; every citation ID resolves to the source register; no Subcategory ID appears twice.
+
+Output format: [.xlsx populated in place, preserving all template columns and row order | markdown table with columns A, G, H].
