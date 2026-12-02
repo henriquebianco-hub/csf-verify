@@ -1,0 +1,175 @@
+# csf-verify: product spec
+
+*Draft, December 2, 2026.*
+
+## Problem and product
+
+csf-verify is an open-source tool that checks an AI-generated NIST CSF 2.0 analysis against the
+rules of the use case it claims to follow, the official CSF 2.0 Core, and the organization's own
+records. NIST's draft [SP 1353](https://csrc.nist.gov/pubs/sp/1353/ipd) (Aug 19, 2026) shows
+organizations how to have AI draft CSF analyses and says that "AI-generated content should always be
+reviewed by qualified personnel." No open tool helps that reviewer today. csf-verify gives them a
+report of every finding, its severity, the rule it breaks, and where that rule comes from.
+
+## Users and success
+
+The primary user is the reviewer the draft calls "qualified personnel": a compliance analyst, GRC
+lead or consultant who received a CSF table from an AI tool and must sign off on it. They work in
+Excel, not a terminal, at under-resourced critical infrastructure operators and the firms that serve
+them. A secondary user is a developer or tool vendor who wants to run the checks in a pipeline.
+
+| Measure | Target for first 12 months |
+| --- | --- |
+| Time from install to first report on the example pack | Under 10 minutes |
+| External GitHub issues or pull requests | 20 or more, from 5+ people |
+| Listing on NIST's [Community-Submitted CSF 2.0 Resources](https://www.nist.gov/cyberframework/csf-20-resources-0) page | Submitted once v1.0 ships |
+| Pilots with real organizations | 2 or more |
+| Baseline update after SP 1353 is finalized | Profile change only, no engine code change |
+
+## MVP scope
+
+v0.1 covers Use Case 2 (Current State Profile) plus the checks that apply to every use case; v0.2
+adds Use Case 3 (Target State Profile); v0.3 adds Use Case 1 (Governance Review). UC2 goes first
+because it is a table on NIST's Organizational Profile template, has the most checkable rules, and is
+the base UC3 builds on. UC1 is free-form narrative, so it needs document parsing and more judgment.
+
+**Rule source.** The baseline follows NIST's full prompts ("Use Case N - Full Prompt.txt" in the
+SP 1353 IPD supplemental ZIPs, copied with checksums in `reference/nist-sp1353-ipd/`). The PDF says
+its slide prompts are "abbreviated for illustrative purposes" and that the supplemental files hold "a
+more comprehensive prompt". A second, smaller profile covers analyses made with the abbreviated slide
+prompts. The two disagree in three places, noted below. The complete list, about 45 checkable rules,
+lives in the profiles.
+
+| Check | Use case | Source (SP 1353 IPD) |
+| --- | --- | --- |
+| CSF ID exists; outcome text matches the official Core | All | CSF 2.0 Core (CPRT data) |
+| Status from a closed set: Aligned / Partial / Misaligned / Not addressed, judged on internal consistency across the artifacts, not alignment to CSF | UC1 | Full prompt, Objective and status definitions |
+| Exactly six GOVERN categories (GV.OC, RM, RR, PO, OV, SC), in order, no others | UC1 | Full prompt, Context |
+| Every evidentiary claim cites document and locator (control ID, risk ID or named section) | UC1 | Full prompt, Style |
+| Six required sections, including a status matrix with legend; no remediation, priorities, maturity scores or benchmarks | UC1 | Full prompt, Style and Response |
+| Part 1 is a source register with short IDs (POL-xx, RR-xx, INT-xx); every citation resolves to it | UC2 | Full prompt, Response parts 1 and 4 |
+| All 106 Subcategories, in template order, none added, dropped, merged or duplicated | UC2 | Full prompt, Response part 2 |
+| Column H prefix is Strength / Partial / Gap / Undetermined; Undetermined means sources silent or too thin | UC2 | Full prompt, part 2. Abbreviated prompt has only three prefixes |
+| No blank G or H cell; "Use Undetermined rather than guessing" | UC2 | Full prompt, part 2 |
+| "An uncited assertion is a fabrication"; every claim carries a citation ID | UC2 | Full prompt, Evidence rules and Style |
+| Risk register evidences practice (H) only where it describes implemented treatment; "An open risk item corroborates a gap, not a control" | UC2 | Full prompt, Evidence rules |
+| G and H at most 40 words; "(documented process; not observed)" rows and every Undetermined row appear in the Assumptions table | UC2 | Full prompt, parts 2 and 3 |
+| Out-of-scope outcomes marked "Not applicable — reason", not Gap | UC2 | Full prompt, Context |
+| All 134 rows; columns C, D, L, M, N, O, P, Q populated; other columns untouched | UC3 | Full prompt, Objective 1 and Response |
+| Column N states Addressed / Partially addressed / Not addressed; any extension prefixed "Best practice applied:" with the standard named | UC3 | Full prompt, Objective 3 |
+| All citations in column Q, not inline in N; requirements, then Handbook, then register | UC3 | Full prompt, Objective 1 and Style. Abbreviated prompt says inline in N |
+| N is an imperative sentence of at most 55 words; O at most 40 words; P role titles only | UC3 | Full prompt, Style |
+| Target Priority (L) is Mandatory / High / Medium / Low; a Mandatory requirement is never targeted below Mandatory; Tier (M) only on Function and Category rows | UC3 | Full prompt, Objectives 1 and 2 |
+| Assumptions & Evidence Gaps sheet with sections (a) to (e) | UC3 | Full prompt, Response 2. Abbreviated prompt has (a) to (c) |
+| Claims agree with the system of record (inventory, control status) | All | PDF pp. 3, 7: users validate "inputs, assumptions, and outputs"; method is ours |
+
+The UC2 full prompt ends by asking the AI to verify its own work: 106 rows, every G and H filled,
+every citation resolves, no duplicate IDs. csf-verify runs those same checks independently. Two
+general statements from the draft also anchor the report: the qualified-review sentence (pp. 3, 7)
+and that AI-assisted mappings should "retain identifiers, source context, provenance, and statuses"
+(p. 7).
+
+## Interface, inputs, outputs
+
+A Python library with a CLI on top (`pip install`, one command), reading the spreadsheets
+practitioners already have and writing results back into a spreadsheet they can open. No web UI in
+v1. After v1.0, a browser version runs the same engine locally in the page (no install, no upload to
+any server), hosted free on GitHub Pages.
+
+| Area | v1 | Later |
+| --- | --- | --- |
+| AI analysis | XLSX or CSV on NIST's Organizational Profile template (UC2, UC3); column mapping configurable for other layouts | Markdown or DOCX narrative for UC1 (v0.3) |
+| Organization sources | Markdown, TXT, DOCX, PDF text; a source register (CSV) listing each document and its ID | OSCAL inputs |
+| System of record | CSV or XLSX (inventory, control status) with a small declared schema | Connectors to CMDB or GRC tools |
+| CSF 2.0 Core | Vendored snapshot of NIST's [CPRT](https://csrc.nist.gov/projects/cprt/data-formats) JSON export, with version and checksum; a command to refresh it | |
+| Report for reviewers | HTML and Markdown: summary first, then findings by row with severity, rule, and source | |
+| Annotated workbook | The original XLSX with findings added as a column and cell highlights | |
+| Machine-readable | JSON with a published schema; SARIF so findings show in CI tools | OSCAL Assessment Results |
+
+The CLI exits non-zero when errors are found, so it can gate a pipeline.
+
+## Profiles: baseline and extension
+
+Rules live in versioned YAML profiles; the engine only provides check types (for example "allowed
+status values" or "citation resolves") that a profile switches on and configures. Every rule carries
+an ID, severity, and a source: NIST document, version and locator, or the extension profile.
+
+- `csf-2.0`: the Core and its identifiers. Always on.
+- `sp1353-ipd`: the baseline, one file per use case, following NIST's full prompts exactly. On by default.
+- `sp1353-ipd-abbreviated`: the shorter rule set of the PDF's slide prompts, for analyses made with those.
+- `sp1353-comments-2026`: the maintainer's eight public-comment recommendations to NIST, labeled
+  "Extension, not NIST guidance" on every finding it produces. Off by default; turned on with a flag.
+
+When NIST finalizes SP 1353, a new `sp1353-final` profile ships and becomes the default; the IPD
+profile stays for analyses made under the draft. If NIST adopts a recommendation, its rule moves from
+the extension to the baseline with the new source citation. Profiles follow semantic versioning, and
+each report records the exact profile versions used. NIST's prompts name organization-specific
+citation keys (UC3 uses the fictional bank's own keys, such as HCB-CBS-AC-04 and R-03), so a small
+per-organization config file declares each run's citation keys; the profile supplies the default
+patterns.
+
+## Optional AI-assisted checks
+
+All checks above run without any AI. An optional semantic layer asks a model one narrow question per
+citation: does this source passage support this claim? It is off by default, needs an explicit flag
+and a configured model, and its findings are labeled "AI-assisted, advisory" and never change a
+deterministic result.
+
+- **No provider lock-in:** one small internal interface with two adapters, any OpenAI-compatible
+  endpoint (which also covers local models through Ollama or vLLM) and the Anthropic API.
+- **Private by default:** a local model keeps the organization's documents on its own machine; the
+  docs say plainly what leaves the machine with a hosted one.
+- **Auditable:** each AI finding records the model, prompt version, the passage sent, and the answer;
+  results are cached so a rerun is repeatable.
+- **Measured:** the example pack includes labeled cases so users can see how often a given model
+  agrees with the expected answer.
+
+## Examples
+
+**Device security lifecycle (built-in demo).** A fictional operator of a connected-device fleet,
+with synthetic inventory, vendor patch policies, customer requirements, a risk register, an
+AI-generated UC2 analysis with planted mistakes, and the expected report. It doubles as the
+quick-start and the test fixtures.
+
+| Planted mistake | Caught by |
+| --- | --- |
+| Wrong or outdated CSF identifiers | Baseline (Core validity) |
+| Uncited claims | Baseline (citation required, no fabrication) |
+| Support commitment conflicts with a vendor patch policy, missed by the AI | Grounding against the system of record; extension rule 2 |
+| Untracked unknown presented as a known gap | Baseline in UC2 (Undetermined is distinct from Gap); extension rules 1 and 5 carry it to UC1 and UC3 |
+| Open risk register item used as evidence of a control | Baseline in UC2 (risk register evidence rule); extension rule 8 carries it to UC1 and UC3 |
+
+Support dates may come from [endoflife.date](https://github.com/endoflife-date/endoflife.date)
+(MIT-licensed repository; its API is in beta). We take dates only and skip product descriptions,
+which are adapted from Wikipedia under CC BY-SA. All content is synthetic or public.
+
+**NIST's official SP 1353 example (Halverston Community Bank).** NIST's own fictional
+organizational documents ship unmodified in their own folder, clearly credited as NIST's official
+SP 1353 IPD example material with a link to the publication, and kept apart from csf-verify's own
+Apache-2.0 content.
+
+## Out of scope for v1
+
+A hosted web platform, a standalone lifecycle tracker, generating CSF analyses (the tool checks
+them, it does not write them), and paid services. Verifying the output of the AI-assisted evidence
+and gap analysis tool on NIST's resources page is a roadmap item after v0.2.
+
+## Decisions (Dec 2, 2026)
+
+- Name `csf-verify`; license Apache-2.0.
+- Baseline: NIST's full prompts; abbreviated slide prompts as a second profile.
+- Delivery: Python CLI and library through v1.0, then a client-side browser build (Pyodide on
+  GitHub Pages). No hosted service; infrastructure cost is $0.
+- NIST's Halverston files ship as a credited conformance example.
+
+## Sources
+
+- [NIST SP 1353 IPD publication page](https://csrc.nist.gov/pubs/sp/1353/ipd) and
+  [PDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1353.ipd.pdf), Aug 19, 2026
+- Supplemental ZIPs: [Use Case 1](https://csrc.nist.gov/files/pubs/sp/1353/ipd/docs/UseCase1-GovernanceReview.zip),
+  [Use Case 2](https://csrc.nist.gov/files/pubs/sp/1353/ipd/docs/UseCase2-CurrentStateProfile.zip),
+  [Use Case 3](https://csrc.nist.gov/files/pubs/sp/1353/ipd/docs/UseCase3-TargetStateProfile.zip),
+  [Organizational Documents](https://csrc.nist.gov/files/pubs/sp/1353/ipd/docs/UseCaseOrganizationalDocuments.zip)
+- [CPRT data formats](https://csrc.nist.gov/projects/cprt/data-formats)
+- [endoflife.date repository](https://github.com/endoflife-date/endoflife.date)
+- [NIST Community-Submitted CSF 2.0 Resources](https://www.nist.gov/cyberframework/csf-20-resources-0)

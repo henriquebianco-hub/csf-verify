@@ -1,0 +1,21 @@
+Abbreviated CO-STAR Prompt from SP 1353ipd Page 5 — USE CASE 2: CSF Current State Profile Development Based on Organizational Artifacts​
+
+---
+
+CONTEXT 
+You are supporting a NIST CSF 2.0 assessment. As a financial institution, you will leverage the CRI Profile for the assessment. Work from the NIST CSF 2.0 Organizational Profile template. Use only the attached source materials for your analysis.
+
+OBJECTIVE 
+For every outcome in column A (the CSF 2.0 core) populate Column G with current policies and Column H with current practices. Map each CSF outcome to the specific requirement(s) and/or risk response(s) that drive it and cite them.
+
+STYLE 
+Source-grounded and traceable. No fabrication. If an outcome is not addressed in the sources, say so plainly. Be Concise and specific with consistent structure across all rows so the columns read as a coherent set.
+
+TONE 
+Technical but plainly readable. Use precise cybersecurity terminology.
+
+AUDIENCE 
+The CISO and cybersecurity team members, who will use this as the evidence-based Current Profile baseline for gap analysis, prioritization, and (later) target-state planning.
+
+RESPONSE 
+Complete the two columns for all outcomes in a form that maps cleanly back to the template, one row per outcome in column A order. Use the Strength / Partial / Gap prefix in column H wherever the interviews provided a read. After the table, add a short "Assumptions & Evidence Gaps" note listing: (a) any outcomes where  the sources were silent or thin, and (b) any places where column H rests on documented process rather than observed practice.

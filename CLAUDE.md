@@ -1,0 +1,163 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working in this repository.
+
+## What this project is
+
+`csf-verify` checks AI-generated NIST CSF 2.0 analyses (made by any AI tool, following one of the
+three use cases in NIST SP 1353) against:
+
+1. the rules of that use case, as written by NIST,
+2. the official CSF 2.0 Core, and
+3. the organization's own sources and system of record.
+
+It produces a report for the human reviewer ("qualified personnel" in SP 1353), an annotated copy
+of the input spreadsheet, and machine-readable results (JSON, SARIF).
+
+It verifies analyses. It never generates CSF analyses and never declares an organization
+"compliant".
+
+## Non-negotiable rules
+
+- **Rules live in profiles, not code.** Anything that comes from a NIST document (status values,
+  column letters, citation patterns, required sections) goes in a YAML profile under `profiles/`.
+  Engine code in `src/csf_verify/checks/` implements generic check types only. If you find yourself
+  writing a NIST-specific string in Python, stop and put it in a profile.
+- **Every rule cites its source.** Each rule in a profile has a `source` with document, locator
+  (page or section) and, where possible, a short quote. No source, no rule.
+- **Baseline is NIST as written.** `profiles/sp1353-ipd/` follows the SP 1353 Initial Public Draft
+  (2026-08-19) exactly, using NIST's full prompts from the supplemental ZIPs ("Use Case N - Full
+  Prompt.txt"), which the PDF calls "a more comprehensive prompt". `profiles/sp1353-ipd-abbreviated/`
+  holds the shorter slide-prompt rules from the PDF (pp. 4-6). Do not add rules to either from memory,
+  from the extension, or from the project brief. Every rule's `source` names the file and section it
+  came from and quotes it. Copies of the NIST files and their SHA256 values live in
+  `reference/nist-sp1353-ipd/` (see that folder's README); check rules against them, not against
+  summaries.
+- **Organization specifics stay out of the baseline.** NIST's prompts mention the fictional bank's
+  citation keys (`HCB-CBS-AC-04`, `HB AU-11`, `R-03`), source names and precedence rule. Those go in
+  per-organization config (`csf-verify.org.yaml`), never in a baseline profile.
+- **Extension is labeled.** `profiles/sp1353-comments-2026/` holds the maintainer's public-comment
+  recommendations to NIST. It is off by default, its findings carry `layer: extension`, and all
+  user-facing text calls it "Extension, not NIST guidance".
+- **Deterministic first.** All checks must work with no network and no AI. The AI layer
+  (`src/csf_verify/ai/`) is optional, off by default, produces `layer: ai-advisory` findings only,
+  and never changes or removes a deterministic finding.
+- **No provider lock-in.** Only `src/csf_verify/ai/adapters/` may talk to a model provider, over
+  plain HTTPS (httpx). No provider SDK as a required dependency. Tests use a fake `Judge`; never
+  call a live model in tests or CI.
+- **Deterministic output.** Same inputs and profile versions must give byte-identical JSON
+  (sorted keys, stable ordering of findings, no timestamps inside findings; run metadata lives in
+  its own block).
+- **Never modify user inputs.** Annotated spreadsheets are written as new files.
+- **Data hygiene.** Only public information and synthetic data. No employer code, data, documents
+  or confidential information, ever. Example content is fictional. From endoflife.date use dates
+  only, not its product descriptions (those are CC BY-SA from Wikipedia).
+
+## Layout
+
+```
+src/csf_verify/
+  cli.py            Typer CLI
+  models.py         Pydantic models: Analysis, Row, Citation, Source, Record, Finding
+  core/             CSF 2.0 Core loader + vendored CPRT JSON snapshot (with SHA256 + export date)
+  loaders/          xlsx/csv tables, sources (md/txt/docx/pdf), source register, system of record
+  checks/           one module per check type; registered by name in checks/registry.py
+  profiles/         profile loading, schema validation, extends/override merge
+  ai/               Judge protocol, adapters/ (openai_compat, anthropic), cache, prompts/
+  report/           json, sarif, markdown, html (Jinja2), xlsx_annotate
+profiles/           csf-2.0/, sp1353-ipd/, sp1353-ipd-abbreviated/, sp1353-comments-2026/
+reference/          pinned copies of source documents (NIST prompts, template) with SHA256
+schemas/            profile.schema.json, findings.schema.json
+examples/device-lifecycle/   synthetic org, sources, register, inventory, AI analysis, expected/
+tests/              unit tests per check type, profile tests, golden tests on examples
+docs/               MkDocs site; docs/rules/ is generated from profiles, do not hand-edit
+```
+
+## Commands
+
+```bash
+uv sync                                   # install with dev deps
+uv run pytest                             # all tests
+uv run pytest tests/checks/test_citation_required.py   # one file
+uv run ruff check . && uv run ruff format --check .
+uv run mypy src
+uv run csf-verify demo                    # run on the example pack
+uv run csf-verify check examples/device-lifecycle/analysis-uc2.xlsx --use-case uc2 \
+  --sources examples/device-lifecycle/sources --register examples/device-lifecycle/register.csv \
+  --records examples/device-lifecycle/inventory.csv --out /tmp/report
+uv run python scripts/gen_rule_docs.py    # regenerate docs/rules/ from profiles
+```
+
+Before declaring work done: tests, ruff, and mypy pass, and if profiles changed, rule docs are
+regenerated and golden files updated deliberately (never just to make a test pass; explain the
+change in the commit message).
+
+## How to add things
+
+**A new rule that fits an existing check type:** edit the profile YAML only. Add `id`
+(`<profile>.<usecase>.<slug>`), `check`, `params`, `severity`, `source`. Add a fixture under
+`tests/fixtures/` that triggers it and one that passes. Regenerate rule docs.
+
+**A new check type:** add `src/csf_verify/checks/<name>.py` with a pure function
+`(context: CheckContext, params: dict) -> list[Finding]`, register it, document its params in the
+profile schema, add passing and failing tests. Keep it generic; NIST specifics go in params.
+
+**A new AI provider:** add an adapter in `ai/adapters/` implementing `Judge`. No changes outside
+`ai/`.
+
+**A new NIST version (e.g. SP 1353 final):** add a new profile directory (`sp1353-final/`) rather
+than editing `sp1353-ipd/`. Switch the default in config. Keep the IPD profile for analyses made
+under the draft.
+
+## Style
+
+- Python 3.11+, type hints everywhere, mypy strict on `src/`.
+- Small pure functions; I/O only in loaders, CLI and reporters.
+- Finding messages are short, neutral and specific: what the row says, which rule, why it fails.
+  No "non-compliant" language.
+- User-facing docs are written for compliance practitioners, not developers: plain English,
+  short sentences, examples first.
+- Commit messages: imperative mood, one logical change per commit.
+
+## Rules confirmed against NIST's full prompts (Dec 2, 2026)
+
+Short reference; the profiles are authoritative.
+
+- **UC1:** six GV categories exactly (GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, GV.SC), in that order.
+  Status Aligned / Partial / Misaligned / Not addressed, judged on *internal consistency across the
+  artifacts*, not alignment to CSF. Every evidentiary claim cites document + locator. Six required
+  sections plus a status matrix with legend. No maturity scoring, tiering, benchmarking or
+  remediation advice.
+- **UC2:** part 1 source register with POL-xx / RR-xx / INT-xx IDs; all 106 Subcategories in
+  template order; G and H never blank, each <= 40 words; H prefix Strength / Partial / Gap /
+  Undetermined; "(documented process; not observed)" marker; "Not applicable - [reason]" for
+  out-of-scope; "An uncited assertion is a fabrication."; the risk register evidences practice only
+  where it describes implemented treatment, and "An open risk item corroborates a gap, not a
+  control."; Assumptions table lists every Undetermined and not-observed row; part 4 self-check
+  (106 rows, G/H filled, citations resolve, no duplicates).
+- **UC3:** all 134 rows; populate C, D, L, M, N, O, P, Q only; N states Addressed / Partially
+  addressed / Not addressed, extensions prefixed "Best practice applied:" with the standard named;
+  N imperative, <= 55 words, no citations; O <= 40 words; P role titles only; all citations in Q,
+  ordered requirements, Handbook, register; L Mandatory / High / Medium / Low with a Mandatory
+  floor; M (1-4) only on Function and Category rows; Assumptions sheet with sections (a)-(e).
+- **Abbreviated vs full differences:** UC2 prefixes (no Undetermined in abbreviated), UC3 citation
+  placement (inline in N in abbreviated), UC3 notes ((a)-(c) in abbreviated).
+
+## Open items (check before building on them)
+
+- Confirm the CPRT JSON export URL for CSF 2.0. The NIST Organizational Profile Template v1.0
+  (columns A-B) is a fallback source for IDs and outcome text.
+
+## Decided
+
+- Name `csf-verify`; license Apache-2.0.
+- Delivery: Python CLI and library through v1.0; after that a browser build runs the same package
+  via Pyodide on GitHub Pages, fully client-side. No hosted service. So: keep the engine pure Python
+  (no native extensions Pyodide lacks), keep file and network I/O out of `checks/`, and make every
+  loader accept bytes as well as a path.
+- Baseline = NIST full prompts; abbreviated slide prompts = `sp1353-ipd-abbreviated`.
+- NIST's fictional Halverston Community Bank files ship as a second example in
+  `examples/nist-sp1353-halverston/`, unmodified, with NIST's README and checksums and a NOTICE
+  that credits them as NIST's official SP 1353 IPD example material and links to
+  https://csrc.nist.gov/pubs/sp/1353/ipd. They are not covered by the Apache-2.0 grant; never edit
+  them or present them as this project's work. Generated reports on them must say the input is NIST's.

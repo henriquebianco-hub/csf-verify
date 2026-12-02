@@ -1,0 +1,14 @@
+csf-verify
+Copyright 2026 Henrique Bernardino Bianco
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material, not covered by the Apache License grant:
+
+- reference/nist-sp1353-ipd/ and examples/nist-sp1353-halverston/ contain material from
+  NIST SP 1353 (Initial Public Draft), "NIST Cybersecurity Framework 2.0: Quick-Start Guide for
+  Using Artificial Intelligence (AI) for CSF Analysis and Reporting", National Institute of
+  Standards and Technology, August 19, 2026, https://csrc.nist.gov/pubs/sp/1353/ipd.
+  Included unmodified, with credit to NIST. Inclusion does not imply NIST endorsement.
+
+csf-verify is an independent project. It is not affiliated with or endorsed by NIST.

@@ -1,0 +1,22 @@
+Abbreviated CO-STAR Prompt from SP 1353ipd Page 6 — USE CASE 3: Target State Profile Development​ Based on Organizational Artifacts​
+​
+
+---
+
+CONTEXT
+You are supporting a NIST CSF 2.0 assessment. [Describe any particular sector overlay (e.g., CRI Profile) used for an assessment lens.] Work from the NIST CSF 2.0 Organizational Profile template. Use only the attached source materials for your analysis.
+
+OBJECTIVE
+Define a target state that will support an acceptable level of risk and fulfill applicable requirements. For every outcome in column A (the CSF 2.0 core) populate Column N with necessary policies & procedures, and Column O with desired practices. Map each CSF outcome to the specific requirement(s) and/or risk response(s) that drive it and cite them.
+
+STYLE
+Source-grounded and traceable. No fabrication. If an outcome is not addressed in the sources, say so plainly. Be Concise and specific with consistent structure across all rows so the columns read as a coherent set.
+
+TONE
+Technical but plainly readable. Use precise cybersecurity terminology.
+
+AUDIENCE
+The CISO and cybersecurity team members, who will use this as the risk-based Target Profile baseline for risk analysis, prioritization, and target-state planning.
+
+RESPONSE
+Complete the columns for all outcomes in a form that maps cleanly back to the template, one row per outcome in column A order. Cite driver(s) inline in column N (e.g., requirement ID and/or risk ID; best-practice standard) where applicable). After the table, add an "Assumptions & Evidence Gaps" note listing: (a) outcomes where  the requirements/register defined no explicit target and you applied best practice, (b) targets that  imply new tooling, budget, or staffing not confirmed in the sources, and (c) dependencies or sequencing the  team should validate before roadmapping.
