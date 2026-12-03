@@ -1,0 +1,19 @@
+# Organization config for the fictional Larkspur Fleet Services example.
+# Organization specifics live here, never in a baseline profile.
+organization: Larkspur Fleet Services (fictional)
+assessment_date: 2026-11-16
+
+risk_register:
+  id_columns: [id]
+  status_columns: [status]
+
+record_checks:
+  - id: supported-firmware
+    description: "all fleet devices run vendor-supported firmware"
+    record_set: inventory
+    columns: [G, H]
+    claim_pattern: '\ball (fleet )?(devices|gateways)\b[^.]*\bsupported\b'
+    field: support_end
+    op: date_on_or_after
+    value: "{assessment_date}"
+    record_id_field: id

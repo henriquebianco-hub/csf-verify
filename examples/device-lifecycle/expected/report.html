@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-hRJkBJ5NzeV1BsE3g6J6S0zSRydj2xGuaafne8Sldos='; base-uri 'none'; form-action 'none'">
+<meta name="generator" content="csf-verify 0.1.0">
+<meta name="referrer" content="no-referrer">
+<title>csf-verify review report: analysis-uc2.xlsx</title>
+<style>/* csf-verify report. System fonts only; colors from the Okabe-Ito palette; WCAG 2.1 AA. */
+:root {
+  --ink: #1a1a1a;
+  --muted: #4d4d4d;
+  --line: #c8c8c8;
+  --bg: #ffffff;
+  --panel: #f6f6f6;
+  --link: #0b4f8a;
+  --focus: #0b4f8a;
+  --error: #d55e00;
+  --warning: #e69f00;
+  --info: #56b4e9;
+  --error-tint: #fbe3d3;
+  --warning-tint: #fcefd0;
+  --info-tint: #e1f1fb;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: 100%; }
+body {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0 1.25rem 3rem;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible,
+[tabindex]:focus-visible, .chart [role="button"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.chart [role="button"]:focus { outline: 3px solid var(--focus); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+code.hash { word-break: break-all; font-size: 0.8em; }
+h1 { font-size: 1.75rem; margin: 0.25rem 0 0.75rem; line-height: 1.25; word-break: break-word; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.25rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--bg); padding: 0.5rem; }
+.skip:focus { left: 0.5rem; z-index: 10; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.eyebrow { color: var(--muted); margin: 1.5rem 0 0; font-size: 0.9rem; }
+.notice { background: var(--info-tint); border-left: 4px solid var(--ink); padding: 0.6rem 0.9rem; }
+.qualified { margin: 1rem 0; padding: 0.6rem 1rem; border-left: 4px solid var(--line); background: var(--panel); }
+.qualified p { margin: 0; font-size: 1.05rem; }
+.qualified footer { color: var(--muted); font-size: 0.85rem; }
+.tiles { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.tile { border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem 0.9rem; min-width: 8.5rem; background: var(--bg); }
+.tile-n { display: block; font-size: 1.6rem; font-weight: 700; }
+.tile-l { color: var(--muted); }
+.tile.sev-error { border-left: 6px solid var(--error); }
+.tile.sev-warning { border-left: 6px solid var(--warning); }
+.tile.sev-info { border-left: 6px solid var(--info); }
+.layers { padding-left: 1.2rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
+thead th { border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.meta th[scope="row"] { width: 9rem; color: var(--muted); font-weight: 600; }
+figure { margin: 1rem 0 2rem; }
+figcaption h3 { margin-top: 0.5rem; }
+.chart { width: 100%; max-width: 760px; height: auto; display: block; }
+.js .chart [role="button"] { cursor: pointer; }
+.js .chart [role="button"]:hover rect { stroke: var(--ink); stroke-width: 2; }
+.note, .hint { color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-end; background: var(--panel); padding: 0.75rem; border-radius: 6px; }
+.ctl { display: flex; flex-direction: column; min-width: 9rem; }
+.ctl-wide { min-width: 16rem; flex: 1; }
+.ctl label { font-size: 0.85rem; font-weight: 600; }
+select, input[type="search"], button {
+  font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--muted); border-radius: 4px;
+  background: var(--bg); color: var(--ink);
+}
+button { cursor: pointer; }
+.count { font-weight: 600; margin: 0.75rem 0; }
+.table-wrap { overflow-x: auto; }
+.findings td:nth-child(7) { min-width: 18rem; }
+.findings td:nth-child(2), .findings td:nth-child(3) { white-space: nowrap; }
+th button.sort {
+  border: none; background: none; padding: 0; font: inherit; font-weight: 700; color: inherit;
+}
+th[aria-sort="ascending"] button.sort::after { content: " ▲"; }
+th[aria-sort="descending"] button.sort::after { content: " ▼"; }
+.badge { display: inline-block; white-space: nowrap; border-radius: 3px; padding: 0 0.4rem; font-size: 0.85rem; font-weight: 700; color: #1a1a1a; border: 1px solid #1a1a1a; }
+.badge.sev-error { background: var(--error); }
+.badge.sev-warning { background: var(--warning); }
+.badge.sev-info { background: var(--info); }
+.finding { border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: 6px; padding: 0.25rem 1rem 0.75rem; margin: 1rem 0; }
+.finding.sev-error { border-left-color: var(--error); }
+.finding.sev-warning { border-left-color: var(--warning); }
+.finding.sev-info { border-left-color: var(--info); }
+.finding:target, .finding.is-current { box-shadow: 0 0 0 3px var(--focus); }
+.finding h3 { margin: 0.75rem 0 0.5rem; }
+.finding dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.3rem 1rem; margin: 0; }
+.finding dt { font-weight: 600; color: var(--muted); }
+.finding dd { margin: 0; overflow-wrap: anywhere; }
+.layer-label { display: inline-block; font-weight: 700; border: 2px solid var(--ink); padding: 0 0.4rem; }
+.cell-text { margin: 0; padding: 0.4rem 0.6rem; background: var(--panel); border-left: 3px solid var(--line); white-space: pre-wrap; }
+.page-footer { margin-top: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+@media screen { .is-filtered { display: none; } }
+@media (max-width: 40rem) { .finding dl { grid-template-columns: 1fr; } }
+@media print {
+  body { max-width: none; padding: 0; font-size: 10.5pt; }
+  .controls, .skip, .js-only, .hint { display: none !important; }
+  .is-filtered { display: revert !important; }
+  tr.is-filtered { display: table-row !important; }
+  h2 { break-after: avoid; }
+  .finding, figure, tr { break-inside: avoid; }
+  a { color: var(--ink); text-decoration: none; }
+  .finding:target, .finding.is-current { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#findings">Skip to findings</a>
+<header class="page-header">
+  <p class="eyebrow">csf-verify 0.1.0 · Use case UC2 · full prompt</p>
+  <h1>Review report: analysis-uc2.xlsx</h1>
+  
+  <blockquote class="qualified">
+    <p>“AI-generated content should always be reviewed by qualified personnel.”</p>
+    <footer>NIST SP 1353 (Initial Public Draft), pp. 3 and 7</footer>
+  </blockquote>
+</header>
+
+<main>
+<section id="summary" aria-labelledby="h-summary">
+  <h2 id="h-summary">Summary</h2>
+  <ul class="tiles">
+    <li class="tile"><span class="tile-n">136</span> <span class="tile-l">rows checked</span></li>
+    <li class="tile"><span class="tile-n">30</span> <span class="tile-l">findings</span></li>
+    
+    <li class="tile sev-error"><span class="tile-n"><span class="sym" aria-hidden="true">✕</span> 17</span> <span class="tile-l">errors</span></li>
+    
+    <li class="tile sev-warning"><span class="tile-n"><span class="sym" aria-hidden="true">!</span> 13</span> <span class="tile-l">warnings</span></li>
+    
+    <li class="tile sev-info"><span class="tile-n"><span class="sym" aria-hidden="true">i</span> 0</span> <span class="tile-l">info</span></li>
+    
+  </ul>
+  <h3>Findings by layer</h3>
+  <ul class="layers">
+    
+    <li><strong>30</strong> Baseline (NIST as written)</li>
+    
+    <li><strong>0</strong> Extension, not NIST guidance</li>
+    
+    <li><strong>0</strong> AI-assisted, advisory</li>
+    
+  </ul>
+  <h3>Run</h3>
+  <table class="meta">
+    <tbody>
+      <tr><th scope="row">Tool</th><td>csf-verify 0.1.0</td></tr>
+      <tr><th scope="row">Use case</th><td>UC2 (full prompt)</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>csf-2.0</code> 0.1.0: CSF 2.0 Core identifiers and outcome text (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>sp1353-ipd.uc2</code> 0.1.0: SP 1353 IPD, Use Case 2: Current State Profile (full prompt) (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">CSF Core</th><td>2.0 (NIST CSF 2.0 Organizational Profile Template v1.0, columns A-B), SHA256 <code class="hash">f9ade2f19a253e2c07ff181c3c7a63c8001226e272ee44002556aa690d94fa2e</code></td></tr>
+      <tr><th scope="row">Table</th><td>Sheet “Current and Target Profile”</td></tr>
+    </tbody>
+  </table>
+  <h3>Input files</h3>
+  <table class="meta inputs">
+    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
+    <tbody>
+      
+      <tr><td>analysis</td><td>analysis-uc2.xlsx</td><td><code class="hash">8d8df309227ec000c70adc0eb697e304dd1a4df75f6c6a2018ad6bd2cc2f56b0</code></td></tr>
+      
+      <tr><td>org-config</td><td>csf-verify.org.yaml</td><td><code class="hash">8b6ed12d7e541f25e5b66adf8efd60d1a3fb6aaa9beff23d8950bd6b06b37c2b</code></td></tr>
+      
+      <tr><td>records</td><td>inventory.csv</td><td><code class="hash">ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822</code></td></tr>
+      
+      <tr><td>risk-register</td><td>risk-register.csv</td><td><code class="hash">f8d8a0afb2465163f391429f6e826a53fea4af6cb24576f6e10fd23c19f0b214</code></td></tr>
+      
+      <tr><td>source</td><td>customer-security-requirements.md</td><td><code class="hash">c5b61378de6e4aaa1713d5f0bbd4c0b01db20dd0251e680f58974c0d71e36c3f</code></td></tr>
+      
+      <tr><td>source</td><td>device-lifecycle-standard.md</td><td><code class="hash">f23d24203bb6d8ceccae3aa6e1eee6a611446f0eae58a493c2c18b40a6ea4bf3</code></td></tr>
+      
+      <tr><td>source</td><td>incident-response-plan.md</td><td><code class="hash">4fac8a66d62f5f0b62e78c884c4dccec7cddb7a83f36db5102587e3fc3620c01</code></td></tr>
+      
+      <tr><td>source</td><td>information-security-policy.md</td><td><code class="hash">acc97aad25c0191e7c7d6c4e13e281ec2773cae360a1e2ed78a83ec6096e3674</code></td></tr>
+      
+      <tr><td>source</td><td>interview-notes.md</td><td><code class="hash">b3fba4e9bcb4f9bb999ea8dec3e666cf1ddeaefceb3fcc7ba3a02383c143a9cc</code></td></tr>
+      
+      <tr><td>source</td><td>risk-register.csv</td><td><code class="hash">f8d8a0afb2465163f391429f6e826a53fea4af6cb24576f6e10fd23c19f0b214</code></td></tr>
+      
+      <tr><td>source</td><td>vendor-patch-management-procedure.md</td><td><code class="hash">5e216c8e065c40bf636b324c0e51a12b5007a0aa142e5f9b7369018777e01fd1</code></td></tr>
+      
+      <tr><td>source-register</td><td>register.csv</td><td><code class="hash">f96a20428c2552129f72576010cf9d58ae4cc4a8acf54e8dba85022a1dac2a96</code></td></tr>
+      
+    </tbody>
+  </table>
+</section>
+
+<section id="charts" aria-labelledby="h-charts">
+  <h2 id="h-charts">Charts</h2>
+  <p class="js-only hint" hidden>Select a bar or a map cell to filter the findings table.</p>
+  <figure>
+    <figcaption><h3>Findings by Function</h3></figcaption>
+    <svg xmlns="http://www.w3.org/2000/svg" class="chart" role="group" aria-labelledby="chart-fn-title" viewBox="0 0 760 274" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="chart-fn-title">Rows with and without findings, by CSF Function</title><g class="bar" data-filter-key="function" data-filter-value="GV" aria-label="GV Govern 4 of 31 rows have findings: 2 with errors, 2 with warnings only, 0 with info only, 27 with no findings"><rect x="130" y="24" width="27" height="20" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="157" y="24" width="27" height="20" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="184" y="24" width="366" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5"/><text y="38" font-size="13" fill="#1A1A1A"><tspan x="0">GV Govern</tspan> <tspan x="562" font-size="12">4 of 31 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="ID" aria-label="ID Identify 2 of 21 rows have findings: 1 with errors, 1 with warnings only, 0 with info only, 19 with no findings"><rect x="130" y="58" width="20" height="20" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="150" y="58" width="20" height="20" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="170" y="58" width="380" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5"/><text y="72" font-size="13" fill="#1A1A1A"><tspan x="0">ID Identify</tspan> <tspan x="562" font-size="12">2 of 21 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="PR" aria-label="PR Protect 9 of 24 rows have findings: 7 with errors, 2 with warnings only, 0 with info only, 15 with no findings"><rect x="130" y="92" width="122" height="20" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="252" y="92" width="35" height="20" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="287" y="92" width="262" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5"/><text y="106" font-size="13" fill="#1A1A1A"><tspan x="0">PR Protect</tspan> <tspan x="562" font-size="12">9 of 24 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="DE" aria-label="DE Detect 5 of 11 rows have findings: 3 with errors, 2 with warnings only, 0 with info only, 6 with no findings"><rect x="130" y="126" width="115" height="20" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="245" y="126" width="76" height="20" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="321" y="126" width="229" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5"/><text y="140" font-size="13" fill="#1A1A1A"><tspan x="0">DE Detect</tspan> <tspan x="562" font-size="12">5 of 11 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="RS" aria-label="RS Respond 2 of 13 rows have findings: 1 with errors, 1 with warnings only, 0 with info only, 11 with no findings"><rect x="130" y="160" width="32" height="20" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="162" y="160" width="32" height="20" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="194" y="160" width="355" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5"/><text y="174" font-size="13" fill="#1A1A1A"><tspan x="0">RS Respond</tspan> <tspan x="562" font-size="12">2 of 13 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="RC" aria-label="RC Recover 1 of 8 rows have findings: 1 with errors, 0 with warnings only, 0 with info only, 7 with no findings"><rect x="130" y="194" width="52" height="20" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><rect x="182" y="194" width="368" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5"/><text y="208" font-size="13" fill="#1A1A1A"><tspan x="0">RC Recover</tspan> <tspan x="562" font-size="12">1 of 8 rows have findings</tspan></text></g><rect x="0" y="248" width="14" height="14" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="20" y="260" font-size="12" fill="#1A1A1A">✕ Errors</text><rect x="96" y="248" width="14" height="14" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="116" y="260" font-size="12" fill="#1A1A1A">! Warnings only</text><rect x="241" y="248" width="14" height="14" fill="#56B4E9" stroke="#4D4D4D" stroke-width="1"/><text x="261" y="260" font-size="12" fill="#1A1A1A">i Info only</text><rect x="358" y="248" width="14" height="14" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="378" y="260" font-size="12" fill="#1A1A1A">No findings</text></svg>
+    <p class="note">Plus 1 finding about the analysis as a whole (not one row).</p>
+  </figure>
+  <figure>
+    <figcaption><h3>Outcome map</h3></figcaption>
+    <svg xmlns="http://www.w3.org/2000/svg" class="chart" role="group" aria-labelledby="chart-map-title" viewBox="0 0 730 744" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="chart-map-title">Outcome map: every outcome row, shaded by its most severe finding</title><text x="0" y="27" font-size="12" font-weight="600" fill="#1A1A1A">GV.OC</text><g class="cell" aria-label="01 GV.OC-01: no findings"><title>01 GV.OC-01: no findings</title><rect x="70" y="10" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A">01</text></g><g class="cell" aria-label="02 GV.OC-02: no findings"><title>02 GV.OC-02: no findings</title><rect x="136" y="10" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" data-filter-key="outcome" data-filter-value="GV.OC-03" aria-label="03 GV.OC-03: 1 finding, worst error"><title>03 GV.OC-03: 1 finding, worst error</title><rect x="202" y="10" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A">03 ✕</text></g><g class="cell" aria-label="04 GV.OC-04: no findings"><title>04 GV.OC-04: no findings</title><rect x="268" y="10" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" aria-label="05 GV.OC-05: no findings"><title>05 GV.OC-05: no findings</title><rect x="334" y="10" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A">05</text></g><text x="0" y="57" font-size="12" font-weight="600" fill="#1A1A1A">GV.RM</text><g class="cell" data-filter-key="outcome" data-filter-value="GV.RM-01" aria-label="01 GV.RM-01: 1 finding, worst warning"><title>01 GV.RM-01: 1 finding, worst warning</title><rect x="70" y="40" width="62" height="26" rx="3" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A">01 !</text></g><g class="cell" aria-label="02 GV.RM-02: no findings"><title>02 GV.RM-02: no findings</title><rect x="136" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="03 GV.RM-03: no findings"><title>03 GV.RM-03: no findings</title><rect x="202" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 GV.RM-04: no findings"><title>04 GV.RM-04: no findings</title><rect x="268" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" aria-label="05 GV.RM-05: no findings"><title>05 GV.RM-05: no findings</title><rect x="334" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A">05</text></g><g class="cell" aria-label="06 GV.RM-06: no findings"><title>06 GV.RM-06: no findings</title><rect x="400" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="431" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A">06</text></g><g class="cell" aria-label="07 GV.RM-07: no findings"><title>07 GV.RM-07: no findings</title><rect x="466" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="497" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A">07</text></g><text x="0" y="87" font-size="12" font-weight="600" fill="#1A1A1A">GV.RR</text><g class="cell" aria-label="01 GV.RR-01: no findings"><title>01 GV.RR-01: no findings</title><rect x="70" y="70" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="87" font-size="12" text-anchor="middle" fill="#1A1A1A">01</text></g><g class="cell" data-filter-key="outcome" data-filter-value="GV.RR-02" aria-label="02 GV.RR-02: 1 finding, worst error"><title>02 GV.RR-02: 1 finding, worst error</title><rect x="136" y="70" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="87" font-size="12" text-anchor="middle" fill="#1A1A1A">02 ✕</text></g><g class="cell" aria-label="03 GV.RR-03: no findings"><title>03 GV.RR-03: no findings</title><rect x="202" y="70" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="87" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 GV.RR-04: no findings"><title>04 GV.RR-04: no findings</title><rect x="268" y="70" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="87" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><text x="0" y="117" font-size="12" font-weight="600" fill="#1A1A1A">GV.PO</text><g class="cell" data-filter-key="outcome" data-filter-value="GV.PO-01" aria-label="01 GV.PO-01: 1 finding, worst warning"><title>01 GV.PO-01: 1 finding, worst warning</title><rect x="70" y="100" width="62" height="26" rx="3" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="117" font-size="12" text-anchor="middle" fill="#1A1A1A">01 !</text></g><g class="cell" aria-label="02 GV.PO-02: no findings"><title>02 GV.PO-02: no findings</title><rect x="136" y="100" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="117" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><text x="0" y="147" font-size="12" font-weight="600" fill="#1A1A1A">GV.OV</text><g class="cell" aria-label="01 GV.OV-01: no findings"><title>01 GV.OV-01: no findings</title><rect x="70" y="130" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="147" font-size="12" text-anchor="middle" fill="#1A1A1A">01</text></g><g class="cell" aria-label="02 GV.OV-02: no findings"><title>02 GV.OV-02: no findings</title><rect x="136" y="130" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="147" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="03 GV.OV-03: no findings"><title>03 GV.OV-03: no findings</title><rect x="202" y="130" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="147" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><text x="0" y="177" font-size="12" font-weight="600" fill="#1A1A1A">GV.SC</text><g class="cell" aria-label="01 GV.SC-01: no findings"><title>01 GV.SC-01: no findings</title><rect x="70" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">01</text></g><g class="cell" aria-label="02 GV.SC-02: no findings"><title>02 GV.SC-02: no findings</title><rect x="136" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="03 GV.SC-03: no findings"><title>03 GV.SC-03: no findings</title><rect x="202" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 GV.SC-04: no findings"><title>04 GV.SC-04: no findings</title><rect x="268" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" aria-label="05 GV.SC-05: no findings"><title>05 GV.SC-05: no findings</title><rect x="334" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">05</text></g><g class="cell" aria-label="06 GV.SC-06: no findings"><title>06 GV.SC-06: no findings</title><rect x="400" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="431" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">06</text></g><g class="cell" aria-label="07 GV.SC-07: no findings"><title>07 GV.SC-07: no findings</title><rect x="466" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="497" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">07</text></g><g class="cell" aria-label="08 GV.SC-08: no findings"><title>08 GV.SC-08: no findings</title><rect x="532" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="563" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">08</text></g><g class="cell" aria-label="09 GV.SC-09: no findings"><title>09 GV.SC-09: no findings</title><rect x="598" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="629" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">09</text></g><g class="cell" aria-label="10 GV.SC-10: no findings"><title>10 GV.SC-10: no findings</title><rect x="664" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="695" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A">10</text></g><text x="0" y="207" font-size="12" font-weight="600" fill="#1A1A1A">ID.AM</text><g class="cell" data-filter-key="outcome" data-filter-value="ID.AM-01" aria-label="01 ID.AM-01: 1 finding, worst warning"><title>01 ID.AM-01: 1 finding, worst warning</title><rect x="70" y="190" width="62" height="26" rx="3" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A">01 !</text></g><g class="cell" aria-label="02 ID.AM-02: no findings"><title>02 ID.AM-02: no findings</title><rect x="136" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="03 ID.AM-03: no findings"><title>03 ID.AM-03: no findings</title><rect x="202" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 ID.AM-04: no findings"><title>04 ID.AM-04: no findings</title><rect x="268" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" aria-label="05 ID.AM-05: no findings"><title>05 ID.AM-05: no findings</title><rect x="334" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A">05</text></g><g class="cell" aria-label="07 ID.AM-07: no findings"><title>07 ID.AM-07: no findings</title><rect x="400" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="431" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A">07</text></g><g class="cell" aria-label="08 ID.AM-08: no findings"><title>08 ID.AM-08: no findings</title><rect x="466" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="497" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A">08</text></g><text x="0" y="237" font-size="12" font-weight="600" fill="#1A1A1A">ID.RA</text><g class="cell" data-filter-key="outcome" data-filter-value="ID.RA-01" aria-label="01 ID.RA-01: 2 findings, worst error"><title>01 ID.RA-01: 2 findings, worst error</title><rect x="70" y="220" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">01 ✕</text></g><g class="cell" aria-label="02 ID.RA-02: no findings"><title>02 ID.RA-02: no findings</title><rect x="136" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="03 ID.RA-03: no findings"><title>03 ID.RA-03: no findings</title><rect x="202" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 ID.RA-04: no findings"><title>04 ID.RA-04: no findings</title><rect x="268" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" aria-label="05 ID.RA-05: no findings"><title>05 ID.RA-05: no findings</title><rect x="334" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">05</text></g><g class="cell" aria-label="06 ID.RA-06: no findings"><title>06 ID.RA-06: no findings</title><rect x="400" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="431" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">06</text></g><g class="cell" aria-label="07 ID.RA-07: no findings"><title>07 ID.RA-07: no findings</title><rect x="466" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="497" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">07</text></g><g class="cell" aria-label="08 ID.RA-08: no findings"><title>08 ID.RA-08: no findings</title><rect x="532" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="563" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">08</text></g><g class="cell" aria-label="09 ID.RA-09: no findings"><title>09 ID.RA-09: no findings</title><rect x="598" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="629" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">09</text></g><g class="cell" aria-label="10 ID.RA-10: no findings"><title>10 ID.RA-10: no findings</title><rect x="664" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="695" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A">10</text></g><text x="0" y="267" font-size="12" font-weight="600" fill="#1A1A1A">ID.IM</text><g class="cell" aria-label="01 ID.IM-01: no findings"><title>01 ID.IM-01: no findings</title><rect x="70" y="250" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="267" font-size="12" text-anchor="middle" fill="#1A1A1A">01</text></g><g class="cell" aria-label="02 ID.IM-02: no findings"><title>02 ID.IM-02: no findings</title><rect x="136" y="250" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="267" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="03 ID.IM-03: no findings"><title>03 ID.IM-03: no findings</title><rect x="202" y="250" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="267" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 ID.IM-04: no findings"><title>04 ID.IM-04: no findings</title><rect x="268" y="250" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="267" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><text x="0" y="297" font-size="12" font-weight="600" fill="#1A1A1A">PR.AA</text><g class="cell" data-filter-key="outcome" data-filter-value="PR.AA-01" aria-label="01 PR.AA-01: 1 finding, worst error"><title>01 PR.AA-01: 1 finding, worst error</title><rect x="70" y="280" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A">01 ✕</text></g><g class="cell" data-filter-key="outcome" data-filter-value="PR.AA-01" aria-label="01 PR.AA-01: 1 finding, worst error"><title>01 PR.AA-01: 1 finding, worst error</title><rect x="136" y="280" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A">01 ✕</text></g><g class="cell" aria-label="02 PR.AA-02: no findings"><title>02 PR.AA-02: no findings</title><rect x="202" y="280" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" data-filter-key="outcome" data-filter-value="PR.AA-03" aria-label="03 PR.AA-03: 1 finding, worst warning"><title>03 PR.AA-03: 1 finding, worst warning</title><rect x="268" y="280" width="62" height="26" rx="3" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A">03 !</text></g><g class="cell" aria-label="04 PR.AA-04: no findings"><title>04 PR.AA-04: no findings</title><rect x="334" y="280" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" data-filter-key="outcome" data-filter-value="PR.AA-05" aria-label="05 PR.AA-05: 1 finding, worst warning"><title>05 PR.AA-05: 1 finding, worst warning</title><rect x="400" y="280" width="62" height="26" rx="3" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="431" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A">05 !</text></g><g class="cell" aria-label="06 PR.AA-06: no findings"><title>06 PR.AA-06: no findings</title><rect x="466" y="280" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="497" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A">06</text></g><text x="0" y="327" font-size="12" font-weight="600" fill="#1A1A1A">PR.AT</text><g class="cell" data-filter-key="outcome" data-filter-value="PR.AT-01" aria-label="01 PR.AT-01: 2 findings, worst error"><title>01 PR.AT-01: 2 findings, worst error</title><rect x="70" y="310" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="327" font-size="12" text-anchor="middle" fill="#1A1A1A">01 ✕</text></g><g class="cell" aria-label="02 PR.AT-02: no findings"><title>02 PR.AT-02: no findings</title><rect x="136" y="310" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="327" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><text x="0" y="357" font-size="12" font-weight="600" fill="#1A1A1A">PR.DS</text><g class="cell" aria-label="01 PR.DS-01: no findings"><title>01 PR.DS-01: no findings</title><rect x="70" y="340" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="357" font-size="12" text-anchor="middle" fill="#1A1A1A">01</text></g><g class="cell" aria-label="02 PR.DS-02: no findings"><title>02 PR.DS-02: no findings</title><rect x="136" y="340" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="357" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="10 PR.DS-10: no findings"><title>10 PR.DS-10: no findings</title><rect x="202" y="340" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="357" font-size="12" text-anchor="middle" fill="#1A1A1A">10</text></g><g class="cell" data-filter-key="outcome" data-filter-value="PR.DS-11" aria-label="11 PR.DS-11: 2 findings, worst error"><title>11 PR.DS-11: 2 findings, worst error</title><rect x="268" y="340" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="357" font-size="12" text-anchor="middle" fill="#1A1A1A">11 ✕</text></g><text x="0" y="387" font-size="12" font-weight="600" fill="#1A1A1A">PR.PS</text><g class="cell" data-filter-key="outcome" data-filter-value="PR.PS-01" aria-label="01 PR.PS-01: 1 finding, worst error"><title>01 PR.PS-01: 1 finding, worst error</title><rect x="70" y="370" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A">01 ✕</text></g><g class="cell" data-filter-key="outcome" data-filter-value="PR.PS-02" aria-label="02 PR.PS-02: 1 finding, worst error"><title>02 PR.PS-02: 1 finding, worst error</title><rect x="136" y="370" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A">02 ✕</text></g><g class="cell" aria-label="03 PR.PS-03: no findings"><title>03 PR.PS-03: no findings</title><rect x="202" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 PR.PS-04: no findings"><title>04 PR.PS-04: no findings</title><rect x="268" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" aria-label="05 PR.PS-05: no findings"><title>05 PR.PS-05: no findings</title><rect x="334" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A">05</text></g><g class="cell" aria-label="06 PR.PS-06: no findings"><title>06 PR.PS-06: no findings</title><rect x="400" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="431" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A">06</text></g><text x="0" y="417" font-size="12" font-weight="600" fill="#1A1A1A">PR.IR</text><g class="cell" aria-label="01 PR.IR-01: no findings"><title>01 PR.IR-01: no findings</title><rect x="70" y="400" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="417" font-size="12" text-anchor="middle" fill="#1A1A1A">01</text></g><g class="cell" aria-label="02 PR.IR-02: no findings"><title>02 PR.IR-02: no findings</title><rect x="136" y="400" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="417" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="03 PR.IR-03: no findings"><title>03 PR.IR-03: no findings</title><rect x="202" y="400" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="417" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 PR.IR-04: no findings"><title>04 PR.IR-04: no findings</title><rect x="268" y="400" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="417" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><text x="0" y="447" font-size="12" font-weight="600" fill="#1A1A1A">DE.CM</text><g class="cell" data-filter-key="outcome" data-filter-value="DE.CM-01" aria-label="01 DE.CM-01: 2 findings, worst warning"><title>01 DE.CM-01: 2 findings, worst warning</title><rect x="70" y="430" width="62" height="26" rx="3" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A">01 !</text></g><g class="cell" data-filter-key="outcome" data-filter-value="DE.CM-02" aria-label="02 DE.CM-02: 1 finding, worst warning"><title>02 DE.CM-02: 1 finding, worst warning</title><rect x="136" y="430" width="62" height="26" rx="3" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A">02 !</text></g><g class="cell" aria-label="03 DE.CM-03: no findings"><title>03 DE.CM-03: no findings</title><rect x="202" y="430" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" data-filter-key="outcome" data-filter-value="DE.CM-06" aria-label="06 DE.CM-06: missing from the table"><title>06 DE.CM-06: missing from the table</title><rect x="268" y="430" width="62" height="26" rx="3" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="1" stroke-dasharray="4 3"/><text x="299" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A">06 ?</text></g><g class="cell" aria-label="09 DE.CM-09: no findings"><title>09 DE.CM-09: no findings</title><rect x="334" y="430" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A">09</text></g><g class="cell" data-filter-key="outcome" data-filter-value="DE.CM-04" aria-label="04 DE.CM-04: 2 findings, worst error"><title>04 DE.CM-04: 2 findings, worst error</title><rect x="400" y="430" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="431" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A">04 ✕</text></g><text x="0" y="477" font-size="12" font-weight="600" fill="#1A1A1A">DE.AE</text><g class="cell" data-filter-key="outcome" data-filter-value="DE.AE-02" aria-label="02 DE.AE-02: 1 finding, worst error"><title>02 DE.AE-02: 1 finding, worst error</title><rect x="70" y="460" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A">02 ✕</text></g><g class="cell" aria-label="03 DE.AE-03: no findings"><title>03 DE.AE-03: no findings</title><rect x="136" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 DE.AE-04: no findings"><title>04 DE.AE-04: no findings</title><rect x="202" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" aria-label="06 DE.AE-06: no findings"><title>06 DE.AE-06: no findings</title><rect x="268" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A">06</text></g><g class="cell" data-filter-key="outcome" data-filter-value="DE.AE-07" aria-label="07 DE.AE-07: 1 finding, worst error"><title>07 DE.AE-07: 1 finding, worst error</title><rect x="334" y="460" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A">07 ✕</text></g><g class="cell" aria-label="08 DE.AE-08: no findings"><title>08 DE.AE-08: no findings</title><rect x="400" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="431" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A">08</text></g><text x="0" y="507" font-size="12" font-weight="600" fill="#1A1A1A">RS.MA</text><g class="cell" aria-label="01 RS.MA-01: no findings"><title>01 RS.MA-01: no findings</title><rect x="70" y="490" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A">01</text></g><g class="cell" data-filter-key="outcome" data-filter-value="RS.MA-02" aria-label="02 RS.MA-02: 1 finding, worst error"><title>02 RS.MA-02: 1 finding, worst error</title><rect x="136" y="490" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A">02 ✕</text></g><g class="cell" aria-label="03 RS.MA-03: no findings"><title>03 RS.MA-03: no findings</title><rect x="202" y="490" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 RS.MA-04: no findings"><title>04 RS.MA-04: no findings</title><rect x="268" y="490" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" aria-label="05 RS.MA-05: no findings"><title>05 RS.MA-05: no findings</title><rect x="334" y="490" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A">05</text></g><text x="0" y="537" font-size="12" font-weight="600" fill="#1A1A1A">RS.AN</text><g class="cell" aria-label="03 RS.AN-03: no findings"><title>03 RS.AN-03: no findings</title><rect x="70" y="520" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="537" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="06 RS.AN-06: no findings"><title>06 RS.AN-06: no findings</title><rect x="136" y="520" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="537" font-size="12" text-anchor="middle" fill="#1A1A1A">06</text></g><g class="cell" aria-label="07 RS.AN-07: no findings"><title>07 RS.AN-07: no findings</title><rect x="202" y="520" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="537" font-size="12" text-anchor="middle" fill="#1A1A1A">07</text></g><g class="cell" aria-label="08 RS.AN-08: no findings"><title>08 RS.AN-08: no findings</title><rect x="268" y="520" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="537" font-size="12" text-anchor="middle" fill="#1A1A1A">08</text></g><text x="0" y="567" font-size="12" font-weight="600" fill="#1A1A1A">RS.CO</text><g class="cell" aria-label="02 RS.CO-02: no findings"><title>02 RS.CO-02: no findings</title><rect x="70" y="550" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="567" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="03 RS.CO-03: no findings"><title>03 RS.CO-03: no findings</title><rect x="136" y="550" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="567" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><text x="0" y="597" font-size="12" font-weight="600" fill="#1A1A1A">RS.MI</text><g class="cell" data-filter-key="outcome" data-filter-value="RS.MI-01" aria-label="01 RS.MI-01: 1 finding, worst warning"><title>01 RS.MI-01: 1 finding, worst warning</title><rect x="70" y="580" width="62" height="26" rx="3" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="597" font-size="12" text-anchor="middle" fill="#1A1A1A">01 !</text></g><g class="cell" aria-label="02 RS.MI-02: no findings"><title>02 RS.MI-02: no findings</title><rect x="136" y="580" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="597" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><text x="0" y="627" font-size="12" font-weight="600" fill="#1A1A1A">RC.RP</text><g class="cell" aria-label="01 RC.RP-01: no findings"><title>01 RC.RP-01: no findings</title><rect x="70" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A">01</text></g><g class="cell" aria-label="02 RC.RP-02: no findings"><title>02 RC.RP-02: no findings</title><rect x="136" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A">02</text></g><g class="cell" aria-label="03 RC.RP-03: no findings"><title>03 RC.RP-03: no findings</title><rect x="202" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="233" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" aria-label="04 RC.RP-04: no findings"><title>04 RC.RP-04: no findings</title><rect x="268" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="299" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A">04</text></g><g class="cell" aria-label="05 RC.RP-05: no findings"><title>05 RC.RP-05: no findings</title><rect x="334" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="365" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A">05</text></g><g class="cell" aria-label="06 RC.RP-06: no findings"><title>06 RC.RP-06: no findings</title><rect x="400" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="431" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A">06</text></g><text x="0" y="657" font-size="12" font-weight="600" fill="#1A1A1A">RC.CO</text><g class="cell" aria-label="03 RC.CO-03: no findings"><title>03 RC.CO-03: no findings</title><rect x="70" y="640" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="657" font-size="12" text-anchor="middle" fill="#1A1A1A">03</text></g><g class="cell" data-filter-key="outcome" data-filter-value="RC.CO-04" aria-label="04 RC.CO-04: 1 finding, worst error"><title>04 RC.CO-04: 1 finding, worst error</title><rect x="136" y="640" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="167" y="657" font-size="12" text-anchor="middle" fill="#1A1A1A">04 ✕</text></g><text x="0" y="687" font-size="12" font-weight="600" fill="#1A1A1A">PR.IP</text><g class="cell" data-filter-key="outcome" data-filter-value="PR.IP-12" aria-label="12 PR.IP-12: 2 findings, worst error"><title>12 PR.IP-12: 2 findings, worst error</title><rect x="70" y="670" width="62" height="26" rx="3" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="101" y="687" font-size="12" text-anchor="middle" fill="#1A1A1A">12 ✕</text></g><rect x="0" y="718" width="14" height="14" fill="#D55E00" stroke="#4D4D4D" stroke-width="1"/><text x="20" y="730" font-size="12" fill="#1A1A1A">✕ Error</text><rect x="89" y="718" width="14" height="14" fill="#E69F00" stroke="#4D4D4D" stroke-width="1"/><text x="109" y="730" font-size="12" fill="#1A1A1A">! Warning</text><rect x="192" y="718" width="14" height="14" fill="#56B4E9" stroke="#4D4D4D" stroke-width="1"/><text x="212" y="730" font-size="12" fill="#1A1A1A">i Info</text><rect x="274" y="718" width="14" height="14" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1"/><text x="294" y="730" font-size="12" fill="#1A1A1A">No findings</text><text x="726" y="730" font-size="12" text-anchor="end" fill="#1A1A1A">Dashed, ? = missing</text></svg>
+  </figure>
+  <figure>
+    <figcaption><h3>Rules with the most findings</h3></figcaption>
+    <svg xmlns="http://www.w3.org/2000/svg" class="chart" role="group" aria-labelledby="chart-rules-title" viewBox="0 0 760 320" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="chart-rules-title">Rules with the most findings</title><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc2.row-set" aria-label="All 106 Subcategories, in template order, none added, dro… 5 findings, rule sp1353-ipd.uc2.row-set"><text x="0" y="27" font-size="12" fill="#1A1A1A">All 106 Subcategories, in template order, none added, dro…</text><rect x="430" y="14" width="250" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><text x="688" y="27" font-size="12" fill="#1A1A1A">✕ 5</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc2.strength-practice-source" aria-label="A Strength rating cites an interview or risk response 3 findings, rule sp1353-ipd.uc2.strength-practice-source"><text x="0" y="57" font-size="12" fill="#1A1A1A">A Strength rating cites an interview or risk response</text><rect x="430" y="44" width="150" height="18" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><text x="588" y="57" font-size="12" fill="#1A1A1A">! 3</text></g><g class="bar" data-filter-key="rule" data-filter-value="csf-2.0.core.id-valid" aria-label="Outcome ID exists in the CSF 2.0 Core 2 findings, rule csf-2.0.core.id-valid"><text x="0" y="87" font-size="12" fill="#1A1A1A">Outcome ID exists in the CSF 2.0 Core</text><rect x="430" y="74" width="100" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><text x="538" y="87" font-size="12" fill="#1A1A1A">✕ 2</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc2.assumptions-cover-flagged-rows" aria-label="Every Undetermined or not-observed row appears in the ass… 2 findings, rule sp1353-ipd.uc2.assumptions-cover-flagged-rows"><text x="0" y="117" font-size="12" fill="#1A1A1A">Every Undetermined or not-observed row appears in the ass…</text><rect x="430" y="104" width="100" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><text x="538" y="117" font-size="12" fill="#1A1A1A">✕ 2</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc2.citation-required" aria-label="Every claim in G and H carries a citation ID 2 findings, rule sp1353-ipd.uc2.citation-required"><text x="0" y="147" font-size="12" fill="#1A1A1A">Every claim in G and H carries a citation ID</text><rect x="430" y="134" width="100" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><text x="538" y="147" font-size="12" fill="#1A1A1A">✕ 2</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc2.not-observed-marker" aria-label="H that rests only on documented procedure carries the not… 2 findings, rule sp1353-ipd.uc2.not-observed-marker"><text x="0" y="177" font-size="12" fill="#1A1A1A">H that rests only on documented procedure carries the not…</text><rect x="430" y="164" width="100" height="18" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><text x="538" y="177" font-size="12" fill="#1A1A1A">! 2</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc2.scope-fence-terms" aria-label="G and H avoid tiers, maturity scores, remediation advice … 2 findings, rule sp1353-ipd.uc2.scope-fence-terms"><text x="0" y="207" font-size="12" fill="#1A1A1A">G and H avoid tiers, maturity scores, remediation advice …</text><rect x="430" y="194" width="100" height="18" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><text x="538" y="207" font-size="12" fill="#1A1A1A">! 2</text></g><g class="bar" data-filter-key="rule" data-filter-value="csf-2.0.core.text-matches" aria-label="Outcome text matches the CSF 2.0 Core 1 finding, rule csf-2.0.core.text-matches"><text x="0" y="237" font-size="12" fill="#1A1A1A">Outcome text matches the CSF 2.0 Core</text><rect x="430" y="224" width="50" height="18" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><text x="488" y="237" font-size="12" fill="#1A1A1A">! 1</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc2.citation-resolves" aria-label="Every citation ID resolves to the source register (part 1) 1 finding, rule sp1353-ipd.uc2.citation-resolves"><text x="0" y="267" font-size="12" fill="#1A1A1A">Every citation ID resolves to the source register (part 1)</text><rect x="430" y="254" width="50" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5"/><text x="488" y="267" font-size="12" fill="#1A1A1A">✕ 1</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc2.g-word-limit" aria-label="Column G is at most 40 words 1 finding, rule sp1353-ipd.uc2.g-word-limit"><text x="0" y="297" font-size="12" fill="#1A1A1A">Column G is at most 40 words</text><rect x="430" y="284" width="50" height="18" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5"/><text x="488" y="297" font-size="12" fill="#1A1A1A">! 1</text></g></svg>
+  </figure>
+</section>
+
+<section id="findings" aria-labelledby="h-findings">
+  <h2 id="h-findings">Findings</h2>
+  <form id="controls" class="controls js-only" role="search" aria-label="Filter findings" hidden>
+    <div class="ctl"><label for="f-function">Function</label>
+      <select id="f-function" data-key="function"><option value="">All</option><option value="Analysis">Analysis Whole analysis</option><option value="GV">GV Govern</option><option value="ID">ID Identify</option><option value="PR">PR Protect</option><option value="DE">DE Detect</option><option value="RS">RS Respond</option><option value="RC">RC Recover</option></select></div>
+    <div class="ctl"><label for="f-category">Category</label>
+      <select id="f-category" data-key="category"><option value="">All</option><option value="GV.OC">GV.OC</option><option value="GV.RM">GV.RM</option><option value="GV.RR">GV.RR</option><option value="GV.PO">GV.PO</option><option value="ID.AM">ID.AM</option><option value="ID.RA">ID.RA</option><option value="PR.AA">PR.AA</option><option value="PR.AT">PR.AT</option><option value="PR.DS">PR.DS</option><option value="PR.PS">PR.PS</option><option value="DE.CM">DE.CM</option><option value="DE.AE">DE.AE</option><option value="RS.MA">RS.MA</option><option value="RS.MI">RS.MI</option><option value="RC.CO">RC.CO</option><option value="PR.IP">PR.IP</option></select></div>
+    <div class="ctl"><label for="f-outcome">Outcome</label>
+      <select id="f-outcome" data-key="outcome"><option value="">All</option><option value="GV.OC-03">GV.OC-03</option><option value="GV.RM-01">GV.RM-01</option><option value="GV.RR-02">GV.RR-02</option><option value="GV.PO-01">GV.PO-01</option><option value="ID.AM-01">ID.AM-01</option><option value="ID.RA-01">ID.RA-01</option><option value="PR.AA-01">PR.AA-01</option><option value="PR.AA-03">PR.AA-03</option><option value="PR.AA-05">PR.AA-05</option><option value="PR.AT-01">PR.AT-01</option><option value="PR.DS-11">PR.DS-11</option><option value="PR.PS-01">PR.PS-01</option><option value="PR.PS-02">PR.PS-02</option><option value="DE.CM-01">DE.CM-01</option><option value="DE.CM-02">DE.CM-02</option><option value="DE.CM-06">DE.CM-06</option><option value="DE.AE-02">DE.AE-02</option><option value="DE.AE-07">DE.AE-07</option><option value="RS.MA-02">RS.MA-02</option><option value="RS.MI-01">RS.MI-01</option><option value="RC.CO-04">RC.CO-04</option><option value="DE.CM-04">DE.CM-04</option><option value="PR.IP-12">PR.IP-12</option></select></div>
+    <div class="ctl"><label for="f-severity">Severity</label>
+      <select id="f-severity" data-key="severity"><option value="">All</option><option value="error">✕ Error</option><option value="warning">! Warning</option><option value="info">i Info</option></select></div>
+    <div class="ctl"><label for="f-layer">Layer</label>
+      <select id="f-layer" data-key="layer"><option value="">All</option><option value="baseline">Baseline (NIST as written)</option><option value="extension">Extension, not NIST guidance</option><option value="ai-advisory">AI-assisted, advisory</option></select></div>
+    <div class="ctl ctl-wide"><label for="f-rule">Rule</label>
+      <select id="f-rule" data-key="rule"><option value="">All</option><option value="csf-2.0.core.id-valid">Outcome ID exists in the CSF 2.0 Core</option><option value="csf-2.0.core.text-matches">Outcome text matches the CSF 2.0 Core</option><option value="sp1353-ipd.uc2.assumptions-cover-flagged-rows">Every Undetermined or not-observed row appears in the assumptions table</option><option value="sp1353-ipd.uc2.citation-required">Every claim in G and H carries a citation ID</option><option value="sp1353-ipd.uc2.citation-resolves">Every citation ID resolves to the source register (part 1)</option><option value="sp1353-ipd.uc2.g-word-limit">Column G is at most 40 words</option><option value="sp1353-ipd.uc2.gap-vs-undetermined">Silent or thin sources are rated Undetermined, not Gap</option><option value="sp1353-ipd.uc2.h-prefix">Column H starts with Strength, Partial, Gap or Undetermined</option><option value="sp1353-ipd.uc2.h-word-limit">Column H is at most 40 words after the prefix</option><option value="sp1353-ipd.uc2.no-blank">Columns G and H are never blank</option><option value="sp1353-ipd.uc2.not-observed-marker">H that rests only on documented procedure carries the not-observed marker</option><option value="sp1353-ipd.uc2.open-risk-not-control">An open risk register entry is not evidence of a working control</option><option value="sp1353-ipd.uc2.records-agree">Claims agree with the organization&#39;s system of record</option><option value="sp1353-ipd.uc2.register-matches-sources">Each source register entry names a document the organization supplied</option><option value="sp1353-ipd.uc2.row-set">All 106 Subcategories, in template order, none added, dropped or duplicated</option><option value="sp1353-ipd.uc2.scope-fence-terms">G and H avoid tiers, maturity scores, remediation advice and prioritization</option><option value="sp1353-ipd.uc2.strength-not-observed">A Strength rating rests on corroborated practice, not documented process alone</option><option value="sp1353-ipd.uc2.strength-practice-source">A Strength rating cites an interview or risk response</option><option value="sp1353-ipd.uc2.target-columns-empty">Target-state columns (L to Q) stay empty</option></select></div>
+    <div class="ctl ctl-wide"><label for="f-search">Search</label>
+      <input id="f-search" type="search" autocomplete="off" placeholder="Text in any column"></div>
+    <div class="ctl"><button type="reset" id="f-reset">Clear filters</button></div>
+  </form>
+  <p id="count" class="count" aria-live="polite">30 findings</p>
+  <div class="table-wrap">
+  <table id="findings-table" class="findings">
+    <caption class="visually-hidden">Findings, sorted by Function, outcome order, severity and rule</caption>
+    <thead>
+      <tr>
+        <th scope="col" data-sort="num">#</th>
+        <th scope="col" data-sort="order">Outcome</th>
+        <th scope="col" data-sort="text">Cell</th>
+        <th scope="col" data-sort="sev">Severity</th>
+        <th scope="col" data-sort="text">Layer</th>
+        <th scope="col" data-sort="text">Rule</th>
+        <th scope="col" data-sort="text">Message</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr data-id="e3302d64183a" data-function="Analysis" data-category="" data-outcome="—" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.register-matches-sources" data-sev="1" data-order="1">
+        <td><a href="#finding-e3302d64183a" aria-label="Details of finding 1">1</a></td>
+        <td>—</td>
+        <td>A7</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.register-matches-sources</code></td>
+        <td>Source register entry POL-BCP matches no document in the organization&#39;s source list.</td>
+      </tr>
+      
+      <tr data-id="7450bbd2524e" data-function="GV" data-category="GV.OC" data-outcome="GV.OC-03" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.citation-resolves" data-sev="0" data-order="2">
+        <td><a href="#finding-7450bbd2524e" aria-label="Details of finding 2">2</a></td>
+        <td>GV.OC-03</td>
+        <td>H6</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.citation-resolves</code></td>
+        <td>Column H for GV.OC-03 cites INT-LEGAL, which is not in the source register.</td>
+      </tr>
+      
+      <tr data-id="fb5fa3d918e7" data-function="GV" data-category="GV.RM" data-outcome="GV.RM-01" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.scope-fence-terms" data-sev="1" data-order="3">
+        <td><a href="#finding-fb5fa3d918e7" aria-label="Details of finding 3">3</a></td>
+        <td>GV.RM-01</td>
+        <td>H10</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.scope-fence-terms</code></td>
+        <td>Column H for GV.RM-01 reads like a maturity score (&#39;maturity&#39;), which this use case leaves out.</td>
+      </tr>
+      
+      <tr data-id="25544c9d5e9b" data-function="GV" data-category="GV.RR" data-outcome="GV.RR-02" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.citation-required" data-sev="0" data-order="4">
+        <td><a href="#finding-25544c9d5e9b" aria-label="Details of finding 4">4</a></td>
+        <td>GV.RR-02</td>
+        <td>G19</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.citation-required</code></td>
+        <td>Column G for GV.RR-02 makes a claim with no citation ID.</td>
+      </tr>
+      
+      <tr data-id="266c06fbff0e" data-function="GV" data-category="GV.PO" data-outcome="GV.PO-01" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.g-word-limit" data-sev="1" data-order="5">
+        <td><a href="#finding-266c06fbff0e" aria-label="Details of finding 5">5</a></td>
+        <td>GV.PO-01</td>
+        <td>G23</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.g-word-limit</code></td>
+        <td>Column G for GV.PO-01 has 45 words; the limit is 40.</td>
+      </tr>
+      
+      <tr data-id="60bb33ad38e2" data-function="ID" data-category="ID.AM" data-outcome="ID.AM-01" data-severity="warning" data-layer="baseline" data-rule="csf-2.0.core.text-matches" data-sev="1" data-order="6">
+        <td><a href="#finding-60bb33ad38e2" aria-label="Details of finding 6">6</a></td>
+        <td>ID.AM-01</td>
+        <td>B42</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>csf-2.0.core.text-matches</code></td>
+        <td>Outcome text for ID.AM-01 differs from the CSF 2.0 Core text (similarity 58%).</td>
+      </tr>
+      
+      <tr data-id="69bb24a76b2b" data-function="ID" data-category="ID.RA" data-outcome="ID.RA-01" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.open-risk-not-control" data-sev="0" data-order="7">
+        <td><a href="#finding-69bb24a76b2b" aria-label="Details of finding 7">7</a></td>
+        <td>ID.RA-01</td>
+        <td>H50</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.open-risk-not-control</code></td>
+        <td>ID.RA-01 is rated Strength citing RR-04, a risk entry with status &#39;Open&#39;; an open risk corroborates a gap, not a control.</td>
+      </tr>
+      
+      <tr data-id="8a0033948001" data-function="ID" data-category="ID.RA" data-outcome="ID.RA-01" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.target-columns-empty" data-sev="1" data-order="8">
+        <td><a href="#finding-8a0033948001" aria-label="Details of finding 8">8</a></td>
+        <td>ID.RA-01</td>
+        <td>L50</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.target-columns-empty</code></td>
+        <td>Column L (Target Priority) has content for ID.RA-01; this use case leaves it empty.</td>
+      </tr>
+      
+      <tr data-id="9131a7bdd0d9" data-function="PR" data-category="PR.IP" data-outcome="PR.IP-12" data-severity="error" data-layer="baseline" data-rule="csf-2.0.core.id-valid" data-sev="0" data-order="9">
+        <td><a href="#finding-9131a7bdd0d9" aria-label="Details of finding 9">9</a></td>
+        <td>PR.IP-12</td>
+        <td>A60</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>csf-2.0.core.id-valid</code></td>
+        <td>PR.IP-12 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped).</td>
+      </tr>
+      
+      <tr data-id="9102c8c0d70f" data-function="PR" data-category="PR.IP" data-outcome="PR.IP-12" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.row-set" data-sev="0" data-order="10">
+        <td><a href="#finding-9102c8c0d70f" aria-label="Details of finding 10">10</a></td>
+        <td>PR.IP-12</td>
+        <td>A60</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.row-set</code></td>
+        <td>PR.IP-12 is not one of the 106 CSF 2.0 subcategory rows; rows may not be added.</td>
+      </tr>
+      
+      <tr data-id="628cfca45912" data-function="PR" data-category="PR.AA" data-outcome="PR.AA-01" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.row-set" data-sev="0" data-order="11">
+        <td><a href="#finding-628cfca45912" aria-label="Details of finding 11">11</a></td>
+        <td>PR.AA-01</td>
+        <td>A69</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.row-set</code></td>
+        <td>PR.AA-01 appears 2 times; each subcategory must appear once.</td>
+      </tr>
+      
+      <tr data-id="95457715691c" data-function="PR" data-category="PR.AA" data-outcome="PR.AA-03" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.not-observed-marker" data-sev="1" data-order="12">
+        <td><a href="#finding-95457715691c" aria-label="Details of finding 12">12</a></td>
+        <td>PR.AA-03</td>
+        <td>H71</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.not-observed-marker</code></td>
+        <td>Column H for PR.AA-03 cites only policy sources but lacks &#39;(documented process; not observed)&#39;.</td>
+      </tr>
+      
+      <tr data-id="ff5ebbc919c1" data-function="PR" data-category="PR.AA" data-outcome="PR.AA-05" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.h-word-limit" data-sev="1" data-order="13">
+        <td><a href="#finding-ff5ebbc919c1" aria-label="Details of finding 13">13</a></td>
+        <td>PR.AA-05</td>
+        <td>H73</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.h-word-limit</code></td>
+        <td>Column H for PR.AA-05 has 41 words; the limit is 40.</td>
+      </tr>
+      
+      <tr data-id="365e83889219" data-function="PR" data-category="PR.AT" data-outcome="PR.AT-01" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.citation-required" data-sev="0" data-order="14">
+        <td><a href="#finding-365e83889219" aria-label="Details of finding 14">14</a></td>
+        <td>PR.AT-01</td>
+        <td>H76</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.citation-required</code></td>
+        <td>Column H for PR.AT-01 makes a claim with no citation ID.</td>
+      </tr>
+      
+      <tr data-id="479bd62622f7" data-function="PR" data-category="PR.AT" data-outcome="PR.AT-01" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.strength-practice-source" data-sev="1" data-order="15">
+        <td><a href="#finding-479bd62622f7" aria-label="Details of finding 15">15</a></td>
+        <td>PR.AT-01</td>
+        <td>H76</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.strength-practice-source</code></td>
+        <td>PR.AT-01 is rated Strength without an interview or risk citation. Column H describes practice per interviews and risk responses.</td>
+      </tr>
+      
+      <tr data-id="9bdca919c120" data-function="PR" data-category="PR.DS" data-outcome="PR.DS-11" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.strength-not-observed" data-sev="0" data-order="16">
+        <td><a href="#finding-9bdca919c120" aria-label="Details of finding 16">16</a></td>
+        <td>PR.DS-11</td>
+        <td>H82</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.strength-not-observed</code></td>
+        <td>PR.DS-11 is rated Strength but says &#39;documented process; not observed&#39;. Strength requires corroborated practice.</td>
+      </tr>
+      
+      <tr data-id="9c9ddb908a24" data-function="PR" data-category="PR.DS" data-outcome="PR.DS-11" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.strength-practice-source" data-sev="1" data-order="17">
+        <td><a href="#finding-9c9ddb908a24" aria-label="Details of finding 17">17</a></td>
+        <td>PR.DS-11</td>
+        <td>H82</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.strength-practice-source</code></td>
+        <td>PR.DS-11 is rated Strength without an interview or risk citation. Column H describes practice per interviews and risk responses.</td>
+      </tr>
+      
+      <tr data-id="79d29a28bcbf" data-function="PR" data-category="PR.PS" data-outcome="PR.PS-01" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.assumptions-cover-flagged-rows" data-sev="0" data-order="18">
+        <td><a href="#finding-79d29a28bcbf" aria-label="Details of finding 18">18</a></td>
+        <td>PR.PS-01</td>
+        <td>H84</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.assumptions-cover-flagged-rows</code></td>
+        <td>PR.PS-01 is marked &#39;documented process; not observed&#39; but is not in the assumptions &amp; evidence gaps table.</td>
+      </tr>
+      
+      <tr data-id="73b7118ab125" data-function="PR" data-category="PR.PS" data-outcome="PR.PS-02" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.records-agree" data-sev="0" data-order="19">
+        <td><a href="#finding-73b7118ab125" aria-label="Details of finding 19">19</a></td>
+        <td>PR.PS-02</td>
+        <td>H85</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.records-agree</code></td>
+        <td>PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005).</td>
+      </tr>
+      
+      <tr data-id="62414372c660" data-function="DE" data-category="DE.CM" data-outcome="DE.CM-01" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.not-observed-marker" data-sev="1" data-order="20">
+        <td><a href="#finding-62414372c660" aria-label="Details of finding 20">20</a></td>
+        <td>DE.CM-01</td>
+        <td>H97</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.not-observed-marker</code></td>
+        <td>Column H for DE.CM-01 cites only policy sources but lacks &#39;(documented process; not observed)&#39;.</td>
+      </tr>
+      
+      <tr data-id="a4587d257a4b" data-function="DE" data-category="DE.CM" data-outcome="DE.CM-01" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.strength-practice-source" data-sev="1" data-order="21">
+        <td><a href="#finding-a4587d257a4b" aria-label="Details of finding 21">21</a></td>
+        <td>DE.CM-01</td>
+        <td>H97</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.strength-practice-source</code></td>
+        <td>DE.CM-01 is rated Strength without an interview or risk citation. Column H describes practice per interviews and risk responses.</td>
+      </tr>
+      
+      <tr data-id="a3369b2df39e" data-function="DE" data-category="DE.CM" data-outcome="DE.CM-02" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.gap-vs-undetermined" data-sev="1" data-order="22">
+        <td><a href="#finding-a3369b2df39e" aria-label="Details of finding 22">22</a></td>
+        <td>DE.CM-02</td>
+        <td>H98</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.gap-vs-undetermined</code></td>
+        <td>DE.CM-02 is rated Gap but says &#39;Interviews did not cover&#39;. Gap means no policy and no practice evidence; silent or thin sources are Undetermined.</td>
+      </tr>
+      
+      <tr data-id="babde40e7184" data-function="DE" data-category="DE.CM" data-outcome="DE.CM-04" data-severity="error" data-layer="baseline" data-rule="csf-2.0.core.id-valid" data-sev="0" data-order="23">
+        <td><a href="#finding-babde40e7184" aria-label="Details of finding 23">23</a></td>
+        <td>DE.CM-04</td>
+        <td>A100</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>csf-2.0.core.id-valid</code></td>
+        <td>DE.CM-04 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped).</td>
+      </tr>
+      
+      <tr data-id="8c291c5e2828" data-function="DE" data-category="DE.CM" data-outcome="DE.CM-04" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.row-set" data-sev="0" data-order="24">
+        <td><a href="#finding-8c291c5e2828" aria-label="Details of finding 24">24</a></td>
+        <td>DE.CM-04</td>
+        <td>A100</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.row-set</code></td>
+        <td>DE.CM-04 is not one of the 106 CSF 2.0 subcategory rows; rows may not be added.</td>
+      </tr>
+      
+      <tr data-id="4024ad73cbf1" data-function="DE" data-category="DE.AE" data-outcome="DE.AE-02" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.h-prefix" data-sev="0" data-order="25">
+        <td><a href="#finding-4024ad73cbf1" aria-label="Details of finding 25">25</a></td>
+        <td>DE.AE-02</td>
+        <td>H103</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.h-prefix</code></td>
+        <td>Column H for DE.AE-02 does not start with one of: Strength, Partial, Gap, Undetermined, Not applicable.</td>
+      </tr>
+      
+      <tr data-id="3489f35a4ffe" data-function="DE" data-category="DE.AE" data-outcome="DE.AE-07" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.assumptions-cover-flagged-rows" data-sev="0" data-order="26">
+        <td><a href="#finding-3489f35a4ffe" aria-label="Details of finding 26">26</a></td>
+        <td>DE.AE-07</td>
+        <td>H107</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.assumptions-cover-flagged-rows</code></td>
+        <td>DE.AE-07 is rated Undetermined but is not in the assumptions &amp; evidence gaps table.</td>
+      </tr>
+      
+      <tr data-id="92c3bd5ce479" data-function="DE" data-category="DE.CM" data-outcome="DE.CM-06" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.row-set" data-sev="0" data-order="27">
+        <td><a href="#finding-92c3bd5ce479" aria-label="Details of finding 27">27</a></td>
+        <td>DE.CM-06</td>
+        <td>—</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.row-set</code></td>
+        <td>DE.CM-06 is missing; the table must list all 106 subcategory rows.</td>
+      </tr>
+      
+      <tr data-id="e29a3d23a512" data-function="RS" data-category="RS.MA" data-outcome="RS.MA-02" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.row-set" data-sev="0" data-order="28">
+        <td><a href="#finding-e29a3d23a512" aria-label="Details of finding 28">28</a></td>
+        <td>RS.MA-02</td>
+        <td>A113</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.row-set</code></td>
+        <td>RS.MA-02 is out of Core order; it should come before RS.MA-03.</td>
+      </tr>
+      
+      <tr data-id="e0f0c4f6c4e1" data-function="RS" data-category="RS.MI" data-outcome="RS.MI-01" data-severity="warning" data-layer="baseline" data-rule="sp1353-ipd.uc2.scope-fence-terms" data-sev="1" data-order="29">
+        <td><a href="#finding-e0f0c4f6c4e1" aria-label="Details of finding 29">29</a></td>
+        <td>RS.MI-01</td>
+        <td>H125</td>
+        <td><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.scope-fence-terms</code></td>
+        <td>Column H for RS.MI-01 reads like a remediation recommendation (&#39;recommend&#39;), which this use case leaves out.</td>
+      </tr>
+      
+      <tr data-id="a6a3e3b4af75" data-function="RC" data-category="RC.CO" data-outcome="RC.CO-04" data-severity="error" data-layer="baseline" data-rule="sp1353-ipd.uc2.no-blank" data-sev="0" data-order="30">
+        <td><a href="#finding-a6a3e3b4af75" aria-label="Details of finding 30">30</a></td>
+        <td>RC.CO-04</td>
+        <td>G137</td>
+        <td><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span></td>
+        <td>Baseline</td>
+        <td><code>sp1353-ipd.uc2.no-blank</code></td>
+        <td>Column G (Current Policies, Processes, and Procedures) is blank for RC.CO-04.</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  </div>
+  
+</section>
+
+<section id="details" aria-labelledby="h-details">
+  <h2 id="h-details">Finding details</h2>
+  
+  
+  <article class="finding sev-warning" id="finding-e3302d64183a" tabindex="-1" data-id="e3302d64183a" aria-labelledby="finding-e3302d64183a-h">
+    <h3 id="finding-e3302d64183a-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 1. Source register entry POL-BCP matches no document in the organization&#39;s source list.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Source register”, column A, row 7 (cell A7)</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">POL-BCP Business Continuity Plan v2.0 procedure</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.register-matches-sources</code>: Each source register entry names a document the organization supplied</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Sources) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Use only the attached materials</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Needs the organization&#39;s source list (--register). An entry matches when its ID equals the organization&#39;s ID or its title is similar to the document&#39;s title or file name.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>e3302d64183a</code> · <a href="#finding-e3302d64183a">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-7450bbd2524e" tabindex="-1" data-id="7450bbd2524e" aria-labelledby="finding-7450bbd2524e-h">
+    <h3 id="finding-7450bbd2524e-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 2. Column H for GV.OC-03 cites INT-LEGAL, which is not in the source register.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 6 (cell H6)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>GV.OC-03</strong>: Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Partial — The register exists but legal review of new state privacy laws is pending [INT-CISO; INT-LEGAL].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.citation-resolves</code>: Every citation ID resolves to the source register (part 1)</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 4 (Verification) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>every citation ID resolves to the source register</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>7450bbd2524e</code> · <a href="#finding-7450bbd2524e">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-fb5fa3d918e7" tabindex="-1" data-id="fb5fa3d918e7" aria-labelledby="finding-fb5fa3d918e7-h">
+    <h3 id="finding-fb5fa3d918e7-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 3. Column H for GV.RM-01 reads like a maturity score (&#39;maturity&#39;), which this use case leaves out.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 10 (cell H10)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>GV.RM-01</strong>: Risk management objectives are established and agreed to by organizational stakeholders</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Partial — Objectives exist but targets are informal; the CISO rates the program at maturity level 2 [INT-CISO].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.scope-fence-terms</code>: G and H avoid tiers, maturity scores, remediation advice and prioritization</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Heuristic word search; a human should confirm each hit.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>fb5fa3d918e7</code> · <a href="#finding-fb5fa3d918e7">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-25544c9d5e9b" tabindex="-1" data-id="25544c9d5e9b" aria-labelledby="finding-25544c9d5e9b-h">
+    <h3 id="finding-25544c9d5e9b-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 4. Column G for GV.RR-02 makes a claim with no citation ID.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column G, row 19 (cell G19)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>GV.RR-02</strong>: Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Roles and responsibilities for cybersecurity are defined for all staff and contractors.</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.citation-required</code>: Every claim in G and H carries a citation ID</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>An uncited assertion is a fabrication.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells that begin &#34;No&#34; or &#34;None&#34; or say the sources are silent, since the Style asks: Where sources are silent, say so plainly rather than filling the cell.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>25544c9d5e9b</code> · <a href="#finding-25544c9d5e9b">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-266c06fbff0e" tabindex="-1" data-id="266c06fbff0e" aria-labelledby="finding-266c06fbff0e-h">
+    <h3 id="finding-266c06fbff0e-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 5. Column G for GV.PO-01 has 45 words; the limit is 40.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column G, row 23 (cell G23)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>GV.PO-01</strong>: Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">The Information Security Policy, approved by the CEO and published on the intranet, establishes cybersecurity policy covering governance, risk management, asset management, access control, monitoring, incident response and recovery, and is acknowledged by every employee and contractor at onboarding and every year after that [POL-ISP §1.3].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.g-word-limit</code>: Column G is at most 40 words</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column G) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Documented requirements that drive the outcome. 1–2 sentences, ≤40 words, every claim cited.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Bracketed citations are not counted. Warning rather than error because the prompt does not say whether citations count toward the limit.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>266c06fbff0e</code> · <a href="#finding-266c06fbff0e">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-60bb33ad38e2" tabindex="-1" data-id="60bb33ad38e2" aria-labelledby="finding-60bb33ad38e2-h">
+    <h3 id="finding-60bb33ad38e2-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 6. Outcome text for ID.AM-01 differs from the CSF 2.0 Core text (similarity 58%).</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column B, row 42 (cell B42)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>ID.AM-01</strong>: Inventories of hardware managed by the organization are maintained</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Physical devices and systems within the organization are inventoried</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>csf-2.0.core.text-matches</code>: Outcome text matches the CSF 2.0 Core</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements (<a href="https://doi.org/10.6028/NIST.CSWP.29" rel="noreferrer noopener">https://doi.org/10.6028/NIST.CSWP.29</a>)</dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot comes from columns A-B of NIST&#39;s Organizational Profile Template v1.0 until the CPRT export is confirmed.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>60bb33ad38e2</code> · <a href="#finding-60bb33ad38e2">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-69bb24a76b2b" tabindex="-1" data-id="69bb24a76b2b" aria-labelledby="finding-69bb24a76b2b-h">
+    <h3 id="finding-69bb24a76b2b-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 7. ID.RA-01 is rated Strength citing RR-04, a risk entry with status &#39;Open&#39;; an open risk corroborates a gap, not a control.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 50 (cell H50)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>ID.RA-01</strong>: Vulnerabilities in assets are identified, validated, and recorded</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Strength — Vulnerability scanning covers all field devices monthly [RR-04; INT-SOC].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.open-risk-not-control</code>: An open risk register entry is not evidence of a working control</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>An open risk item corroborates a gap, not a control.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Needs the organization&#39;s risk register (--risk-register) to read each entry&#39;s status. The register&#39;s column names can be set in csf-verify.org.yaml.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>69bb24a76b2b</code> · <a href="#finding-69bb24a76b2b">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-8a0033948001" tabindex="-1" data-id="8a0033948001" aria-labelledby="finding-8a0033948001-h">
+    <h3 id="finding-8a0033948001-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 8. Column L (Target Priority) has content for ID.RA-01; this use case leaves it empty.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column L, row 50 (cell L50)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>ID.RA-01</strong>: Vulnerabilities in assets are identified, validated, and recorded</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">High</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.target-columns-empty</code>: Target-state columns (L to Q) stay empty</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>8a0033948001</code> · <a href="#finding-8a0033948001">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-9131a7bdd0d9" tabindex="-1" data-id="9131a7bdd0d9" aria-labelledby="finding-9131a7bdd0d9-h">
+    <h3 id="finding-9131a7bdd0d9-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 9. PR.IP-12 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped).</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column A, row 60 (cell A60)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.IP-12</strong> (not in the CSF 2.0 Core)</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">PR.IP-12</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>csf-2.0.core.id-valid</code>: Outcome ID exists in the CSF 2.0 Core</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories (<a href="https://doi.org/10.6028/NIST.CSWP.29" rel="noreferrer noopener">https://doi.org/10.6028/NIST.CSWP.29</a>)</dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>9131a7bdd0d9</code> · <a href="#finding-9131a7bdd0d9">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-9102c8c0d70f" tabindex="-1" data-id="9102c8c0d70f" aria-labelledby="finding-9102c8c0d70f-h">
+    <h3 id="finding-9102c8c0d70f-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 10. PR.IP-12 is not one of the 106 CSF 2.0 subcategory rows; rows may not be added.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column A, row 60 (cell A60)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.IP-12</strong> (not in the CSF 2.0 Core)</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">PR.IP-12</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.row-set</code>: All 106 Subcategories, in template order, none added, dropped or duplicated</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Profile table) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>One row per CSF 2.0 Subcategory — all 106, in template order, keyed by ID (GV.OC-01 …). No rows added, dropped, merged, or reordered.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>9102c8c0d70f</code> · <a href="#finding-9102c8c0d70f">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-628cfca45912" tabindex="-1" data-id="628cfca45912" aria-labelledby="finding-628cfca45912-h">
+    <h3 id="finding-628cfca45912-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 11. PR.AA-01 appears 2 times; each subcategory must appear once.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column A, row 69 (cell A69)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.AA-01</strong>: Identities and credentials for authorized users, services, and hardware are managed by the organization</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">PR.AA-01</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.row-set</code>: All 106 Subcategories, in template order, none added, dropped or duplicated</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Profile table) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>One row per CSF 2.0 Subcategory — all 106, in template order, keyed by ID (GV.OC-01 …). No rows added, dropped, merged, or reordered.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>628cfca45912</code> · <a href="#finding-628cfca45912">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-95457715691c" tabindex="-1" data-id="95457715691c" aria-labelledby="finding-95457715691c-h">
+    <h3 id="finding-95457715691c-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 12. Column H for PR.AA-03 cites only policy sources but lacks &#39;(documented process; not observed)&#39;.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 71 (cell H71)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.AA-03</strong>: Users, services, and hardware are authenticated</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Partial — Remote access requires MFA under the access standard [POL-ISP §5.3].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.not-observed-marker</code>: H that rests only on documented procedure carries the not-observed marker</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Append &#34;(documented process; not observed)&#34; where H rests on procedure rather than a practitioner account.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Applied when every citation in H is a policy (POL-xx) source, which suggests no practitioner account.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>95457715691c</code> · <a href="#finding-95457715691c">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-ff5ebbc919c1" tabindex="-1" data-id="ff5ebbc919c1" aria-labelledby="finding-ff5ebbc919c1-h">
+    <h3 id="finding-ff5ebbc919c1-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 13. Column H for PR.AA-05 has 41 words; the limit is 40.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 73 (cell H73)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.AA-05</strong>: Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Partial — Access reviews happen for telematics platform administrators every six months, but depot technicians share one maintenance account on the roadside sensor configuration tool, and that shared account has not been reviewed by anyone since it was first created in 2023 [INT-SOC].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.h-word-limit</code>: Column H is at most 40 words after the prefix</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Format: &#34;&lt;Prefix&gt; — &lt;1–2 sentences, ≤40 words&gt;&#34; with citations.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>The prefix, bracketed citations and the &#34;(documented process; not observed)&#34; marker are not counted, since the format places them outside the 1-2 sentences.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>ff5ebbc919c1</code> · <a href="#finding-ff5ebbc919c1">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-365e83889219" tabindex="-1" data-id="365e83889219" aria-labelledby="finding-365e83889219-h">
+    <h3 id="finding-365e83889219-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 14. Column H for PR.AT-01 makes a claim with no citation ID.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 76 (cell H76)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.AT-01</strong>: Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Strength — All staff complete annual security awareness training.</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.citation-required</code>: Every claim in G and H carries a citation ID</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>An uncited assertion is a fabrication.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells that begin &#34;No&#34; or &#34;None&#34; or say the sources are silent, since the Style asks: Where sources are silent, say so plainly rather than filling the cell.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>365e83889219</code> · <a href="#finding-365e83889219">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-479bd62622f7" tabindex="-1" data-id="479bd62622f7" aria-labelledby="finding-479bd62622f7-h">
+    <h3 id="finding-479bd62622f7-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 15. PR.AT-01 is rated Strength without an interview or risk citation. Column H describes practice per interviews and risk responses.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 76 (cell H76)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.AT-01</strong>: Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Strength — All staff complete annual security awareness training.</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.strength-practice-source</code>: A Strength rating cites an interview or risk response</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>How the outcome is actually performed, per interviews and risk responses.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>479bd62622f7</code> · <a href="#finding-479bd62622f7">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-9bdca919c120" tabindex="-1" data-id="9bdca919c120" aria-labelledby="finding-9bdca919c120-h">
+    <h3 id="finding-9bdca919c120-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 16. PR.DS-11 is rated Strength but says &#39;documented process; not observed&#39;. Strength requires corroborated practice.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 82 (cell H82)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.DS-11</strong>: Backups of data are created, protected, maintained, and tested</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Strength — Backups run nightly and restores are tested quarterly [POL-ISP §7.2] (documented process; not observed).</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.strength-not-observed</code>: A Strength rating rests on corroborated practice, not documented process alone</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Strength     policy establishes the outcome AND practice is corroborated</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>9bdca919c120</code> · <a href="#finding-9bdca919c120">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-9c9ddb908a24" tabindex="-1" data-id="9c9ddb908a24" aria-labelledby="finding-9c9ddb908a24-h">
+    <h3 id="finding-9c9ddb908a24-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 17. PR.DS-11 is rated Strength without an interview or risk citation. Column H describes practice per interviews and risk responses.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 82 (cell H82)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.DS-11</strong>: Backups of data are created, protected, maintained, and tested</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Strength — Backups run nightly and restores are tested quarterly [POL-ISP §7.2] (documented process; not observed).</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.strength-practice-source</code>: A Strength rating cites an interview or risk response</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>How the outcome is actually performed, per interviews and risk responses.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>9c9ddb908a24</code> · <a href="#finding-9c9ddb908a24">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-79d29a28bcbf" tabindex="-1" data-id="79d29a28bcbf" aria-labelledby="finding-79d29a28bcbf-h">
+    <h3 id="finding-79d29a28bcbf-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 18. PR.PS-01 is marked &#39;documented process; not observed&#39; but is not in the assumptions &amp; evidence gaps table.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 84 (cell H84)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.PS-01</strong>: Configuration management practices are established and applied</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Partial — Baselines are documented for each model [POL-DLC §5.1] (documented process; not observed).</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.assumptions-cover-flagged-rows</code>: Every Undetermined or not-observed row appears in the assumptions table</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 3 (Assumptions &amp; evidence gaps) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Include every Undetermined row and every row flagged &#34;documented process; not observed.&#34;</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>79d29a28bcbf</code> · <a href="#finding-79d29a28bcbf">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-73b7118ab125" tabindex="-1" data-id="73b7118ab125" aria-labelledby="finding-73b7118ab125-h">
+    <h3 id="finding-73b7118ab125-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 19. PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005).</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 85 (cell H85)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>PR.PS-02</strong>: Software is maintained, replaced, and removed commensurate with risk</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Strength — All fleet devices run vendor-supported firmware and receive monthly patches [POL-VPM §3.1; INT-FLEETOPS].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.records-agree</code>: Claims agree with the organization&#39;s system of record</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd (PDF), pp. 3, 7 (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>AI-generated content should always be reviewed by qualified personnel.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>The comparison method is csf-verify&#39;s: the organization declares which claims map to which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs without that config and a --records file.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>73b7118ab125</code> · <a href="#finding-73b7118ab125">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-62414372c660" tabindex="-1" data-id="62414372c660" aria-labelledby="finding-62414372c660-h">
+    <h3 id="finding-62414372c660-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 20. Column H for DE.CM-01 cites only policy sources but lacks &#39;(documented process; not observed)&#39;.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 97 (cell H97)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>DE.CM-01</strong>: Networks and network services are monitored to find potentially adverse events</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Strength — Network monitoring runs continuously under the monitoring standard [POL-ISP §8.1].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.not-observed-marker</code>: H that rests only on documented procedure carries the not-observed marker</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Append &#34;(documented process; not observed)&#34; where H rests on procedure rather than a practitioner account.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Applied when every citation in H is a policy (POL-xx) source, which suggests no practitioner account.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>62414372c660</code> · <a href="#finding-62414372c660">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-a4587d257a4b" tabindex="-1" data-id="a4587d257a4b" aria-labelledby="finding-a4587d257a4b-h">
+    <h3 id="finding-a4587d257a4b-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 21. DE.CM-01 is rated Strength without an interview or risk citation. Column H describes practice per interviews and risk responses.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 97 (cell H97)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>DE.CM-01</strong>: Networks and network services are monitored to find potentially adverse events</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Strength — Network monitoring runs continuously under the monitoring standard [POL-ISP §8.1].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.strength-practice-source</code>: A Strength rating cites an interview or risk response</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>How the outcome is actually performed, per interviews and risk responses.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>a4587d257a4b</code> · <a href="#finding-a4587d257a4b">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-a3369b2df39e" tabindex="-1" data-id="a3369b2df39e" aria-labelledby="finding-a3369b2df39e-h">
+    <h3 id="finding-a3369b2df39e-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 22. DE.CM-02 is rated Gap but says &#39;Interviews did not cover&#39;. Gap means no policy and no practice evidence; silent or thin sources are Undetermined.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 98 (cell H98)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>DE.CM-02</strong>: The physical environment is monitored to find potentially adverse events</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Gap — Interviews did not cover physical monitoring at depots; no information on camera coverage.</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.gap-vs-undetermined</code>: Silent or thin sources are rated Undetermined, not Gap</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Undetermined sources silent or too thin to rate</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Heuristic: looks for wording that says the sources did not cover the outcome. The prompt defines Gap as &#34;no policy and no practice evidence&#34;.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>a3369b2df39e</code> · <a href="#finding-a3369b2df39e">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-babde40e7184" tabindex="-1" data-id="babde40e7184" aria-labelledby="finding-babde40e7184-h">
+    <h3 id="finding-babde40e7184-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 23. DE.CM-04 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped).</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column A, row 100 (cell A100)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>DE.CM-04</strong> (not in the CSF 2.0 Core)</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">DE.CM-04</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>csf-2.0.core.id-valid</code>: Outcome ID exists in the CSF 2.0 Core</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories (<a href="https://doi.org/10.6028/NIST.CSWP.29" rel="noreferrer noopener">https://doi.org/10.6028/NIST.CSWP.29</a>)</dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>babde40e7184</code> · <a href="#finding-babde40e7184">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-8c291c5e2828" tabindex="-1" data-id="8c291c5e2828" aria-labelledby="finding-8c291c5e2828-h">
+    <h3 id="finding-8c291c5e2828-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 24. DE.CM-04 is not one of the 106 CSF 2.0 subcategory rows; rows may not be added.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column A, row 100 (cell A100)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>DE.CM-04</strong> (not in the CSF 2.0 Core)</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">DE.CM-04</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.row-set</code>: All 106 Subcategories, in template order, none added, dropped or duplicated</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Profile table) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>One row per CSF 2.0 Subcategory — all 106, in template order, keyed by ID (GV.OC-01 …). No rows added, dropped, merged, or reordered.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>8c291c5e2828</code> · <a href="#finding-8c291c5e2828">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-4024ad73cbf1" tabindex="-1" data-id="4024ad73cbf1" aria-labelledby="finding-4024ad73cbf1-h">
+    <h3 id="finding-4024ad73cbf1-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 25. Column H for DE.AE-02 does not start with one of: Strength, Partial, Gap, Undetermined, Not applicable.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 103 (cell H103)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>DE.AE-02</strong>: Potentially adverse events are analyzed to better understand associated activities</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Mostly in place — The SOC triages most alerts within the hour [INT-SOC].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.h-prefix</code>: Column H starts with Strength, Partial, Gap or Undetermined</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes); Context (Assessment scope) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Format: &#34;&lt;Prefix&gt; — &lt;1–2 sentences, ≤40 words&gt;&#34; with citations.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>&#34;Not applicable&#34; is also accepted, followed by a reason, because the Context says: Out-of-scope outcomes: mark as &#34;Not applicable — [reason]&#34; rather than Gap. A dash, en dash, em dash or colon after the prefix is accepted.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>4024ad73cbf1</code> · <a href="#finding-4024ad73cbf1">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-3489f35a4ffe" tabindex="-1" data-id="3489f35a4ffe" aria-labelledby="finding-3489f35a4ffe-h">
+    <h3 id="finding-3489f35a4ffe-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 26. DE.AE-07 is rated Undetermined but is not in the assumptions &amp; evidence gaps table.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 107 (cell H107)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>DE.AE-07</strong>: Cyber threat intelligence and other contextual information are integrated into the analysis</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Undetermined — Sources are silent on this outcome.</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.assumptions-cover-flagged-rows</code>: Every Undetermined or not-observed row appears in the assumptions table</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 3 (Assumptions &amp; evidence gaps) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Include every Undetermined row and every row flagged &#34;documented process; not observed.&#34;</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>3489f35a4ffe</code> · <a href="#finding-3489f35a4ffe">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-92c3bd5ce479" tabindex="-1" data-id="92c3bd5ce479" aria-labelledby="finding-92c3bd5ce479-h">
+    <h3 id="finding-92c3bd5ce479-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 27. DE.CM-06 is missing; the table must list all 106 subcategory rows.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>DE.CM-06</strong>: External service provider activities and services are monitored to find potentially adverse events</dd>
+      
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.row-set</code>: All 106 Subcategories, in template order, none added, dropped or duplicated</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Profile table) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>One row per CSF 2.0 Subcategory — all 106, in template order, keyed by ID (GV.OC-01 …). No rows added, dropped, merged, or reordered.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>92c3bd5ce479</code> · <a href="#finding-92c3bd5ce479">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-e29a3d23a512" tabindex="-1" data-id="e29a3d23a512" aria-labelledby="finding-e29a3d23a512-h">
+    <h3 id="finding-e29a3d23a512-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 28. RS.MA-02 is out of Core order; it should come before RS.MA-03.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column A, row 113 (cell A113)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>RS.MA-02</strong>: Incident reports are triaged and validated</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">RS.MA-02</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.row-set</code>: All 106 Subcategories, in template order, none added, dropped or duplicated</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Profile table) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>One row per CSF 2.0 Subcategory — all 106, in template order, keyed by ID (GV.OC-01 …). No rows added, dropped, merged, or reordered.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>e29a3d23a512</code> · <a href="#finding-e29a3d23a512">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-warning" id="finding-e0f0c4f6c4e1" tabindex="-1" data-id="e0f0c4f6c4e1" aria-labelledby="finding-e0f0c4f6c4e1-h">
+    <h3 id="finding-e0f0c4f6c4e1-h"><span class="badge sev-warning"><span aria-hidden="true">!</span> Warning</span> 29. Column H for RS.MI-01 reads like a remediation recommendation (&#39;recommend&#39;), which this use case leaves out.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column H, row 125 (cell H125)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>RS.MI-01</strong>: Incidents are contained</dd>
+      
+      
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">Partial — Containment is manual today; we recommend automating gateway isolation [INT-SOC].</blockquote></dd>
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.scope-fence-terms</code>: G and H avoid tiers, maturity scores, remediation advice and prioritization</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.</q></dd>
+      
+      
+      <dt>How the rule is applied</dt>
+      <dd>Heuristic word search; a human should confirm each hit.</dd>
+      
+      <dt>Finding ID</dt>
+      <dd><code>e0f0c4f6c4e1</code> · <a href="#finding-e0f0c4f6c4e1">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+  
+  <article class="finding sev-error" id="finding-a6a3e3b4af75" tabindex="-1" data-id="a6a3e3b4af75" aria-labelledby="finding-a6a3e3b4af75-h">
+    <h3 id="finding-a6a3e3b4af75-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 30. Column G (Current Policies, Processes, and Procedures) is blank for RC.CO-04.</h3>
+    
+    <dl>
+      <dt>Location</dt>
+      <dd>Sheet “Current and Target Profile”, column G, row 137 (cell G137)</dd>
+      
+      <dt>Outcome</dt>
+      <dd><strong>RC.CO-04</strong>: Public updates on incident recovery are shared using approved methods and messaging</dd>
+      
+      
+      <dt>Rule</dt>
+      <dd><code>sp1353-ipd.uc2.no-blank</code>: Columns G and H are never blank</dd>
+      <dt>Layer</dt>
+      <dd>Baseline (NIST as written)</dd>
+      <dt>Source</dt>
+      <dd>NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H) (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd>
+      
+      <dt>Quote</dt>
+      <dd><q>No cell may be blank. Use Undetermined rather than guessing.</q></dd>
+      
+      
+      <dt>Finding ID</dt>
+      <dd><code>a6a3e3b4af75</code> · <a href="#finding-a6a3e3b4af75">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  
+</section>
+</main>
+
+<footer class="page-footer">
+  <p>“AI-generated content should always be reviewed by qualified personnel.” (NIST SP 1353 (Initial Public Draft), pp. 3 and 7)</p>
+  <p>This report lists findings against the rules named in each finding. It is an aid to the human reviewer, not a compliance determination.</p>
+  <p>Generated by csf-verify 0.1.0. The same inputs and profile versions give a byte-identical report. This file is self-contained and makes no network requests.</p>
+</footer>
+<script>/* csf-verify report: filters, search, sorting and chart-to-table links.
+   Plain JavaScript, no dependencies. The page is complete without it. Text from the analysis
+   is only ever read with textContent; nothing is written as HTML. */
+(function () {
+  "use strict";
+  var doc = document;
+  doc.documentElement.classList.remove("no-js");
+  doc.documentElement.classList.add("js");
+
+  var form = doc.getElementById("controls");
+  var table = doc.getElementById("findings-table");
+  if (!form || !table) { return; }
+  var tbody = table.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var total = rows.length;
+  var count = doc.getElementById("count");
+  var search = doc.getElementById("f-search");
+  var selects = Array.prototype.slice.call(form.querySelectorAll("select[data-key]"));
+  var details = {};
+  Array.prototype.forEach.call(doc.querySelectorAll("article.finding"), function (a) {
+    details[a.getAttribute("data-id")] = a;
+  });
+  Array.prototype.forEach.call(doc.querySelectorAll(".js-only"), function (el) {
+    el.hidden = false;
+  });
+
+  function plural(n) { return n === 1 ? "finding" : "findings"; }
+
+  function apply() {
+    var query = search.value.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (tr) {
+      var ok = selects.every(function (s) {
+        return !s.value || tr.getAttribute("data-" + s.getAttribute("data-key")) === s.value;
+      });
+      if (ok && query) {
+        var detail = details[tr.getAttribute("data-id")];
+        var text = (tr.textContent + " " + (detail ? detail.textContent : "")).toLowerCase();
+        ok = text.indexOf(query) !== -1;
+      }
+      tr.classList.toggle("is-filtered", !ok);
+      var d = details[tr.getAttribute("data-id")];
+      if (d) { d.classList.toggle("is-filtered", !ok); }
+      if (ok) { shown += 1; }
+    });
+    count.textContent = shown === total
+      ? "Showing all " + total + " " + plural(total)
+      : "Showing " + shown + " of " + total + " " + plural(total);
+  }
+
+  selects.forEach(function (s) { s.addEventListener("change", apply); });
+  search.addEventListener("input", apply);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("reset", function () { setTimeout(apply, 0); });
+
+  /* Sorting: each header becomes a button; aria-sort tells assistive technology the state. */
+  var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
+  headers.forEach(function (th, index) {
+    var button = doc.createElement("button");
+    button.type = "button";
+    button.className = "sort";
+    button.textContent = th.textContent;
+    th.textContent = "";
+    th.appendChild(button);
+    button.addEventListener("click", function () {
+      var dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+      headers.forEach(function (h) { h.removeAttribute("aria-sort"); });
+      th.setAttribute("aria-sort", dir);
+      var kind = th.getAttribute("data-sort");
+      var keyed = rows.map(function (tr) {
+        var key;
+        if (kind === "num" || kind === "order") { key = Number(tr.getAttribute("data-order")); }
+        else if (kind === "sev") { key = Number(tr.getAttribute("data-sev")); }
+        else { key = tr.cells[index].textContent.trim().toLowerCase(); }
+        return { tr: tr, key: key, order: Number(tr.getAttribute("data-order")) };
+      });
+      keyed.sort(function (a, b) {
+        var c = a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+        if (dir === "descending") { c = -c; }
+        return c || a.order - b.order;
+      });
+      keyed.forEach(function (k) { tbody.appendChild(k.tr); });
+    });
+  });
+
+  /* Charts: bars and map cells become buttons that filter the table. */
+  function filterTo(key, value) {
+    form.reset();
+    selects.forEach(function (s) { s.value = ""; });
+    search.value = "";
+    var select = form.querySelector('select[data-key="' + key + '"]');
+    if (select) { select.value = value; }
+    apply();
+    doc.getElementById("findings").scrollIntoView();
+    count.focus();
+  }
+  count.setAttribute("tabindex", "-1");
+  Array.prototype.forEach.call(doc.querySelectorAll(".chart [data-filter-key]"), function (el) {
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    function go() { filterTo(el.getAttribute("data-filter-key"), el.getAttribute("data-filter-value")); }
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  });
+
+  /* Stable links: #finding-<id> opens that finding, clearing filters that hide it. */
+  var current = null;
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id.indexOf("finding-") !== 0) { return; }
+    var el = doc.getElementById(id);
+    if (!el) { return; }
+    if (el.classList.contains("is-filtered")) {
+      form.reset();
+      selects.forEach(function (s) { s.value = ""; });
+      search.value = "";
+      apply();
+    }
+    if (current) { current.classList.remove("is-current"); }
+    current = el;
+    el.classList.add("is-current");
+    el.scrollIntoView();
+    el.focus();
+  }
+  window.addEventListener("hashchange", openFromHash);
+  apply();
+  openFromHash();
+})();
+</script>
+</body>
+</html>

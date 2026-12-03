@@ -1,0 +1,9 @@
+id,title,status,treatment,owner,due
+R-01,Unsupported firmware on LX-200 gateways after vendor end of support,Open,Replace LX-200 units with LX-300 (not yet funded),Fleet Operations Manager,2027-03-31
+R-02,Vendor patch delays for RS-40 roadside sensors,In Progress,Agree 30-day patch commitment with Pellam,Procurement Manager,2026-12-31
+R-03,Credential phishing against staff,Closed,MFA for remote access and annual training implemented,CISO,2026-02-28
+R-04,Incomplete vulnerability scanning of field devices,Open,Extend scanning to RS-40 sensors,Security Operations Lead,2027-01-31
+R-05,Outage of the cloud telematics platform,Closed,Dual-region failover implemented and tested,CISO,2026-04-30
+R-06,Untracked spare devices at depots,Open,Add depot spares to inventory,Fleet Operations Manager,
+R-07,Insufficient log retention for investigations,Closed,Retention extended to 13 months,Security Operations Lead,2026-05-31
+R-08,Restores of device services not tested,In Progress,Quarterly restore test,Fleet Operations Manager,2026-12-15
