@@ -1,0 +1,348 @@
+# Baseline rules for SP 1353 IPD Use Case 2 (Current State Profile), following NIST's full
+# prompt exactly. Every quote below appears verbatim (whitespace aside) in
+# reference/nist-sp1353-ipd/Use Case 2 - Full Prompt.txt; tests/test_profiles.py checks this.
+# Organization specifics (citation keys beyond the prompt's defaults, risk register columns,
+# record comparisons) belong in csf-verify.org.yaml, not here.
+id: sp1353-ipd.uc2
+version: 0.1.0
+title: "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)"
+layer: baseline
+use_case: uc2
+prompt_variant: full
+source:
+  document: "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt"
+  file: "Use Case 2 - Full Prompt.txt"
+  date: 2026-08-19
+  url: "https://csrc.nist.gov/pubs/sp/1353/ipd"
+  sha256: 56e12115f9020d9a81f57c13d1d4a0712ba697919c6bd42ff371e35851d51844  # UseCase2 ZIP
+  file_sha256: 5d8ee5cce77248dc1d341e791aae783d62422f9713efac529d641f08539a120c
+
+layout:
+  template: csf-2.0-org-profile-v1.0
+  sheet: "Current and Target Profile"
+  header_row: 1
+  outcome_id_column: A
+  outcome_text_column: B
+  # Header names of NIST's CSF 2.0 Organizational Profile Template v1.0, so CSV or Markdown
+  # exports with these headers (or bare letters A, G, H) map to the right columns.
+  columns:
+    A: "CSF Outcome (Function, Category, or Subcategory)"
+    B: "CSF Outcome Description"
+    C: "Included in Profile?"
+    D: "Rationale"
+    E: "Current Priority"
+    F: "Current Status"
+    G: "Current Policies, Processes, and Procedures"
+    H: "Current Internal Practices"
+    I: "Current Roles and Responsibilities"
+    J: "Current Selected Informative References"
+    K: "Current Artifacts and Evidence"
+    L: "Target Priority"
+    M: "Target CSF Tier"
+    N: "Target Policies, Processes, and Procedures"
+    O: "Target Internal Practices"
+    P: "Target Roles and Responsibilities"
+    Q: "Target Selected Informative References"
+    R: "Notes"
+    S: "Considerations"
+  # Parts 1, 3 and 4 of the response, looked for as sheets of the same workbook (or passed as
+  # separate CSV files on the command line).
+  source_register: {names: ["Source register"]}
+  assumptions: {names: ["Assumptions & evidence gaps", "Assumptions"]}
+  verification: {names: ["Verification"]}
+
+citations:
+  # Default citation keys from the prompt's part 1. The named group "id" is the key that must
+  # resolve to the source register; "locator" is an optional section reference.
+  patterns:
+    policy: '(?P<id>\bPOL-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?:\s*§\s*(?P<locator>[0-9][0-9.]*[0-9a-z]?))?'
+    risk: '(?P<id>\bRR-[0-9]+)\b'
+    interview: '(?P<id>\bINT-[A-Z0-9]+(?:-[A-Z0-9]+)*)'
+
+rules:
+  # --- Part 2: the profile table -----------------------------------------------------------
+  - id: sp1353-ipd.uc2.row-set
+    title: All 106 Subcategories, in template order, none added, dropped or duplicated
+    check: row_set
+    params: {level: subcategory, order: true}
+    severity: error
+    source:
+      locator: "Response, part 2 (Profile table)"
+      quote: "One row per CSF 2.0 Subcategory — all 106, in template order, keyed by ID (GV.OC-01 …). No rows added, dropped, merged, or reordered."
+
+  - id: sp1353-ipd.uc2.no-blank
+    title: Columns G and H are never blank
+    check: cell_not_blank
+    params: {columns: [G, H], level: subcategory}
+    severity: error
+    source:
+      locator: "Response, part 2 (Column H)"
+      quote: "No cell may be blank. Use Undetermined rather than guessing."
+
+  - id: sp1353-ipd.uc2.h-prefix
+    title: Column H starts with Strength, Partial, Gap or Undetermined
+    check: allowed_prefix
+    params:
+      column: H
+      level: subcategory
+      values: [Strength, Partial, Gap, Undetermined]
+      reason_required: ["Not applicable"]
+    severity: error
+    source:
+      locator: "Response, part 2 (Column H, Prefixes); Context (Assessment scope)"
+      quote: "Format: \"<Prefix> — <1–2 sentences, ≤40 words>\" with citations."
+    notes: >-
+      "Not applicable" is also accepted, followed by a reason, because the Context says:
+      Out-of-scope outcomes: mark as "Not applicable — [reason]" rather than Gap. A dash, en
+      dash, em dash or colon after the prefix is accepted.
+
+  - id: sp1353-ipd.uc2.g-word-limit
+    title: Column G is at most 40 words
+    check: word_limit
+    params:
+      columns: [G]
+      max_words: 40
+      level: subcategory
+      strip_patterns: ['\[[^\]]*\]']
+    severity: warning
+    source:
+      locator: "Response, part 2 (Column G)"
+      quote: "Documented requirements that drive the outcome. 1–2 sentences, ≤40 words, every claim cited."
+    notes: >-
+      Bracketed citations are not counted. Warning rather than error because the prompt does
+      not say whether citations count toward the limit.
+
+  - id: sp1353-ipd.uc2.h-word-limit
+    title: Column H is at most 40 words after the prefix
+    check: word_limit
+    params:
+      columns: [H]
+      max_words: 40
+      level: subcategory
+      strip_prefixes: [Strength, Partial, Gap, Undetermined, "Not applicable"]
+      strip_patterns: ['\[[^\]]*\]', '\(documented process; not observed\)']
+    severity: warning
+    source:
+      locator: "Response, part 2 (Column H)"
+      quote: "Format: \"<Prefix> — <1–2 sentences, ≤40 words>\" with citations."
+    notes: >-
+      The prefix, bracketed citations and the "(documented process; not observed)" marker are
+      not counted, since the format places them outside the 1-2 sentences.
+
+  # --- Evidence rules ---------------------------------------------------------------------
+  - id: sp1353-ipd.uc2.citation-required
+    title: Every claim in G and H carries a citation ID
+    check: citation_required
+    params:
+      columns: [G, H]
+      level: subcategory
+      exempt_prefixes: [Undetermined, Gap, "Not applicable"]
+      exempt_patterns:
+        - '(?i)^\s*(no|none)\b'
+        - '(?i)\bsources? (are|is|were|was) silent\b'
+    severity: error
+    source:
+      locator: "Context (Evidence rules); Style"
+      quote: "An uncited assertion is a fabrication."
+    notes: >-
+      Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or
+      Not applicable, and cells that begin "No" or "None" or say the sources are silent, since
+      the Style asks: Where sources are silent, say so plainly rather than filling the cell.
+
+  - id: sp1353-ipd.uc2.citation-resolves
+    title: Every citation ID resolves to the source register (part 1)
+    check: citation_resolves
+    params: {columns: [G, H], level: subcategory}
+    severity: error
+    source:
+      locator: "Response, part 4 (Verification)"
+      quote: "every citation ID resolves to the source register"
+
+  - id: sp1353-ipd.uc2.open-risk-not-control
+    title: An open risk register entry is not evidence of a working control
+    check: risk_entry_as_evidence
+    params:
+      column: H
+      level: subcategory
+      citation_kind: risk
+      open_statuses: [Open, In Progress, Planned, Not Started]
+      forbidden_prefixes: [Strength]
+      all_prefixes: [Strength, Partial, Gap, Undetermined, "Not applicable"]
+    severity: error
+    source:
+      locator: "Context (Evidence rules)"
+      quote: "An open risk item corroborates a gap, not a control."
+    notes: >-
+      Needs the organization's risk register (--risk-register) to read each entry's status.
+      The register's column names can be set in csf-verify.org.yaml.
+
+  - id: sp1353-ipd.uc2.strength-not-observed
+    title: A Strength rating rests on corroborated practice, not documented process alone
+    check: prefix_constraint
+    params:
+      column: H
+      level: subcategory
+      prefixes: [Strength]
+      all_prefixes: [Strength, Partial, Gap, Undetermined, "Not applicable"]
+      forbid_contains: ["documented process; not observed"]
+      reason: "Strength requires corroborated practice."
+    severity: error
+    source:
+      locator: "Response, part 2 (Column H, Prefixes)"
+      quote: "Strength     policy establishes the outcome AND practice is corroborated"
+
+  - id: sp1353-ipd.uc2.strength-practice-source
+    title: A Strength rating cites an interview or risk response
+    check: prefix_constraint
+    params:
+      column: H
+      level: subcategory
+      prefixes: [Strength]
+      all_prefixes: [Strength, Partial, Gap, Undetermined, "Not applicable"]
+      require_citation_kinds: [interview, risk]
+      reason: "Column H describes practice per interviews and risk responses."
+    severity: warning
+    source:
+      locator: "Response, part 2 (Column H)"
+      quote: "How the outcome is actually performed, per interviews and risk responses."
+
+  - id: sp1353-ipd.uc2.not-observed-marker
+    title: H that rests only on documented procedure carries the not-observed marker
+    check: marker_required
+    params:
+      column: H
+      level: subcategory
+      marker: "(documented process; not observed)"
+      citation_kinds_only: [policy]
+      skip_prefixes: [Gap, Undetermined, "Not applicable"]
+    severity: warning
+    source:
+      locator: "Response, part 2 (Column H)"
+      quote: "Append \"(documented process; not observed)\" where H rests on procedure rather than a practitioner account."
+    notes: >-
+      Applied when every citation in H is a policy (POL-xx) source, which suggests no
+      practitioner account.
+
+  - id: sp1353-ipd.uc2.gap-vs-undetermined
+    title: Silent or thin sources are rated Undetermined, not Gap
+    check: prefix_constraint
+    params:
+      column: H
+      level: subcategory
+      prefixes: [Gap]
+      all_prefixes: [Strength, Partial, Gap, Undetermined, "Not applicable"]
+      forbid_text_patterns:
+        - '(?i)\b(sources?|documents?|interviews?|notes) (are|is|were|was) (silent|thin)\b'
+        - '(?i)\bnot (discussed|covered|addressed|mentioned) (in|by) (the )?(sources|documents|interviews?|notes)\b'
+        - '(?i)\b(interviews?|sources?|documents?) did not (cover|discuss|address|mention)\b'
+        - '(?i)\b(unknown|unclear|could not be (determined|confirmed|verified))\b'
+        - '(?i)\bno information\b'
+      reason: "Gap means no policy and no practice evidence; silent or thin sources are Undetermined."
+    severity: warning
+    source:
+      locator: "Response, part 2 (Column H, Prefixes)"
+      quote: "Undetermined sources silent or too thin to rate"
+    notes: >-
+      Heuristic: looks for wording that says the sources did not cover the outcome. The
+      prompt defines Gap as "no policy and no practice evidence".
+
+  # --- Scope fence ------------------------------------------------------------------------
+  - id: sp1353-ipd.uc2.target-columns-empty
+    title: Target-state columns (L to Q) stay empty
+    check: cell_blank
+    params: {columns: [L, M, N, O, P, Q], level: all}
+    severity: warning
+    source:
+      locator: "Objective (Scope fence)"
+      quote: "Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization."
+
+  - id: sp1353-ipd.uc2.scope-fence-terms
+    title: G and H avoid tiers, maturity scores, remediation advice and prioritization
+    check: forbidden_terms
+    params:
+      columns: [G, H]
+      level: subcategory
+      terms:
+        - {pattern: '\bmaturity\b', label: "a maturity score"}
+        - {pattern: '\b(implementation )?tier\s*[1-4]\b|\bimplementation tiers?\b', label: "an implementation tier"}
+        - {pattern: '\brecommend(s|ed|ation|ations)?\b|\bshould (implement|adopt|establish|deploy|consider)\b|\bremediat(e|ion)\b', label: "a remediation recommendation"}
+        - {pattern: '\bprioriti[sz](e|ed|ation)\b', label: "prioritization"}
+        - {pattern: '\btarget (state|profile)\b', label: "target-state content"}
+    severity: warning
+    source:
+      locator: "Objective (Scope fence)"
+      quote: "Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization."
+    notes: Heuristic word search; a human should confirm each hit.
+
+  # --- Parts 1, 3 and 4 -------------------------------------------------------------------
+  - id: sp1353-ipd.uc2.register-present
+    title: Part 1, the source register, is present and lists citation IDs
+    check: section_present
+    params: {section: register, label: "source register (part 1)", min_entries: 1}
+    severity: error
+    source:
+      locator: "Response, part 1 (Source register)"
+      quote: "List every source with a short citation ID:"
+
+  - id: sp1353-ipd.uc2.register-matches-sources
+    title: Each source register entry names a document the organization supplied
+    check: register_matches_sources
+    params: {threshold: 80, check_paths: true}
+    severity: warning
+    source:
+      locator: "Context (Sources)"
+      quote: "Use only the attached materials"
+    notes: >-
+      Needs the organization's source list (--register). An entry matches when its ID equals
+      the organization's ID or its title is similar to the document's title or file name.
+
+  - id: sp1353-ipd.uc2.assumptions-present
+    title: Part 3, the assumptions and evidence gaps table, is present
+    check: section_present
+    params: {section: assumptions, label: "assumptions & evidence gaps table (part 3)"}
+    severity: error
+    source:
+      locator: "Response (parts 1-4)"
+      quote: "Deliver in four parts, in order."
+
+  - id: sp1353-ipd.uc2.assumptions-cover-flagged-rows
+    title: Every Undetermined or not-observed row appears in the assumptions table
+    check: cross_reference
+    params:
+      column: H
+      level: subcategory
+      prefixes: [Undetermined]
+      markers: ["documented process; not observed"]
+      all_prefixes: [Strength, Partial, Gap, Undetermined, "Not applicable"]
+      section: assumptions
+      label: "assumptions & evidence gaps table"
+    severity: error
+    source:
+      locator: "Response, part 3 (Assumptions & evidence gaps)"
+      quote: "Include every Undetermined row and every row flagged \"documented process; not observed.\""
+
+  - id: sp1353-ipd.uc2.verification-present
+    title: Part 4, the verification, is present
+    check: section_present
+    params: {section: verification, label: "verification (part 4)"}
+    severity: warning
+    source:
+      locator: "Response, part 4 (Verification)"
+      quote: "Confirm and report: row count = 106; every row has G and H populated; every citation ID resolves to the source register; no Subcategory ID appears twice."
+    notes: >-
+      Warning, not error: csf-verify runs these same checks itself (row-set, no-blank,
+      citation-resolves), so a missing self-report changes no result.
+
+  # --- System of record -------------------------------------------------------------------
+  - id: sp1353-ipd.uc2.records-agree
+    title: Claims agree with the organization's system of record
+    check: record_consistency
+    severity: error
+    source:
+      document: "NIST SP 1353 ipd (PDF)"
+      locator: "pp. 3, 7"
+      quote: "AI-generated content should always be reviewed by qualified personnel."
+    notes: >-
+      The comparison method is csf-verify's: the organization declares which claims map to
+      which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs
+      without that config and a --records file.
