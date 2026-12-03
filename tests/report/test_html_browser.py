@@ -56,7 +56,9 @@ def test_no_network_requests(browser: Browser) -> None:
     _block_network(context, seen)
     page = context.new_page()
     csp: list[str] = []
-    page.on("console", lambda m: csp.append(m.text) if "Content Security Policy" in m.text else None)
+    page.on(
+        "console", lambda m: csp.append(m.text) if "Content Security Policy" in m.text else None
+    )
     page.goto(URL)
     page.click("#f-severity")
     page.select_option("#f-severity", "error")
@@ -140,7 +142,9 @@ def test_sort_any_column(report: Page) -> None:
     expect(first).to_have_attribute("data-severity", "error")
     sev.locator("button").click()
     expect(sev).to_have_attribute("aria-sort", "descending")
-    expect(report.locator("#findings-table tbody tr").first).to_have_attribute("data-severity", "warning")
+    expect(report.locator("#findings-table tbody tr").first).to_have_attribute(
+        "data-severity", "warning"
+    )
 
 
 def test_chart_click_and_keyboard_filter_the_table(report: Page) -> None:
@@ -164,13 +168,22 @@ def test_chart_click_and_keyboard_filter_the_table(report: Page) -> None:
 
 def test_detail_view_and_stable_links(report: Page) -> None:
     """R6, R7: #finding-<id> opens the detail with location, cell text, outcome and rule source."""
-    target = next(f for f in FINDINGS if f["location"].get("outcome_id") == "ID.RA-01" and f["evidence"])
+    target = next(
+        f for f in FINDINGS if f["location"].get("outcome_id") == "ID.RA-01" and f["evidence"]
+    )
     report.select_option("#f-severity", "info")  # hides everything
     report.goto(f"{URL}#finding-{target['id']}")
     detail = report.locator(f"#finding-{target['id']}")
     expect(detail).to_be_visible()
     expect(detail).to_be_focused()
-    for text in ("Location", "Cell text", "Outcome", target["rule_id"], target["rule_source"]["locator"], target["rule_source"]["quote"]):
+    for text in (
+        "Location",
+        "Cell text",
+        "Outcome",
+        target["rule_id"],
+        target["rule_source"]["locator"],
+        target["rule_source"]["quote"],
+    ):
         expect(detail).to_contain_text(text)
     from csf_verify.core import load_core
 

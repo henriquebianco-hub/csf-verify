@@ -58,7 +58,10 @@ def test_single_file_with_no_external_references() -> None:
     """R2."""
     doc = parse(EXPECTED_HTML)
     for tag, attrs in doc.tags:
-        assert not (tag in ("script", "img", "iframe", "audio", "video", "source", "embed", "object") and attrs.get("src")), tag
+        assert not (
+            tag in ("script", "img", "iframe", "audio", "video", "source", "embed", "object")
+            and attrs.get("src")
+        ), tag
         if tag == "link":
             raise AssertionError(f"<link> found: {attrs}")
         for name in ("src", "srcset", "poster", "data", "action", "formaction", "background"):
@@ -73,7 +76,11 @@ def test_single_file_with_no_external_references() -> None:
 
 def test_csp_allows_only_the_inlined_script() -> None:
     doc = parse(EXPECTED_HTML)
-    csp = next(a["content"] for t, a in doc.tags if t == "meta" and a.get("http-equiv") == "Content-Security-Policy")
+    csp = next(
+        a["content"]
+        for t, a in doc.tags
+        if t == "meta" and a.get("http-equiv") == "Content-Security-Policy"
+    )
     assert csp is not None
     assert "default-src 'none'" in csp and "connect-src" not in csp
     assert len(doc.scripts) == 1
@@ -116,7 +123,7 @@ record_checks:
     value: "{{assessment_date}}"
 """.encode()
     inv = f'id,end\n"{PAYLOAD.replace(chr(34), chr(39))}",2020-01-01\n'.encode()
-    risks = f'id,status\nR-01,Open {PAYLOAD.replace(chr(34), chr(39))}\n'.encode()
+    risks = f"id,status\nR-01,Open {PAYLOAD.replace(chr(34), chr(39))}\n".encode()
     regcsv = f'id,title,path\nPOL-A,"{PAYLOAD.replace(chr(34), chr(39))}",missing.md\n'.encode()
     return RunInputs(
         analysis=InputFile("hostile<b>.xlsx", buf.getvalue()),

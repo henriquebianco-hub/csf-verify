@@ -45,7 +45,7 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
         "",
         "## Summary",
         "",
-        f"- Rows checked: {run.analysis.rows_checked} (sheet \"{_cell(run.analysis.sheet)}\")",
+        f'- Rows checked: {run.analysis.rows_checked} (sheet "{_cell(run.analysis.sheet)}")',
         f"- Findings: {report.summary.total}",
     ]
     for sev in SEVERITIES:
@@ -65,7 +65,13 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
     for i in run.inputs:
         out.append(f"| {i.role} | {_cell(i.name)} | `{i.sha256}` |")
 
-    out += ["", "## Findings by Function", "", "| Function | Rows | ✕ Errors | ! Warnings only | i Info only | No findings |", "| --- | --- | --- | --- | --- | --- |"]
+    out += [
+        "",
+        "## Findings by Function",
+        "",
+        "| Function | Rows | ✕ Errors | ! Warnings only | i Info only | No findings |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
     for b in view.function_bars:
         out.append(
             f"| {b.code} {b.name} | {b.rows} | {b.errors} | {b.warnings} | {b.infos} | {b.clean} |"
@@ -96,7 +102,7 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
             where = ", ".join(
                 x
                 for x in [
-                    f"sheet \"{_cell(loc.sheet)}\"" if loc.sheet else "",
+                    f'sheet "{_cell(loc.sheet)}"' if loc.sheet else "",
                     f"column {loc.column}" if loc.column else "",
                     f"row {loc.row}" if loc.row else "",
                 ]
@@ -110,7 +116,7 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
             src = f.rule_source
             out.append(f"- Source: {_cell(src.document)}, {_cell(src.locator)}")
             if src.quote:
-                out.append(f"- Quote: \"{_cell(src.quote)}\"")
+                out.append(f'- Quote: "{_cell(src.quote)}"')
             if f.evidence:
                 out += ["- Cell text:", "", _quote(f.evidence)]
             out.append("")

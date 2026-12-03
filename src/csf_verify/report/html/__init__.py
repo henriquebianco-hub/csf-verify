@@ -13,7 +13,6 @@ from markupsafe import Markup
 
 from csf_verify.core import Core
 from csf_verify.models import FindingsReport
-from . import charts
 from csf_verify.report.view import (
     DISCLAIMER,
     LAYER_LABEL,
@@ -25,6 +24,8 @@ from csf_verify.report.view import (
     SEVERITY_SYMBOL,
     build_view,
 )
+
+from . import charts
 
 
 def _asset(name: str) -> str:

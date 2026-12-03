@@ -66,7 +66,12 @@ def function_bars(bars: list[FunctionBar]) -> Markup:
             f'aria-label="{_t(label)}">'
         )
         x = left
-        for key, n in (("error", b.errors), ("warning", b.warnings), ("info", b.infos), (None, b.clean)):
+        for key, n in (
+            ("error", b.errors),
+            ("warning", b.warnings),
+            ("info", b.infos),
+            (None, b.clean),
+        ):
             if n <= 0:
                 continue
             w = round(width * n / total)
@@ -118,7 +123,8 @@ def outcome_map(groups: list[MapGroup]) -> Markup:
             if c.missing:
                 state = "missing from the table"
             elif c.worst:
-                state = f"{c.count} finding{'s' if c.count != 1 else ''}, worst {SEVERITY_LABEL[c.worst].lower()}"
+                noun = "finding" if c.count == 1 else "findings"
+                state = f"{c.count} {noun}, worst {SEVERITY_LABEL[c.worst].lower()}"
             else:
                 state = "no findings"
             label = f"{c.label} {c.outcome_id}: {state}"

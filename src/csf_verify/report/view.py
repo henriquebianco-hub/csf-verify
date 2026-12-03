@@ -187,9 +187,7 @@ def build_view(report: FindingsReport, core: Core) -> ReportView:
     core_order = {oid: i for i, oid in enumerate(core.ids())}
     cells = [(oid, False) for oid in subcategory_rows] + [(oid, True) for oid in missing]
     # Missing outcomes slot in at their Core position so the map reads in Core order.
-    cells.sort(
-        key=lambda t: (core_order.get(t[0][:5], 10**6), core_order.get(t[0], 10**6))
-    )
+    cells.sort(key=lambda t: (core_order.get(t[0][:5], 10**6), core_order.get(t[0], 10**6)))
     for oid, is_missing in cells:
         cat = oid[:5]
         if cat not in groups:
@@ -220,7 +218,9 @@ def build_view(report: FindingsReport, core: Core) -> ReportView:
     functions = [(fn, names.get(fn, fn)) for fn in FUNCTION_ORDER]
     if any(v.function == ANALYSIS_LEVEL for v in views):
         functions = [(ANALYSIS_LEVEL, "Whole analysis"), *functions]
-    categories = sorted({v.category for v in views if v.category}, key=lambda c: core_order.get(c, 10**6))
+    categories = sorted(
+        {v.category for v in views if v.category}, key=lambda c: core_order.get(c, 10**6)
+    )
     rules = sorted({(v.f.rule_id, v.rule_title) for v in views})
     return ReportView(
         report=report,
