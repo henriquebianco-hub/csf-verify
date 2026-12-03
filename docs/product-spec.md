@@ -103,9 +103,11 @@ What the reviewer sees, top to bottom:
    AI-assisted advisory, each counted separately), the input files with their SHA256, the profile
    and Core versions used, and the SP 1353 sentence that AI-generated content "should always be
    reviewed by qualified personnel."
-2. **Charts.** Rows with and without findings for each CSF Function (GV, ID, PR, DE, RS, RC); a map
-   of every outcome in the analysis, one cell per row, shaded by its most severe finding; and the
-   rules that fired most often.
+2. **Charts.** First a quick summary: rows with and without findings for each CSF Function (GV,
+   ID, PR, DE, RS, RC). Below it the main chart, a map of every outcome in the analysis, one cell
+   per row, shaded by its most severe finding. Then the rules that fired most often. These are a
+   starting set: a chart that confuses reviewers more than it helps can be replaced in a later
+   release, as long as the acceptance criteria still hold.
 3. **Findings table.** Every finding with outcome ID, cell, severity, layer, rule and message.
    The reviewer can filter by Function, Category, severity, layer and rule, search the text, and
    sort any column. Clicking a chart bar or map cell filters the table to those rows.
@@ -115,7 +117,8 @@ What the reviewer sees, top to bottom:
 
 ### Acceptance criteria
 
-The HTML report is done for a release when all of these hold on the example pack:
+v0.1 ships the report complete for its scope (Use Case 2). It is done when all of these hold on
+the example pack:
 
 | # | Criterion | How it is checked |
 | --- | --- | --- |
@@ -132,7 +135,13 @@ The HTML report is done for a release when all of these hold on the example pack
 | R11 | Printing (or saving as PDF) gives the summary, charts and every finding with its detail, without the filter controls | Print-media snapshot test |
 | R12 | Text from the analysis or sources can never run as code in the report | Test with a fixture that puts script tags and HTML in every cell |
 | R13 | No "compliant" or "non-compliant" wording; extension and AI findings carry their labels; a report on NIST's Halverston files says the input is NIST's | Golden test |
+
+Every later release keeps R1 to R13. v0.2 adds these two:
+
+| # | Criterion | How it is checked |
+| --- | --- | --- |
 | R14 | Opens within 2 seconds and stays responsive with 5,000 findings | Browser test with a generated fixture |
+| R15 | A dark theme follows the system setting and still meets R10 | Accessibility scan in both themes |
 
 The browser version planned after v1.0 shows this same report, produced by the same code, for the
 files the user picks in the page.
@@ -214,8 +223,10 @@ and gap analysis tool on NIST's resources page is a roadmap item after v0.2.
 - Baseline: NIST's full prompts; abbreviated slide prompts as a second profile.
 - Delivery: Python CLI and library through v1.0, then a client-side browser build (Pyodide on
   GitHub Pages). No hosted service; infrastructure cost is $0.
-- Dec 3: the interactive, self-contained HTML report is a v0.1 requirement with the acceptance
-  criteria above. No AI-generated UI (OpenUI and similar set aside).
+- Dec 3: the interactive, self-contained HTML report is a v0.1 requirement with acceptance
+  criteria R1 to R13; the speed test (R14) and dark theme (R15) follow in v0.2. The outcome map is
+  the main chart, with the per-Function bars above it as the quick summary. No AI-generated UI
+  (OpenUI and similar set aside).
 - NIST's Halverston files ship as a credited conformance example.
 
 ## Sources

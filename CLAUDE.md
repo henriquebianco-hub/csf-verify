@@ -55,8 +55,8 @@ It verifies analyses. It never generates CSF analyses and never declares an orga
   enforces this). It must read fully with JavaScript off; the script (plain JS, no build step) only
   adds filtering, sorting, search and drill-down. Charts are SVG drawn in Python. All analysis and
   source text is untrusted: autoescape on, `textContent` only, never `innerHTML`. The renderer is a
-  pure function of the findings so the browser build reuses it. Acceptance criteria R1-R14 are in
-  `docs/product-spec.md`; a change that breaks one is a bug. No AI-generated UI.
+  pure function of the findings so the browser build reuses it. Acceptance criteria are in `docs/product-spec.md`
+  (R1-R13 from v0.1, R14-R15 from v0.2); a change that breaks one is a bug. No AI-generated UI.
 - **Data hygiene.** Only public information and synthetic data. No employer code, data, documents
   or confidential information, ever. Example content is fictional. From endoflife.date use dates
   only, not its product descriptions (those are CC BY-SA from Wikipedia).
@@ -167,7 +167,8 @@ Short reference; the profiles are authoritative.
   (no native extensions Pyodide lacks), keep file and network I/O out of `checks/`, and make every
   loader accept bytes as well as a path.
 - Baseline = NIST full prompts; abbreviated slide prompts = `sp1353-ipd-abbreviated`.
-- Dec 3: interactive, self-contained HTML report is a v0.1 requirement (spec criteria R1-R14).
+- Dec 3: interactive, self-contained HTML report is a v0.1 requirement (spec criteria R1-R13;
+  R14 speed and R15 dark theme in v0.2). Outcome map is the main chart, per-Function bars the summary.
   Fixed templates and inline SVG; AI-generated UI frameworks such as OpenUI were set aside because
   they add a model call, cost and non-reproducible output.
 - NIST's fictional Halverston Community Bank files ship as a second example in

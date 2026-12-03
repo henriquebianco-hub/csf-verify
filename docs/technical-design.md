@@ -249,7 +249,8 @@ organization is compliant or not.
 
 ## HTML report
 
-The product spec's acceptance criteria R1 to R14 define what the report must do. This section says
+The product spec's acceptance criteria define what the report must do: R1 to R13 in v0.1, R14 and
+R15 added in v0.2. This section says
 how.
 
 **One renderer, a pure function.** `report/html.py` turns a `FindingsReport` (the same object
@@ -278,8 +279,8 @@ behavior on top of HTML that is already complete (progressive enhancement):
 | Element | Rendered in Python | Added by the script |
 | --- | --- | --- |
 | Summary tiles | Counts by severity and layer, run metadata, input hashes | Nothing |
-| Findings by Function | Stacked horizontal bars per Function: rows with no findings, with warnings only, with errors | Click a bar to filter the table |
-| Outcome map | Grid of every outcome row grouped by Category, each cell shaded by its most severe finding, with the outcome ID as text and a tooltip via `<title>` | Click a cell to filter the table to that row |
+| Findings by Function (quick summary, first) | Stacked horizontal bars per Function: rows with no findings, with warnings only, with errors | Click a bar to filter the table |
+| Outcome map (main chart) | Grid of every outcome row grouped by Category, each cell shaded by its most severe finding, with the outcome ID as text and a tooltip via `<title>` | Click a cell to filter the table to that row |
 | Top rules | Bar chart of finding counts per rule | Click a bar to filter by rule |
 | Findings table | A plain `<table>`, sorted by Function, outcome order, severity, rule | Filters, search, column sort, visible count, keyboard navigation |
 | Finding detail | A `<details>` element per finding, `id="finding-<id>"` | Opens and scrolls to the finding named in the URL fragment |
@@ -301,22 +302,22 @@ handles HTML; the script writes text with `textContent`, never `innerHTML`; SVG 
 in `charts.py`. A fixture with markup and script in every cell (R12) guards this.
 
 **Presentation.** A color-blind-safe palette with one color per severity, always paired with a
-text label and symbol (✕ error, ! warning, i info); WCAG 2.1 AA contrast; light and dark themes via
-`prefers-color-scheme`; a print stylesheet that hides controls, opens every detail and keeps charts.
+text label and symbol (✕ error, ! warning, i info); WCAG 2.1 AA contrast; a light theme in v0.1 and a dark theme via `prefers-color-scheme` in v0.2
+(R15); a print stylesheet that hides controls, opens every detail and keeps charts.
 The header names the tool, profile and Core versions and input hashes; the footer repeats the SP
 1353 qualified-review sentence and states that the report lists rule findings and is not a
 compliance determination.
 
-**Size and speed.** The example pack's report stays under 500 KB. With 5,000 findings the table
-renders as static HTML, and filtering hides rows by toggling an attribute, so it opens in under 2
-seconds (R14).
+**Size and speed.** The example pack's report stays under 500 KB. The table renders as static
+HTML and filtering hides rows by toggling an attribute, so large reports stay fast; v0.2 proves it
+with a 5,000-finding fixture that must open in under 2 seconds (R14).
 
 **Tests.** Golden test on the example pack's `report.html` with `SOURCE_DATE_EPOCH` set; a static
 test for R2 that parses the file and rejects any external reference; Playwright browser tests (dev
 dependency only, never at runtime) that block all network and assert zero requests (R3), run with
 JavaScript on and off (R4), exercise filters, sorting, search and fragment links (R5 to R7), take a
-print-media snapshot (R11), time the 5,000-finding fixture (R14), and run an axe-core accessibility
-scan (R10).
+print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 adds the
+5,000-finding timing test (R14) and the scan in the dark theme (R15).
 
 ## Stack, testing, CI
 
@@ -337,8 +338,8 @@ scan (R10).
 
 | Release | Contents | Exit criterion |
 | --- | --- | --- |
-| v0.1 | Core loader, UC2 baseline profile, universal checks, interactive HTML report, JSON and Markdown reports, example pack with expected reports | `csf-verify demo` reproduces the expected reports, and the HTML report meets acceptance criteria R1 to R14 |
-| v0.2 | UC3 profile, annotated XLSX, SARIF, extension profile, abbreviated-prompt profile | Extension catches the planted mistakes the baseline cannot; HTML report still meets R1 to R14 with UC3 rows |
+| v0.1 | Core loader, UC2 baseline profile, universal checks, interactive HTML report, JSON and Markdown reports, example pack with expected reports | `csf-verify demo` reproduces the expected reports, and the HTML report meets acceptance criteria R1 to R13 |
+| v0.2 | UC3 profile, annotated XLSX, SARIF, extension profile, abbreviated-prompt profile | Extension catches the planted mistakes the baseline cannot; HTML report still meets R1 to R13 with UC3 rows and adds R14 (5,000-finding speed) and R15 (dark theme) |
 | v0.3 | UC1 narrative input (Markdown, DOCX), AI-assisted layer with eval | Documented agreement rate on labeled cases for at least one local and one hosted model |
 | v1.0 | Docs site, rule reference, contributor guide, PyPI release | Ready for submission to NIST's community resources page |
 | v1.x | Browser build: same package via Pyodide in a static page on GitHub Pages; files read in the browser, nothing uploaded; the page shows the same `report.html` in a sandboxed frame and offers it as a download | `csf-verify demo` output, including a byte-identical `report.html`, reproduced in the browser |
