@@ -328,11 +328,11 @@ copied into every report.
 | Chart.js | MIT | 4.6.2 | about 210 KB | No (canvas) | No | Yes | No: canvas is not readable by screen readers or without JS |
 | uPlot | MIT | 1.6.32 (Mar 2025) | about 51 KB | No (canvas) | No | Yes | No: built for time series, canvas |
 | matplotlib (SVG from Python) | Matplotlib license (BSD-style) | 3.11.2 | 0 (SVG only) | Yes | Yes, with `svg.hashsalt` set and no date metadata | Yes, but adds numpy and several MB to the page load | Fallback if we ever need many chart types |
-| DataTables | MIT | 3.1.6 | about 90 KB plus CSS | Enhances an existing table | Yes | Yes | Not needed for our filters |
+| DataTables | MIT | 3.1.6 | about 124 KB plus CSS | Enhances an existing table | Yes | Yes | Not needed for our filters |
 | Tabulator | MIT | 6.7.1 | about 455 KB | No, builds the table in JS | Yes | Yes | No: size |
 | Grid.js | MIT | 6.2.0 (Mar 2024) | about 53 KB | Replaces the HTML table | Yes | Yes | No: replaces the static table, slow release pace |
 | List.js | MIT | 2.3.1 (Jan 2021) | about 19 KB | Enhances an existing table | Yes | Yes | No: unmaintained since 2021 |
-| simple-datatables | LGPL-3.0 | 10.4.0 | about 60 KB | Enhances an existing table | Yes | Yes | No: copyleft code inlined in every report |
+| simple-datatables | LGPL-3.0 | 10.4.0 | about 105 KB (unminified) | Enhances an existing table | Yes | Yes | No: copyleft code inlined in every report |
 
 **Decision.** No third-party JavaScript, CSS or font goes into `report.html`. Our charts are three
 simple shapes (stacked bars, a grid of cells, plain bars), and drawing them as SVG in Python is
