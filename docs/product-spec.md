@@ -1,6 +1,7 @@
 # csf-verify: product spec
 
-*Draft, December 2, 2026.*
+*Draft, December 2, 2026. Updated December 3, 2026: the interactive HTML report is a v0.1
+requirement.*
 
 ## Problem and product
 
@@ -28,7 +29,8 @@ them. A secondary user is a developer or tool vendor who wants to run the checks
 
 ## MVP scope
 
-v0.1 covers Use Case 2 (Current State Profile) plus the checks that apply to every use case; v0.2
+v0.1 covers Use Case 2 (Current State Profile) plus the checks that apply to every use case, and
+ships the interactive HTML report described under [Reviewer report](#reviewer-report); v0.2
 adds Use Case 3 (Target State Profile); v0.3 adds Use Case 1 (Governance Review). UC2 goes first
 because it is a table on NIST's Organizational Profile template, has the most checkable rules, and is
 the base UC3 builds on. UC1 is free-form narrative, so it needs document parsing and more judgment.
@@ -82,11 +84,72 @@ any server), hosted free on GitHub Pages.
 | Organization sources | Markdown, TXT, DOCX, PDF text; a source register (CSV) listing each document and its ID | OSCAL inputs |
 | System of record | CSV or XLSX (inventory, control status) with a small declared schema | Connectors to CMDB or GRC tools |
 | CSF 2.0 Core | Vendored snapshot of NIST's [CPRT](https://csrc.nist.gov/projects/cprt/data-formats) JSON export, with version and checksum; a command to refresh it | |
-| Report for reviewers | HTML and Markdown: summary first, then findings by row with severity, rule, and source | |
+| Report for reviewers | Interactive, self-contained HTML (see [Reviewer report](#reviewer-report)) and Markdown: summary first, then findings by row with severity, rule, and source | |
 | Annotated workbook | The original XLSX with findings added as a column and cell highlights | |
 | Machine-readable | JSON with a published schema; SARIF so findings show in CI tools | OSCAL Assessment Results |
 
 The CLI exits non-zero when errors are found, so it can gate a pipeline.
+
+## Reviewer report
+
+The HTML report is how most reviewers will meet csf-verify, so it is a core requirement from v0.1,
+not a later add-on. It is one HTML file written next to the Markdown, JSON and SARIF output from
+the same findings. The reviewer opens it by double-clicking, with no install, server or internet
+connection, and can attach it to an audit file as evidence of the review.
+
+What the reviewer sees, top to bottom:
+
+1. **Run summary.** Rows checked, findings by severity, findings by layer (baseline, extension,
+   AI-assisted advisory, each counted separately), the input files with their SHA256, the profile
+   and Core versions used, and the SP 1353 sentence that AI-generated content "should always be
+   reviewed by qualified personnel."
+2. **Charts.** First a quick summary: rows with and without findings for each CSF Function (GV,
+   ID, PR, DE, RS, RC). Below it the main chart, a map of every outcome in the analysis, one cell
+   per row, shaded by its most severe finding. Then the rules that fired most often. These are a
+   starting set: a chart that confuses reviewers more than it helps can be replaced in a later
+   release, as long as the acceptance criteria still hold.
+3. **Findings table.** Every finding with outcome ID, cell, severity, layer, rule and message.
+   The reviewer can filter by Function, Category, severity, layer and rule, search the text, and
+   sort any column. Clicking a chart bar or map cell filters the table to those rows.
+4. **Finding detail.** Opening a finding shows the cell it refers to (sheet, column and row), the
+   cell's full text, the outcome ID and official outcome text, the rule ID, its source document,
+   locator and quote, and, for extension findings, the label "Extension, not NIST guidance".
+
+### Acceptance criteria
+
+v0.1 ships the report complete for its scope (Use Case 2). It is done when all of these hold on
+the example pack:
+
+| # | Criterion | How it is checked |
+| --- | --- | --- |
+| R1 | `csf-verify check` and `csf-verify demo` write `report.html` by default, from the same findings as `findings.json` | Golden test |
+| R2 | One file: all styles, scripts, charts and data are inside it; it references no other file and no URL to load | Test parses the HTML and finds no external `src`, `href` to a stylesheet or script, `@import` or `url()` to a remote address |
+| R3 | Opening it makes no network request | Browser test with all network blocked records zero requests; a Content Security Policy in the file blocks any that slip in |
+| R4 | The summary, the charts and the full findings list are readable with JavaScript turned off; filters, sorting, search and chart-to-table links work with it on | Browser tests with JavaScript on and off |
+| R5 | Filter by Function, Category, severity, layer and rule; free-text search; sort by any column; the filtered count is always shown | Browser test on the example pack |
+| R6 | Every finding has a detail view with cell location, cell text, outcome text, rule ID and rule source (document, locator, quote) | Golden test plus browser test |
+| R7 | Each finding has a stable link (`report.html#finding-…`) that opens its detail, the same across reruns | Golden test |
+| R8 | Same inputs and profile versions give a byte-identical file | Golden test, run twice |
+| R9 | The page names the run: tool, profile and Core versions, input file names and SHA256 values | Golden test |
+| R10 | Severity is shown by text and symbol as well as color; colors meet WCAG 2.1 AA contrast; everything works by keyboard | Automated accessibility scan in the browser test |
+| R11 | Printing (or saving as PDF) gives the summary, charts and every finding with its detail, without the filter controls | Print-media snapshot test |
+| R12 | Text from the analysis or sources can never run as code in the report | Test with a fixture that puts script tags and HTML in every cell |
+| R13 | No "compliant" or "non-compliant" wording; extension and AI findings carry their labels; a report on NIST's Halverston files says the input is NIST's | Golden test |
+
+Every later release keeps R1 to R13. v0.2 adds these two:
+
+| # | Criterion | How it is checked |
+| --- | --- | --- |
+| R14 | Opens within 2 seconds and stays responsive with 5,000 findings | Browser test with a generated fixture |
+| R15 | A dark theme follows the system setting and still meets R10 | Accessibility scan in both themes |
+
+The browser version planned after v1.0 shows this same report, produced by the same code, for the
+files the user picks in the page.
+
+**Why not AI-generated UI.** We looked at frameworks where a language model writes the interface at
+view time, such as OpenUI. They would add a model call to every report, a running cost, and pages
+that differ from one run to the next, which breaks reproducibility and the "works offline with no
+AI" rule. The report is generated by fixed templates instead.
 
 ## Profiles: baseline and extension
 
@@ -154,12 +217,16 @@ A hosted web platform, a standalone lifecycle tracker, generating CSF analyses (
 them, it does not write them), and paid services. Verifying the output of the AI-assisted evidence
 and gap analysis tool on NIST's resources page is a roadmap item after v0.2.
 
-## Decisions (Dec 2, 2026)
+## Decisions
 
 - Name `csf-verify`; license Apache-2.0.
 - Baseline: NIST's full prompts; abbreviated slide prompts as a second profile.
 - Delivery: Python CLI and library through v1.0, then a client-side browser build (Pyodide on
   GitHub Pages). No hosted service; infrastructure cost is $0.
+- Dec 3: the interactive, self-contained HTML report is a v0.1 requirement with acceptance
+  criteria R1 to R13; the speed test (R14) and dark theme (R15) follow in v0.2. The outcome map is
+  the main chart, with the per-Function bars above it as the quick summary. No AI-generated UI
+  (OpenUI and similar set aside).
 - NIST's Halverston files ship as a credited conformance example.
 
 ## Sources

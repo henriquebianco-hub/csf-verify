@@ -2,7 +2,8 @@
 
 *Draft, December 2, 2026. Implements [product-spec.md](product-spec.md) as decided: Python library
 and CLI first (browser build after v1.0), UC2 first, NIST's full prompts as the baseline, rules in
-versioned YAML profiles, deterministic checks with an optional AI layer.*
+versioned YAML profiles, deterministic checks with an optional AI layer, and an interactive,
+self-contained HTML report from v0.1 (updated December 3, 2026).*
 
 ## Pipeline
 
@@ -27,6 +28,7 @@ csf-verify check analysis.xlsx --use-case uc2 --sources sources/ --register regi
   --records inventory.csv --out report/ [--profile sp1353-comments-2026] \
   [--prompt-variant abbreviated] [--ai]
 csf-verify demo
+csf-verify report findings.json --out report/   # re-render reports from saved findings
 csf-verify core update --from <file>
 csf-verify profiles list
 csf-verify rules explain <rule-id>
@@ -44,7 +46,8 @@ csf-verify/
     checks/             # one module per check type; registry maps type name -> function
     profiles/           # loader, schema, inheritance/merge
     ai/                 # Judge protocol, adapters/ (openai_compat, anthropic), cache, prompts/
-    report/             # json.py, sarif.py, html.py (Jinja2), markdown.py, xlsx_annotate.py
+    report/             # json.py, sarif.py, html.py, markdown.py, xlsx_annotate.py
+      html/             # report.html.j2, report.css, report.js, charts.py (SVG); inlined at render
   profiles/
     csf-2.0/profile.yaml
     sp1353-ipd/{uc1,uc2,uc3}.yaml              # full prompts (default)
@@ -78,6 +81,7 @@ produced it, so a reviewer can trust or dismiss it quickly.
 
 ```json
 {
+  "id": "3f9c2a71b0de",
   "rule_id": "sp1353-ipd.uc2.citation-required",
   "severity": "error",
   "layer": "baseline",
@@ -234,7 +238,7 @@ class Judgment:
 
 | Output | Audience | Notes |
 | --- | --- | --- |
-| `report.html` | Reviewer | Single self-contained file. Top: verdict, counts by severity and layer, profile versions, the SP 1353 qualified-review sentence. Then findings grouped by outcome, each with rule, quote of its source, and a link to the rule reference |
+| `report.html` | Reviewer | Single self-contained, interactive file that works offline. See [HTML report](#html-report) |
 | `report.md` | Reviewer, tickets | Same content as HTML, pasteable into issues or wikis |
 | `analysis.annotated.xlsx` | Reviewer | Copy of the input with a "csf-verify findings" column and cell fill by severity; the original file is never modified |
 | `findings.json` | Tools | Validated against `schemas/findings.schema.json`; includes run metadata (tool version, profile versions, Core snapshot hash, input hashes) |
@@ -243,10 +247,133 @@ class Judgment:
 Report wording stays neutral: a finding says what rule a row breaks and why, never that the
 organization is compliant or not.
 
+## HTML report
+
+The product spec's acceptance criteria define what the report must do: R1 to R13 in v0.1, R14 and
+R15 added in v0.2. This section says
+how.
+
+**One renderer, a pure function.** `report/html.py` turns a `FindingsReport` (the same object
+serialized to `findings.json`) plus the loaded rows and Core text into one HTML string. It does no
+file or network I/O; the CLI writes the string to disk. `csf-verify report findings.json` re-renders
+from saved findings, and the browser build calls the same function under Pyodide, so the CLI and
+the browser show the same report.
+
+**Everything inline.** The template (Jinja2, autoescape on) inlines `report.css` and `report.js`
+from the package and embeds the data. No CDN, web font, image file or framework; system fonts
+only. A Content Security Policy in a `<meta>` tag allows only what the file itself contains:
+
+```html
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-…'">
+```
+
+The script hash is computed at render time from the inlined script, so the policy stays exact and
+the output stays deterministic. Links in the file (for example to the online rule reference) only
+open when clicked; nothing loads when the page opens.
+
+**Server-side charts, client-side interaction.** Charts are inline SVG drawn in Python by
+`charts.py`, so they are deterministic, print well and show without JavaScript. The script only adds
+behavior on top of HTML that is already complete (progressive enhancement):
+
+| Element | Rendered in Python | Added by the script |
+| --- | --- | --- |
+| Summary tiles | Counts by severity and layer, run metadata, input hashes | Nothing |
+| Findings by Function (quick summary, first) | Stacked horizontal bars per Function: rows with no findings, with warnings only, with errors | Click a bar to filter the table |
+| Outcome map (main chart) | Grid of every outcome row grouped by Category, each cell shaded by its most severe finding, with the outcome ID as text and a tooltip via `<title>` | Click a cell to filter the table to that row |
+| Top rules | Bar chart of finding counts per rule | Click a bar to filter by rule |
+| Findings table | A plain `<table>`, sorted by Function, outcome order, severity, rule | Filters, search, column sort, visible count, keyboard navigation |
+| Finding detail | A `<details>` element per finding, `id="finding-<id>"` | Opens and scrolls to the finding named in the URL fragment |
+
+The script is plain JavaScript in one file (target under 30 KB), with no dependencies and no build
+step, so contributors need no Node toolchain. It reads the rows already in the table rather than a
+second copy of the data, which keeps the file small and the two views from drifting.
+
+**Stable finding IDs.** `id` is the first 12 hex characters of the SHA256 of `rule_id`, sheet, cell
+and outcome ID. It is added to the `Finding` model and to `findings.json`, so links, SARIF results
+and the annotated workbook all name a finding the same way.
+
+**Determinism.** No timestamps, random values or unordered output in the page. The run timestamp
+comes only from run metadata and is omitted when `SOURCE_DATE_EPOCH` is set, which the golden tests
+set.
+
+**Safety.** Everything from the analysis, sources and records is untrusted text. Jinja2 autoescape
+handles HTML; the script writes text with `textContent`, never `innerHTML`; SVG labels are escaped
+in `charts.py`. A fixture with markup and script in every cell (R12) guards this.
+
+**Presentation.** A color-blind-safe palette with one color per severity, always paired with a
+text label and symbol (✕ error, ! warning, i info); WCAG 2.1 AA contrast; a light theme in v0.1 and a dark theme via `prefers-color-scheme` in v0.2
+(R15); a print stylesheet that hides controls, opens every detail and keeps charts.
+The header names the tool, profile and Core versions and input hashes; the footer repeats the SP
+1353 qualified-review sentence and states that the report lists rule findings and is not a
+compliance determination.
+
+**Size and speed.** The example pack's report stays under 500 KB. The table renders as static
+HTML and filtering hides rows by toggling an attribute, so large reports stay fast; v0.2 proves it
+with a 5,000-finding fixture that must open in under 2 seconds (R14).
+
+### Open-source components for the report
+
+We compared proven open-source chart and table libraries against the acceptance criteria before
+deciding to write the three charts and the table script ourselves. Versions, licenses and sizes
+were checked on npm and PyPI on December 3, 2026; "inlined" is the minified file that would be
+copied into every report.
+
+| Candidate | License | Latest | Inlined size | JS off (R4) | Byte-identical (R8) | Works in the browser build | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Vega-Lite + Vega + vega-embed | BSD-3-Clause | 6.5.0 / 6.4.0 / 7.4.0 | about 840 KB | No, draws in the browser | Spec is; drawing is not in the file | Yes | No: too large, blank without JS |
+| Altair + vl-convert (static SVG from Python) | BSD-3-Clause | 6.3.0 / 1.9.0 | 0 (SVG only) | Yes | Not guaranteed across vl-convert versions | No: vl-convert is a native Rust/Deno wheel with no Pyodide build | No: breaks the browser build |
+| Apache ECharts | Apache-2.0 | 6.1.0 | about 1.1 MB (full build) | No (server rendering needs Node) | No | Yes | No: size, blank without JS |
+| Plotly.js | MIT | 4.3.1 | about 4.8 MB | No | No | Yes | No: size alone fails the 500 KB budget |
+| Chart.js | MIT | 4.6.2 | about 210 KB | No (canvas) | No | Yes | No: canvas is not readable by screen readers or without JS |
+| uPlot | MIT | 1.6.32 (Mar 2025) | about 51 KB | No (canvas) | No | Yes | No: built for time series, canvas |
+| matplotlib (SVG from Python) | Matplotlib license (BSD-style) | 3.11.2 | 0 (SVG only) | Yes | Yes, with `svg.hashsalt` set and no date metadata | Yes, but adds numpy and several MB to the page load | Fallback if we ever need many chart types |
+| DataTables | MIT | 3.1.6 | about 124 KB plus CSS | Enhances an existing table | Yes | Yes | Not needed for our filters |
+| Tabulator | MIT | 6.7.1 | about 455 KB | No, builds the table in JS | Yes | Yes | No: size |
+| Grid.js | MIT | 6.2.0 (Mar 2024) | about 53 KB | Replaces the HTML table | Yes | Yes | No: replaces the static table, slow release pace |
+| List.js | MIT | 2.3.1 (Jan 2021) | about 19 KB | Enhances an existing table | Yes | Yes | No: unmaintained since 2021 |
+| simple-datatables | LGPL-3.0 | 10.4.0 | about 105 KB (unminified) | Enhances an existing table | Yes | Yes | No: copyleft code inlined in every report |
+
+**Decision.** No third-party JavaScript, CSS or font goes into `report.html`. Our charts are three
+simple shapes (stacked bars, a grid of cells, plain bars), and drawing them as SVG in Python is
+about 200 lines that satisfy every criterion, while every browser library fails R4 (blank with
+JavaScript off) and most fail the size budget. The table script needs only filter, sort and search
+on a table that already exists, which is about 300 lines of plain JavaScript. If the report later
+needs many more chart types, matplotlib's SVG output is the fallback, because it already runs under
+Pyodide; Altair and vl-convert are not, because vl-convert does not.
+
+Proven open source still does the hard parts, outside the report file:
+
+| Component | Use | License | Pin | Where |
+| --- | --- | --- | --- | --- |
+| Jinja2 | Report template, autoescape | BSD-3-Clause | `jinja2>=3.1.6,<4` | Runtime (already a dependency) |
+| MarkupSafe | HTML escaping used by Jinja2 and `charts.py` | BSD-3-Clause | `markupsafe>=3.0.4,<4` | Runtime |
+| Okabe-Ito palette | Color-blind-safe severity colors, checked for WCAG AA contrast | Published color values, no license needed; cite Okabe and Ito (2008) | n/a | Values in `report.css` |
+| Playwright for Python, pytest-playwright | Browser tests with network blocked, JS on and off, print snapshot | Apache-2.0 | `playwright==1.65.3`, `pytest-playwright==0.10.0` | Dev only |
+| axe-core via axe-playwright-python | Accessibility scan (R10) | axe-core MPL-2.0; check the wrapper's license file before adding it | `axe-core 4.14.1` via `axe-playwright-python==0.1.10` | Dev only, never shipped |
+
+Exact versions are locked in `uv.lock`; runtime ranges stay open enough for Pyodide's builds.
+
+**Notices.** Because `report.html` contains only csf-verify's own code, a report needs no third-party
+notice. Jinja2 and MarkupSafe are installed as normal dependencies, not copied into the repository,
+so their licenses travel with their own packages; `THIRD_PARTY.md` lists them, the dev-only tools
+and the Okabe-Ito citation. Dev-only tools are never distributed. If third-party code is ever
+inlined into the report, it must be under a permissive license (MIT, BSD or Apache-2.0, not LGPL,
+GPL or MPL), pinned by version and SHA256, and its license text must be embedded in the report.
+
+**Tests.** Golden test on the example pack's `report.html` with `SOURCE_DATE_EPOCH` set; a static
+test for R2 that parses the file and rejects any external reference; Playwright browser tests (dev
+dependency only, never at runtime) that block all network and assert zero requests (R3), run with
+JavaScript on and off (R4), exercise filters, sorting, search and fragment links (R5 to R7), take a
+print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 adds the
+5,000-finding timing test (R14) and the scan in the dark theme (R15).
+
 ## Stack, testing, CI
 
 - **Language and packaging:** Python 3.11+, `uv` for environments and builds, published to PyPI.
-  Runtime deps: pydantic v2, typer, openpyxl, pyyaml, jinja2, python-docx, pypdf, httpx, rapidfuzz.
+  Runtime deps: pydantic v2, typer, openpyxl, pyyaml, jinja2, markupsafe, python-docx, pypdf, httpx,
+  rapidfuzz. Dev deps add pytest, ruff, mypy, Playwright and axe-playwright-python for the report
+  tests (see [Open-source components for the report](#open-source-components-for-the-report)).
   All must stay usable under Pyodide for the browser build.
 - **Quality:** ruff (lint and format), mypy in strict mode on `src/`, pytest with coverage of at
   least 90% on `checks/` and `profiles/`.
@@ -262,11 +389,11 @@ organization is compliant or not.
 
 | Release | Contents | Exit criterion |
 | --- | --- | --- |
-| v0.1 | Core loader, UC2 baseline profile, universal checks, JSON and Markdown reports, example pack with expected report | `csf-verify demo` reproduces the expected report |
-| v0.2 | UC3 profile, HTML report, annotated XLSX, SARIF, extension profile, abbreviated-prompt profile | Extension catches the planted mistakes the baseline cannot |
+| v0.1 | Core loader, UC2 baseline profile, universal checks, interactive HTML report, JSON and Markdown reports, example pack with expected reports | `csf-verify demo` reproduces the expected reports, and the HTML report meets acceptance criteria R1 to R13 |
+| v0.2 | UC3 profile, annotated XLSX, SARIF, extension profile, abbreviated-prompt profile | Extension catches the planted mistakes the baseline cannot; HTML report still meets R1 to R13 with UC3 rows and adds R14 (5,000-finding speed) and R15 (dark theme) |
 | v0.3 | UC1 narrative input (Markdown, DOCX), AI-assisted layer with eval | Documented agreement rate on labeled cases for at least one local and one hosted model |
 | v1.0 | Docs site, rule reference, contributor guide, PyPI release | Ready for submission to NIST's community resources page |
-| v1.x | Browser build: same package via Pyodide in a static page on GitHub Pages; files read in the browser, nothing uploaded | `csf-verify demo` output reproduced in the browser |
+| v1.x | Browser build: same package via Pyodide in a static page on GitHub Pages; files read in the browser, nothing uploaded; the page shows the same `report.html` in a sandboxed frame and offers it as a download | `csf-verify demo` output, including a byte-identical `report.html`, reproduced in the browser |
 
 ## Open technical questions
 
@@ -274,6 +401,11 @@ organization is compliant or not.
 - [x] Halverston example approved Dec 2: ships unmodified under `examples/nist-sp1353-halverston/`
   with NIST's README, checksums and a NOTICE crediting it as NIST's official SP 1353 IPD example.
 - [x] Delivery decided Dec 2: Python CLI and library first, browser build after v1.0.
+- [x] Reporting decided Dec 3: interactive, self-contained HTML report in v0.1; templates and
+  inline SVG, no AI-generated UI. No third-party JS or CSS in the report after comparing Vega-Lite,
+  Altair, ECharts, Plotly, Chart.js, uPlot, matplotlib and five table libraries.
+- [ ] Browser build: host Pyodide's files on the same GitHub Pages site rather than a CDN, so the
+  page also makes no third-party requests. Confirm size and load time before v1.x.
 - [ ] Confirm the CPRT JSON export URL and whether a CSF 2.0 OSCAL catalog exists to load instead.
   The NIST template's columns A and B are a fallback source for IDs and outcome text.
 - [ ] Decide how UC1's .docx output is parsed into sections and per-category statuses (v0.3).
