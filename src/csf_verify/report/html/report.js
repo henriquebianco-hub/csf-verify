@@ -1,0 +1,130 @@
+/* csf-verify report: filters, search, sorting and chart-to-table links.
+   Plain JavaScript, no dependencies. The page is complete without it. Text from the analysis
+   is only ever read with textContent; nothing is written as HTML. */
+(function () {
+  "use strict";
+  var doc = document;
+  doc.documentElement.classList.remove("no-js");
+  doc.documentElement.classList.add("js");
+
+  var form = doc.getElementById("controls");
+  var table = doc.getElementById("findings-table");
+  if (!form || !table) { return; }
+  var tbody = table.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var total = rows.length;
+  var count = doc.getElementById("count");
+  var search = doc.getElementById("f-search");
+  var selects = Array.prototype.slice.call(form.querySelectorAll("select[data-key]"));
+  var details = {};
+  Array.prototype.forEach.call(doc.querySelectorAll("article.finding"), function (a) {
+    details[a.getAttribute("data-id")] = a;
+  });
+  Array.prototype.forEach.call(doc.querySelectorAll(".js-only"), function (el) {
+    el.hidden = false;
+  });
+
+  function plural(n) { return n === 1 ? "finding" : "findings"; }
+
+  function apply() {
+    var query = search.value.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (tr) {
+      var ok = selects.every(function (s) {
+        return !s.value || tr.getAttribute("data-" + s.getAttribute("data-key")) === s.value;
+      });
+      if (ok && query) {
+        var detail = details[tr.getAttribute("data-id")];
+        var text = (tr.textContent + " " + (detail ? detail.textContent : "")).toLowerCase();
+        ok = text.indexOf(query) !== -1;
+      }
+      tr.classList.toggle("is-filtered", !ok);
+      var d = details[tr.getAttribute("data-id")];
+      if (d) { d.classList.toggle("is-filtered", !ok); }
+      if (ok) { shown += 1; }
+    });
+    count.textContent = shown === total
+      ? "Showing all " + total + " " + plural(total)
+      : "Showing " + shown + " of " + total + " " + plural(total);
+  }
+
+  selects.forEach(function (s) { s.addEventListener("change", apply); });
+  search.addEventListener("input", apply);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("reset", function () { setTimeout(apply, 0); });
+
+  /* Sorting: each header becomes a button; aria-sort tells assistive technology the state. */
+  var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
+  headers.forEach(function (th, index) {
+    var button = doc.createElement("button");
+    button.type = "button";
+    button.className = "sort";
+    button.textContent = th.textContent;
+    th.textContent = "";
+    th.appendChild(button);
+    button.addEventListener("click", function () {
+      var dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+      headers.forEach(function (h) { h.removeAttribute("aria-sort"); });
+      th.setAttribute("aria-sort", dir);
+      var kind = th.getAttribute("data-sort");
+      var keyed = rows.map(function (tr) {
+        var key;
+        if (kind === "num" || kind === "order") { key = Number(tr.getAttribute("data-order")); }
+        else if (kind === "sev") { key = Number(tr.getAttribute("data-sev")); }
+        else { key = tr.cells[index].textContent.trim().toLowerCase(); }
+        return { tr: tr, key: key, order: Number(tr.getAttribute("data-order")) };
+      });
+      keyed.sort(function (a, b) {
+        var c = a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+        if (dir === "descending") { c = -c; }
+        return c || a.order - b.order;
+      });
+      keyed.forEach(function (k) { tbody.appendChild(k.tr); });
+    });
+  });
+
+  /* Charts: bars and map cells become buttons that filter the table. */
+  function filterTo(key, value) {
+    form.reset();
+    selects.forEach(function (s) { s.value = ""; });
+    search.value = "";
+    var select = form.querySelector('select[data-key="' + key + '"]');
+    if (select) { select.value = value; }
+    apply();
+    doc.getElementById("findings").scrollIntoView();
+    count.focus();
+  }
+  count.setAttribute("tabindex", "-1");
+  Array.prototype.forEach.call(doc.querySelectorAll(".chart [data-filter-key]"), function (el) {
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    function go() { filterTo(el.getAttribute("data-filter-key"), el.getAttribute("data-filter-value")); }
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  });
+
+  /* Stable links: #finding-<id> opens that finding, clearing filters that hide it. */
+  var current = null;
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id.indexOf("finding-") !== 0) { return; }
+    var el = doc.getElementById(id);
+    if (!el) { return; }
+    if (el.classList.contains("is-filtered")) {
+      form.reset();
+      selects.forEach(function (s) { s.value = ""; });
+      search.value = "";
+      apply();
+    }
+    if (current) { current.classList.remove("is-current"); }
+    current = el;
+    el.classList.add("is-current");
+    el.scrollIntoView();
+    el.focus();
+  }
+  window.addEventListener("hashchange", openFromHash);
+  apply();
+  openFromHash();
+})();

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src '{{ script_hash }}'; base-uri 'none'; form-action 'none'">
+<meta name="generator" content="{{ run.tool }} {{ run.tool_version }}">
+<meta name="referrer" content="no-referrer">
+<title>csf-verify review report: {{ analysis_name }}</title>
+<style>{{ css }}</style>
+</head>
+<body>
+<a class="skip" href="#findings">Skip to findings</a>
+<header class="page-header">
+  <p class="eyebrow">csf-verify {{ run.tool_version }} · Use case {{ run.use_case | upper }} · {{ run.prompt_variant }} prompt</p>
+  <h1>Review report: {{ analysis_name }}</h1>
+  {% for notice in run.notices %}
+  <p class="notice" role="note"><strong>Note:</strong> {{ notice }}</p>
+  {% endfor %}
+  <blockquote class="qualified">
+    <p>“{{ quote }}”</p>
+    <footer>{{ quote_source }}</footer>
+  </blockquote>
+</header>
+
+<main>
+<section id="summary" aria-labelledby="h-summary">
+  <h2 id="h-summary">Summary</h2>
+  <ul class="tiles">
+    <li class="tile"><span class="tile-n">{{ run.analysis.rows_checked }}</span> <span class="tile-l">rows checked</span></li>
+    <li class="tile"><span class="tile-n">{{ summary.total }}</span> <span class="tile-l">findings</span></li>
+    {% for sev in severities %}
+    <li class="tile sev-{{ sev }}"><span class="tile-n"><span class="sym" aria-hidden="true">{{ symbols[sev] }}</span> {{ summary.by_severity[sev] }}</span> <span class="tile-l">{{ sev_labels[sev] | lower }}{{ "s" if sev != "info" else "" }}</span></li>
+    {% endfor %}
+  </ul>
+  <h3>Findings by layer</h3>
+  <ul class="layers">
+    {% for layer in layers %}
+    <li><strong>{{ summary.by_layer[layer] }}</strong> {{ layer_labels[layer] }}</li>
+    {% endfor %}
+  </ul>
+  <h3>Run</h3>
+  <table class="meta">
+    <tbody>
+      <tr><th scope="row">Tool</th><td>{{ run.tool }} {{ run.tool_version }}</td></tr>
+      <tr><th scope="row">Use case</th><td>{{ run.use_case | upper }} ({{ run.prompt_variant }} prompt)</td></tr>
+      {% for p in run.profiles %}
+      <tr><th scope="row">Profile</th><td><code>{{ p.id }}</code> {{ p.version }}: {{ p.title }} ({{ layer_labels[p.layer] }})</td></tr>
+      {% endfor %}
+      <tr><th scope="row">CSF Core</th><td>{{ run.core.version }} ({{ run.core.source }}), SHA256 <code class="hash">{{ run.core.sha256 }}</code></td></tr>
+      <tr><th scope="row">Table</th><td>Sheet “{{ run.analysis.sheet }}”</td></tr>
+    </tbody>
+  </table>
+  <h3>Input files</h3>
+  <table class="meta inputs">
+    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
+    <tbody>
+      {% for i in run.inputs %}
+      <tr><td>{{ i.role }}</td><td>{{ i.name }}</td><td><code class="hash">{{ i.sha256 }}</code></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section id="charts" aria-labelledby="h-charts">
+  <h2 id="h-charts">Charts</h2>
+  <p class="js-only hint" hidden>Select a bar or a map cell to filter the findings table.</p>
+  <figure>
+    <figcaption><h3>Findings by Function</h3></figcaption>
+    {{ chart_functions }}
+    {% if view.analysis_level %}<p class="note">Plus {{ view.analysis_level }} finding{{ "s" if view.analysis_level != 1 else "" }} about the analysis as a whole (not one row).</p>{% endif %}
+  </figure>
+  <figure>
+    <figcaption><h3>Outcome map</h3></figcaption>
+    {{ chart_map }}
+  </figure>
+  <figure>
+    <figcaption><h3>Rules with the most findings</h3></figcaption>
+    {{ chart_rules }}
+  </figure>
+</section>
+
+<section id="findings" aria-labelledby="h-findings">
+  <h2 id="h-findings">Findings</h2>
+  <form id="controls" class="controls js-only" role="search" aria-label="Filter findings" hidden>
+    <div class="ctl"><label for="f-function">Function</label>
+      <select id="f-function" data-key="function"><option value="">All</option>{% for code, name in view.functions %}<option value="{{ code }}">{{ code }} {{ name }}</option>{% endfor %}</select></div>
+    <div class="ctl"><label for="f-category">Category</label>
+      <select id="f-category" data-key="category"><option value="">All</option>{% for c in view.categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select></div>
+    <div class="ctl"><label for="f-outcome">Outcome</label>
+      <select id="f-outcome" data-key="outcome"><option value="">All</option>{% for o in outcomes %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select></div>
+    <div class="ctl"><label for="f-severity">Severity</label>
+      <select id="f-severity" data-key="severity"><option value="">All</option>{% for sev in severities %}<option value="{{ sev }}">{{ symbols[sev] }} {{ sev_labels[sev] }}</option>{% endfor %}</select></div>
+    <div class="ctl"><label for="f-layer">Layer</label>
+      <select id="f-layer" data-key="layer"><option value="">All</option>{% for layer in layers %}<option value="{{ layer }}">{{ layer_labels[layer] }}</option>{% endfor %}</select></div>
+    <div class="ctl ctl-wide"><label for="f-rule">Rule</label>
+      <select id="f-rule" data-key="rule"><option value="">All</option>{% for rid, title in view.rules %}<option value="{{ rid }}">{{ title }}</option>{% endfor %}</select></div>
+    <div class="ctl ctl-wide"><label for="f-search">Search</label>
+      <input id="f-search" type="search" autocomplete="off" placeholder="Text in any column"></div>
+    <div class="ctl"><button type="reset" id="f-reset">Clear filters</button></div>
+  </form>
+  <p id="count" class="count" aria-live="polite">{{ summary.total }} finding{{ "s" if summary.total != 1 else "" }}</p>
+  <div class="table-wrap">
+  <table id="findings-table" class="findings">
+    <caption class="visually-hidden">Findings, sorted by Function, outcome order, severity and rule</caption>
+    <thead>
+      <tr>
+        <th scope="col" data-sort="num">#</th>
+        <th scope="col" data-sort="order">Outcome</th>
+        <th scope="col" data-sort="text">Cell</th>
+        <th scope="col" data-sort="sev">Severity</th>
+        <th scope="col" data-sort="text">Layer</th>
+        <th scope="col" data-sort="text">Rule</th>
+        <th scope="col" data-sort="text">Message</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in view.findings %}
+      <tr data-id="{{ v.f.id }}" data-function="{{ v.function }}" data-category="{{ v.category }}" data-outcome="{{ v.outcome }}" data-severity="{{ v.f.severity }}" data-layer="{{ v.f.layer }}" data-rule="{{ v.f.rule_id }}" data-sev="{{ v.sort_rank }}" data-order="{{ v.number }}">
+        <td><a href="#{{ v.anchor }}" aria-label="Details of finding {{ v.number }}">{{ v.number }}</a></td>
+        <td>{{ v.outcome }}</td>
+        <td>{{ v.cell }}</td>
+        <td><span class="badge sev-{{ v.f.severity }}"><span aria-hidden="true">{{ v.symbol }}</span> {{ v.severity_label }}</span></td>
+        <td>{{ v.layer_short }}</td>
+        <td><code>{{ v.f.rule_id }}</code></td>
+        <td>{{ v.f.message }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if not view.findings %}<p>No findings.</p>{% endif %}
+</section>
+
+<section id="details" aria-labelledby="h-details">
+  <h2 id="h-details">Finding details</h2>
+  {% for v in view.findings %}
+  {% set loc = v.f.location %}
+  <article class="finding sev-{{ v.f.severity }}" id="{{ v.anchor }}" tabindex="-1" data-id="{{ v.f.id }}" aria-labelledby="{{ v.anchor }}-h">
+    <h3 id="{{ v.anchor }}-h"><span class="badge sev-{{ v.f.severity }}"><span aria-hidden="true">{{ v.symbol }}</span> {{ v.severity_label }}</span> {{ v.number }}. {{ v.f.message }}</h3>
+    {% if v.f.layer != "baseline" %}<p class="layer-label">{{ v.layer_label }}</p>{% endif %}
+    <dl>
+      <dt>Location</dt>
+      <dd>{% if loc.sheet %}Sheet “{{ loc.sheet }}”{% endif %}{% if loc.column %}, column {{ loc.column }}{% endif %}{% if loc.row %}, row {{ loc.row }}{% endif %}{% if loc.cell %} (cell {{ loc.cell }}){% endif %}{% if not loc.sheet and not loc.row %}Whole analysis{% endif %}</dd>
+      {% if loc.outcome_id %}
+      <dt>Outcome</dt>
+      <dd><strong>{{ loc.outcome_id }}</strong>{% if v.outcome_text %}: {{ v.outcome_text }}{% else %} (not in the CSF {{ run.core.version }} Core){% endif %}</dd>
+      {% endif %}
+      {% if v.f.evidence %}
+      <dt>Cell text</dt>
+      <dd><blockquote class="cell-text">{{ v.f.evidence }}</blockquote></dd>
+      {% endif %}
+      <dt>Rule</dt>
+      <dd><code>{{ v.f.rule_id }}</code>: {{ v.rule_title }}</dd>
+      <dt>Layer</dt>
+      <dd>{{ v.layer_label }}</dd>
+      <dt>Source</dt>
+      <dd>{{ v.f.rule_source.document }}{% if v.f.rule_source.locator %}, {{ v.f.rule_source.locator }}{% endif %}{% if v.f.rule_source.url %} (<a href="{{ v.f.rule_source.url }}" rel="noreferrer noopener">{{ v.f.rule_source.url }}</a>){% endif %}</dd>
+      {% if v.f.rule_source.quote %}
+      <dt>Quote</dt>
+      <dd><q>{{ v.f.rule_source.quote }}</q></dd>
+      {% endif %}
+      {% if v.rule and v.rule.notes %}
+      <dt>How the rule is applied</dt>
+      <dd>{{ v.rule.notes }}</dd>
+      {% endif %}
+      <dt>Finding ID</dt>
+      <dd><code>{{ v.f.id }}</code> · <a href="#{{ v.anchor }}">link to this finding</a> · <a href="#findings">back to the table</a></dd>
+    </dl>
+  </article>
+  {% endfor %}
+</section>
+</main>
+
+<footer class="page-footer">
+  <p>“{{ quote }}” ({{ quote_source }})</p>
+  <p>{{ disclaimer }}</p>
+  <p>Generated by {{ run.tool }} {{ run.tool_version }}. The same inputs and profile versions give a byte-identical report. This file is self-contained and makes no network requests.</p>
+</footer>
+<script>{{ js }}</script>
+</body>
+</html>
