@@ -312,6 +312,55 @@ compliance determination.
 HTML and filtering hides rows by toggling an attribute, so large reports stay fast; v0.2 proves it
 with a 5,000-finding fixture that must open in under 2 seconds (R14).
 
+### Open-source components for the report
+
+We compared proven open-source chart and table libraries against the acceptance criteria before
+deciding to write the three charts and the table script ourselves. Versions, licenses and sizes
+were checked on npm and PyPI on December 3, 2026; "inlined" is the minified file that would be
+copied into every report.
+
+| Candidate | License | Latest | Inlined size | JS off (R4) | Byte-identical (R8) | Works in the browser build | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Vega-Lite + Vega + vega-embed | BSD-3-Clause | 6.5.0 / 6.4.0 / 7.4.0 | about 840 KB | No, draws in the browser | Spec is; drawing is not in the file | Yes | No: too large, blank without JS |
+| Altair + vl-convert (static SVG from Python) | BSD-3-Clause | 6.3.0 / 1.9.0 | 0 (SVG only) | Yes | Not guaranteed across vl-convert versions | No: vl-convert is a native Rust/Deno wheel with no Pyodide build | No: breaks the browser build |
+| Apache ECharts | Apache-2.0 | 6.1.0 | about 1.1 MB (full build) | No (server rendering needs Node) | No | Yes | No: size, blank without JS |
+| Plotly.js | MIT | 4.3.1 | about 4.8 MB | No | No | Yes | No: size alone fails the 500 KB budget |
+| Chart.js | MIT | 4.6.2 | about 210 KB | No (canvas) | No | Yes | No: canvas is not readable by screen readers or without JS |
+| uPlot | MIT | 1.6.32 (Mar 2025) | about 51 KB | No (canvas) | No | Yes | No: built for time series, canvas |
+| matplotlib (SVG from Python) | Matplotlib license (BSD-style) | 3.11.2 | 0 (SVG only) | Yes | Yes, with `svg.hashsalt` set and no date metadata | Yes, but adds numpy and several MB to the page load | Fallback if we ever need many chart types |
+| DataTables | MIT | 3.1.6 | about 90 KB plus CSS | Enhances an existing table | Yes | Yes | Not needed for our filters |
+| Tabulator | MIT | 6.7.1 | about 455 KB | No, builds the table in JS | Yes | Yes | No: size |
+| Grid.js | MIT | 6.2.0 (Mar 2024) | about 53 KB | Replaces the HTML table | Yes | Yes | No: replaces the static table, slow release pace |
+| List.js | MIT | 2.3.1 (Jan 2021) | about 19 KB | Enhances an existing table | Yes | Yes | No: unmaintained since 2021 |
+| simple-datatables | LGPL-3.0 | 10.4.0 | about 60 KB | Enhances an existing table | Yes | Yes | No: copyleft code inlined in every report |
+
+**Decision.** No third-party JavaScript, CSS or font goes into `report.html`. Our charts are three
+simple shapes (stacked bars, a grid of cells, plain bars), and drawing them as SVG in Python is
+about 200 lines that satisfy every criterion, while every browser library fails R4 (blank with
+JavaScript off) and most fail the size budget. The table script needs only filter, sort and search
+on a table that already exists, which is about 300 lines of plain JavaScript. If the report later
+needs many more chart types, matplotlib's SVG output is the fallback, because it already runs under
+Pyodide; Altair and vl-convert are not, because vl-convert does not.
+
+Proven open source still does the hard parts, outside the report file:
+
+| Component | Use | License | Pin | Where |
+| --- | --- | --- | --- | --- |
+| Jinja2 | Report template, autoescape | BSD-3-Clause | `jinja2>=3.1.6,<4` | Runtime (already a dependency) |
+| MarkupSafe | HTML escaping used by Jinja2 and `charts.py` | BSD-3-Clause | `markupsafe>=3.0.4,<4` | Runtime |
+| Okabe-Ito palette | Color-blind-safe severity colors, checked for WCAG AA contrast | Published color values, no license needed; cite Okabe and Ito (2008) | n/a | Values in `report.css` |
+| Playwright for Python, pytest-playwright | Browser tests with network blocked, JS on and off, print snapshot | Apache-2.0 | `playwright==1.65.3`, `pytest-playwright==0.10.0` | Dev only |
+| axe-core via axe-playwright-python | Accessibility scan (R10) | axe-core MPL-2.0; check the wrapper's license file before adding it | `axe-core 4.14.1` via `axe-playwright-python==0.1.10` | Dev only, never shipped |
+
+Exact versions are locked in `uv.lock`; runtime ranges stay open enough for Pyodide's builds.
+
+**Notices.** Because `report.html` contains only csf-verify's own code, a report needs no third-party
+notice. Jinja2 and MarkupSafe are installed as normal dependencies, not copied into the repository,
+so their licenses travel with their own packages; `THIRD_PARTY.md` lists them, the dev-only tools
+and the Okabe-Ito citation. Dev-only tools are never distributed. If third-party code is ever
+inlined into the report, it must be under a permissive license (MIT, BSD or Apache-2.0, not LGPL,
+GPL or MPL), pinned by version and SHA256, and its license text must be embedded in the report.
+
 **Tests.** Golden test on the example pack's `report.html` with `SOURCE_DATE_EPOCH` set; a static
 test for R2 that parses the file and rejects any external reference; Playwright browser tests (dev
 dependency only, never at runtime) that block all network and assert zero requests (R3), run with
@@ -322,7 +371,9 @@ print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 a
 ## Stack, testing, CI
 
 - **Language and packaging:** Python 3.11+, `uv` for environments and builds, published to PyPI.
-  Runtime deps: pydantic v2, typer, openpyxl, pyyaml, jinja2, python-docx, pypdf, httpx, rapidfuzz.
+  Runtime deps: pydantic v2, typer, openpyxl, pyyaml, jinja2, markupsafe, python-docx, pypdf, httpx,
+  rapidfuzz. Dev deps add pytest, ruff, mypy, Playwright and axe-playwright-python for the report
+  tests (see [Open-source components for the report](#open-source-components-for-the-report)).
   All must stay usable under Pyodide for the browser build.
 - **Quality:** ruff (lint and format), mypy in strict mode on `src/`, pytest with coverage of at
   least 90% on `checks/` and `profiles/`.
@@ -351,7 +402,8 @@ print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 a
   with NIST's README, checksums and a NOTICE crediting it as NIST's official SP 1353 IPD example.
 - [x] Delivery decided Dec 2: Python CLI and library first, browser build after v1.0.
 - [x] Reporting decided Dec 3: interactive, self-contained HTML report in v0.1; templates and
-  inline SVG, no AI-generated UI.
+  inline SVG, no AI-generated UI. No third-party JS or CSS in the report after comparing Vega-Lite,
+  Altair, ECharts, Plotly, Chart.js, uPlot, matplotlib and five table libraries.
 - [ ] Browser build: host Pyodide's files on the same GitHub Pages site rather than a CDN, so the
   page also makes no third-party requests. Confirm size and load time before v1.x.
 - [ ] Confirm the CPRT JSON export URL and whether a CSF 2.0 OSCAL catalog exists to load instead.

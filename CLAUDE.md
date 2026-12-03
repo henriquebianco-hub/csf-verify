@@ -57,6 +57,9 @@ It verifies analyses. It never generates CSF analyses and never declares an orga
   source text is untrusted: autoescape on, `textContent` only, never `innerHTML`. The renderer is a
   pure function of the findings so the browser build reuses it. Acceptance criteria are in `docs/product-spec.md`
   (R1-R13 from v0.1, R14-R15 from v0.2); a change that breaks one is a bug. No AI-generated UI.
+  No third-party JS, CSS or fonts in the report (see "Open-source components for the report" in
+  `docs/technical-design.md`); anything ever inlined must be MIT/BSD/Apache-2.0, pinned with SHA256,
+  with its license text embedded in the report.
 - **Data hygiene.** Only public information and synthetic data. No employer code, data, documents
   or confidential information, ever. Example content is fictional. From endoflife.date use dates
   only, not its product descriptions (those are CC BY-SA from Wikipedia).
