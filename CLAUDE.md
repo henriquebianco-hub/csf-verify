@@ -99,6 +99,9 @@ uv run csf-verify check examples/device-lifecycle/analysis-uc2.xlsx --use-case u
   --records examples/device-lifecycle/inventory.csv --out /tmp/report
 uv run csf-verify report /tmp/report/findings.json --out /tmp/report   # re-render reports
 uv run pytest tests/report -m browser     # HTML report browser tests (Playwright, network blocked)
+                                          # (CSFV_CHROMIUM=/path/to/chrome uses a local Chromium)
+uv run python scripts/update_golden.py    # rewrite examples/device-lifecycle/expected/ (deliberate changes only)
+uv run python scripts/gen_schemas.py      # regenerate schemas/ from the models
 uv run python scripts/gen_rule_docs.py    # regenerate docs/rules/ from profiles
 ```
 
@@ -159,10 +162,15 @@ Short reference; the profiles are authoritative.
 
 ## Open items (check before building on them)
 
-- Confirm the CPRT JSON export URL for CSF 2.0. The NIST Organizational Profile Template v1.0
-  (columns A-B) is a fallback source for IDs and outcome text.
+- Confirm the CPRT JSON export URL for CSF 2.0. Until then the Core snapshot is built from the NIST
+  Organizational Profile Template v1.0 (columns A-B) by `scripts/build_core_from_template.py`.
 
 ## Decided
+
+- Dec 3: axe-playwright-python 0.1.10 is MIT (license file checked); dev-only, never shipped.
+- Dec 3 (v0.1 build): no wall-clock timestamp anywhere by default, so reports are byte-identical
+  out of the box; `SOURCE_DATE_EPOCH`, if set, is recorded in the run block. Finding details are
+  always-visible `<article>` elements (not `<details>`) so print and JavaScript-off show them all.
 
 - Name `csf-verify`; license Apache-2.0.
 - Delivery: Python CLI and library through v1.0; after that a browser build runs the same package

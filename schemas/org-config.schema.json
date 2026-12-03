@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "CitationsSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "patterns": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Patterns",
+          "type": "object"
+        }
+      },
+      "title": "CitationsSpec",
+      "type": "object"
+    },
+    "RecordCheck": {
+      "additionalProperties": false,
+      "description": "A declared comparison between a claim in the analysis and the system of record.\n\nWhen a cell in ``columns`` matches ``claim_pattern`` (and, if given, its row is one of\n``outcome_ids``), every record in ``record_set`` that passes ``where`` must satisfy\n``field <op> value``. ``value`` may be ``{assessment_date}``.",
+      "properties": {
+        "claim_pattern": {
+          "title": "Claim Pattern",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "date_on_or_after",
+            "date_after",
+            "equals",
+            "not_equals",
+            "in",
+            "not_in"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "outcome_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Outcome Ids",
+          "type": "array"
+        },
+        "record_id_field": {
+          "default": "id",
+          "title": "Record Id Field",
+          "type": "string"
+        },
+        "record_set": {
+          "title": "Record Set",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Value"
+        },
+        "where": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Where",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "record_set",
+        "columns",
+        "claim_pattern",
+        "field",
+        "op",
+        "value"
+      ],
+      "title": "RecordCheck",
+      "type": "object"
+    },
+    "RiskRegisterSpec": {
+      "additionalProperties": false,
+      "description": "Column names to look for in the organization's risk register (first match wins).",
+      "properties": {
+        "id_columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Id Columns",
+          "type": "array"
+        },
+        "status_columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Status Columns",
+          "type": "array"
+        }
+      },
+      "title": "RiskRegisterSpec",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assessment_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Assessment Date"
+    },
+    "citations": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CitationsSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "organization": {
+      "default": "",
+      "title": "Organization",
+      "type": "string"
+    },
+    "record_checks": {
+      "items": {
+        "$ref": "#/$defs/RecordCheck"
+      },
+      "title": "Record Checks",
+      "type": "array"
+    },
+    "risk_register": {
+      "$ref": "#/$defs/RiskRegisterSpec"
+    }
+  },
+  "title": "csf-verify organization config (csf-verify.org.yaml)",
+  "type": "object"
+}
