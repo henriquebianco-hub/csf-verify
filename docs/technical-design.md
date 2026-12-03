@@ -214,6 +214,7 @@ imports a provider SDK.
 class Judge(Protocol):
     def support(self, claim: str, passage: str, context: JudgeContext) -> Judgment: ...
 
+
 @dataclass
 class Judgment:
     verdict: Literal["supports", "partially_supports", "does_not_support", "unclear"]
@@ -401,6 +402,12 @@ print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 a
 - [x] Halverston example approved Dec 2: ships unmodified under `examples/nist-sp1353-halverston/`
   with NIST's README, checksums and a NOTICE crediting it as NIST's official SP 1353 IPD example.
 - [x] Delivery decided Dec 2: Python CLI and library first, browser build after v1.0.
+- [x] axe-playwright-python 0.1.10 license checked Dec 3: MIT; it bundles axe-core 4.14.1
+  (MPL-2.0). Dev-only.
+- [x] v0.1 build choices (Dec 3): no timestamp in any output unless `SOURCE_DATE_EPOCH` is set;
+  finding details are always-visible `<article>` elements rather than `<details>`, because print
+  styles cannot open closed `<details>`; a finding ID may add a discriminator (for example the
+  cited ID) when one rule fires twice on one cell.
 - [x] Reporting decided Dec 3: interactive, self-contained HTML report in v0.1; templates and
   inline SVG, no AI-generated UI. No third-party JS or CSS in the report after comparing Vega-Lite,
   Altair, ECharts, Plotly, Chart.js, uPlot, matplotlib and five table libraries.

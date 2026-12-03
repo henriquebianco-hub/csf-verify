@@ -1,0 +1,236 @@
+"""Presentation model shared by the Markdown and HTML reports: labels, groupings and chart data,
+derived from a FindingsReport and the Core. Pure functions only."""
+
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+
+from csf_verify.core import Core, level_of
+from csf_verify.models import FUNCTION_ORDER, SEVERITY_RANK, Finding, FindingsReport, RuleInfo
+
+SEVERITIES = ("error", "warning", "info")
+SEVERITY_SYMBOL = {"error": "✕", "warning": "!", "info": "i"}
+SEVERITY_LABEL = {"error": "Error", "warning": "Warning", "info": "Info"}
+LAYERS = ("baseline", "extension", "ai-advisory")
+LAYER_LABEL = {
+    "baseline": "Baseline (NIST as written)",
+    "extension": "Extension, not NIST guidance",
+    "ai-advisory": "AI-assisted, advisory",
+}
+LAYER_SHORT = {"baseline": "Baseline", "extension": "Extension", "ai-advisory": "AI advisory"}
+QUALIFIED_REVIEW_QUOTE = "AI-generated content should always be reviewed by qualified personnel."
+QUALIFIED_REVIEW_SOURCE = "NIST SP 1353 (Initial Public Draft), pp. 3 and 7"
+DISCLAIMER = (
+    "This report lists findings against the rules named in each finding. It is an aid to the "
+    "human reviewer, not a compliance determination."
+)
+ANALYSIS_LEVEL = "Analysis"
+
+
+@dataclass(frozen=True)
+class FindingView:
+    f: Finding
+    number: int
+    function: str
+    function_name: str
+    category: str
+    outcome_text: str
+    rule: RuleInfo | None
+    anchor: str
+
+    @property
+    def severity_label(self) -> str:
+        return SEVERITY_LABEL[self.f.severity]
+
+    @property
+    def symbol(self) -> str:
+        return SEVERITY_SYMBOL[self.f.severity]
+
+    @property
+    def layer_label(self) -> str:
+        return LAYER_LABEL[self.f.layer]
+
+    @property
+    def layer_short(self) -> str:
+        return LAYER_SHORT[self.f.layer]
+
+    @property
+    def rule_title(self) -> str:
+        return self.rule.title if self.rule else self.f.rule_id
+
+    @property
+    def cell(self) -> str:
+        loc = self.f.location
+        if loc.cell:
+            return loc.cell
+        if loc.row:
+            return f"row {loc.row}"
+        return "—"
+
+    @property
+    def outcome(self) -> str:
+        return self.f.location.outcome_id or "—"
+
+    @property
+    def sort_rank(self) -> int:
+        return SEVERITY_RANK[self.f.severity]
+
+
+@dataclass(frozen=True)
+class FunctionBar:
+    code: str
+    name: str
+    rows: int
+    errors: int
+    warnings: int
+    infos: int
+    clean: int
+    findings: int
+
+
+@dataclass(frozen=True)
+class MapCell:
+    outcome_id: str
+    label: str
+    worst: str | None
+    count: int
+    missing: bool = False
+
+
+@dataclass(frozen=True)
+class MapGroup:
+    category: str
+    function: str
+    cells: list[MapCell]
+
+
+@dataclass(frozen=True)
+class RuleBar:
+    rule_id: str
+    title: str
+    count: int
+    severity: str
+
+
+@dataclass(frozen=True)
+class ReportView:
+    report: FindingsReport
+    findings: list[FindingView]
+    function_bars: list[FunctionBar]
+    map_groups: list[MapGroup]
+    rule_bars: list[RuleBar]
+    functions: list[tuple[str, str]]
+    categories: list[str]
+    rules: list[tuple[str, str]]
+    analysis_level: int
+    layer_counts: dict[str, int] = field(default_factory=dict)
+
+
+def _worst(severities: list[str]) -> str | None:
+    return min(severities, key=lambda s: SEVERITY_RANK[s]) if severities else None
+
+
+def build_view(report: FindingsReport, core: Core) -> ReportView:
+    names = {e.id: e.name for e in core.elements if e.level == "function"}
+    views: list[FindingView] = []
+    for n, f in enumerate(report.findings, start=1):
+        oid = f.location.outcome_id or ""
+        fn = oid[:2] if oid[:2] in FUNCTION_ORDER else ""
+        element = core.get(oid)
+        views.append(
+            FindingView(
+                f=f,
+                number=n,
+                function=fn or ANALYSIS_LEVEL,
+                function_name=names.get(fn, "Whole analysis" if not oid else "Unknown"),
+                category=oid[:5] if level_of(oid) in ("category", "subcategory") else "",
+                outcome_text=element.text if element else "",
+                rule=report.rules.get(f.rule_id),
+                anchor=f"finding-{f.id}",
+            )
+        )
+
+    by_outcome: dict[str, list[str]] = defaultdict(list)
+    for f in report.findings:
+        if f.location.outcome_id:
+            by_outcome[f.location.outcome_id].append(f.severity)
+
+    subcategory_rows = [
+        oid for oid in report.run.analysis.outcome_ids if level_of(oid) == "subcategory"
+    ]
+    bars: list[FunctionBar] = []
+    for fn in FUNCTION_ORDER:
+        rows = [oid for oid in subcategory_rows if oid.startswith(fn)]
+        worst = [_worst(by_outcome.get(oid, [])) for oid in rows]
+        bars.append(
+            FunctionBar(
+                code=fn,
+                name=names.get(fn, fn),
+                rows=len(rows),
+                errors=worst.count("error"),
+                warnings=worst.count("warning"),
+                infos=worst.count("info"),
+                clean=worst.count(None),
+                findings=sum(len(by_outcome.get(oid, [])) for oid in set(rows)),
+            )
+        )
+
+    present = set(subcategory_rows)
+    missing = [
+        oid
+        for oid in core.ids("subcategory")
+        if oid in by_outcome and oid not in present and level_of(oid) == "subcategory"
+    ]
+    groups: dict[str, list[MapCell]] = defaultdict(list)
+    order: list[str] = []
+    core_order = {oid: i for i, oid in enumerate(core.ids())}
+    cells = [(oid, False) for oid in subcategory_rows] + [(oid, True) for oid in missing]
+    # Missing outcomes slot in at their Core position so the map reads in Core order.
+    cells.sort(key=lambda t: (core_order.get(t[0][:5], 10**6), core_order.get(t[0], 10**6)))
+    for oid, is_missing in cells:
+        cat = oid[:5]
+        if cat not in groups:
+            order.append(cat)
+        sev = by_outcome.get(oid, [])
+        groups[cat].append(
+            MapCell(
+                outcome_id=oid,
+                label=oid[6:] if len(oid) > 6 else oid,
+                worst=_worst(sev),
+                count=len(sev),
+                missing=is_missing,
+            )
+        )
+    map_groups = [MapGroup(category=c, function=c[:2], cells=groups[c]) for c in order]
+
+    rule_counts = Counter(f.rule_id for f in report.findings)
+    rule_bars = [
+        RuleBar(
+            rule_id=rid,
+            title=report.rules[rid].title if rid in report.rules else rid,
+            count=count,
+            severity=report.rules[rid].severity if rid in report.rules else "info",
+        )
+        for rid, count in sorted(rule_counts.items(), key=lambda t: (-t[1], t[0]))
+    ][:10]
+
+    functions = [(fn, names.get(fn, fn)) for fn in FUNCTION_ORDER]
+    if any(v.function == ANALYSIS_LEVEL for v in views):
+        functions = [(ANALYSIS_LEVEL, "Whole analysis"), *functions]
+    categories = sorted(
+        {v.category for v in views if v.category}, key=lambda c: core_order.get(c, 10**6)
+    )
+    rules = sorted({(v.f.rule_id, v.rule_title) for v in views})
+    return ReportView(
+        report=report,
+        findings=views,
+        function_bars=bars,
+        map_groups=map_groups,
+        rule_bars=rule_bars,
+        functions=functions,
+        categories=categories,
+        rules=rules,
+        analysis_level=sum(1 for v in views if v.function == ANALYSIS_LEVEL),
+        layer_counts=dict(report.summary.by_layer),
+    )

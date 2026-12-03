@@ -13,10 +13,37 @@ qualified personnel." csf-verify helps that reviewer. It checks an AI-generated 
 
 and produces a report that lists every finding, the rule it breaks, and where that rule comes from.
 
-> **Status: design phase.** No code yet. See the [product spec](docs/product-spec.md) and
+> **Status: v0.1 in development.** Use Case 2 (Current State Profile) works end to end. Not yet
+> on PyPI. See the [product spec](docs/product-spec.md) and
 > [technical design](docs/technical-design.md).
 
-## Planned features
+## Quick start
+
+You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/henriquebianco-hub/csf-verify && cd csf-verify
+uv sync
+uv run csf-verify demo --out demo-report
+```
+
+Open `demo-report/report.html` in any browser. The demo checks a fictional AI-generated analysis
+with [20 planted mistakes](examples/device-lifecycle/README.md).
+
+To check your own Use Case 2 analysis (an XLSX on NIST's Organizational Profile template, with
+"Source register" and "Assumptions & evidence gaps" sheets):
+
+```bash
+uv run csf-verify check my-analysis.xlsx --use-case uc2 \
+  --sources my-sources/ --register my-register.csv \
+  --risk-register my-risk-register.xlsx --out my-report
+```
+
+The command writes `report.html`, `report.md` and `findings.json`, and exits with status 1 when
+it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST source, in the
+[rule reference](docs/rules/index.md); `csf-verify rules explain <rule-id>` shows one.
+
+## Features
 
 - Reads the AI output as Excel or CSV on NIST's CSF 2.0 Organizational Profile template.
 - Baseline rules follow SP 1353 exactly as NIST wrote them, kept in versioned YAML profiles, each
@@ -27,9 +54,10 @@ and produces a report that lists every finding, the rule it breaks, and where th
   filterable and sortable findings, and a detail view for each finding with the rule, its NIST
   source and the cell it refers to. It opens offline, makes no network requests, and can be filed
   as audit evidence.
-- Also Markdown, an annotated copy of the spreadsheet, and machine-readable JSON and SARIF.
-- Optional AI-assisted checks that work with any provider or a local model. Every core check works
-  without AI.
+- Also Markdown and machine-readable JSON; an annotated copy of the spreadsheet and SARIF come in
+  v0.2.
+- Optional AI-assisted checks (v0.3) that will work with any provider or a local model. Every core
+  check works without AI.
 - Runs on your own machine. Your documents are never uploaded anywhere.
 
 ## Roadmap

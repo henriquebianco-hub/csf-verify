@@ -1,0 +1,1165 @@
+{
+  "$defs": {
+    "CitationsSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "patterns": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Patterns",
+          "type": "object"
+        }
+      },
+      "title": "CitationsSpec",
+      "type": "object"
+    },
+    "LayoutSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "columns": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "object"
+        },
+        "header_row": {
+          "default": 1,
+          "title": "Header Row",
+          "type": "integer"
+        },
+        "outcome_id_column": {
+          "default": "A",
+          "title": "Outcome Id Column",
+          "type": "string"
+        },
+        "outcome_text_column": {
+          "default": "B",
+          "title": "Outcome Text Column",
+          "type": "string"
+        },
+        "sheet": {
+          "title": "Sheet",
+          "type": "string"
+        },
+        "source_register": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "template": {
+          "title": "Template",
+          "type": "string"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "template",
+        "sheet"
+      ],
+      "title": "LayoutSpec",
+      "type": "object"
+    },
+    "ProfileSource": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "file": {
+          "default": "",
+          "title": "File",
+          "type": "string"
+        },
+        "file_sha256": {
+          "default": "",
+          "title": "File Sha256",
+          "type": "string"
+        },
+        "sha256": {
+          "default": "",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document"
+      ],
+      "title": "ProfileSource",
+      "type": "object"
+    },
+    "RuleSpec": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "allowed_prefix"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_allowed_prefix"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "cell_blank"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_cell_blank"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "cell_not_blank"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_cell_not_blank"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "citation_required"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_citation_required"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "citation_resolves"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_citation_resolves"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "core_id_valid"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_core_id_valid"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "core_text_matches"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_core_text_matches"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "cross_reference"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_cross_reference"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "forbidden_terms"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_forbidden_terms"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "marker_required"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_marker_required"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "prefix_constraint"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_prefix_constraint"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "record_consistency"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_record_consistency"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "register_matches_sources"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_register_matches_sources"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "risk_entry_as_evidence"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_risk_entry_as_evidence"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "row_set"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_row_set"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "section_present"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_section_present"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "word_limit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_word_limit"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "check": {
+          "enum": [
+            "allowed_prefix",
+            "cell_blank",
+            "cell_not_blank",
+            "citation_required",
+            "citation_resolves",
+            "core_id_valid",
+            "core_text_matches",
+            "cross_reference",
+            "forbidden_terms",
+            "marker_required",
+            "prefix_constraint",
+            "record_consistency",
+            "register_matches_sources",
+            "risk_entry_as_evidence",
+            "row_set",
+            "section_present",
+            "word_limit"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceSpec"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "check",
+        "severity",
+        "source"
+      ],
+      "title": "RuleSpec",
+      "type": "object"
+    },
+    "SheetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "names": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Names",
+          "type": "array"
+        }
+      },
+      "required": [
+        "names"
+      ],
+      "title": "SheetSpec",
+      "type": "object"
+    },
+    "SourceSpec": {
+      "additionalProperties": false,
+      "description": "Where a rule comes from, relative to its profile's source document.",
+      "properties": {
+        "document": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "locator"
+      ],
+      "title": "SourceSpec",
+      "type": "object"
+    },
+    "Term": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "pattern": {
+          "title": "Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern",
+        "label"
+      ],
+      "title": "Term",
+      "type": "object"
+    },
+    "params_allowed_prefix": {
+      "additionalProperties": false,
+      "description": "``column``: the cell to check. ``values``: allowed prefixes, followed by a dash, colon or the end of the text. ``reason_required``: prefixes that need text after them (for example a reason).",
+      "properties": {
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "reason_required": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Required",
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "column",
+        "values"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_cell_blank": {
+      "additionalProperties": false,
+      "description": "``columns``: columns that must stay empty on rows at ``level``.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_cell_not_blank": {
+      "additionalProperties": false,
+      "description": "``columns``: columns that must not be blank on rows at ``level``.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_citation_required": {
+      "additionalProperties": false,
+      "description": "``columns``: cells that must cite. ``exempt_prefixes``: cells starting with these make no claim to cite (for example a rating meaning \"sources silent\"). ``exempt_patterns``: regular expressions marking a cell that states an absence rather than a claim.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "exempt_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exempt Patterns",
+          "type": "array"
+        },
+        "exempt_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exempt Prefixes",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_citation_resolves": {
+      "additionalProperties": false,
+      "description": "``columns``: cells whose citations must resolve.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_core_id_valid": {
+      "additionalProperties": false,
+      "description": "No parameters.",
+      "properties": {},
+      "title": "P",
+      "type": "object"
+    },
+    "params_core_text_matches": {
+      "additionalProperties": false,
+      "description": "``column``: the column holding outcome text. ``threshold``: minimum similarity (0-100) between normalized texts.",
+      "properties": {
+        "column": {
+          "default": "B",
+          "title": "Column",
+          "type": "string"
+        },
+        "threshold": {
+          "default": 90,
+          "title": "Threshold",
+          "type": "integer"
+        }
+      },
+      "title": "P",
+      "type": "object"
+    },
+    "params_cross_reference": {
+      "additionalProperties": false,
+      "description": "``column``: the cell to read. ``prefixes``: rows whose cell starts with one of these must be listed. ``markers``: rows whose cell contains one of these must be listed. ``all_prefixes``: every prefix the column may use. ``section``: the companion list (assumptions). ``label``: how the message names it.",
+      "properties": {
+        "all_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "All Prefixes",
+          "type": "array"
+        },
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "label": {
+          "default": "assumptions table",
+          "title": "Label",
+          "type": "string"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "markers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Markers",
+          "type": "array"
+        },
+        "prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prefixes",
+          "type": "array"
+        },
+        "section": {
+          "default": "assumptions",
+          "title": "Section",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_forbidden_terms": {
+      "additionalProperties": false,
+      "description": "``columns``: cells to scan. ``terms``: regular expressions with a label naming what they detect. Matching is case-insensitive.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "terms": {
+          "items": {
+            "$ref": "#/$defs/Term"
+          },
+          "title": "Terms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "terms"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_marker_required": {
+      "additionalProperties": false,
+      "description": "``column``: the cell. ``marker``: the literal text required. ``citation_kinds_only``: the rule applies when every citation in the cell is one of these kinds. ``skip_prefixes``: cells starting with these prefixes are exempt.",
+      "properties": {
+        "citation_kinds_only": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citation Kinds Only",
+          "type": "array"
+        },
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "marker": {
+          "title": "Marker",
+          "type": "string"
+        },
+        "skip_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skip Prefixes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "column",
+        "marker",
+        "citation_kinds_only"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_prefix_constraint": {
+      "additionalProperties": false,
+      "description": "``column`` and ``prefixes``: which cells the rule applies to. ``all_prefixes``: every prefix the column may use (to split the prefix off). ``forbid_contains``: literal text the cell must not contain. ``require_citation_kinds``: at least one citation of one of these kinds. ``forbid_text_patterns``: regular expressions the text after the prefix must not match. ``reason``: a short clause appended to the message, explaining the definition.",
+      "properties": {
+        "all_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "All Prefixes",
+          "type": "array"
+        },
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "forbid_contains": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbid Contains",
+          "type": "array"
+        },
+        "forbid_text_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbid Text Patterns",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prefixes",
+          "type": "array"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "require_citation_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Require Citation Kinds",
+          "type": "array"
+        }
+      },
+      "required": [
+        "column",
+        "prefixes"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_record_consistency": {
+      "additionalProperties": false,
+      "description": "``max_listed``: how many conflicting record IDs a message names.",
+      "properties": {
+        "max_listed": {
+          "default": 5,
+          "title": "Max Listed",
+          "type": "integer"
+        }
+      },
+      "title": "P",
+      "type": "object"
+    },
+    "params_register_matches_sources": {
+      "additionalProperties": false,
+      "description": "``threshold``: minimum similarity (0-100) between a register entry's title and an organization source's title or file name, when the IDs differ. ``check_paths``: also report organization register entries whose file is not among the supplied sources.",
+      "properties": {
+        "check_paths": {
+          "default": true,
+          "title": "Check Paths",
+          "type": "boolean"
+        },
+        "threshold": {
+          "default": 80,
+          "title": "Threshold",
+          "type": "integer"
+        }
+      },
+      "title": "P",
+      "type": "object"
+    },
+    "params_risk_entry_as_evidence": {
+      "additionalProperties": false,
+      "description": "``column``: the practice cell. ``citation_kind``: the citation kind that names risk register entries. ``open_statuses``: risk statuses that mean the risk is not yet treated. ``forbidden_prefixes``: ratings that claim a working control. ``all_prefixes``: every prefix the column may use.",
+      "properties": {
+        "all_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "All Prefixes",
+          "type": "array"
+        },
+        "citation_kind": {
+          "default": "risk",
+          "title": "Citation Kind",
+          "type": "string"
+        },
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "forbidden_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Prefixes",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "open_statuses": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Statuses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "column",
+        "open_statuses",
+        "forbidden_prefixes"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_row_set": {
+      "additionalProperties": false,
+      "description": "``level``: which Core rows form the set (function, category, subcategory or all). ``order``: also require Core order.",
+      "properties": {
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "order": {
+          "default": true,
+          "title": "Order",
+          "type": "boolean"
+        }
+      },
+      "title": "P",
+      "type": "object"
+    },
+    "params_section_present": {
+      "additionalProperties": false,
+      "description": "``section``: one of the sections the profile layout declares (register, assumptions, verification). ``label``: how the message names it. ``min_entries``: entries the section must hold, for sections that are parsed into entries.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "min_entries": {
+          "default": 0,
+          "title": "Min Entries",
+          "type": "integer"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "label"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_word_limit": {
+      "additionalProperties": false,
+      "description": "``columns`` and ``max_words``. ``strip_prefixes``: a leading prefix not counted. ``strip_patterns``: regular expressions removed before counting (for example bracketed citations or a fixed marker).",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "max_words": {
+          "title": "Max Words",
+          "type": "integer"
+        },
+        "strip_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Strip Patterns",
+          "type": "array"
+        },
+        "strip_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Strip Prefixes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "max_words"
+      ],
+      "title": "P",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "citations": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CitationsSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "disable": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Disable",
+      "type": "array"
+    },
+    "extends": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Extends",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "layer": {
+      "enum": [
+        "baseline",
+        "extension",
+        "ai-advisory"
+      ],
+      "title": "Layer",
+      "type": "string"
+    },
+    "layout": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LayoutSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "prompt_variant": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Variant"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/RuleSpec"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "source": {
+      "$ref": "#/$defs/ProfileSource"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "use_case": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Use Case"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "title",
+    "layer",
+    "source"
+  ],
+  "title": "csf-verify profile",
+  "type": "object"
+}

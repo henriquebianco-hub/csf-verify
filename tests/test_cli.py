@@ -1,0 +1,63 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from typer.testing import CliRunner
+
+from csf_verify.cli import app
+from tests.conftest import EXAMPLE
+
+runner = CliRunner()
+
+
+def test_fail_on_controls_exit_code(tmp_path: Path) -> None:
+    analysis = str(EXAMPLE / "analysis-uc2.xlsx")
+    assert (
+        runner.invoke(
+            app, ["check", analysis, "--out", str(tmp_path), "--fail-on", "none"]
+        ).exit_code
+        == 0
+    )
+    assert runner.invoke(app, ["check", analysis, "--out", str(tmp_path)]).exit_code == 1
+
+
+def test_format_selection(tmp_path: Path) -> None:
+    r = runner.invoke(
+        app,
+        [
+            "check",
+            str(EXAMPLE / "analysis-uc2.xlsx"),
+            "--out",
+            str(tmp_path),
+            "--format",
+            "json",
+            "--fail-on",
+            "none",
+        ],
+    )
+    assert r.exit_code == 0
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["findings.json"]
+    r = runner.invoke(app, ["check", str(EXAMPLE / "analysis-uc2.xlsx"), "--format", "pdf"])
+    assert r.exit_code == 2
+
+
+def test_report_rerenders_from_json(tmp_path: Path) -> None:
+    r = runner.invoke(
+        app, ["report", str(EXAMPLE / "expected" / "findings.json"), "--out", str(tmp_path)]
+    )
+    assert r.exit_code == 0, r.output
+    assert (tmp_path / "report.html").read_bytes() == (
+        EXAMPLE / "expected" / "report.html"
+    ).read_bytes()
+    assert (tmp_path / "report.md").read_bytes() == (
+        EXAMPLE / "expected" / "report.md"
+    ).read_bytes()
+
+
+def test_profiles_and_rules_commands() -> None:
+    r = runner.invoke(app, ["profiles", "list"])
+    assert "sp1353-ipd.uc2" in r.output
+    r = runner.invoke(app, ["rules", "explain", "sp1353-ipd.uc2.open-risk-not-control"])
+    assert "An open risk item corroborates a gap, not a control." in r.output
+    assert runner.invoke(app, ["rules", "explain", "nope"]).exit_code == 2
+    assert "csf-verify" in runner.invoke(app, ["version"]).output

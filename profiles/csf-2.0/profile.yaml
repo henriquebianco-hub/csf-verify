@@ -1,0 +1,27 @@
+# Always-on checks against the CSF 2.0 Core. The Core snapshot and its SHA256 are recorded in
+# every report (run.core).
+id: csf-2.0
+version: 0.1.0
+title: CSF 2.0 Core identifiers and outcome text
+layer: baseline
+source:
+  document: "NIST Cybersecurity Framework (CSF) 2.0 Core"
+  url: "https://doi.org/10.6028/NIST.CSWP.29"
+rules:
+  - id: csf-2.0.core.id-valid
+    title: Outcome ID exists in the CSF 2.0 Core
+    check: core_id_valid
+    severity: error
+    source:
+      locator: "CSF 2.0 Core: Functions, Categories and Subcategories"
+  - id: csf-2.0.core.text-matches
+    title: Outcome text matches the CSF 2.0 Core
+    check: core_text_matches
+    params: {column: B, threshold: 90}
+    severity: warning
+    source:
+      locator: "CSF 2.0 Core: outcome statements"
+    notes: >-
+      Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a
+      similarity under 90% is reported. The vendored Core snapshot comes from columns A-B of
+      NIST's Organizational Profile Template v1.0 until the CPRT export is confirmed.

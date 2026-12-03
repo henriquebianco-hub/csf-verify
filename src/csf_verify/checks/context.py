@@ -1,0 +1,124 @@
+"""What every check sees: the loaded inputs, the run profile and the rule being run."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field, replace
+from functools import cached_property
+
+from pydantic import BaseModel, ConfigDict
+
+from csf_verify.config import OrgConfig
+from csf_verify.core import Core, level_of
+from csf_verify.models import (
+    Analysis,
+    Citation,
+    Finding,
+    Location,
+    Record,
+    RegisterEntry,
+    Row,
+    Source,
+    finding_id,
+)
+from csf_verify.profiles import CitationsSpec, LayoutSpec, ResolvedRule
+
+DASHES = "—–-"
+
+
+class Params(BaseModel):
+    """Base for each check type's parameters (validated from the profile's ``params``)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class LevelParams(Params):
+    level: str = "subcategory"  # function | category | subcategory | all
+
+
+@dataclass(frozen=True)
+class CheckContext:
+    core: Core
+    analysis: Analysis
+    layout: LayoutSpec
+    citations: CitationsSpec
+    org: OrgConfig = field(default_factory=OrgConfig)
+    org_register: list[RegisterEntry] | None = None
+    sources: list[Source] | None = None
+    records: dict[str, list[Record]] = field(default_factory=dict)
+    risk_register: list[Record] | None = None
+    rule: ResolvedRule | None = None
+
+    def for_rule(self, rule: ResolvedRule) -> CheckContext:
+        return replace(self, rule=rule)
+
+    # --- helpers for checks ---------------------------------------------------------------
+
+    def finding(
+        self, location: Location, message: str, evidence: str = "", discriminator: str = ""
+    ) -> Finding:
+        if self.rule is None:
+            raise RuntimeError("finding() called outside a rule")
+        return Finding(
+            id=finding_id(self.rule.spec.id, location, discriminator),
+            rule_id=self.rule.spec.id,
+            severity=self.rule.spec.severity,
+            layer=self.rule.layer,
+            location=location,
+            message=message,
+            evidence=evidence,
+            rule_source=self.rule.source,
+        )
+
+    def at(self, row: Row, column: str | None) -> Location:
+        return Location(sheet=row.sheet, row=row.row, column=column, outcome_id=row.outcome_id)
+
+    def rows(self, level: str = "subcategory") -> list[Row]:
+        if level == "all":
+            return list(self.analysis.rows)
+        return [r for r in self.analysis.rows if level_of(r.outcome_id) == level]
+
+    def column_name(self, column: str) -> str:
+        return self.layout.columns.get(column, "")
+
+    @cached_property
+    def _patterns(self) -> list[tuple[str, re.Pattern[str]]]:
+        return [(k, re.compile(p)) for k, p in sorted(self.citations.patterns.items())]
+
+    def citations_in(self, text: str, column: str, row: int) -> list[Citation]:
+        found: list[tuple[int, Citation]] = []
+        for kind, rx in self._patterns:
+            for m in rx.finditer(text):
+                locator = m.groupdict().get("locator") or ""
+                found.append(
+                    (
+                        m.start(),
+                        Citation(
+                            raw=m.group(0),
+                            kind=kind,
+                            target_id=m.group("id"),
+                            locator=locator,
+                            column=column,
+                            row=row,
+                        ),
+                    )
+                )
+        return [c for _, c in sorted(found, key=lambda t: (t[0], t[1].target_id))]
+
+    def register_ids(self) -> set[str] | None:
+        if self.analysis.source_register is None:
+            return None
+        return {e.id for e in self.analysis.source_register}
+
+
+def split_prefix(text: str, prefixes: list[str]) -> tuple[str | None, str]:
+    """Return (prefix, rest) when ``text`` starts with one of ``prefixes`` followed by a dash,
+    colon or the end of the text. Matching ignores case; the canonical prefix is returned."""
+    stripped = text.lstrip()
+    for prefix in sorted(prefixes, key=len, reverse=True):
+        if stripped[: len(prefix)].lower() != prefix.lower():
+            continue
+        rest = stripped[len(prefix) :]
+        if not rest or rest[0] in f" :{DASHES}\n":
+            return prefix, rest.strip().lstrip(f":{DASHES}").strip()
+    return None, stripped

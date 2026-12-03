@@ -1,0 +1,25 @@
+id,model,device_type,vendor,firmware,release_date,support_end,last_patch,depot
+DEV-0001,LX-200,gateway,Corvane Systems,4.8.2,2021-06-30,2026-06-30,2026-05-12,Harbor
+DEV-0002,LX-200,gateway,Corvane Systems,4.8.2,2021-06-30,2026-06-30,2026-05-12,Eastfield
+DEV-0003,LX-200,gateway,Corvane Systems,4.8.2,2021-06-30,2026-06-30,2026-05-12,North
+DEV-0004,LX-200,gateway,Corvane Systems,4.8.2,2021-06-30,2026-06-30,2026-05-12,Harbor
+DEV-0005,LX-200,gateway,Corvane Systems,4.8.2,2021-06-30,2026-06-30,2026-05-12,Eastfield
+DEV-0006,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,North
+DEV-0007,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,Harbor
+DEV-0008,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,Eastfield
+DEV-0009,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,North
+DEV-0010,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,Harbor
+DEV-0011,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,Eastfield
+DEV-0012,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,North
+DEV-0013,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,Harbor
+DEV-0014,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,Eastfield
+DEV-0015,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,North
+DEV-0016,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,Harbor
+DEV-0017,LX-300,gateway,Corvane Systems,6.1.0,2024-02-15,2029-02-15,2026-11-04,Eastfield
+DEV-0018,RS-40,roadside sensor,Pellam Instruments,2.3.7,2023-03-31,2028-03-31,2026-10-21,North
+DEV-0019,RS-40,roadside sensor,Pellam Instruments,2.3.7,2023-03-31,2028-03-31,2026-10-21,Harbor
+DEV-0020,RS-40,roadside sensor,Pellam Instruments,2.3.7,2023-03-31,2028-03-31,2026-10-21,Eastfield
+DEV-0021,RS-40,roadside sensor,Pellam Instruments,2.3.7,2023-03-31,2028-03-31,2026-10-21,North
+DEV-0022,RS-40,roadside sensor,Pellam Instruments,2.3.7,2023-03-31,2028-03-31,2026-10-21,Harbor
+DEV-0023,RS-40,roadside sensor,Pellam Instruments,2.3.7,2023-03-31,2028-03-31,2026-10-21,Eastfield
+DEV-0024,RS-40,roadside sensor,Pellam Instruments,2.3.7,2023-03-31,2028-03-31,2026-10-21,North
