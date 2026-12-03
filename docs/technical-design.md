@@ -2,7 +2,8 @@
 
 *Draft, December 2, 2026. Implements [product-spec.md](product-spec.md) as decided: Python library
 and CLI first (browser build after v1.0), UC2 first, NIST's full prompts as the baseline, rules in
-versioned YAML profiles, deterministic checks with an optional AI layer.*
+versioned YAML profiles, deterministic checks with an optional AI layer, and an interactive,
+self-contained HTML report from v0.1 (updated December 3, 2026).*
 
 ## Pipeline
 
@@ -27,6 +28,7 @@ csf-verify check analysis.xlsx --use-case uc2 --sources sources/ --register regi
   --records inventory.csv --out report/ [--profile sp1353-comments-2026] \
   [--prompt-variant abbreviated] [--ai]
 csf-verify demo
+csf-verify report findings.json --out report/   # re-render reports from saved findings
 csf-verify core update --from <file>
 csf-verify profiles list
 csf-verify rules explain <rule-id>
@@ -44,7 +46,8 @@ csf-verify/
     checks/             # one module per check type; registry maps type name -> function
     profiles/           # loader, schema, inheritance/merge
     ai/                 # Judge protocol, adapters/ (openai_compat, anthropic), cache, prompts/
-    report/             # json.py, sarif.py, html.py (Jinja2), markdown.py, xlsx_annotate.py
+    report/             # json.py, sarif.py, html.py, markdown.py, xlsx_annotate.py
+      html/             # report.html.j2, report.css, report.js, charts.py (SVG); inlined at render
   profiles/
     csf-2.0/profile.yaml
     sp1353-ipd/{uc1,uc2,uc3}.yaml              # full prompts (default)
@@ -78,6 +81,7 @@ produced it, so a reviewer can trust or dismiss it quickly.
 
 ```json
 {
+  "id": "3f9c2a71b0de",
   "rule_id": "sp1353-ipd.uc2.citation-required",
   "severity": "error",
   "layer": "baseline",
@@ -234,7 +238,7 @@ class Judgment:
 
 | Output | Audience | Notes |
 | --- | --- | --- |
-| `report.html` | Reviewer | Single self-contained file. Top: verdict, counts by severity and layer, profile versions, the SP 1353 qualified-review sentence. Then findings grouped by outcome, each with rule, quote of its source, and a link to the rule reference |
+| `report.html` | Reviewer | Single self-contained, interactive file that works offline. See [HTML report](#html-report) |
 | `report.md` | Reviewer, tickets | Same content as HTML, pasteable into issues or wikis |
 | `analysis.annotated.xlsx` | Reviewer | Copy of the input with a "csf-verify findings" column and cell fill by severity; the original file is never modified |
 | `findings.json` | Tools | Validated against `schemas/findings.schema.json`; includes run metadata (tool version, profile versions, Core snapshot hash, input hashes) |
@@ -242,6 +246,77 @@ class Judgment:
 
 Report wording stays neutral: a finding says what rule a row breaks and why, never that the
 organization is compliant or not.
+
+## HTML report
+
+The product spec's acceptance criteria R1 to R14 define what the report must do. This section says
+how.
+
+**One renderer, a pure function.** `report/html.py` turns a `FindingsReport` (the same object
+serialized to `findings.json`) plus the loaded rows and Core text into one HTML string. It does no
+file or network I/O; the CLI writes the string to disk. `csf-verify report findings.json` re-renders
+from saved findings, and the browser build calls the same function under Pyodide, so the CLI and
+the browser show the same report.
+
+**Everything inline.** The template (Jinja2, autoescape on) inlines `report.css` and `report.js`
+from the package and embeds the data. No CDN, web font, image file or framework; system fonts
+only. A Content Security Policy in a `<meta>` tag allows only what the file itself contains:
+
+```html
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-…'">
+```
+
+The script hash is computed at render time from the inlined script, so the policy stays exact and
+the output stays deterministic. Links in the file (for example to the online rule reference) only
+open when clicked; nothing loads when the page opens.
+
+**Server-side charts, client-side interaction.** Charts are inline SVG drawn in Python by
+`charts.py`, so they are deterministic, print well and show without JavaScript. The script only adds
+behavior on top of HTML that is already complete (progressive enhancement):
+
+| Element | Rendered in Python | Added by the script |
+| --- | --- | --- |
+| Summary tiles | Counts by severity and layer, run metadata, input hashes | Nothing |
+| Findings by Function | Stacked horizontal bars per Function: rows with no findings, with warnings only, with errors | Click a bar to filter the table |
+| Outcome map | Grid of every outcome row grouped by Category, each cell shaded by its most severe finding, with the outcome ID as text and a tooltip via `<title>` | Click a cell to filter the table to that row |
+| Top rules | Bar chart of finding counts per rule | Click a bar to filter by rule |
+| Findings table | A plain `<table>`, sorted by Function, outcome order, severity, rule | Filters, search, column sort, visible count, keyboard navigation |
+| Finding detail | A `<details>` element per finding, `id="finding-<id>"` | Opens and scrolls to the finding named in the URL fragment |
+
+The script is plain JavaScript in one file (target under 30 KB), with no dependencies and no build
+step, so contributors need no Node toolchain. It reads the rows already in the table rather than a
+second copy of the data, which keeps the file small and the two views from drifting.
+
+**Stable finding IDs.** `id` is the first 12 hex characters of the SHA256 of `rule_id`, sheet, cell
+and outcome ID. It is added to the `Finding` model and to `findings.json`, so links, SARIF results
+and the annotated workbook all name a finding the same way.
+
+**Determinism.** No timestamps, random values or unordered output in the page. The run timestamp
+comes only from run metadata and is omitted when `SOURCE_DATE_EPOCH` is set, which the golden tests
+set.
+
+**Safety.** Everything from the analysis, sources and records is untrusted text. Jinja2 autoescape
+handles HTML; the script writes text with `textContent`, never `innerHTML`; SVG labels are escaped
+in `charts.py`. A fixture with markup and script in every cell (R12) guards this.
+
+**Presentation.** A color-blind-safe palette with one color per severity, always paired with a
+text label and symbol (✕ error, ! warning, i info); WCAG 2.1 AA contrast; light and dark themes via
+`prefers-color-scheme`; a print stylesheet that hides controls, opens every detail and keeps charts.
+The header names the tool, profile and Core versions and input hashes; the footer repeats the SP
+1353 qualified-review sentence and states that the report lists rule findings and is not a
+compliance determination.
+
+**Size and speed.** The example pack's report stays under 500 KB. With 5,000 findings the table
+renders as static HTML, and filtering hides rows by toggling an attribute, so it opens in under 2
+seconds (R14).
+
+**Tests.** Golden test on the example pack's `report.html` with `SOURCE_DATE_EPOCH` set; a static
+test for R2 that parses the file and rejects any external reference; Playwright browser tests (dev
+dependency only, never at runtime) that block all network and assert zero requests (R3), run with
+JavaScript on and off (R4), exercise filters, sorting, search and fragment links (R5 to R7), take a
+print-media snapshot (R11), time the 5,000-finding fixture (R14), and run an axe-core accessibility
+scan (R10).
 
 ## Stack, testing, CI
 
@@ -262,11 +337,11 @@ organization is compliant or not.
 
 | Release | Contents | Exit criterion |
 | --- | --- | --- |
-| v0.1 | Core loader, UC2 baseline profile, universal checks, JSON and Markdown reports, example pack with expected report | `csf-verify demo` reproduces the expected report |
-| v0.2 | UC3 profile, HTML report, annotated XLSX, SARIF, extension profile, abbreviated-prompt profile | Extension catches the planted mistakes the baseline cannot |
+| v0.1 | Core loader, UC2 baseline profile, universal checks, interactive HTML report, JSON and Markdown reports, example pack with expected reports | `csf-verify demo` reproduces the expected reports, and the HTML report meets acceptance criteria R1 to R14 |
+| v0.2 | UC3 profile, annotated XLSX, SARIF, extension profile, abbreviated-prompt profile | Extension catches the planted mistakes the baseline cannot; HTML report still meets R1 to R14 with UC3 rows |
 | v0.3 | UC1 narrative input (Markdown, DOCX), AI-assisted layer with eval | Documented agreement rate on labeled cases for at least one local and one hosted model |
 | v1.0 | Docs site, rule reference, contributor guide, PyPI release | Ready for submission to NIST's community resources page |
-| v1.x | Browser build: same package via Pyodide in a static page on GitHub Pages; files read in the browser, nothing uploaded | `csf-verify demo` output reproduced in the browser |
+| v1.x | Browser build: same package via Pyodide in a static page on GitHub Pages; files read in the browser, nothing uploaded; the page shows the same `report.html` in a sandboxed frame and offers it as a download | `csf-verify demo` output, including a byte-identical `report.html`, reproduced in the browser |
 
 ## Open technical questions
 
@@ -274,6 +349,10 @@ organization is compliant or not.
 - [x] Halverston example approved Dec 2: ships unmodified under `examples/nist-sp1353-halverston/`
   with NIST's README, checksums and a NOTICE crediting it as NIST's official SP 1353 IPD example.
 - [x] Delivery decided Dec 2: Python CLI and library first, browser build after v1.0.
+- [x] Reporting decided Dec 3: interactive, self-contained HTML report in v0.1; templates and
+  inline SVG, no AI-generated UI.
+- [ ] Browser build: host Pyodide's files on the same GitHub Pages site rather than a CDN, so the
+  page also makes no third-party requests. Confirm size and load time before v1.x.
 - [ ] Confirm the CPRT JSON export URL and whether a CSF 2.0 OSCAL catalog exists to load instead.
   The NIST template's columns A and B are a fallback source for IDs and outcome text.
 - [ ] Decide how UC1's .docx output is parsed into sections and per-category statuses (v0.3).

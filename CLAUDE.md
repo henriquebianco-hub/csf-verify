@@ -49,6 +49,14 @@ It verifies analyses. It never generates CSF analyses and never declares an orga
   (sorted keys, stable ordering of findings, no timestamps inside findings; run metadata lives in
   its own block).
 - **Never modify user inputs.** Annotated spreadsheets are written as new files.
+- **The HTML report is a core feature, offline and self-contained.** Since v0.1, `report.html` is
+  one file with all CSS, JavaScript, SVG charts and data inlined. No CDN, web font, external image
+  or framework, and no network request when it opens (a Content Security Policy in the file
+  enforces this). It must read fully with JavaScript off; the script (plain JS, no build step) only
+  adds filtering, sorting, search and drill-down. Charts are SVG drawn in Python. All analysis and
+  source text is untrusted: autoescape on, `textContent` only, never `innerHTML`. The renderer is a
+  pure function of the findings so the browser build reuses it. Acceptance criteria R1-R14 are in
+  `docs/product-spec.md`; a change that breaks one is a bug. No AI-generated UI.
 - **Data hygiene.** Only public information and synthetic data. No employer code, data, documents
   or confidential information, ever. Example content is fictional. From endoflife.date use dates
   only, not its product descriptions (those are CC BY-SA from Wikipedia).
@@ -64,7 +72,8 @@ src/csf_verify/
   checks/           one module per check type; registered by name in checks/registry.py
   profiles/         profile loading, schema validation, extends/override merge
   ai/               Judge protocol, adapters/ (openai_compat, anthropic), cache, prompts/
-  report/           json, sarif, markdown, html (Jinja2), xlsx_annotate
+  report/           json, sarif, markdown, html, xlsx_annotate
+    html/           report.html.j2, report.css, report.js, charts.py (SVG); inlined at render
 profiles/           csf-2.0/, sp1353-ipd/, sp1353-ipd-abbreviated/, sp1353-comments-2026/
 reference/          pinned copies of source documents (NIST prompts, template) with SHA256
 schemas/            profile.schema.json, findings.schema.json
@@ -85,12 +94,14 @@ uv run csf-verify demo                    # run on the example pack
 uv run csf-verify check examples/device-lifecycle/analysis-uc2.xlsx --use-case uc2 \
   --sources examples/device-lifecycle/sources --register examples/device-lifecycle/register.csv \
   --records examples/device-lifecycle/inventory.csv --out /tmp/report
+uv run csf-verify report /tmp/report/findings.json --out /tmp/report   # re-render reports
+uv run pytest tests/report -m browser     # HTML report browser tests (Playwright, network blocked)
 uv run python scripts/gen_rule_docs.py    # regenerate docs/rules/ from profiles
 ```
 
 Before declaring work done: tests, ruff, and mypy pass, and if profiles changed, rule docs are
 regenerated and golden files updated deliberately (never just to make a test pass; explain the
-change in the commit message).
+change in the commit message). If the report changed, the HTML browser tests pass too.
 
 ## How to add things
 
@@ -156,6 +167,9 @@ Short reference; the profiles are authoritative.
   (no native extensions Pyodide lacks), keep file and network I/O out of `checks/`, and make every
   loader accept bytes as well as a path.
 - Baseline = NIST full prompts; abbreviated slide prompts = `sp1353-ipd-abbreviated`.
+- Dec 3: interactive, self-contained HTML report is a v0.1 requirement (spec criteria R1-R14).
+  Fixed templates and inline SVG; AI-generated UI frameworks such as OpenUI were set aside because
+  they add a model call, cost and non-reproducible output.
 - NIST's fictional Halverston Community Bank files ship as a second example in
   `examples/nist-sp1353-halverston/`, unmodified, with NIST's README and checksums and a NOTICE
   that credits them as NIST's official SP 1353 IPD example material and links to

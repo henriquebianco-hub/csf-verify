@@ -23,8 +23,11 @@ and produces a report that lists every finding, the rule it breaks, and where th
   rule citing its NIST source.
 - An optional extension profile with the maintainer's public-comment recommendations to NIST,
   off by default and always labeled "Extension, not NIST guidance".
-- Reports for reviewers (HTML, Markdown, an annotated copy of the spreadsheet) and for tools (JSON,
-  SARIF).
+- An interactive report for reviewers in a single HTML file: summary charts by CSF Function,
+  filterable and sortable findings, and a detail view for each finding with the rule, its NIST
+  source and the cell it refers to. It opens offline, makes no network requests, and can be filed
+  as audit evidence.
+- Also Markdown, an annotated copy of the spreadsheet, and machine-readable JSON and SARIF.
 - Optional AI-assisted checks that work with any provider or a local model. Every core check works
   without AI.
 - Runs on your own machine. Your documents are never uploaded anywhere.
@@ -33,8 +36,8 @@ and produces a report that lists every finding, the rule it breaks, and where th
 
 | Release | Scope |
 | --- | --- |
-| v0.1 | Use Case 2 (Current State Profile), CSF Core checks, JSON and Markdown reports, demo example |
-| v0.2 | Use Case 3 (Target State Profile), HTML report, annotated workbook, SARIF, extension profile |
+| v0.1 | Use Case 2 (Current State Profile), CSF Core checks, interactive HTML report, JSON and Markdown reports, demo example |
+| v0.2 | Use Case 3 (Target State Profile), annotated workbook, SARIF, extension profile |
 | v0.3 | Use Case 1 (Governance Review), optional AI-assisted checks |
 | v1.0 | Documentation site, PyPI release |
 | v1.x | No-install browser version, running fully on your machine |
