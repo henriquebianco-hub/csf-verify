@@ -1,0 +1,185 @@
+"""Load the AI-generated analysis: the profile table plus the parts outside it (the AI's own
+source register, the assumptions table and the verification section)."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable
+
+from openpyxl.utils import column_index_from_string
+
+from csf_verify.core import level_of, parse_outcome_id
+from csf_verify.loaders import InputFile
+from csf_verify.loaders.tabular import Grid, TableError, cell, column_letter, read_grids
+from csf_verify.models import Analysis, AssumptionEntry, RegisterEntry, Row, Section
+from csf_verify.profiles import CitationsSpec, LayoutSpec
+
+
+def _norm(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", name.lower()).strip()
+
+
+def find_sheet(grids: dict[str, Grid], names: Iterable[str]) -> str | None:
+    wanted = {_norm(n) for n in names}
+    for title in grids:
+        if _norm(title) in wanted:
+            return title
+    for title in grids:  # "1. Source register (part 1)" still names the source register
+        if any(w and w in _norm(title) for w in wanted):
+            return title
+    return None
+
+
+def _header_map(header: list[str], layout: LayoutSpec) -> dict[int, str]:
+    """Map grid column index -> template column letter.
+
+    A header cell that is a bare letter ("A", "G") or one of the template's header names maps to
+    that letter; anything else keeps its position.
+    """
+    by_name = {_norm(v): k for k, v in layout.columns.items()}
+    mapping: dict[int, str] = {}
+    for i, h in enumerate(header):
+        stripped = h.strip()
+        if re.fullmatch(r"[A-Z]{1,2}", stripped):
+            mapping[i] = stripped
+        elif _norm(stripped) in by_name:
+            mapping[i] = by_name[_norm(stripped)]
+        else:
+            mapping[i] = column_letter(i)
+    return mapping
+
+
+def _table_sheet(grids: dict[str, Grid], layout: LayoutSpec) -> str:
+    if layout.sheet in grids:
+        return layout.sheet
+    found = find_sheet(grids, [layout.sheet])
+    if found:
+        return found
+    id_col = column_index_from_string(layout.outcome_id_column) - 1
+    for title, grid in grids.items():
+        if any(level_of(parse_outcome_id(cell(r, id_col))) for r in grid[: layout.header_row + 10]):
+            return title
+    raise TableError(f"no sheet named {layout.sheet!r} and no sheet with CSF outcome IDs")
+
+
+def parse_rows(grid: Grid, sheet: str, layout: LayoutSpec) -> list[Row]:
+    header = grid[layout.header_row - 1] if len(grid) >= layout.header_row else []
+    mapping = _header_map(header, layout)
+    id_letter = layout.outcome_id_column
+    text_letter = layout.outcome_text_column
+    rows: list[Row] = []
+    for offset, grid_row in enumerate(grid[layout.header_row :], start=layout.header_row + 1):
+        cells = {mapping.get(i, column_letter(i)): v for i, v in enumerate(grid_row) if v}
+        raw_id = cells.get(id_letter, "")
+        if not raw_id:
+            continue
+        rows.append(
+            Row(
+                outcome_id=parse_outcome_id(raw_id),
+                outcome_text=cells.get(text_letter, ""),
+                sheet=sheet,
+                row=offset,
+                cells=cells,
+            )
+        )
+    return rows
+
+
+def _compiled(citations: CitationsSpec) -> list[re.Pattern[str]]:
+    return [re.compile(p) for _, p in sorted(citations.patterns.items())]
+
+
+def parse_register(grid: Grid, citations: CitationsSpec) -> list[RegisterEntry]:
+    """Rows whose first non-empty cell starts with a citation ID become register entries."""
+    patterns = _compiled(citations)
+    entries: list[RegisterEntry] = []
+    for n, grid_row in enumerate(grid, start=1):
+        values = [v for v in grid_row if v]
+        if not values:
+            continue
+        first = values[0]
+        for rx in patterns:
+            m = rx.match(first)
+            if m and (m.end() == len(first) or not first[m.end()].isalnum()):
+                rest = first[m.end() :].strip(" :—–-|\n")
+                title = " ".join([rest, *values[1:]]).strip()
+                entries.append(RegisterEntry(id=m.group("id"), title=title, row=n))
+                break
+    return entries
+
+
+def parse_assumptions(grid: Grid) -> list[AssumptionEntry]:
+    entries: list[AssumptionEntry] = []
+    for n, grid_row in enumerate(grid, start=1):
+        values = [v for v in grid_row if v]
+        if not values:
+            continue
+        oid = parse_outcome_id(values[0])
+        if level_of(oid):
+            entries.append(AssumptionEntry(outcome_id=oid, text=" | ".join(values[1:]), row=n))
+    return entries
+
+
+def load_analysis(
+    file: InputFile,
+    layout: LayoutSpec,
+    citations: CitationsSpec,
+    register_file: InputFile | None = None,
+    assumptions_file: InputFile | None = None,
+) -> Analysis:
+    grids = read_grids(file)
+    sheet = _table_sheet(grids, layout)
+    rows = parse_rows(grids[sheet], sheet, layout)
+
+    sections: dict[str, Section] = {}
+    register: list[RegisterEntry] | None = None
+    register_sheet: str | None = None
+    if register_file is not None:
+        register_sheet = register_file.name
+        register = parse_register(next(iter(read_grids(register_file).values())), citations)
+    elif layout.source_register is not None:
+        register_sheet = find_sheet(grids, layout.source_register.names)
+        if register_sheet:
+            register = parse_register(grids[register_sheet], citations)
+    if layout.source_register is not None:
+        sections["register"] = Section(
+            name="register",
+            sheet=register_sheet or layout.source_register.names[0],
+            present=register_sheet is not None,
+        )
+
+    assumptions: list[AssumptionEntry] | None = None
+    assumptions_sheet: str | None = None
+    if assumptions_file is not None:
+        assumptions_sheet = assumptions_file.name
+        assumptions = parse_assumptions(next(iter(read_grids(assumptions_file).values())))
+    elif layout.assumptions is not None:
+        assumptions_sheet = find_sheet(grids, layout.assumptions.names)
+        if assumptions_sheet:
+            assumptions = parse_assumptions(grids[assumptions_sheet])
+    if layout.assumptions is not None:
+        sections["assumptions"] = Section(
+            name="assumptions",
+            sheet=assumptions_sheet or layout.assumptions.names[0],
+            present=assumptions_sheet is not None,
+        )
+
+    if layout.verification is not None:
+        ver = find_sheet(grids, layout.verification.names)
+        sections["verification"] = Section(
+            name="verification",
+            sheet=ver or layout.verification.names[0],
+            present=ver is not None,
+        )
+
+    return Analysis(
+        name=file.name,
+        sha256=file.sha256,
+        sheet=sheet,
+        rows=rows,
+        source_register=register,
+        source_register_sheet=register_sheet,
+        assumptions=assumptions,
+        assumptions_sheet=assumptions_sheet,
+        sections=sections,
+    )

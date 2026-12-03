@@ -1,0 +1,30 @@
+from tests.helpers import analysis, ctx, row, run_check
+
+PARAMS = {
+    "column": "H",
+    "values": ["Strength", "Partial", "Gap", "Undetermined"],
+    "reason_required": ["Not applicable"],
+}
+
+
+def test_allowed_prefixes_pass() -> None:
+    rows = [
+        row("GV.OC-01", 2, H="Strength — ok [INT-X]"),
+        row("GV.OC-02", 3, H="Partial - ok"),
+        row("GV.OC-03", 4, H="Gap: none"),
+        row("GV.OC-04", 5, H="Undetermined"),
+        row("GV.OC-05", 6, H="Not applicable — out of scope"),
+        row("GV.RM-01", 7, H=""),
+    ]
+    assert run_check(ctx(analysis(rows)), "allowed_prefix", PARAMS) == []
+
+
+def test_unknown_prefix_and_missing_reason_fail() -> None:
+    rows = [
+        row("GV.OC-01", 2, H="Mostly in place — ok"),
+        row("GV.OC-02", 3, H="Strengthened — prefix must be a whole word"),
+        row("GV.OC-03", 4, H="Not applicable"),
+    ]
+    found = run_check(ctx(analysis(rows)), "allowed_prefix", PARAMS)
+    assert [f.location.row for f in found] == [2, 3, 4]
+    assert "gives no reason" in found[2].message
