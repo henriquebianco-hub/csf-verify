@@ -1,0 +1,209 @@
+"""Run a check: load inputs, run every enabled rule, and build the findings report.
+
+Pure apart from reading the packaged Core and profiles: inputs arrive as bytes.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from importlib import resources
+
+from csf_verify import __version__
+from csf_verify.checks import registry
+from csf_verify.checks.context import CheckContext
+from csf_verify.config import OrgConfig, load_org_config_bytes
+from csf_verify.core import Core, load_core
+from csf_verify.loaders import InputFile
+from csf_verify.loaders.analysis import load_analysis
+from csf_verify.loaders.records import load_records
+from csf_verify.loaders.register import load_register
+from csf_verify.loaders.sources import load_sources
+from csf_verify.models import (
+    FUNCTION_ORDER,
+    SEVERITY_RANK,
+    Analysis,
+    AnalysisSummary,
+    CoreRef,
+    Counts,
+    Finding,
+    FindingsReport,
+    InputRef,
+    RuleInfo,
+    RunInfo,
+)
+from csf_verify.profiles import (
+    RunProfile,
+    baseline_profile_id,
+    resolve,
+    with_citation_overrides,
+)
+
+
+@dataclass(frozen=True)
+class RunInputs:
+    analysis: InputFile
+    use_case: str = "uc2"
+    prompt_variant: str = "full"
+    extra_profiles: list[str] = field(default_factory=list)
+    register: InputFile | None = None
+    sources: list[InputFile] | None = None
+    records: list[InputFile] = field(default_factory=list)
+    risk_register: InputFile | None = None
+    org_config: InputFile | None = None
+    ai_register: InputFile | None = None
+    assumptions: InputFile | None = None
+    source_date_epoch: int | None = None
+
+
+@dataclass(frozen=True)
+class RunResult:
+    report: FindingsReport
+    analysis: Analysis
+    profile: RunProfile
+
+
+def _known_inputs() -> dict[str, str]:
+    data = resources.files("csf_verify.report").joinpath("known_inputs.json").read_text("utf-8")
+    raw: dict[str, dict[str, str]] = json.loads(data)
+    return {sha: item["notice"] for sha, item in raw.items()}
+
+
+SortKey = tuple[int, int, int, int, str, str, str]
+
+
+def sort_key(core: Core) -> Callable[[Finding], SortKey]:
+    order = {oid: i for i, oid in enumerate(core.ids())}
+
+    def key(f: Finding) -> SortKey:
+        oid = f.location.outcome_id or ""
+        fn = FUNCTION_ORDER.index(oid[:2]) if oid[:2] in FUNCTION_ORDER else -1
+        if not oid:
+            fn = -1
+        return (
+            fn,
+            f.location.row or 10**6,
+            order.get(oid, len(order)),
+            SEVERITY_RANK[f.severity],
+            f.rule_id,
+            f.location.column or "",
+            f.id,
+        )
+
+    return key
+
+
+def _unique(findings: list[Finding]) -> list[Finding]:
+    seen: Counter[str] = Counter()
+    out: list[Finding] = []
+    for f in findings:
+        seen[f.id] += 1
+        if seen[f.id] > 1:  # identical rule + cell + discriminator: keep one
+            continue
+        out.append(f)
+    return out
+
+
+def run(inputs: RunInputs) -> RunResult:
+    core = load_core()
+    org = load_org_config_bytes(inputs.org_config.data) if inputs.org_config else OrgConfig()
+    profile_ids = [
+        "csf-2.0",
+        baseline_profile_id(inputs.use_case, inputs.prompt_variant),
+        *inputs.extra_profiles,
+    ]
+    profile = resolve(profile_ids)
+    if org.citations is not None:
+        profile = with_citation_overrides(profile, org.citations.patterns)
+
+    analysis = load_analysis(
+        inputs.analysis,
+        profile.layout,
+        profile.citations,
+        register_file=inputs.ai_register,
+        assumptions_file=inputs.assumptions,
+    )
+    ctx = CheckContext(
+        core=core,
+        analysis=analysis,
+        layout=profile.layout,
+        citations=profile.citations,
+        org=org,
+        org_register=load_register(inputs.register) if inputs.register else None,
+        sources=load_sources(inputs.sources) if inputs.sources is not None else None,
+        records={f.stem: load_records(f) for f in inputs.records},
+        risk_register=(
+            load_records(
+                inputs.risk_register,
+                [*org.risk_register.id_columns, *org.risk_register.status_columns],
+            )
+            if inputs.risk_register
+            else None
+        ),
+    )
+
+    findings: list[Finding] = []
+    for rule in profile.rules:
+        fn, _ = registry.get(rule.spec.check)
+        findings.extend(fn(ctx.for_rule(rule), dict(rule.spec.params)))
+    findings = _unique(sorted(findings, key=sort_key(core)))
+
+    files: list[tuple[str, InputFile]] = [("analysis", inputs.analysis)]
+    for role, f in (
+        ("source-register", inputs.register),
+        ("risk-register", inputs.risk_register),
+        ("org-config", inputs.org_config),
+        ("ai-register", inputs.ai_register),
+        ("assumptions", inputs.assumptions),
+    ):
+        if f is not None:
+            files.append((role, f))
+    files += [("records", f) for f in inputs.records]
+    files += [("source", f) for f in inputs.sources or []]
+    input_refs = sorted(
+        (InputRef(role=r, name=f.name, sha256=f.sha256) for r, f in files),
+        key=lambda i: (i.role != "analysis", i.role, i.name),
+    )
+    known = _known_inputs()
+    notices = sorted({known[i.sha256] for i in input_refs if i.sha256 in known})
+
+    by_sev = Counter(f.severity for f in findings)
+    by_layer = Counter(f.layer for f in findings)
+    report = FindingsReport(
+        run=RunInfo(
+            tool_version=__version__,
+            use_case=profile.use_case,
+            prompt_variant=profile.prompt_variant,
+            profiles=[p.ref() for p in profile.profiles],
+            core=CoreRef(version=core.version, sha256=core.sha256, source=core.source),
+            inputs=input_refs,
+            analysis=AnalysisSummary(
+                sheet=analysis.sheet,
+                rows_checked=len(analysis.rows),
+                outcome_ids=[r.outcome_id for r in analysis.rows],
+            ),
+            notices=notices,
+            source_date_epoch=inputs.source_date_epoch,
+        ),
+        summary=Counts(
+            by_severity={s: by_sev.get(s, 0) for s in ("error", "warning", "info")},
+            by_layer={k: by_layer.get(k, 0) for k in ("baseline", "extension", "ai-advisory")},
+            total=len(findings),
+        ),
+        rules={
+            r.spec.id: RuleInfo(
+                title=r.spec.title,
+                check=r.spec.check,
+                profile=r.profile_id,
+                severity=r.spec.severity,
+                layer=r.layer,
+                notes=r.spec.notes,
+                source=r.source,
+            )
+            for r in sorted(profile.rules, key=lambda r: r.spec.id)
+        },
+        findings=findings,
+    )
+    return RunResult(report=report, analysis=analysis, profile=profile)

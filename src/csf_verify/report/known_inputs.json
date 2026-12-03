@@ -1,0 +1,22 @@
+{
+  "a76c3cbdad385ef85e7afb1feb9a3d9e10db6635fb534a6fd1c2615282c10ba8": {
+    "file": "CSF 2.0 Organizational Profile Template_v1.0.xlsx",
+    "notice": "Input includes NIST's CSF 2.0 Organizational Profile Template v1.0, part of NIST's official SP 1353 IPD example material (https://csrc.nist.gov/pubs/sp/1353/ipd). It is NIST's work, not csf-verify's."
+  },
+  "61ae77ae36333b1e0d046f33a1525148c45559700e80984504429a64696e5fdf": {
+    "file": "Halverston_Bank_Information_Security_Policy_Handbook_v1.0.docx",
+    "notice": "Input includes NIST's official SP 1353 IPD example material for the fictional Halverston Community Bank (https://csrc.nist.gov/pubs/sp/1353/ipd). It is NIST's work, not csf-verify's."
+  },
+  "b42a1abb2518a58d9bd4dbbf455746c408751cf26ac53e0bc400a164c9956908": {
+    "file": "Halverston_CSF2.0_Current_State_Assessment_Interview_Notes_v1.0.docx",
+    "notice": "Input includes NIST's official SP 1353 IPD example material for the fictional Halverston Community Bank (https://csrc.nist.gov/pubs/sp/1353/ipd). It is NIST's work, not csf-verify's."
+  },
+  "64ded87beb1b247b1713f10bdfb017b6decea9dff09ec099b08bdcdab6c21c5d": {
+    "file": "Halverston_Core_Banking_Security_Requirements_v1.0.docx",
+    "notice": "Input includes NIST's official SP 1353 IPD example material for the fictional Halverston Community Bank (https://csrc.nist.gov/pubs/sp/1353/ipd). It is NIST's work, not csf-verify's."
+  },
+  "efb6687040d2abf0b367c9c3723809ce9e4c75d4e760b39bb0a01a89f74c5a78": {
+    "file": "Halverston_Risk_Register_v1.0.xlsx",
+    "notice": "Input includes NIST's official SP 1353 IPD example material for the fictional Halverston Community Bank (https://csrc.nist.gov/pubs/sp/1353/ipd). It is NIST's work, not csf-verify's."
+  }
+}
