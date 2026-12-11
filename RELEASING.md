@@ -101,6 +101,15 @@ Draft:
 > allow. The review is published here:
 > https://henriquebianco-hub.github.io/csf-verify/guide/community-profiles/
 >
+> While running that review, we noticed something we would like to pass on, in case it is useful
+> before the final version: in the initial public draft of NIST IR 8323 Rev. 2 (PNT Profile), the
+> quick-reference pages of the appendix (PDF pages 120 to 123) cite six identifiers that CSF 2.0
+> withdrew (ID.AM-06, PR.AC-01, PR.AC-04, PR.DS-05, PR.IP-09, PR.PT-04) and one, "RS.RA", that is
+> not in the Core. The profile's main tables use CSF 2.0 identifiers throughout. The CSF 2.0
+> Reference Tool records where each withdrawn outcome went (for example, PR.AC-01 was incorporated
+> into PR.AA-01 and PR.AA-05), which may make the update quick. We would be glad to share the
+> full list or rerun the check on later drafts.
+>
 > Each finding names the rule, quotes the NIST text it comes from, and points to the exact cell or
 > paragraph. Reports are HTML, Markdown, JSON, SARIF and an annotated copy of the spreadsheet. It
 > runs locally from the command line or in a browser page, and the organization's documents are
