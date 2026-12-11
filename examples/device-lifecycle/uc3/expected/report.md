@@ -24,7 +24,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | Use case | uc3 (full prompt) |
 | Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
 | Profile | sp1353-ipd.uc3 0.1.0 (Baseline (NIST as written)) |
-| CSF Core | 2.0, SHA256 `f9ade2f19a253e2c07ff181c3c7a63c8001226e272ee44002556aa690d94fa2e` |
+| CSF Core | 2.0, SHA256 `62c6a9318bb461c004b0f5ba7b56306c543efd068caab11d7956bcc9fcc0f2ac` |
 
 | Input | File | SHA256 |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Findings about the analysis as a whole (not one row): 1
 - Finding ID: `d8a2bf6b2922`
 - Layer: Baseline (NIST as written)
 - Location: sheet "Current and Target Profile", column C, row 7
-- Outcome: GV.OC-04 — Critical objectives, capabilities, and services that stakeholders depend on or expect from the organization are understood and communicated
+- Outcome: GV.OC-04 — Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated
 - Rule: `sp1353-ipd.uc3.c-values` — Column C (Included in Profile?) is yes or no
 - Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column C)
 - Quote: "`yes` / `no` — with reasoning in D if `no`"

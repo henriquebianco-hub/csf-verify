@@ -17,6 +17,7 @@ nav = [
     "guide/quickstart.md",
     "guide/web.md",
     "guide/inputs.md",
+    "guide/community-profiles.md",
     "guide/reading-the-report.md",
     "guide/ai.md",
     "guide/troubleshooting.md",

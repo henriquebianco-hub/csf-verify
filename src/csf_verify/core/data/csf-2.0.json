@@ -29,7 +29,8 @@
     {
       "id": "GV.OC-04",
       "level": "subcategory",
-      "text": "Critical objectives, capabilities, and services that stakeholders depend on or expect from the organization are understood and communicated"
+      "template_text": "Critical objectives, capabilities, and services that stakeholders depend on or expect from the organization are understood and communicated",
+      "text": "Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated"
     },
     {
       "id": "GV.OC-05",
@@ -679,6 +680,13 @@
   ],
   "framework": "NIST Cybersecurity Framework (CSF)",
   "source": {
+    "corrections": {
+      "document": "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0, February 26, 2024",
+      "ids": [
+        "GV.OC-04"
+      ],
+      "url": "https://doi.org/10.6028/NIST.CSWP.29"
+    },
     "document": "NIST CSF 2.0 Organizational Profile Template v1.0, columns A-B",
     "file": "CSF 2.0 Organizational Profile Template_v1.0.xlsx",
     "note": "Fallback source until the CPRT JSON export URL is confirmed.",
