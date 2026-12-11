@@ -17,8 +17,8 @@ No. It means the analysis follows its prompt's rules and agrees with the files y
 substance still needs a qualified reviewer, and csf-verify never makes compliance statements.
 
 **Does it need AI or an internet connection?**
-No. Every check is deterministic and works offline. Optional AI-assisted checks are planned for
-v0.6; they will be off by default and can use a local model.
+No. Every check is deterministic and works offline. Optional AI-assisted checks (`--ai`) are off
+by default and can use a local model; see [AI-assisted checks](ai.md).
 
 **Will the same files always give the same report?**
 Yes. Same inputs and csf-verify version give byte-identical reports, so a report can be
@@ -52,3 +52,15 @@ and privacy promise. The examples list their planted mistakes
 [Use Case 3](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/README.md)), and the
 [clean examples](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/clean/README.md) show a report with zero
 findings.
+
+**Does it check analyses written in another language?**
+Partly. NIST publishes official translations of CSF 2.0 in 12 languages
+([translations](https://www.nist.gov/cyberframework/translations)), but csf-verify compares outcome
+text with the English Core and expects the English SP 1353 prompts. Checks on IDs, rows, allowed
+values and your records work whatever the language; the outcome text check reports translated
+outcome text as different from the Core. Translated Core text is a candidate for a later version,
+subject to NIST's permission to redistribute the translations.
+
+**Does it work with CSF 2.0 Community Profiles?**
+Yes for most of them. See [CSF 2.0 Community Profiles](community-profiles.md).
+

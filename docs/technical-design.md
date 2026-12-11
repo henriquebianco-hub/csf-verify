@@ -449,6 +449,8 @@ package, not a rewrite, so the CLI's tests and golden files cover it too.
 | v0.5 (released 2026-12-11) | Web interface: the same package via Pyodide (Python compiled to WebAssembly) in a static page; files read in the browser, nothing uploaded; the page shows the same `report.html` in a sandboxed frame and offers it as a download. `csf-verify ui` serves the page on localhost; a launcher checks for uv/Python and links to the download page if missing. GitHub Pages hosting waits for the public repo (v1.0) | `csf-verify demo` output, including a byte-identical `report.html`, reproduced in the browser |
 | v0.6 (released 2026-12-11) | AI-assisted layer with eval | Agreement documented for two local models (`qwen3.5:4b` and `gemma4:e4b` via Ollama, 91% each on 33 cases, no false alarms). The hosted-model measurement waits until the user provides an API key |
 | v1.0 | Public repository, docs site on GitHub Pages, PyPI release, hosted browser page | Ready for submission to NIST's community resources page |
+| v1.1 | Community profile coverage check: a Target Profile covers every outcome a community profile selects (user-supplied list of outcome IDs, optional priority) | Tested on a synthetic selection list; documented in `guide/community-profiles.md` |
+| v1.2 | NIST Privacy Framework catalog beside the CSF Core, for the Genomic Data profile | Privacy Framework IDs and text checked like CSF outcomes |
 
 ## Open technical questions
 
