@@ -14,6 +14,13 @@ versioning. Profiles carry their own versions, recorded in every report.
 - User guide (`docs/guide/`): purpose and benefits, installation, quick start, preparing inputs,
   reading the report, troubleshooting and FAQ. A test checks every relative link and heading
   anchor in the user-facing docs.
+- Validation page (`docs/validation.md`), generated from the repository: every rule with its NIST
+  quote, where it fires in the examples and the unit tests for its check type; every report
+  requirement (R1 to R15) and privacy promise with the tests that enforce it; links to NIST's
+  template, prompts and example files. A test fails when the page is stale.
+- Clean examples (`examples/device-lifecycle/clean/`): the UC2 and UC3 example analyses with every
+  planted mistake corrected. Tests assert zero findings, no skipped checks and byte-identical
+  golden reports.
 
 ### Changed
 

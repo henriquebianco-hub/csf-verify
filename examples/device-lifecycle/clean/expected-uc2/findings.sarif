@@ -1,0 +1,944 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "artifacts": [
+        {
+          "hashes": {
+            "sha-256": "083cd79abe2ffed8f43889f576dee59218885359ad4f00b0a920268dba992b06"
+          },
+          "location": {
+            "uri": "analysis-uc2-clean.xlsx"
+          },
+          "properties": {
+            "role": "analysis"
+          },
+          "roles": [
+            "analysisTarget"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "8b6ed12d7e541f25e5b66adf8efd60d1a3fb6aaa9beff23d8950bd6b06b37c2b"
+          },
+          "location": {
+            "uri": "csf-verify.org.yaml"
+          },
+          "properties": {
+            "role": "org-config"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822"
+          },
+          "location": {
+            "uri": "inventory.csv"
+          },
+          "properties": {
+            "role": "records"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "f8d8a0afb2465163f391429f6e826a53fea4af6cb24576f6e10fd23c19f0b214"
+          },
+          "location": {
+            "uri": "risk-register.csv"
+          },
+          "properties": {
+            "role": "risk-register"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "c5b61378de6e4aaa1713d5f0bbd4c0b01db20dd0251e680f58974c0d71e36c3f"
+          },
+          "location": {
+            "uri": "customer-security-requirements.md"
+          },
+          "properties": {
+            "role": "source"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "f23d24203bb6d8ceccae3aa6e1eee6a611446f0eae58a493c2c18b40a6ea4bf3"
+          },
+          "location": {
+            "uri": "device-lifecycle-standard.md"
+          },
+          "properties": {
+            "role": "source"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "4fac8a66d62f5f0b62e78c884c4dccec7cddb7a83f36db5102587e3fc3620c01"
+          },
+          "location": {
+            "uri": "incident-response-plan.md"
+          },
+          "properties": {
+            "role": "source"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "acc97aad25c0191e7c7d6c4e13e281ec2773cae360a1e2ed78a83ec6096e3674"
+          },
+          "location": {
+            "uri": "information-security-policy.md"
+          },
+          "properties": {
+            "role": "source"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "b3fba4e9bcb4f9bb999ea8dec3e666cf1ddeaefceb3fcc7ba3a02383c143a9cc"
+          },
+          "location": {
+            "uri": "interview-notes.md"
+          },
+          "properties": {
+            "role": "source"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "f8d8a0afb2465163f391429f6e826a53fea4af6cb24576f6e10fd23c19f0b214"
+          },
+          "location": {
+            "uri": "risk-register.csv"
+          },
+          "properties": {
+            "role": "source"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "5e216c8e065c40bf636b324c0e51a12b5007a0aa142e5f9b7369018777e01fd1"
+          },
+          "location": {
+            "uri": "vendor-patch-management-procedure.md"
+          },
+          "properties": {
+            "role": "source"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "f96a20428c2552129f72576010cf9d58ae4cc4a8acf54e8dba85022a1dac2a96"
+          },
+          "location": {
+            "uri": "register.csv"
+          },
+          "properties": {
+            "role": "source-register"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        }
+      ],
+      "columnKind": "unicodeCodePoints",
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolConfigurationNotifications": []
+        }
+      ],
+      "properties": {
+        "core": {
+          "sha256": "f9ade2f19a253e2c07ff181c3c7a63c8001226e272ee44002556aa690d94fa2e",
+          "source": "NIST CSF 2.0 Organizational Profile Template v1.0, columns A-B",
+          "version": "2.0"
+        },
+        "notices": [],
+        "profiles": [
+          {
+            "id": "csf-2.0",
+            "layer": "baseline",
+            "title": "CSF 2.0 Core identifiers and outcome text",
+            "version": "0.1.0"
+          },
+          {
+            "id": "sp1353-ipd.uc2",
+            "layer": "baseline",
+            "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
+            "version": "0.1.0"
+          }
+        ],
+        "promptVariant": "full",
+        "useCase": "uc2"
+      },
+      "results": [],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/henriquebianco-hub/csf-verify",
+          "name": "csf-verify",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Outcome ID exists in the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories."
+              },
+              "help": {
+                "text": "Outcome ID exists in the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coreid-valid",
+              "id": "csf-2.0.core.id-valid",
+              "name": "csf-2.0.core.id-valid",
+              "properties": {
+                "check": "core_id_valid",
+                "layer": "baseline",
+                "profile": "csf-2.0",
+                "source": {
+                  "document": "NIST Cybersecurity Framework (CSF) 2.0 Core",
+                  "locator": "CSF 2.0 Core: Functions, Categories and Subcategories",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.29"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome ID exists in the CSF 2.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Outcome text matches the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements."
+              },
+              "help": {
+                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot comes from columns A-B of NIST's Organizational Profile Template v1.0 until the CPRT export is confirmed."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coretext-matches",
+              "id": "csf-2.0.core.text-matches",
+              "name": "csf-2.0.core.text-matches",
+              "properties": {
+                "check": "core_text_matches",
+                "layer": "baseline",
+                "profile": "csf-2.0",
+                "source": {
+                  "document": "NIST Cybersecurity Framework (CSF) 2.0 Core",
+                  "locator": "CSF 2.0 Core: outcome statements",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.29"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome text matches the CSF 2.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Every Undetermined or not-observed row appears in the assumptions table. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 3 (Assumptions & evidence gaps)."
+              },
+              "help": {
+                "text": "Every Undetermined or not-observed row appears in the assumptions table.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 3 (Assumptions & evidence gaps).\nQuote: \"Include every Undetermined row and every row flagged \"documented process; not observed.\"\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2assumptions-cover-flagged-rows",
+              "id": "sp1353-ipd.uc2.assumptions-cover-flagged-rows",
+              "name": "sp1353-ipd.uc2.assumptions-cover-flagged-rows",
+              "properties": {
+                "check": "cross_reference",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 3 (Assumptions & evidence gaps)",
+                  "quote": "Include every Undetermined row and every row flagged \"documented process; not observed.\"",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Every Undetermined or not-observed row appears in the assumptions table"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Part 3, the assumptions and evidence gaps table, is present. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response (parts 1-4)."
+              },
+              "help": {
+                "text": "Part 3, the assumptions and evidence gaps table, is present.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response (parts 1-4).\nQuote: \"Deliver in four parts, in order.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2assumptions-present",
+              "id": "sp1353-ipd.uc2.assumptions-present",
+              "name": "sp1353-ipd.uc2.assumptions-present",
+              "properties": {
+                "check": "section_present",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response (parts 1-4)",
+                  "quote": "Deliver in four parts, in order.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Part 3, the assumptions and evidence gaps table, is present"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Every claim in G and H carries a citation ID. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style."
+              },
+              "help": {
+                "text": "Every claim in G and H carries a citation ID.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style.\nQuote: \"An uncited assertion is a fabrication.\"\nHow it is applied: Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells that begin \"No\" or \"None\" or say the sources are silent, since the Style asks: Where sources are silent, say so plainly rather than filling the cell."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2citation-required",
+              "id": "sp1353-ipd.uc2.citation-required",
+              "name": "sp1353-ipd.uc2.citation-required",
+              "properties": {
+                "check": "citation_required",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Context (Evidence rules); Style",
+                  "quote": "An uncited assertion is a fabrication.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Every claim in G and H carries a citation ID"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Every citation ID resolves to the source register (part 1). Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 4 (Verification)."
+              },
+              "help": {
+                "text": "Every citation ID resolves to the source register (part 1).\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 4 (Verification).\nQuote: \"every citation ID resolves to the source register\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2citation-resolves",
+              "id": "sp1353-ipd.uc2.citation-resolves",
+              "name": "sp1353-ipd.uc2.citation-resolves",
+              "properties": {
+                "check": "citation_resolves",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 4 (Verification)",
+                  "quote": "every citation ID resolves to the source register",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Every citation ID resolves to the source register (part 1)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Column G is at most 40 words. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column G)."
+              },
+              "help": {
+                "text": "Column G is at most 40 words.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column G).\nQuote: \"Documented requirements that drive the outcome. 1–2 sentences, ≤40 words, every claim cited.\"\nHow it is applied: Bracketed citations are not counted. Warning rather than error because the prompt does not say whether citations count toward the limit."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2g-word-limit",
+              "id": "sp1353-ipd.uc2.g-word-limit",
+              "name": "sp1353-ipd.uc2.g-word-limit",
+              "properties": {
+                "check": "word_limit",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Column G)",
+                  "quote": "Documented requirements that drive the outcome. 1–2 sentences, ≤40 words, every claim cited.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column G is at most 40 words"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Silent or thin sources are rated Undetermined, not Gap. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes)."
+              },
+              "help": {
+                "text": "Silent or thin sources are rated Undetermined, not Gap.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes).\nQuote: \"Undetermined sources silent or too thin to rate\"\nHow it is applied: Heuristic: looks for wording that says the sources did not cover the outcome. The prompt defines Gap as \"no policy and no practice evidence\"."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2gap-vs-undetermined",
+              "id": "sp1353-ipd.uc2.gap-vs-undetermined",
+              "name": "sp1353-ipd.uc2.gap-vs-undetermined",
+              "properties": {
+                "check": "prefix_constraint",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Column H, Prefixes)",
+                  "quote": "Undetermined sources silent or too thin to rate",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Silent or thin sources are rated Undetermined, not Gap"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Column H starts with Strength, Partial, Gap or Undetermined. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes); Context (Assessment scope)."
+              },
+              "help": {
+                "text": "Column H starts with Strength, Partial, Gap or Undetermined.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes); Context (Assessment scope).\nQuote: \"Format: \"<Prefix> — <1–2 sentences, ≤40 words>\" with citations.\"\nHow it is applied: \"Not applicable\" is also accepted, followed by a reason, because the Context says: Out-of-scope outcomes: mark as \"Not applicable — [reason]\" rather than Gap. A dash, en dash, em dash or colon after the prefix is accepted."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2h-prefix",
+              "id": "sp1353-ipd.uc2.h-prefix",
+              "name": "sp1353-ipd.uc2.h-prefix",
+              "properties": {
+                "check": "allowed_prefix",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Column H, Prefixes); Context (Assessment scope)",
+                  "quote": "Format: \"<Prefix> — <1–2 sentences, ≤40 words>\" with citations.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column H starts with Strength, Partial, Gap or Undetermined"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Column H is at most 40 words after the prefix. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H)."
+              },
+              "help": {
+                "text": "Column H is at most 40 words after the prefix.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H).\nQuote: \"Format: \"<Prefix> — <1–2 sentences, ≤40 words>\" with citations.\"\nHow it is applied: The prefix, bracketed citations and the \"(documented process; not observed)\" marker are not counted, since the format places them outside the 1-2 sentences."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2h-word-limit",
+              "id": "sp1353-ipd.uc2.h-word-limit",
+              "name": "sp1353-ipd.uc2.h-word-limit",
+              "properties": {
+                "check": "word_limit",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Column H)",
+                  "quote": "Format: \"<Prefix> — <1–2 sentences, ≤40 words>\" with citations.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column H is at most 40 words after the prefix"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Columns G and H are never blank. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H)."
+              },
+              "help": {
+                "text": "Columns G and H are never blank.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H).\nQuote: \"No cell may be blank. Use Undetermined rather than guessing.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2no-blank",
+              "id": "sp1353-ipd.uc2.no-blank",
+              "name": "sp1353-ipd.uc2.no-blank",
+              "properties": {
+                "check": "cell_not_blank",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Column H)",
+                  "quote": "No cell may be blank. Use Undetermined rather than guessing.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Columns G and H are never blank"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "H that rests only on documented procedure carries the not-observed marker. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H)."
+              },
+              "help": {
+                "text": "H that rests only on documented procedure carries the not-observed marker.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H).\nQuote: \"Append \"(documented process; not observed)\" where H rests on procedure rather than a practitioner account.\"\nHow it is applied: Applied when every citation in H is a policy (POL-xx) source, which suggests no practitioner account."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2not-observed-marker",
+              "id": "sp1353-ipd.uc2.not-observed-marker",
+              "name": "sp1353-ipd.uc2.not-observed-marker",
+              "properties": {
+                "check": "marker_required",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Column H)",
+                  "quote": "Append \"(documented process; not observed)\" where H rests on procedure rather than a practitioner account.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "H that rests only on documented procedure carries the not-observed marker"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "An open risk register entry is not evidence of a working control. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules)."
+              },
+              "help": {
+                "text": "An open risk register entry is not evidence of a working control.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules).\nQuote: \"An open risk item corroborates a gap, not a control.\"\nHow it is applied: Needs the organization's risk register (--risk-register) to read each entry's status. The register's column names can be set in csf-verify.org.yaml."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2open-risk-not-control",
+              "id": "sp1353-ipd.uc2.open-risk-not-control",
+              "name": "sp1353-ipd.uc2.open-risk-not-control",
+              "properties": {
+                "check": "risk_entry_as_evidence",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Context (Evidence rules)",
+                  "quote": "An open risk item corroborates a gap, not a control.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "An open risk register entry is not evidence of a working control"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Claims agree with the organization's system of record. Source: NIST SP 1353 ipd (PDF), pp. 3, 7."
+              },
+              "help": {
+                "text": "Claims agree with the organization's system of record.\nSource: NIST SP 1353 ipd (PDF), pp. 3, 7.\nQuote: \"AI-generated content should always be reviewed by qualified personnel.\"\nHow it is applied: The comparison method is csf-verify's: the organization declares which claims map to which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs without that config and a --records file."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2records-agree",
+              "id": "sp1353-ipd.uc2.records-agree",
+              "name": "sp1353-ipd.uc2.records-agree",
+              "properties": {
+                "check": "record_consistency",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd (PDF)",
+                  "locator": "pp. 3, 7",
+                  "quote": "AI-generated content should always be reviewed by qualified personnel.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Claims agree with the organization's system of record"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Each source register entry names a document the organization supplied. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Sources)."
+              },
+              "help": {
+                "text": "Each source register entry names a document the organization supplied.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Sources).\nQuote: \"Use only the attached materials\"\nHow it is applied: Needs the organization's source list (--register). An entry matches when its ID equals the organization's ID or its title is similar to the document's title or file name."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2register-matches-sources",
+              "id": "sp1353-ipd.uc2.register-matches-sources",
+              "name": "sp1353-ipd.uc2.register-matches-sources",
+              "properties": {
+                "check": "register_matches_sources",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Context (Sources)",
+                  "quote": "Use only the attached materials",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Each source register entry names a document the organization supplied"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Part 1, the source register, is present and lists citation IDs. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register)."
+              },
+              "help": {
+                "text": "Part 1, the source register, is present and lists citation IDs.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register).\nQuote: \"List every source with a short citation ID:\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2register-present",
+              "id": "sp1353-ipd.uc2.register-present",
+              "name": "sp1353-ipd.uc2.register-present",
+              "properties": {
+                "check": "section_present",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 1 (Source register)",
+                  "quote": "List every source with a short citation ID:",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Part 1, the source register, is present and lists citation IDs"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "All 106 Subcategories, in template order, none added, dropped or duplicated. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Profile table)."
+              },
+              "help": {
+                "text": "All 106 Subcategories, in template order, none added, dropped or duplicated.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Profile table).\nQuote: \"One row per CSF 2.0 Subcategory — all 106, in template order, keyed by ID (GV.OC-01 …). No rows added, dropped, merged, or reordered.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2row-set",
+              "id": "sp1353-ipd.uc2.row-set",
+              "name": "sp1353-ipd.uc2.row-set",
+              "properties": {
+                "check": "row_set",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Profile table)",
+                  "quote": "One row per CSF 2.0 Subcategory — all 106, in template order, keyed by ID (GV.OC-01 …). No rows added, dropped, merged, or reordered.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "All 106 Subcategories, in template order, none added, dropped or duplicated"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "G and H avoid tiers, maturity scores, remediation advice and prioritization. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence)."
+              },
+              "help": {
+                "text": "G and H avoid tiers, maturity scores, remediation advice and prioritization.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence).\nQuote: \"Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.\"\nHow it is applied: Heuristic word search; a human should confirm each hit."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2scope-fence-terms",
+              "id": "sp1353-ipd.uc2.scope-fence-terms",
+              "name": "sp1353-ipd.uc2.scope-fence-terms",
+              "properties": {
+                "check": "forbidden_terms",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Objective (Scope fence)",
+                  "quote": "Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "G and H avoid tiers, maturity scores, remediation advice and prioritization"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A Strength rating rests on corroborated practice, not documented process alone. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes)."
+              },
+              "help": {
+                "text": "A Strength rating rests on corroborated practice, not documented process alone.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes).\nQuote: \"Strength     policy establishes the outcome AND practice is corroborated\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2strength-not-observed",
+              "id": "sp1353-ipd.uc2.strength-not-observed",
+              "name": "sp1353-ipd.uc2.strength-not-observed",
+              "properties": {
+                "check": "prefix_constraint",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Column H, Prefixes)",
+                  "quote": "Strength     policy establishes the outcome AND practice is corroborated",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "A Strength rating rests on corroborated practice, not documented process alone"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A Strength rating cites an interview or risk response. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H)."
+              },
+              "help": {
+                "text": "A Strength rating cites an interview or risk response.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H).\nQuote: \"How the outcome is actually performed, per interviews and risk responses.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2strength-practice-source",
+              "id": "sp1353-ipd.uc2.strength-practice-source",
+              "name": "sp1353-ipd.uc2.strength-practice-source",
+              "properties": {
+                "check": "prefix_constraint",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Column H)",
+                  "quote": "How the outcome is actually performed, per interviews and risk responses.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "A Strength rating cites an interview or risk response"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Target-state columns (L to Q) stay empty. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence)."
+              },
+              "help": {
+                "text": "Target-state columns (L to Q) stay empty.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence).\nQuote: \"Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2target-columns-empty",
+              "id": "sp1353-ipd.uc2.target-columns-empty",
+              "name": "sp1353-ipd.uc2.target-columns-empty",
+              "properties": {
+                "check": "cell_blank",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Objective (Scope fence)",
+                  "quote": "Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Target-state columns (L to Q) stay empty"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Part 4, the verification, is present. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 4 (Verification)."
+              },
+              "help": {
+                "text": "Part 4, the verification, is present.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 4 (Verification).\nQuote: \"Confirm and report: row count = 106; every row has G and H populated; every citation ID resolves to the source register; no Subcategory ID appears twice.\"\nHow it is applied: Warning, not error: csf-verify runs these same checks itself (row-set, no-blank, citation-resolves), so a missing self-report changes no result."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2verification-present",
+              "id": "sp1353-ipd.uc2.verification-present",
+              "name": "sp1353-ipd.uc2.verification-present",
+              "properties": {
+                "check": "section_present",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 4 (Verification)",
+                  "quote": "Confirm and report: row count = 106; every row has G and H populated; every citation ID resolves to the source register; no Subcategory ID appears twice.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Part 4, the verification, is present"
+              }
+            }
+          ],
+          "semanticVersion": "0.2.0",
+          "version": "0.2.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

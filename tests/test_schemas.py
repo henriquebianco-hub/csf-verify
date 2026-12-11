@@ -63,3 +63,12 @@ def test_rule_docs_are_current() -> None:
         assert page.read_text() == gen_rule_docs.profile_page(load_profile(pid)), (
             f"{page.name} is stale; run scripts/gen_rule_docs.py"
         )
+
+
+def test_validation_page_is_current() -> None:
+    import gen_validation
+
+    page = ROOT / "docs" / "validation.md"
+    assert page.read_text() == gen_validation.page(), (
+        "docs/validation.md is stale; run scripts/gen_validation.py"
+    )

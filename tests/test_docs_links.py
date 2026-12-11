@@ -9,7 +9,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "docs" / "guide"
-DOCS = sorted([*ROOT.glob("*.md"), *GUIDE.glob("*.md"), ROOT / "docs" / "rules" / "index.md"])
+DOCS = sorted(
+    [
+        *ROOT.glob("*.md"),
+        *GUIDE.glob("*.md"),
+        *(ROOT / "docs").glob("*.md"),
+        *(ROOT / "docs" / "rules").glob("*.md"),
+    ]
+)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 
 

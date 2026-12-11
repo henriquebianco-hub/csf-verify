@@ -19,7 +19,11 @@ from csf_verify.report.html.charts import FILL
 from tests.conftest import EXAMPLE
 
 CSS = (Path(__file__).resolve().parents[2] / "src/csf_verify/report/html/report.css").read_text()
-REPORTS = [EXAMPLE / "expected" / "report.html", EXAMPLE / "uc3" / "expected" / "report.html"]
+REPORTS = [
+    EXAMPLE / "expected" / "report.html",
+    EXAMPLE / "uc3" / "expected" / "report.html",
+    EXAMPLE / "clean" / "expected-uc2" / "report.html",
+]
 
 
 # --- R15 contrast, computed from the stylesheet (no browser needed) ------------------------
@@ -185,7 +189,7 @@ def _not_run_report(folder: Path) -> Path:
 
 
 @pytest.mark.browser
-@pytest.mark.parametrize("which", [*REPORTS, None], ids=["uc2", "uc3", "not-run"])
+@pytest.mark.parametrize("which", [*REPORTS, None], ids=["uc2", "uc3", "clean", "not-run"])
 def test_dark_theme_follows_the_system_and_passes_the_scan(
     browser: Any, which: Path | None, tmp_path: Path
 ) -> None:

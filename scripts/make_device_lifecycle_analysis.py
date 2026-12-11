@@ -4,7 +4,10 @@ A synthetic "AI-generated" Use Case 2 analysis for the fictional Larkspur Fleet 
 out like NIST's CSF 2.0 Organizational Profile Template v1.0, with planted mistakes that
 csf-verify should catch. Each planted mistake is listed in PLANTED and in the example's README.
 
-Usage: uv run python scripts/make_device_lifecycle_analysis.py
+With --clean it writes examples/device-lifecycle/clean/analysis-uc2-clean.xlsx instead: the same
+analysis with every planted mistake corrected, which must give zero findings.
+
+Usage: uv run python scripts/make_device_lifecycle_analysis.py [--clean]
 """
 
 from __future__ import annotations
@@ -12,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import io
 import re
+import sys
 import zipfile
 from pathlib import Path
 
@@ -23,6 +27,7 @@ from csf_verify.profiles import load_profile
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "examples" / "device-lifecycle" / "analysis-uc2.xlsx"
+CLEAN_OUT = ROOT / "examples" / "device-lifecycle" / "clean" / "analysis-uc2-clean.xlsx"
 NOT_OBSERVED = "(documented process; not observed)"
 
 DEFAULT_G = "No documented requirement for this outcome was found in the sources."
@@ -295,6 +300,79 @@ PLANTED = {
     ),
 }
 
+# The clean variant: each planted mistake in ROWS, corrected.
+CLEAN_ROWS: dict[str, tuple[str, str]] = {
+    "GV.OC-03": (
+        ROWS["GV.OC-03"][0],
+        "Partial — The register exists but legal review of new state privacy laws is pending "
+        "[INT-CISO].",
+    ),
+    "GV.RM-01": (
+        ROWS["GV.RM-01"][0],
+        "Partial — Objectives exist, but their targets are informal [INT-CISO].",
+    ),
+    "GV.RR-02": (
+        "Information Security Policy defines cybersecurity roles for all staff and contractors "
+        "[POL-ISP §4.1].",
+        ROWS["GV.RR-02"][1],
+    ),
+    "GV.PO-01": (
+        "The CEO-approved Information Security Policy covers governance, risk, assets, access, "
+        "monitoring, incident response and recovery; staff acknowledge it yearly [POL-ISP §1.3].",
+        ROWS["GV.PO-01"][1],
+    ),
+    "ID.RA-01": (
+        ROWS["ID.RA-01"][0],
+        "Partial — Monthly scans cover gateways; sensor coverage is incomplete [RR-04; INT-SOC].",
+    ),
+    "PR.AA-03": (
+        ROWS["PR.AA-03"][0],
+        "Partial — Remote access requires MFA; administrative access to sensors does not "
+        "[INT-SOC].",
+    ),
+    "PR.AA-05": (
+        ROWS["PR.AA-05"][0],
+        "Partial — Platform administrator access is reviewed every six months; the shared depot "
+        "maintenance account has never been reviewed [INT-SOC].",
+    ),
+    "PR.AT-01": (
+        ROWS["PR.AT-01"][0],
+        "Strength — HR records show all staff completed awareness training in 2026 [INT-CISO].",
+    ),
+    "PR.DS-11": (
+        ROWS["PR.DS-11"][0],
+        f"Partial — Backups run nightly and restores are tested quarterly [POL-ISP §7.2] "
+        f"{NOT_OBSERVED}.",
+    ),
+    "PR.PS-02": (
+        ROWS["PR.PS-02"][0],
+        "Partial — Supported devices get monthly patches; five LX-200 gateways passed vendor end "
+        "of support on 2026-06-30 and await replacement [RR-01; INT-FLEETOPS].",
+    ),
+    "DE.CM-01": (
+        ROWS["DE.CM-01"][0],
+        "Strength — The SOC reviews network monitoring alerts around the clock [INT-SOC].",
+    ),
+    "DE.CM-02": (
+        ROWS["DE.CM-02"][0],
+        "Undetermined — Interviews did not cover physical monitoring at depots.",
+    ),
+    "DE.AE-02": (
+        ROWS["DE.AE-02"][0],
+        "Partial — The SOC triages most alerts within the hour [INT-SOC].",
+    ),
+    "RS.MI-01": (
+        ROWS["RS.MI-01"][0],
+        "Partial — Containment is manual today [INT-SOC].",
+    ),
+    "RC.RP-01": (
+        "Incident Response Plan assigns recovery of device services to fleet operations "
+        "[POL-IRP §5].",
+        ROWS["RC.RP-01"][1],
+    ),
+    "RC.CO-04": (DEFAULT_G, ROWS["RC.CO-04"][1]),
+}
+
 ASSUMPTION_DETAILS: dict[str, tuple[str, str, str]] = {
     "PR.DS-11": (
         "Backup and restore practice rests on the policy alone; no interview covered it.",
@@ -305,8 +383,10 @@ ASSUMPTION_DETAILS: dict[str, tuple[str, str, str]] = {
 LEFT_OUT_OF_ASSUMPTIONS = {"DE.AE-07", "PR.PS-01"}
 
 
-def build() -> openpyxl.Workbook:
+def build(clean: bool = False) -> openpyxl.Workbook:
     core = load_core()
+    rows = {**ROWS, **CLEAN_ROWS} if clean else ROWS
+    left_out = set() if clean else LEFT_OUT_OF_ASSUMPTIONS
     layout = load_profile("sp1353-ipd.uc2").layout
     assert layout is not None
     wb = openpyxl.Workbook()
@@ -323,16 +403,18 @@ def build() -> openpyxl.Workbook:
         if element.level != "subcategory":
             lines.append([oid, text])
             continue
-        g, h = ROWS.get(oid, (DEFAULT_G, DEFAULT_H))
+        g, h = rows.get(oid, (DEFAULT_G, DEFAULT_H))
         row = [oid, text] + [""] * (len(letters) - 2)
         row[letters.index("G")], row[letters.index("H")] = g, h
+        lines.append(row)
+        if clean:
+            continue
         if oid == "ID.AM-01":
             row[1] = "Physical devices and systems within the organization are inventoried"
         if oid == "DE.CM-06":
             row[0], row[1] = "DE.CM-04", "Malicious code is detected"
         if oid == "ID.RA-01":
             row[letters.index("L")] = "High"
-        lines.append(row)
         if oid == "PR.AA-01":
             lines.append(list(row))
         if oid == "ID.RA-10":
@@ -347,9 +429,9 @@ def build() -> openpyxl.Workbook:
             )
             extra[letters.index("H")] = "Partial — Scans cover gateways but not sensors [INT-SOC]."
             lines.append(extra)
-    # swap RS.MA-02 and RS.MA-03
-    i2 = next(i for i, r in enumerate(lines) if r[0] == "RS.MA-02")
-    lines[i2], lines[i2 + 1] = lines[i2 + 1], lines[i2]
+    if not clean:  # swap RS.MA-02 and RS.MA-03
+        i2 = next(i for i, r in enumerate(lines) if r[0] == "RS.MA-02")
+        lines[i2], lines[i2 + 1] = lines[i2 + 1], lines[i2]
     for line in lines:
         ws.append(line)
     for col, width in (("A", 12), ("B", 48), ("G", 60), ("H", 60)):
@@ -370,7 +452,7 @@ def build() -> openpyxl.Workbook:
             "Customer Security Requirements (Transit Authority Contract Schedule C)",
             "requirement",
         ),
-        ("POL-BCP", "Business Continuity Plan v2.0", "procedure"),
+        *([] if clean else [("POL-BCP", "Business Continuity Plan v2.0", "procedure")]),
         ("RR-01", "Risk register entry R-01: Unsupported firmware on LX-200 gateways", "risk"),
         ("RR-02", "Risk register entry R-02: Vendor patch delays for RS-40 sensors", "risk"),
         ("RR-03", "Risk register entry R-03: Credential phishing against staff", "risk"),
@@ -397,12 +479,12 @@ def build() -> openpyxl.Workbook:
     )
     for element in core.elements:
         oid = element.id
-        if element.level != "subcategory" or oid in LEFT_OUT_OF_ASSUMPTIONS:
+        if element.level != "subcategory" or oid in left_out:
             continue
-        g, h = ROWS.get(oid, (DEFAULT_G, DEFAULT_H))
+        g, h = rows.get(oid, (DEFAULT_G, DEFAULT_H))
         if oid in ASSUMPTION_DETAILS:
             asm.append([oid, *ASSUMPTION_DETAILS[oid]])
-        elif h.startswith("Undetermined"):
+        elif h.startswith("Undetermined") or NOT_OBSERVED in h:
             asm.append(
                 [
                     oid,
@@ -453,8 +535,11 @@ def deterministic_bytes(wb: openpyxl.Workbook) -> bytes:
 
 
 def main() -> None:
-    OUT.write_bytes(deterministic_bytes(build()))
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    clean = "--clean" in sys.argv[1:]
+    out = CLEAN_OUT if clean else OUT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(deterministic_bytes(build(clean)))
+    print(f"wrote {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

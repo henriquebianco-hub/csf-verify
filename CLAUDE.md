@@ -107,11 +107,14 @@ uv run python scripts/update_golden.py    # rewrite both examples' expected/ (de
 uv run python scripts/make_device_lifecycle_uc3.py   # regenerate the UC3 example workbook
 uv run python scripts/gen_schemas.py      # regenerate schemas/ from the models
 uv run python scripts/gen_rule_docs.py    # regenerate docs/rules/ from profiles
+uv run python scripts/gen_validation.py   # regenerate docs/validation.md (rules, tests, examples)
+uv run python scripts/make_device_lifecycle_analysis.py --clean   # regenerate the clean UC2 example
 ```
 
-Before declaring work done: tests, ruff, and mypy pass, and if profiles changed, rule docs are
-regenerated and golden files updated deliberately (never just to make a test pass; explain the
-change in the commit message). If the report changed, the HTML browser tests pass too.
+Before declaring work done: tests, ruff, and mypy pass, and if profiles changed, the rule docs and
+`docs/validation.md` are regenerated and golden files updated deliberately (never just to make a
+test pass; explain the change in the commit message). If the report changed, the HTML browser
+tests pass too.
 
 ## How to add things
 

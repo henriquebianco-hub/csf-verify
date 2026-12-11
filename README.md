@@ -19,6 +19,8 @@ and produces a report that lists every finding, the rule it breaks, and where th
 
 New here? The [user guide](docs/guide/index.md) explains what csf-verify is for, how to install
 it, how to prepare your files and read the report, and what to do when something goes wrong.
+[How csf-verify is validated](docs/validation.md) shows, for every rule, its NIST source, where it
+fires in the examples and the tests that cover it.
 
 ## Quick start
 

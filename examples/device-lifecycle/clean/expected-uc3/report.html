@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-pRUuNbgBmuyacor/6sptdkX/KOe8OCvJFbNI+cWAsJo='; base-uri 'none'; form-action 'none'">
+<meta name="generator" content="csf-verify 0.2.0">
+<meta name="referrer" content="no-referrer">
+<title>csf-verify review report: analysis-uc3-clean.xlsx</title>
+<style>/* csf-verify report. System fonts only; colors from the Okabe-Ito palette; WCAG 2.1 AA. */
+:root {
+  --ink: #1a1a1a;
+  --muted: #4d4d4d;
+  --line: #c8c8c8;
+  --bg: #ffffff;
+  --panel: #f6f6f6;
+  --link: #0b4f8a;
+  --focus: #0b4f8a;
+  --error: #d55e00;
+  --warning: #e69f00;
+  --info: #56b4e9;
+  --error-tint: #fbe3d3;
+  --warning-tint: #fcefd0;
+  --info-tint: #e1f1fb;
+  --fill-none: #f2f2f2;
+  --fill-missing: #ffffff;
+  color-scheme: light dark;
+}
+/* Dark theme follows the system setting (R15). Severity colors stay the same: their badges and
+   chart fills carry dark text, which meets AA on them in both themes. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ececec;
+    --muted: #b8b8b8;
+    --line: #5a5a5a;
+    --bg: #161616;
+    --panel: #242424;
+    --link: #8ab8ff;
+    --focus: #8ab8ff;
+    --error-tint: #3d2414;
+    --warning-tint: #3b2e10;
+    --info-tint: #14303f;
+    --fill-none: #2e2e2e;
+    --fill-missing: #161616;
+  }
+}
+/* Chart colors that follow the theme (CSS overrides the SVG presentation attributes, which
+   remain as the fallback). */
+.chart .ink { fill: var(--ink); }
+.chart .on-fill { fill: #1a1a1a; }
+.chart .line { stroke: var(--muted); }
+.chart .fill-none { fill: var(--fill-none); }
+.chart .fill-missing { fill: var(--fill-missing); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: 100%; }
+body {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0 1.25rem 3rem;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible,
+[tabindex]:focus-visible, .chart [role="button"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.chart [role="button"]:focus { outline: 3px solid var(--focus); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+code.hash { word-break: break-all; font-size: 0.8em; }
+h1 { font-size: 1.75rem; margin: 0.25rem 0 0.75rem; line-height: 1.25; word-break: break-word; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.25rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--bg); padding: 0.5rem; }
+.skip:focus { left: 0.5rem; z-index: 10; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.eyebrow { color: var(--muted); margin: 1.5rem 0 0; font-size: 0.9rem; }
+.notice { background: var(--info-tint); border-left: 4px solid var(--ink); padding: 0.6rem 0.9rem; }
+.not-run { background: var(--warning-tint); border-left: 4px solid var(--ink); padding: 0.2rem 0.9rem 0.4rem; margin: 1rem 0; }
+.not-run h3 { margin-top: 0.6rem; }
+.qualified { margin: 1rem 0; padding: 0.6rem 1rem; border-left: 4px solid var(--line); background: var(--panel); }
+.qualified p { margin: 0; font-size: 1.05rem; }
+.qualified footer { color: var(--muted); font-size: 0.85rem; }
+.tiles { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.tile { border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem 0.9rem; min-width: 8.5rem; background: var(--bg); }
+.tile-n { display: block; font-size: 1.6rem; font-weight: 700; }
+.tile-l { color: var(--muted); }
+.tile.sev-error { border-left: 6px solid var(--error); }
+.tile.sev-warning { border-left: 6px solid var(--warning); }
+.tile.sev-info { border-left: 6px solid var(--info); }
+.layers { padding-left: 1.2rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
+thead th { border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.meta th[scope="row"] { width: 9rem; color: var(--muted); font-weight: 600; }
+figure { margin: 1rem 0 2rem; }
+figcaption h3 { margin-top: 0.5rem; }
+.chart { width: 100%; max-width: 760px; height: auto; display: block; }
+.js .chart [role="button"] { cursor: pointer; }
+.js .chart [role="button"]:hover rect { stroke: var(--ink); stroke-width: 2; }
+.note, .hint { color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-end; background: var(--panel); padding: 0.75rem; border-radius: 6px; }
+.ctl { display: flex; flex-direction: column; min-width: 9rem; }
+.ctl-wide { min-width: 16rem; flex: 1; }
+.ctl label { font-size: 0.85rem; font-weight: 600; }
+select, input[type="search"], button {
+  font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--muted); border-radius: 4px;
+  background: var(--bg); color: var(--ink);
+}
+button { cursor: pointer; }
+.count { font-weight: 600; margin: 0.75rem 0; }
+.table-wrap { overflow-x: auto; }
+.findings td:nth-child(7) { min-width: 18rem; }
+.findings td:nth-child(2), .findings td:nth-child(3) { white-space: nowrap; }
+th button.sort {
+  border: none; background: none; padding: 0; font: inherit; font-weight: 700; color: inherit;
+}
+th[aria-sort="ascending"] button.sort::after { content: " ▲"; }
+th[aria-sort="descending"] button.sort::after { content: " ▼"; }
+.badge { display: inline-block; white-space: nowrap; border-radius: 3px; padding: 0 0.4rem; font-size: 0.85rem; font-weight: 700; color: #1a1a1a; border: 1px solid #1a1a1a; }
+.badge.sev-error { background: var(--error); }
+.badge.sev-warning { background: var(--warning); }
+.badge.sev-info { background: var(--info); }
+.finding { border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: 6px; padding: 0.25rem 1rem 0.75rem; margin: 1rem 0; }
+.finding.sev-error { border-left-color: var(--error); }
+.finding.sev-warning { border-left-color: var(--warning); }
+.finding.sev-info { border-left-color: var(--info); }
+.finding:target, .finding.is-current { box-shadow: 0 0 0 3px var(--focus); }
+.finding h3 { margin: 0.75rem 0 0.5rem; }
+.finding dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.3rem 1rem; margin: 0; }
+.finding dt { font-weight: 600; color: var(--muted); }
+.finding dd { margin: 0; overflow-wrap: anywhere; }
+.layer-label { display: inline-block; font-weight: 700; border: 2px solid var(--ink); padding: 0 0.4rem; }
+.cell-text { margin: 0; padding: 0.4rem 0.6rem; background: var(--panel); border-left: 3px solid var(--line); white-space: pre-wrap; }
+.page-footer { margin-top: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+@media screen {
+  .is-filtered { display: none; }
+  /* Large reports (R14): skip layout and paint of whatever is off screen. The placeholder
+     sizes come from the finding count, which the template sets on each container. */
+  .table-wrap { content-visibility: auto; contain-intrinsic-size: auto calc(var(--rows, 50) * 2.6rem); }
+  #details { content-visibility: auto; contain-intrinsic-size: auto calc(var(--rows, 50) * 16rem); }
+  .finding { content-visibility: auto; contain-intrinsic-size: auto 14rem; }
+}
+@media (max-width: 40rem) { .finding dl { grid-template-columns: 1fr; } }
+@media print {
+  :root { color-scheme: light; }
+  body { max-width: none; padding: 0; font-size: 10.5pt; }
+  .controls, .skip, .js-only, .hint { display: none !important; }
+  .is-filtered { display: revert !important; }
+  tr.is-filtered { display: table-row !important; }
+  h2 { break-after: avoid; }
+  .finding, figure, tr { break-inside: avoid; }
+  a { color: var(--ink); text-decoration: none; }
+  .finding:target, .finding.is-current { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#findings">Skip to findings</a>
+<header class="page-header">
+  <p class="eyebrow">csf-verify 0.2.0 · Use case UC3 · full prompt</p>
+  <h1>Review report: analysis-uc3-clean.xlsx</h1>
+  
+  <blockquote class="qualified">
+    <p>“AI-generated content should always be reviewed by qualified personnel.”</p>
+    <footer>NIST SP 1353 (Initial Public Draft), pp. 3 and 7</footer>
+  </blockquote>
+</header>
+
+<main>
+<section id="summary" aria-labelledby="h-summary">
+  <h2 id="h-summary">Summary</h2>
+  <ul class="tiles">
+    <li class="tile"><span class="tile-n">134</span> <span class="tile-l">rows checked</span></li>
+    <li class="tile"><span class="tile-n">0</span> <span class="tile-l">findings</span></li>
+    
+    <li class="tile sev-error"><span class="tile-n"><span class="sym" aria-hidden="true">✕</span> 0</span> <span class="tile-l">errors</span></li>
+    
+    <li class="tile sev-warning"><span class="tile-n"><span class="sym" aria-hidden="true">!</span> 0</span> <span class="tile-l">warnings</span></li>
+    
+    <li class="tile sev-info"><span class="tile-n"><span class="sym" aria-hidden="true">i</span> 0</span> <span class="tile-l">info</span></li>
+    
+  </ul>
+  <h3>Findings by layer</h3>
+  <ul class="layers">
+    
+    <li><strong>0</strong> Baseline (NIST as written)</li>
+    
+    <li><strong>0</strong> Extension, not NIST guidance</li>
+    
+    <li><strong>0</strong> AI-assisted, advisory</li>
+    
+  </ul>
+  
+  <h3>Run</h3>
+  <table class="meta">
+    <tbody>
+      <tr><th scope="row">Tool</th><td>csf-verify 0.2.0</td></tr>
+      <tr><th scope="row">Use case</th><td>UC3 (full prompt)</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>csf-2.0</code> 0.1.0: CSF 2.0 Core identifiers and outcome text (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>sp1353-ipd.uc3</code> 0.1.0: SP 1353 IPD, Use Case 3: Target State Profile (full prompt) (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">CSF Core</th><td>2.0 (NIST CSF 2.0 Organizational Profile Template v1.0, columns A-B), SHA256 <code class="hash">f9ade2f19a253e2c07ff181c3c7a63c8001226e272ee44002556aa690d94fa2e</code></td></tr>
+      <tr><th scope="row">Table</th><td>Sheet “Current and Target Profile”</td></tr>
+    </tbody>
+  </table>
+  <h3>Input files</h3>
+  <table class="meta inputs">
+    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
+    <tbody>
+      
+      <tr><td>analysis</td><td>analysis-uc3-clean.xlsx</td><td><code class="hash">1567a03386915eeebb7c48c8d580f3080b76bf14cd53daebf76c3898ff2efa05</code></td></tr>
+      
+      <tr><td>org-config</td><td>csf-verify.org.yaml</td><td><code class="hash">36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f</code></td></tr>
+      
+      <tr><td>records</td><td>inventory.csv</td><td><code class="hash">ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822</code></td></tr>
+      
+      <tr><td>records</td><td>requirements.csv</td><td><code class="hash">fb7737dab40cc5a73860d26704ed6feddf61bfd59ebb5605cafae914e1930818</code></td></tr>
+      
+    </tbody>
+  </table>
+</section>
+
+<section id="charts" aria-labelledby="h-charts">
+  <h2 id="h-charts">Charts</h2>
+  <p class="js-only hint" hidden>Select a bar or a map cell to filter the findings table.</p>
+  <figure>
+    <figcaption><h3>Findings by Function</h3></figcaption>
+    <svg xmlns="http://www.w3.org/2000/svg" class="chart" role="group" aria-labelledby="chart-fn-title" viewBox="0 0 760 274" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="chart-fn-title">Rows with and without findings, by CSF Function</title><g class="bar" data-filter-key="function" data-filter-value="GV" aria-label="GV Govern 0 of 31 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 31 with no findings"><rect x="130" y="24" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="38" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">GV Govern</tspan> <tspan x="562" font-size="12">0 of 31 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="ID" aria-label="ID Identify 0 of 21 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 21 with no findings"><rect x="130" y="58" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="72" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">ID Identify</tspan> <tspan x="562" font-size="12">0 of 21 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="PR" aria-label="PR Protect 0 of 22 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 22 with no findings"><rect x="130" y="92" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="106" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">PR Protect</tspan> <tspan x="562" font-size="12">0 of 22 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="DE" aria-label="DE Detect 0 of 11 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 11 with no findings"><rect x="130" y="126" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="140" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">DE Detect</tspan> <tspan x="562" font-size="12">0 of 11 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="RS" aria-label="RS Respond 0 of 13 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 13 with no findings"><rect x="130" y="160" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="174" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">RS Respond</tspan> <tspan x="562" font-size="12">0 of 13 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="RC" aria-label="RC Recover 0 of 8 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 8 with no findings"><rect x="130" y="194" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="208" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">RC Recover</tspan> <tspan x="562" font-size="12">0 of 8 rows have findings</tspan></text></g><rect x="0" y="248" width="14" height="14" fill="#D55E00" stroke="#4D4D4D" stroke-width="1" class="line"/><text x="20" y="260" font-size="12" fill="#1A1A1A" class="ink">✕ Errors</text><rect x="96" y="248" width="14" height="14" fill="#E69F00" stroke="#4D4D4D" stroke-width="1" class="line"/><text x="116" y="260" font-size="12" fill="#1A1A1A" class="ink">! Warnings only</text><rect x="241" y="248" width="14" height="14" fill="#56B4E9" stroke="#4D4D4D" stroke-width="1" class="line"/><text x="261" y="260" font-size="12" fill="#1A1A1A" class="ink">i Info only</text><rect x="358" y="248" width="14" height="14" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="378" y="260" font-size="12" fill="#1A1A1A" class="ink">No findings</text></svg>
+    
+  </figure>
+  <figure>
+    <figcaption><h3>Outcome map</h3></figcaption>
+    <svg xmlns="http://www.w3.org/2000/svg" class="chart" role="group" aria-labelledby="chart-map-title" viewBox="0 0 730 714" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="chart-map-title">Outcome map: every outcome row, shaded by its most severe finding</title><text x="0" y="27" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">GV.OC</text><g class="cell" aria-label="01 GV.OC-01: no findings"><title>01 GV.OC-01: no findings</title><rect x="70" y="10" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 GV.OC-02: no findings"><title>02 GV.OC-02: no findings</title><rect x="136" y="10" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 GV.OC-03: no findings"><title>03 GV.OC-03: no findings</title><rect x="202" y="10" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 GV.OC-04: no findings"><title>04 GV.OC-04: no findings</title><rect x="268" y="10" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="05 GV.OC-05: no findings"><title>05 GV.OC-05: no findings</title><rect x="334" y="10" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="27" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">05</text></g><text x="0" y="57" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">GV.RM</text><g class="cell" aria-label="01 GV.RM-01: no findings"><title>01 GV.RM-01: no findings</title><rect x="70" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 GV.RM-02: no findings"><title>02 GV.RM-02: no findings</title><rect x="136" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 GV.RM-03: no findings"><title>03 GV.RM-03: no findings</title><rect x="202" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 GV.RM-04: no findings"><title>04 GV.RM-04: no findings</title><rect x="268" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="05 GV.RM-05: no findings"><title>05 GV.RM-05: no findings</title><rect x="334" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">05</text></g><g class="cell" aria-label="06 GV.RM-06: no findings"><title>06 GV.RM-06: no findings</title><rect x="400" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="431" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">06</text></g><g class="cell" aria-label="07 GV.RM-07: no findings"><title>07 GV.RM-07: no findings</title><rect x="466" y="40" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="497" y="57" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">07</text></g><text x="0" y="87" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">GV.RR</text><g class="cell" aria-label="01 GV.RR-01: no findings"><title>01 GV.RR-01: no findings</title><rect x="70" y="70" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="87" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 GV.RR-02: no findings"><title>02 GV.RR-02: no findings</title><rect x="136" y="70" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="87" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 GV.RR-03: no findings"><title>03 GV.RR-03: no findings</title><rect x="202" y="70" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="87" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 GV.RR-04: no findings"><title>04 GV.RR-04: no findings</title><rect x="268" y="70" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="87" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><text x="0" y="117" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">GV.PO</text><g class="cell" aria-label="01 GV.PO-01: no findings"><title>01 GV.PO-01: no findings</title><rect x="70" y="100" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="117" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 GV.PO-02: no findings"><title>02 GV.PO-02: no findings</title><rect x="136" y="100" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="117" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><text x="0" y="147" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">GV.OV</text><g class="cell" aria-label="01 GV.OV-01: no findings"><title>01 GV.OV-01: no findings</title><rect x="70" y="130" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="147" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 GV.OV-02: no findings"><title>02 GV.OV-02: no findings</title><rect x="136" y="130" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="147" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 GV.OV-03: no findings"><title>03 GV.OV-03: no findings</title><rect x="202" y="130" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="147" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><text x="0" y="177" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">GV.SC</text><g class="cell" aria-label="01 GV.SC-01: no findings"><title>01 GV.SC-01: no findings</title><rect x="70" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 GV.SC-02: no findings"><title>02 GV.SC-02: no findings</title><rect x="136" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 GV.SC-03: no findings"><title>03 GV.SC-03: no findings</title><rect x="202" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 GV.SC-04: no findings"><title>04 GV.SC-04: no findings</title><rect x="268" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="05 GV.SC-05: no findings"><title>05 GV.SC-05: no findings</title><rect x="334" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">05</text></g><g class="cell" aria-label="06 GV.SC-06: no findings"><title>06 GV.SC-06: no findings</title><rect x="400" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="431" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">06</text></g><g class="cell" aria-label="07 GV.SC-07: no findings"><title>07 GV.SC-07: no findings</title><rect x="466" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="497" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">07</text></g><g class="cell" aria-label="08 GV.SC-08: no findings"><title>08 GV.SC-08: no findings</title><rect x="532" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="563" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">08</text></g><g class="cell" aria-label="09 GV.SC-09: no findings"><title>09 GV.SC-09: no findings</title><rect x="598" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="629" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">09</text></g><g class="cell" aria-label="10 GV.SC-10: no findings"><title>10 GV.SC-10: no findings</title><rect x="664" y="160" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="695" y="177" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">10</text></g><text x="0" y="207" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">ID.AM</text><g class="cell" aria-label="01 ID.AM-01: no findings"><title>01 ID.AM-01: no findings</title><rect x="70" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 ID.AM-02: no findings"><title>02 ID.AM-02: no findings</title><rect x="136" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 ID.AM-03: no findings"><title>03 ID.AM-03: no findings</title><rect x="202" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 ID.AM-04: no findings"><title>04 ID.AM-04: no findings</title><rect x="268" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="05 ID.AM-05: no findings"><title>05 ID.AM-05: no findings</title><rect x="334" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">05</text></g><g class="cell" aria-label="07 ID.AM-07: no findings"><title>07 ID.AM-07: no findings</title><rect x="400" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="431" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">07</text></g><g class="cell" aria-label="08 ID.AM-08: no findings"><title>08 ID.AM-08: no findings</title><rect x="466" y="190" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="497" y="207" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">08</text></g><text x="0" y="237" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">ID.RA</text><g class="cell" aria-label="01 ID.RA-01: no findings"><title>01 ID.RA-01: no findings</title><rect x="70" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 ID.RA-02: no findings"><title>02 ID.RA-02: no findings</title><rect x="136" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 ID.RA-03: no findings"><title>03 ID.RA-03: no findings</title><rect x="202" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 ID.RA-04: no findings"><title>04 ID.RA-04: no findings</title><rect x="268" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="05 ID.RA-05: no findings"><title>05 ID.RA-05: no findings</title><rect x="334" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">05</text></g><g class="cell" aria-label="06 ID.RA-06: no findings"><title>06 ID.RA-06: no findings</title><rect x="400" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="431" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">06</text></g><g class="cell" aria-label="07 ID.RA-07: no findings"><title>07 ID.RA-07: no findings</title><rect x="466" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="497" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">07</text></g><g class="cell" aria-label="08 ID.RA-08: no findings"><title>08 ID.RA-08: no findings</title><rect x="532" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="563" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">08</text></g><g class="cell" aria-label="09 ID.RA-09: no findings"><title>09 ID.RA-09: no findings</title><rect x="598" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="629" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">09</text></g><g class="cell" aria-label="10 ID.RA-10: no findings"><title>10 ID.RA-10: no findings</title><rect x="664" y="220" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="695" y="237" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">10</text></g><text x="0" y="267" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">ID.IM</text><g class="cell" aria-label="01 ID.IM-01: no findings"><title>01 ID.IM-01: no findings</title><rect x="70" y="250" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="267" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 ID.IM-02: no findings"><title>02 ID.IM-02: no findings</title><rect x="136" y="250" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="267" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 ID.IM-03: no findings"><title>03 ID.IM-03: no findings</title><rect x="202" y="250" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="267" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 ID.IM-04: no findings"><title>04 ID.IM-04: no findings</title><rect x="268" y="250" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="267" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><text x="0" y="297" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">PR.AA</text><g class="cell" aria-label="01 PR.AA-01: no findings"><title>01 PR.AA-01: no findings</title><rect x="70" y="280" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 PR.AA-02: no findings"><title>02 PR.AA-02: no findings</title><rect x="136" y="280" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 PR.AA-03: no findings"><title>03 PR.AA-03: no findings</title><rect x="202" y="280" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 PR.AA-04: no findings"><title>04 PR.AA-04: no findings</title><rect x="268" y="280" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="05 PR.AA-05: no findings"><title>05 PR.AA-05: no findings</title><rect x="334" y="280" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">05</text></g><g class="cell" aria-label="06 PR.AA-06: no findings"><title>06 PR.AA-06: no findings</title><rect x="400" y="280" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="431" y="297" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">06</text></g><text x="0" y="327" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">PR.AT</text><g class="cell" aria-label="01 PR.AT-01: no findings"><title>01 PR.AT-01: no findings</title><rect x="70" y="310" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="327" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 PR.AT-02: no findings"><title>02 PR.AT-02: no findings</title><rect x="136" y="310" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="327" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><text x="0" y="357" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">PR.DS</text><g class="cell" aria-label="01 PR.DS-01: no findings"><title>01 PR.DS-01: no findings</title><rect x="70" y="340" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="357" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 PR.DS-02: no findings"><title>02 PR.DS-02: no findings</title><rect x="136" y="340" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="357" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="10 PR.DS-10: no findings"><title>10 PR.DS-10: no findings</title><rect x="202" y="340" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="357" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">10</text></g><g class="cell" aria-label="11 PR.DS-11: no findings"><title>11 PR.DS-11: no findings</title><rect x="268" y="340" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="357" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">11</text></g><text x="0" y="387" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">PR.PS</text><g class="cell" aria-label="01 PR.PS-01: no findings"><title>01 PR.PS-01: no findings</title><rect x="70" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 PR.PS-02: no findings"><title>02 PR.PS-02: no findings</title><rect x="136" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 PR.PS-03: no findings"><title>03 PR.PS-03: no findings</title><rect x="202" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 PR.PS-04: no findings"><title>04 PR.PS-04: no findings</title><rect x="268" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="05 PR.PS-05: no findings"><title>05 PR.PS-05: no findings</title><rect x="334" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">05</text></g><g class="cell" aria-label="06 PR.PS-06: no findings"><title>06 PR.PS-06: no findings</title><rect x="400" y="370" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="431" y="387" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">06</text></g><text x="0" y="417" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">PR.IR</text><g class="cell" aria-label="01 PR.IR-01: no findings"><title>01 PR.IR-01: no findings</title><rect x="70" y="400" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="417" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 PR.IR-02: no findings"><title>02 PR.IR-02: no findings</title><rect x="136" y="400" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="417" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 PR.IR-03: no findings"><title>03 PR.IR-03: no findings</title><rect x="202" y="400" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="417" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 PR.IR-04: no findings"><title>04 PR.IR-04: no findings</title><rect x="268" y="400" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="417" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><text x="0" y="447" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">DE.CM</text><g class="cell" aria-label="01 DE.CM-01: no findings"><title>01 DE.CM-01: no findings</title><rect x="70" y="430" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 DE.CM-02: no findings"><title>02 DE.CM-02: no findings</title><rect x="136" y="430" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 DE.CM-03: no findings"><title>03 DE.CM-03: no findings</title><rect x="202" y="430" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="06 DE.CM-06: no findings"><title>06 DE.CM-06: no findings</title><rect x="268" y="430" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">06</text></g><g class="cell" aria-label="09 DE.CM-09: no findings"><title>09 DE.CM-09: no findings</title><rect x="334" y="430" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="447" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">09</text></g><text x="0" y="477" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">DE.AE</text><g class="cell" aria-label="02 DE.AE-02: no findings"><title>02 DE.AE-02: no findings</title><rect x="70" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 DE.AE-03: no findings"><title>03 DE.AE-03: no findings</title><rect x="136" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 DE.AE-04: no findings"><title>04 DE.AE-04: no findings</title><rect x="202" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="06 DE.AE-06: no findings"><title>06 DE.AE-06: no findings</title><rect x="268" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">06</text></g><g class="cell" aria-label="07 DE.AE-07: no findings"><title>07 DE.AE-07: no findings</title><rect x="334" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">07</text></g><g class="cell" aria-label="08 DE.AE-08: no findings"><title>08 DE.AE-08: no findings</title><rect x="400" y="460" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="431" y="477" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">08</text></g><text x="0" y="507" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">RS.MA</text><g class="cell" aria-label="01 RS.MA-01: no findings"><title>01 RS.MA-01: no findings</title><rect x="70" y="490" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 RS.MA-02: no findings"><title>02 RS.MA-02: no findings</title><rect x="136" y="490" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 RS.MA-03: no findings"><title>03 RS.MA-03: no findings</title><rect x="202" y="490" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 RS.MA-04: no findings"><title>04 RS.MA-04: no findings</title><rect x="268" y="490" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="05 RS.MA-05: no findings"><title>05 RS.MA-05: no findings</title><rect x="334" y="490" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="507" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">05</text></g><text x="0" y="537" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">RS.AN</text><g class="cell" aria-label="03 RS.AN-03: no findings"><title>03 RS.AN-03: no findings</title><rect x="70" y="520" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="537" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="06 RS.AN-06: no findings"><title>06 RS.AN-06: no findings</title><rect x="136" y="520" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="537" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">06</text></g><g class="cell" aria-label="07 RS.AN-07: no findings"><title>07 RS.AN-07: no findings</title><rect x="202" y="520" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="537" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">07</text></g><g class="cell" aria-label="08 RS.AN-08: no findings"><title>08 RS.AN-08: no findings</title><rect x="268" y="520" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="537" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">08</text></g><text x="0" y="567" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">RS.CO</text><g class="cell" aria-label="02 RS.CO-02: no findings"><title>02 RS.CO-02: no findings</title><rect x="70" y="550" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="567" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 RS.CO-03: no findings"><title>03 RS.CO-03: no findings</title><rect x="136" y="550" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="567" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><text x="0" y="597" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">RS.MI</text><g class="cell" aria-label="01 RS.MI-01: no findings"><title>01 RS.MI-01: no findings</title><rect x="70" y="580" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="597" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 RS.MI-02: no findings"><title>02 RS.MI-02: no findings</title><rect x="136" y="580" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="597" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><text x="0" y="627" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">RC.RP</text><g class="cell" aria-label="01 RC.RP-01: no findings"><title>01 RC.RP-01: no findings</title><rect x="70" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">01</text></g><g class="cell" aria-label="02 RC.RP-02: no findings"><title>02 RC.RP-02: no findings</title><rect x="136" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">02</text></g><g class="cell" aria-label="03 RC.RP-03: no findings"><title>03 RC.RP-03: no findings</title><rect x="202" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="233" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 RC.RP-04: no findings"><title>04 RC.RP-04: no findings</title><rect x="268" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="299" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><g class="cell" aria-label="05 RC.RP-05: no findings"><title>05 RC.RP-05: no findings</title><rect x="334" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="365" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">05</text></g><g class="cell" aria-label="06 RC.RP-06: no findings"><title>06 RC.RP-06: no findings</title><rect x="400" y="610" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="431" y="627" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">06</text></g><text x="0" y="657" font-size="12" font-weight="600" fill="#1A1A1A" class="ink">RC.CO</text><g class="cell" aria-label="03 RC.CO-03: no findings"><title>03 RC.CO-03: no findings</title><rect x="70" y="640" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="101" y="657" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">03</text></g><g class="cell" aria-label="04 RC.CO-04: no findings"><title>04 RC.CO-04: no findings</title><rect x="136" y="640" width="62" height="26" rx="3" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="167" y="657" font-size="12" text-anchor="middle" fill="#1A1A1A" class="ink">04</text></g><rect x="0" y="688" width="14" height="14" fill="#D55E00" stroke="#4D4D4D" stroke-width="1" class="line"/><text x="20" y="700" font-size="12" fill="#1A1A1A" class="ink">✕ Error</text><rect x="89" y="688" width="14" height="14" fill="#E69F00" stroke="#4D4D4D" stroke-width="1" class="line"/><text x="109" y="700" font-size="12" fill="#1A1A1A" class="ink">! Warning</text><rect x="192" y="688" width="14" height="14" fill="#56B4E9" stroke="#4D4D4D" stroke-width="1" class="line"/><text x="212" y="700" font-size="12" fill="#1A1A1A" class="ink">i Info</text><rect x="274" y="688" width="14" height="14" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="294" y="700" font-size="12" fill="#1A1A1A" class="ink">No findings</text><text x="726" y="700" font-size="12" text-anchor="end" fill="#1A1A1A" class="ink">Dashed, ? = missing</text></svg>
+  </figure>
+  <figure>
+    <figcaption><h3>Rules with the most findings</h3></figcaption>
+    <svg xmlns="http://www.w3.org/2000/svg" class="chart" role="group" aria-labelledby="chart-rules-title" viewBox="0 0 760 50" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="chart-rules-title">Rules with the most findings</title><text x="0" y="24" font-size="13" fill="#1A1A1A" class="ink">No findings.</text></svg>
+  </figure>
+</section>
+
+<section id="findings" aria-labelledby="h-findings">
+  <h2 id="h-findings">Findings</h2>
+  <form id="controls" class="controls js-only" role="search" aria-label="Filter findings" hidden>
+    <div class="ctl"><label for="f-function">Function</label>
+      <select id="f-function" data-key="function"><option value="">All</option><option value="GV">GV Govern</option><option value="ID">ID Identify</option><option value="PR">PR Protect</option><option value="DE">DE Detect</option><option value="RS">RS Respond</option><option value="RC">RC Recover</option></select></div>
+    <div class="ctl"><label for="f-category">Category</label>
+      <select id="f-category" data-key="category"><option value="">All</option></select></div>
+    <div class="ctl"><label for="f-outcome">Outcome</label>
+      <select id="f-outcome" data-key="outcome"><option value="">All</option></select></div>
+    <div class="ctl"><label for="f-severity">Severity</label>
+      <select id="f-severity" data-key="severity"><option value="">All</option><option value="error">✕ Error</option><option value="warning">! Warning</option><option value="info">i Info</option></select></div>
+    <div class="ctl"><label for="f-layer">Layer</label>
+      <select id="f-layer" data-key="layer"><option value="">All</option><option value="baseline">Baseline (NIST as written)</option><option value="extension">Extension, not NIST guidance</option><option value="ai-advisory">AI-assisted, advisory</option></select></div>
+    <div class="ctl ctl-wide"><label for="f-rule">Rule</label>
+      <select id="f-rule" data-key="rule"><option value="">All</option></select></div>
+    <div class="ctl ctl-wide"><label for="f-search">Search</label>
+      <input id="f-search" type="search" autocomplete="off" placeholder="Text in any column"></div>
+    <div class="ctl"><button type="reset" id="f-reset">Clear filters</button></div>
+  </form>
+  <p id="count" class="count" aria-live="polite">0 findings</p>
+  <div class="table-wrap" style="--rows: 0">
+  <table id="findings-table" class="findings">
+    <caption class="visually-hidden">Findings, sorted by Function, outcome order, severity and rule</caption>
+    <thead>
+      <tr>
+        <th scope="col" data-sort="num">#</th>
+        <th scope="col" data-sort="order">Outcome</th>
+        <th scope="col" data-sort="text">Cell</th>
+        <th scope="col" data-sort="sev">Severity</th>
+        <th scope="col" data-sort="text">Layer</th>
+        <th scope="col" data-sort="text">Rule</th>
+        <th scope="col" data-sort="text">Message</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  </div>
+  <p>No findings.</p>
+</section>
+
+<section id="details" aria-labelledby="h-details" style="--rows: 0">
+  <h2 id="h-details">Finding details</h2>
+  
+</section>
+</main>
+
+<footer class="page-footer">
+  <p>“AI-generated content should always be reviewed by qualified personnel.” (NIST SP 1353 (Initial Public Draft), pp. 3 and 7)</p>
+  <p>This report lists findings against the rules named in each finding. It is an aid to the human reviewer, not a compliance determination.</p>
+  <p>Generated by csf-verify 0.2.0. The same inputs and profile versions give a byte-identical report. This file is self-contained and makes no network requests.</p>
+</footer>
+<script>/* csf-verify report: filters, search, sorting and chart-to-table links.
+   Plain JavaScript, no dependencies. The page is complete without it. Text from the analysis
+   is only ever read with textContent; nothing is written as HTML. */
+(function () {
+  "use strict";
+  var doc = document;
+  doc.documentElement.classList.remove("no-js");
+  doc.documentElement.classList.add("js");
+
+  var form = doc.getElementById("controls");
+  var table = doc.getElementById("findings-table");
+  if (!form || !table) { return; }
+  var tbody = table.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var total = rows.length;
+  var count = doc.getElementById("count");
+  var search = doc.getElementById("f-search");
+  var selects = Array.prototype.slice.call(form.querySelectorAll("select[data-key]"));
+  var details = {};
+  Array.prototype.forEach.call(doc.querySelectorAll("article.finding"), function (a) {
+    details[a.getAttribute("data-id")] = a;
+  });
+  Array.prototype.forEach.call(doc.querySelectorAll(".js-only"), function (el) {
+    el.hidden = false;
+  });
+
+  function plural(n) { return n === 1 ? "finding" : "findings"; }
+
+  /* Large reports (R14): read each row's attributes and search text once, and touch the DOM
+     only for rows whose state changes. */
+  var items = rows.map(function (tr) {
+    var id = tr.getAttribute("data-id");
+    return { tr: tr, detail: details[id] || null, data: tr.dataset, text: null, hidden: false };
+  });
+  function searchText(item) {
+    if (item.text === null) {
+      item.text = (item.tr.textContent + " " +
+        (item.detail ? item.detail.textContent : "")).toLowerCase();
+    }
+    return item.text;
+  }
+
+  function apply() {
+    var query = search.value.trim().toLowerCase();
+    var wanted = selects.filter(function (s) { return s.value; }).map(function (s) {
+      return { key: s.getAttribute("data-key"), value: s.value };
+    });
+    var shown = 0;
+    items.forEach(function (item) {
+      var ok = wanted.every(function (w) { return item.data[w.key] === w.value; });
+      if (ok && query) { ok = searchText(item).indexOf(query) !== -1; }
+      if (item.hidden === ok) {
+        item.hidden = !ok;
+        item.tr.classList.toggle("is-filtered", !ok);
+        if (item.detail) { item.detail.classList.toggle("is-filtered", !ok); }
+      }
+      if (ok) { shown += 1; }
+    });
+    count.textContent = shown === total
+      ? "Showing all " + total + " " + plural(total)
+      : "Showing " + shown + " of " + total + " " + plural(total);
+  }
+
+  selects.forEach(function (s) { s.addEventListener("change", apply); });
+  var pending = null;
+  search.addEventListener("input", function () {
+    if (total <= 1000) { apply(); return; }
+    clearTimeout(pending);  /* debounce typing in large reports */
+    pending = setTimeout(apply, 120);
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("reset", function () { setTimeout(apply, 0); });
+
+  /* Sorting: each header becomes a button; aria-sort tells assistive technology the state. */
+  var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
+  headers.forEach(function (th, index) {
+    var button = doc.createElement("button");
+    button.type = "button";
+    button.className = "sort";
+    button.textContent = th.textContent;
+    th.textContent = "";
+    th.appendChild(button);
+    button.addEventListener("click", function () {
+      var dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+      headers.forEach(function (h) { h.removeAttribute("aria-sort"); });
+      th.setAttribute("aria-sort", dir);
+      var kind = th.getAttribute("data-sort");
+      var keyed = rows.map(function (tr) {
+        var key;
+        if (kind === "num" || kind === "order") { key = Number(tr.getAttribute("data-order")); }
+        else if (kind === "sev") { key = Number(tr.getAttribute("data-sev")); }
+        else { key = tr.cells[index].textContent.trim().toLowerCase(); }
+        return { tr: tr, key: key, order: Number(tr.getAttribute("data-order")) };
+      });
+      keyed.sort(function (a, b) {
+        var c = a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+        if (dir === "descending") { c = -c; }
+        return c || a.order - b.order;
+      });
+      keyed.forEach(function (k) { tbody.appendChild(k.tr); });
+    });
+  });
+
+  /* Charts: bars and map cells become buttons that filter the table. */
+  function filterTo(key, value) {
+    form.reset();
+    selects.forEach(function (s) { s.value = ""; });
+    search.value = "";
+    var select = form.querySelector('select[data-key="' + key + '"]');
+    if (select) { select.value = value; }
+    apply();
+    doc.getElementById("findings").scrollIntoView();
+    count.focus();
+  }
+  count.setAttribute("tabindex", "-1");
+  Array.prototype.forEach.call(doc.querySelectorAll(".chart [data-filter-key]"), function (el) {
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    function go() { filterTo(el.getAttribute("data-filter-key"), el.getAttribute("data-filter-value")); }
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  });
+
+  /* Stable links: #finding-<id> opens that finding, clearing filters that hide it. */
+  var current = null;
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id.indexOf("finding-") !== 0) { return; }
+    var el = doc.getElementById(id);
+    if (!el) { return; }
+    if (el.classList.contains("is-filtered")) {
+      form.reset();
+      selects.forEach(function (s) { s.value = ""; });
+      search.value = "";
+      apply();
+    }
+    if (current) { current.classList.remove("is-current"); }
+    current = el;
+    el.classList.add("is-current");
+    el.scrollIntoView();
+    el.focus();
+  }
+  window.addEventListener("hashchange", openFromHash);
+  apply();
+  openFromHash();
+})();
+</script>
+</body>
+</html>
