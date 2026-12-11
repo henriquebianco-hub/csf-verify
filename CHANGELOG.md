@@ -7,7 +7,7 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Added
 
-- Privacy page (`PRIVACY.md`) in plain language, with tests that back its promises: no networking
+- Privacy page (`docs/PRIVACY.md`) in plain language, with tests that back its promises: no networking
   code outside the planned AI adapters, and no user name, computer name, folder path or time in any
   output.
 - Security policy, contributing guide and code of conduct.
@@ -18,6 +18,11 @@ versioning. Profiles carry their own versions, recorded in every report.
   quote, where it fires in the examples and the unit tests for its check type; every report
   requirement (R1 to R15) and privacy promise with the tests that enforce it; links to NIST's
   template, prompts and example files. A test fails when the page is stale.
+- Docs site built with Zensical (`zensical.toml`): home page, user guide, validation page, rule
+  reference, trust pages and design docs. CI builds it in strict mode (broken links or anchors
+  fail) and keeps it as a downloadable artifact; it is published from v1.0, when the repository
+  goes public. The site loads no web fonts, analytics or trackers. The privacy, security,
+  contributing and code of conduct pages moved into `docs/` (GitHub still finds them there).
 - Clean examples (`examples/device-lifecycle/clean/`): the UC2 and UC3 example analyses with every
   planted mistake corrected. Tests assert zero findings, no skipped checks and byte-identical
   golden reports.

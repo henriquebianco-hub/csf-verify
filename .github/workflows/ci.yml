@@ -26,6 +26,22 @@ jobs:
       - run: uv run mypy src
       - run: uv run pytest --cov=csf_verify.checks --cov=csf_verify.profiles --cov-fail-under=90
 
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked
+      - run: uv run zensical build --strict
+      # Not published while the repository is private (until v1.0); download it from the run.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-site
+          path: site/
+          retention-days: 14
+
   browser:
     runs-on: ubuntu-latest
     steps:

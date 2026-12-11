@@ -1,0 +1,76 @@
+# Docs site for csf-verify. Build: uv run zensical build --strict (output in site/).
+# Preview: uv run zensical serve. Not published while the repository is private (until v1.0).
+
+[project]
+site_name = "csf-verify"
+site_description = "Check AI-generated NIST CSF 2.0 analyses before you rely on them."
+site_url = "https://henriquebianco-hub.github.io/csf-verify/"
+# No repo_url: the theme would ask GitHub's API for star counts from every visitor's browser.
+docs_dir = "docs"
+site_dir = "site"
+copyright = "csf-verify is Apache-2.0. Not affiliated with or endorsed by NIST."
+nav = [
+  { "Home" = "index.md" },
+  { "User guide" = [
+    "guide/index.md",
+    "guide/install.md",
+    "guide/quickstart.md",
+    "guide/inputs.md",
+    "guide/reading-the-report.md",
+    "guide/troubleshooting.md",
+    "guide/faq.md",
+  ] },
+  { "Validation" = "validation.md" },
+  { "Rule reference" = [
+    "rules/index.md",
+    "rules/csf-2.0.md",
+    "rules/sp1353-ipd.uc2.md",
+    "rules/sp1353-ipd.uc3.md",
+    "rules/sp1353-ipd-abbreviated.uc2.md",
+    "rules/sp1353-ipd-abbreviated.uc3.md",
+  ] },
+  { "Trust" = [
+    { "Privacy" = "PRIVACY.md" },
+    { "Security" = "SECURITY.md" },
+    { "Contributing" = "CONTRIBUTING.md" },
+    { "Code of conduct" = "CODE_OF_CONDUCT.md" },
+  ] },
+  { "Project" = [
+    { "Product spec" = "product-spec.md" },
+    { "Technical design" = "technical-design.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+font = false  # system fonts: no requests to Google Fonts (see docs/PRIVACY.md)
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.superfences = {}
+pymdownx.highlight = {}

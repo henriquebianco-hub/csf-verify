@@ -27,6 +27,9 @@ Installed from PyPI as normal dependencies (see `pyproject.toml`; exact versions
 | Playwright for Python | Apache-2.0 | https://github.com/microsoft/playwright-python |
 | pytest-playwright | Apache-2.0 | https://github.com/microsoft/playwright-pytest |
 | axe-core | MPL-2.0 | https://github.com/dequelabs/axe-core |
+| Zensical (docs site generator, with zensical-ui) | MIT (checked in the 0.1.6 wheel, Dec 11, 2026) | https://github.com/zensical/zensical |
+| Python-Markdown | BSD-3-Clause | https://github.com/Python-Markdown/markdown |
+| PyMdown Extensions | MIT | https://github.com/facelessuser/pymdown-extensions |
 | axe-playwright-python | MIT (license file checked in the 0.1.10 wheel, Dec 3, 2026); bundles axe-core 4.14.1 (MPL-2.0) | https://github.com/pamelafox/axe-playwright-python |
 | pytest, pytest-cov, ruff, mypy, jsonschema | MIT / Apache-2.0 | Tests, lint, types, schema validation | PyPI |
 

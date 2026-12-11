@@ -84,7 +84,8 @@ schemas/            profile.schema.json, findings.schema.json
 examples/device-lifecycle/   synthetic org, sources, register, inventory, AI analysis, expected/
   uc3/                       UC3 analysis, requirements, org config (citation keys), expected/
 tests/              unit tests per check type, profile tests, golden tests on examples
-docs/               MkDocs site; docs/rules/ is generated from profiles, do not hand-edit
+docs/               docs site (Zensical, zensical.toml); docs/rules/ and docs/validation.md are
+                    generated, do not hand-edit. Links to files outside docs/ use GitHub URLs
 ```
 
 ## Commands
@@ -108,6 +109,8 @@ uv run python scripts/make_device_lifecycle_uc3.py   # regenerate the UC3 exampl
 uv run python scripts/gen_schemas.py      # regenerate schemas/ from the models
 uv run python scripts/gen_rule_docs.py    # regenerate docs/rules/ from profiles
 uv run python scripts/gen_validation.py   # regenerate docs/validation.md (rules, tests, examples)
+uv run zensical serve                     # preview the docs site at http://localhost:8000
+uv run zensical build --strict            # build it into site/ (CI does this)
 uv run python scripts/make_device_lifecycle_analysis.py --clean   # regenerate the clean UC2 example
 ```
 

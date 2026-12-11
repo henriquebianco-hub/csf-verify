@@ -46,6 +46,7 @@ dev = [
   "playwright==1.65.3",
   "pytest-playwright==0.10.0",
   "axe-playwright-python==0.1.10",
+  "zensical>=0.1.6",
 ]
 
 [build-system]
