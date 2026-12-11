@@ -35,8 +35,10 @@ uv sync
 uv run csf-verify demo --out demo-report
 ```
 
-Open `demo-report/report.html` in any browser. The demo checks a fictional AI-generated analysis
-with [20 planted mistakes](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/README.md).
+Open `demo-report/report.html` in any browser. The demo is an ordinary `csf-verify check` on
+example files it copies to `demo-report/example-files/`, and it prints the command so you can run
+it yourself. The fictional AI-generated analysis has
+[20 planted mistakes](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/README.md).
 
 ### Prefer a page to the command line?
 

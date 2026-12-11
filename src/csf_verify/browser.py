@@ -15,7 +15,7 @@ import yaml
 
 from csf_verify import __version__
 from csf_verify.engine import RunInputs, run
-from csf_verify.examples import DEMO_USE_CASES, clean_example_inputs, demo_inputs
+from csf_verify.examples import browser_example
 from csf_verify.loaders import InputFile
 from csf_verify.outputs import FORMATS, render_outputs
 
@@ -38,12 +38,8 @@ def _file(item: dict[str, str]) -> InputFile:
 
 def inputs_from(request: dict[str, Any]) -> RunInputs:
     """Run inputs from a request: ``{"use_case", "prompt_variant", "files": {role: [...]}}``,
-    each file ``{"name", "path"}``; or ``{"example": "uc1", "clean": false}``."""
-    example = request.get("example")
-    if example:
-        if example not in DEMO_USE_CASES:
-            raise ValueError(f"unknown example {example!r}")
-        return clean_example_inputs(example) if request.get("clean") else demo_inputs(None, example)
+    each file ``{"name", "path"}``. The example is checked the same way: the page first puts
+    its files in the file pickers (``example_files``)."""
     use_case = request.get("use_case", "uc2")
     variant = request.get("prompt_variant", "full")
     if use_case not in USE_CASES:
@@ -98,3 +94,9 @@ def check(request_json: str, out_dir: str = "/csfv/out") -> str:
         "tool_version": __version__,
     }
     return json.dumps({"ok": True, "summary": summary, "outputs": outputs})
+
+
+def example_files(use_case: str) -> str:
+    """The example's files for the page's file pickers, as JSON ``[{role, name, path}]``; the
+    page reads each path from Pyodide's file system."""
+    return json.dumps(browser_example(use_case))

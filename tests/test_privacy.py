@@ -46,7 +46,7 @@ def test_local_server_only_listens_on_this_computer() -> None:
 
 def _output_text(folder: Path) -> str:
     parts = []
-    for path in sorted(folder.iterdir()):
+    for path in sorted(p for p in folder.iterdir() if p.is_file()):  # not example-files/
         if path.suffix == ".xlsx":
             with zipfile.ZipFile(path) as z:
                 # docProps keep the input's own properties; PRIVACY.md says so.

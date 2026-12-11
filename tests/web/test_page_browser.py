@@ -50,6 +50,13 @@ def page(browser: Browser, url: str, requests: list[Any]) -> Iterator[Page]:
 def test_example_runs_and_its_report_shows(page: Page) -> None:
     page.check("input[value=uc1]")
     page.click("#example")
+    # The example's files go into the ordinary pickers; the user runs them like any other files.
+    expect(page.locator("#status")).to_contain_text("analysis-uc1.docx")
+    names = page.eval_on_selector("#sources", "el => [...el.files].map(f => f.name)")
+    assert names == ["information-security-policy.md", "device-lifecycle-standard.md",
+                     "risk-register.csv"]  # fmt: skip
+    expect(page.locator("#run")).to_be_focused()
+    page.click("#run")
     expect(page.locator("#summary")).to_contain_text("analysis-uc1.docx: 13 findings")
     expect(page.locator("#results-h")).to_be_focused()
     frame = page.frame_locator("#report")
@@ -121,6 +128,8 @@ def test_accessibility_scan(browser: Browser, url: str) -> None:
     results = Axe().run(p, options=options)
     assert results.violations_count == 0, results.generate_report()
     p.click("#example")
+    expect(p.locator("#status")).to_contain_text("Run the checks")
+    p.click("#run")
     expect(p.locator("#summary")).to_contain_text("findings")
     results = Axe().run(p, options=options)
     assert results.violations_count == 0, results.generate_report()
