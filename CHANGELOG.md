@@ -5,6 +5,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-11
+
 ### Added
 
 - Browser page (`csf-verify ui`). Pick the analysis and your files, select **Run the checks**, and
