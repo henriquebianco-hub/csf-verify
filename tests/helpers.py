@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import io
+import zipfile
+from pathlib import Path
 from typing import Any
 
 from csf_verify.checks import registry
@@ -129,3 +132,17 @@ def run_check(c: CheckContext, check: str, params: dict[str, Any] | None = None)
 
 def records(set_name: str, rows: list[dict[str, str]]) -> list[Record]:
     return [Record(set=set_name, fields=r, row=n) for n, r in enumerate(rows, start=2)]
+
+
+def same_output(produced: Path, expected: Path) -> bool:
+    """Byte-identical, except that a workbook is compared entry by entry: its contents and
+    timestamps are fixed, but zlib builds differ between platforms (Windows), so the
+    compressed bytes may too."""
+    a, b = produced.read_bytes(), expected.read_bytes()
+    if a == b or produced.suffix != ".xlsx":
+        return a == b
+    za, zb = zipfile.ZipFile(io.BytesIO(a)), zipfile.ZipFile(io.BytesIO(b))
+    ia, ib = za.infolist(), zb.infolist()
+    return [(i.filename, i.date_time) for i in ia] == [
+        (i.filename, i.date_time) for i in ib
+    ] and all(za.read(i) == zb.read(i) for i in ia)

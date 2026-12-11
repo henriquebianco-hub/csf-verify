@@ -17,7 +17,7 @@ from csf_verify.examples import demo_inputs
 from csf_verify.loaders import InputFile
 from csf_verify.report.xlsx_annotate import FILL, annotate, annotated_name
 from tests.conftest import EXAMPLE
-from tests.helpers import LAYOUT
+from tests.helpers import LAYOUT, same_output
 
 
 def _wb(data: bytes) -> openpyxl.Workbook:
@@ -104,9 +104,10 @@ def test_report_command_writes_the_workbook_only_with_the_analysis(tmp_path: Pat
         ],
     )
     assert r.exit_code == 0, r.output
-    assert (tmp_path / "b" / "analysis-uc2.annotated.xlsx").read_bytes() == (
-        EXAMPLE / "expected" / "analysis-uc2.annotated.xlsx"
-    ).read_bytes()
+    assert same_output(
+        tmp_path / "b" / "analysis-uc2.annotated.xlsx",
+        EXAMPLE / "expected" / "analysis-uc2.annotated.xlsx",
+    )
     r = CliRunner().invoke(
         app,
         [

@@ -8,7 +8,9 @@ self-contained HTML report from v0.1 (updated December 3, 2026).*
 ## Pipeline
 
 A run is a straight, pure pipeline: same inputs and profile versions give byte-identical
-deterministic output.
+deterministic output. One exception across platforms: the annotated workbook is a ZIP file, and
+Python's zlib differs on Windows, so its compressed bytes can differ there while every entry and
+timestamp is identical (the golden tests compare it entry by entry).
 
 1. **Load** the CSF 2.0 Core snapshot, the selected profiles, the analysis file, the source register
    and sources, and the system of record.

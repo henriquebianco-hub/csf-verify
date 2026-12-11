@@ -114,4 +114,4 @@ def test_cli_prompt_variant(tmp_path: Path) -> None:
         ],
     )
     assert r.exit_code == 1, r.output
-    assert '"prompt_variant": "abbreviated"' in (tmp_path / "findings.json").read_text()
+    assert '"prompt_variant": "abbreviated"' in (tmp_path / "findings.json").read_text("utf-8")

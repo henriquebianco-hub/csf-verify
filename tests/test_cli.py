@@ -5,6 +5,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
+from csf_verify import __version__
 from csf_verify.cli import app
 from tests.conftest import EXAMPLE
 
@@ -70,7 +71,7 @@ def test_input_problem_gives_one_clear_message_and_exit_2(tmp_path: Path) -> Non
     r = runner.invoke(app, ["check", str(bad), "--out", str(tmp_path / "out")])
     assert r.exit_code == 2
     assert "could not check not-an-analysis.csv" in r.output
-    assert "docs/guide/troubleshooting.md" in r.output
+    assert "csf-verify/guide/troubleshooting/" in r.output
     assert "Traceback" not in r.output
     assert not (tmp_path / "out").exists()
 
@@ -115,3 +116,8 @@ def test_rules_without_their_inputs_are_reported_as_not_run(tmp_path: Path) -> N
     assert [n["associatedRule"]["id"] for n in notes] == [
         i["rule_id"] for i in report["run"]["not_run"]
     ]
+
+
+def test_version_option() -> None:
+    r = CliRunner().invoke(app, ["--version"])
+    assert r.exit_code == 0 and r.output.strip() == f"csf-verify {__version__}"

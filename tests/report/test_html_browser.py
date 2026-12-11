@@ -19,7 +19,7 @@ pytestmark = pytest.mark.browser
 
 REPORT = (EXAMPLE / "expected" / "report.html").resolve()
 URL = REPORT.as_uri()
-FINDINGS = json.loads((EXAMPLE / "expected" / "findings.json").read_text())["findings"]
+FINDINGS = json.loads((EXAMPLE / "expected" / "findings.json").read_text("utf-8"))["findings"]
 TOTAL = len(FINDINGS)
 
 

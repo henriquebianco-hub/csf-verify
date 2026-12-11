@@ -79,7 +79,7 @@ def license_texts() -> dict[str, str]:
     for dist_name in sorted(set(BUNDLED.values()) - {"csf-verify"}):
         dist = metadata.distribution(dist_name)
         parts = [
-            f.read_text() or ""
+            f.read_text("utf-8") or ""
             for f in dist.files or []
             if "LICEN" in f.name.upper() or "COPYING" in f.name.upper()
         ]

@@ -50,6 +50,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class _Server(http.server.ThreadingHTTPServer):
+    # On Windows, SO_REUSEADDR lets a second server bind a port that is already in use, so the
+    # page could open on another program's port. Elsewhere it only skips TIME_WAIT.
+    allow_reuse_address = os.name != "nt"
+
+
+# A taken port: EADDRINUSE; on Windows also WSAEADDRINUSE and WSAEACCES (exclusive use).
+_PORT_TAKEN = {errno.EADDRINUSE, 10048, 10013}
+
+
 def serve(
     site: Path, port: int, pyodide_dir: Path | None = None, worker_csp: str = ""
 ) -> http.server.HTTPServer:
@@ -59,8 +69,8 @@ def serve(
     factory = functools.partial(handler, directory=os.fspath(site))
     for candidate in range(port, port + 20):
         try:
-            return http.server.ThreadingHTTPServer(("127.0.0.1", candidate), factory)
+            return _Server(("127.0.0.1", candidate), factory)
         except OSError as exc:
-            if exc.errno != errno.EADDRINUSE:
+            if exc.errno not in _PORT_TAKEN and getattr(exc, "winerror", None) not in _PORT_TAKEN:
                 raise
     raise OSError(f"no free port between {port} and {port + 19}")

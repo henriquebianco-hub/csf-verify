@@ -10,11 +10,15 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         python: ["3.11", "3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python: "3.13"
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -26,6 +30,19 @@ jobs:
       - run: uv run mypy src
       - run: uv run pytest --cov=csf_verify.checks --cov=csf_verify.profiles --cov-fail-under=90
 
+  # macOS runners cost ten times the minutes in a private repository, so this job runs only once
+  # the repository is public, where they are free.
+  macos:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked
+      - run: uv run pytest
+
   docs:
     runs-on: ubuntu-latest
     steps:
@@ -35,7 +52,7 @@ jobs:
           python-version: "3.13"
       - run: uv sync --locked
       - run: uv run zensical build --strict
-      # Not published while the repository is private (until v1.0); download it from the run.
+      # Published by pages.yml once the repository is public; meanwhile, download it from the run.
       - uses: actions/upload-artifact@v4
         with:
           name: docs-site
