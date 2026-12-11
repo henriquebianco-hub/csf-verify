@@ -2,7 +2,7 @@
 
 Thank you for helping. csf-verify is used to review security analyses, so accuracy and
 traceability matter more than speed. This page covers what you need to know; the
-[technical design](docs/technical-design.md) and [CLAUDE.md](CLAUDE.md) have the full detail.
+[technical design](technical-design.md) and [CLAUDE.md](https://github.com/henriquebianco-hub/csf-verify/blob/main/CLAUDE.md) have the full detail.
 
 ## Ground rules
 
@@ -43,12 +43,12 @@ Before opening a pull request:
 3. If profiles changed, regenerate the rule reference with `uv run python scripts/gen_rule_docs.py`.
 4. If outputs changed on purpose, regenerate the golden files with
    `uv run python scripts/update_golden.py` and say why in the commit message.
-5. Add a line to [CHANGELOG.md](CHANGELOG.md) under Unreleased.
+5. Add a line to [CHANGELOG.md](https://github.com/henriquebianco-hub/csf-verify/blob/main/CHANGELOG.md) under Unreleased.
 
 Commits use the imperative mood ("Add UC1 section check") and hold one logical change each.
 
 ## License
 
 By contributing, you agree that your contribution is licensed under the
-[Apache License 2.0](LICENSE), the project's license. Please follow the
+[Apache License 2.0](https://github.com/henriquebianco-hub/csf-verify/blob/main/LICENSE), the project's license. Please follow the
 [code of conduct](CODE_OF_CONDUCT.md).

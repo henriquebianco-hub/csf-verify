@@ -20,7 +20,8 @@ and produces a report that lists every finding, the rule it breaks, and where th
 New here? The [user guide](docs/guide/index.md) explains what csf-verify is for, how to install
 it, how to prepare your files and read the report, and what to do when something goes wrong.
 [How csf-verify is validated](docs/validation.md) shows, for every rule, its NIST source, where it
-fires in the examples and the tests that cover it.
+fires in the examples and the tests that cover it. To browse all of it as a website, run
+`uv run zensical serve` and open http://localhost:8000.
 
 ## Quick start
 
@@ -93,9 +94,9 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 
 ## Privacy, security and contributing
 
-- [Privacy](PRIVACY.md): csf-verify runs on your computer and sends nothing anywhere.
-- [Security policy](SECURITY.md): how to report a vulnerability privately.
-- [Contributing](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md).
+- [Privacy](docs/PRIVACY.md): csf-verify runs on your computer and sends nothing anywhere.
+- [Security policy](docs/SECURITY.md): how to report a vulnerability privately.
+- [Contributing](docs/CONTRIBUTING.md) and [code of conduct](docs/CODE_OF_CONDUCT.md).
 
 ## License
 

@@ -22,8 +22,8 @@ uv run csf-verify demo --use-case uc3 --out demo-uc3
 ```
 
 The examples, and a list of every planted mistake with the rule that catches it, are in
-[examples/device-lifecycle](../../examples/device-lifecycle/README.md) and
-[its uc3 folder](../../examples/device-lifecycle/uc3/README.md).
+[examples/device-lifecycle](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/README.md) and
+[its uc3 folder](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/README.md).
 
 ## 2. Check your own Use Case 2 analysis
 
@@ -54,7 +54,7 @@ uv run csf-verify check my-target-profile.xlsx --use-case uc3 \
   --out my-report
 ```
 
-Copy [the example config](../../examples/device-lifecycle/uc3/csf-verify.org.yaml) as a starting
+Copy [the example config](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/csf-verify.org.yaml) as a starting
 point.
 
 ## 4. Made with NIST's short slide prompt?

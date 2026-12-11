@@ -17,6 +17,7 @@ DOCS = sorted(
         *(ROOT / "docs" / "rules").glob("*.md"),
     ]
 )
+REPO = "https://github.com/henriquebianco-hub/csf-verify/blob/main/"
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 
 
@@ -36,12 +37,17 @@ def _anchors(path: Path) -> set[str]:
 
 @pytest.mark.parametrize("doc", DOCS, ids=lambda p: str(p.relative_to(ROOT)))
 def test_relative_links_resolve(doc: Path) -> None:
+    """Relative links, and links to files in this repository on GitHub, point to real files."""
     broken = []
     for target in LINK.findall(doc.read_text("utf-8")):
-        if re.match(r"[a-z]+:", target):
+        if target.startswith(REPO):  # a repository file linked from the docs site
+            path_part, _, anchor = target[len(REPO) :].partition("#")
+            dest = ROOT / path_part
+        elif re.match(r"[a-z]+:", target):
             continue
-        path_part, _, anchor = target.partition("#")
-        dest = (doc.parent / path_part).resolve() if path_part else doc
+        else:
+            path_part, _, anchor = target.partition("#")
+            dest = (doc.parent / path_part).resolve() if path_part else doc
         if not dest.exists() or (anchor and dest.suffix == ".md" and anchor not in _anchors(dest)):
             broken.append(target)
     assert broken == []

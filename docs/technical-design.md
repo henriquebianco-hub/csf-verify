@@ -58,8 +58,10 @@ csf-verify/
     device-lifecycle/   # synthetic org, sources, register, inventory, analysis-uc2.xlsx, expected/
     nist-sp1353-halverston/   # NIST's official example files, unmodified, with NOTICE
   tests/                # unit per check type, golden tests on examples, profile schema tests
-  docs/                 # MkDocs: quick start, reviewer guide, rule reference (generated), profile authoring
-  CLAUDE.md  README.md  LICENSE  NOTICE  CONTRIBUTING.md  CHANGELOG.md  pyproject.toml
+  docs/                 # docs site (Zensical): user guide, rule reference and validation page
+                        # (generated), privacy, security, contributing, code of conduct
+  zensical.toml         # docs site configuration
+  CLAUDE.md  README.md  LICENSE  NOTICE  CHANGELOG.md  pyproject.toml
 ```
 
 The rule reference in `docs/rules/` is generated from the profiles, so the documentation can never

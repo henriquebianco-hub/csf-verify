@@ -1,0 +1,26 @@
+# csf-verify
+
+**Check AI-generated NIST CSF 2.0 analyses before you rely on them.**
+
+NIST's draft [SP 1353](https://csrc.nist.gov/pubs/sp/1353/ipd) shows how to use AI to build
+Cybersecurity Framework 2.0 analyses, and says the results "should always be reviewed by qualified
+personnel." csf-verify helps that reviewer. It checks an AI-generated analysis against the SP 1353
+rules, the official CSF 2.0 Core and your own records, and produces a report that shows every
+problem, the rule it breaks and the NIST text the rule comes from.
+
+It runs on your computer, needs no AI or internet connection, and never uploads your documents.
+
+<div class="grid cards" markdown>
+
+- **New to csf-verify?** Start with the [user guide](guide/index.md): what it does, how to
+  install it and how to run your first check.
+- **Reviewing a report?** [Reading the report](guide/reading-the-report.md) explains every part.
+- **Something went wrong?** See [troubleshooting](guide/troubleshooting.md) and the
+  [FAQ](guide/faq.md).
+- **Can I trust the findings?** [How csf-verify is validated](validation.md) shows the source and
+  tests behind every rule.
+
+</div>
+
+csf-verify is an independent open-source project (Apache-2.0), not affiliated with or endorsed by
+NIST. See [privacy](PRIVACY.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
