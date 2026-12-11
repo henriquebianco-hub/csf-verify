@@ -35,7 +35,7 @@ app.add_typer(profiles_app, name="profiles")
 app.add_typer(rules_app, name="rules")
 
 FORMATS = ("html", "md", "json", "sarif", "xlsx")
-USE_CASES = ("uc2", "uc3")
+USE_CASES = ("uc1", "uc2", "uc3")
 PROMPT_VARIANTS = ("full", "abbreviated")
 TROUBLESHOOTING = "docs/guide/troubleshooting.md"
 
@@ -66,6 +66,10 @@ def _files_in(folder: Path) -> list[InputFile]:
     ]
 
 
+def _files_or_folder(path: Path) -> list[InputFile]:
+    return _files_in(path) if path.is_dir() else [InputFile.from_path(path)]
+
+
 def write_reports(
     report: FindingsReport,
     out: Path,
@@ -73,11 +77,11 @@ def write_reports(
     analysis: InputFile | None = None,
 ) -> list[Path]:
     """Write the selected outputs. Every format is rendered from the same report object; the
-    annotated workbook (xlsx) also needs the analysis file and is skipped without it."""
+    annotated workbook (xlsx) also needs the analysis workbook and is skipped without it."""
     out.mkdir(parents=True, exist_ok=True)
     core = load_core()
     written: list[Path] = []
-    if "xlsx" in formats and analysis is not None:
+    if "xlsx" in formats and analysis is not None and analysis.suffix in (".xlsx", ".xlsm"):
         path = out / annotated_name(analysis.name)
         path.write_bytes(annotate(report, analysis))
         written.append(path)
@@ -136,17 +140,20 @@ def check(
     analysis: Annotated[
         Path,
         typer.Argument(
-            exists=True, dir_okay=False, help="The AI-generated analysis (.xlsx or .csv)."
+            exists=True,
+            dir_okay=False,
+            help="The AI-generated analysis: .xlsx or .csv (UC2, UC3), .docx or .md (UC1).",
         ),
     ],
-    use_case: Annotated[str, typer.Option(help="SP 1353 use case: uc2 or uc3.")] = "uc2",
+    use_case: Annotated[str, typer.Option(help="SP 1353 use case: uc1, uc2 or uc3.")] = "uc2",
     prompt_variant: Annotated[
         str, typer.Option(help="full (NIST's full prompt) or abbreviated.")
     ] = "full",
     sources: Annotated[
-        Path | None,
+        list[Path] | None,
         typer.Option(
-            exists=True, file_okay=False, help="Folder of the organization's source documents."
+            exists=True,
+            help="The organization's source documents: a folder, or a file. Repeat for more.",
         ),
     ] = None,
     register: Annotated[
@@ -224,7 +231,7 @@ def check(
         prompt_variant=prompt_variant,
         extra_profiles=list(profile or []),
         register=InputFile.from_path(register) if register else None,
-        sources=_files_in(sources) if sources else None,
+        sources=[f for p in sources for f in _files_or_folder(p)] if sources else None,
         records=[InputFile.from_path(p) for p in records or []],
         risk_register=InputFile.from_path(risk_register) if risk_register else None,
         org_config=InputFile.from_path(org_config) if org_config else None,
@@ -245,11 +252,25 @@ def example_dir(name: str = "device-lifecycle") -> Path:
     return Path(__file__).resolve().parents[2] / "examples" / name
 
 
-DEMO_USE_CASES = ("uc2", "uc3")
+DEMO_USE_CASES = ("uc1", "uc2", "uc3")
+UC1_SOURCES = (
+    "information-security-policy.md",
+    "device-lifecycle-standard.md",
+    "risk-register.csv",
+)
 
 
 def demo_inputs(source_date_epoch: int | None = None, use_case: str = "uc2") -> RunInputs:
     d = example_dir()
+    if use_case == "uc1":
+        u = d / "uc1"
+        return RunInputs(
+            analysis=InputFile.from_path(u / "analysis-uc1.docx"),
+            use_case="uc1",
+            sources=[InputFile.from_path(d / "sources" / name) for name in UC1_SOURCES],
+            org_config=InputFile.from_path(u / "csf-verify.org.yaml"),
+            source_date_epoch=source_date_epoch,
+        )
     if use_case == "uc3":
         u = d / "uc3"
         return RunInputs(
@@ -275,7 +296,8 @@ def demo_inputs(source_date_epoch: int | None = None, use_case: str = "uc2") -> 
 
 def clean_example_inputs(use_case: str = "uc2") -> RunInputs:
     """The demo's inputs with the clean analysis (every planted mistake corrected)."""
-    analysis = example_dir() / "clean" / f"analysis-{use_case}-clean.xlsx"
+    suffix = ".docx" if use_case == "uc1" else ".xlsx"
+    analysis = example_dir() / "clean" / f"analysis-{use_case}-clean{suffix}"
     return dataclasses.replace(
         demo_inputs(use_case=use_case), analysis=InputFile.from_path(analysis)
     )
@@ -285,7 +307,11 @@ def clean_example_inputs(use_case: str = "uc2") -> RunInputs:
 def demo(
     out: Annotated[Path, typer.Option(help="Output folder.")] = Path("csf-verify-demo"),
     use_case: Annotated[
-        str, typer.Option(help="Which example analysis: uc2 (Current State) or uc3 (Target State).")
+        str,
+        typer.Option(
+            help="Which example: uc1 (Governance Review), uc2 (Current State) or uc3 "
+            "(Target State)."
+        ),
     ] = "uc2",
 ) -> None:
     """Run on the built-in device lifecycle example (fictional data with planted mistakes)."""

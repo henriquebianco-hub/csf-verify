@@ -13,16 +13,26 @@ from csf_verify.models import Finding, Location
 
 
 class P(Params):
-    """``kinds``: citation kinds that must have a pattern."""
+    """``kinds``: citation kinds that must have a pattern. ``any``: one of them is enough."""
 
     kinds: list[str]
+    any: bool = False
 
 
 def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
     p = P.model_validate(params)
     missing = [k for k in p.kinds if k not in ctx.citations.patterns]
-    if not missing:
+    if not missing or (p.any and len(missing) < len(p.kinds)):
         return []
+    if p.any:
+        return [
+            ctx.finding(
+                Location(sheet=ctx.analysis.sheet),
+                f"No citation pattern is declared for any of: {', '.join(p.kinds)}. Citation "
+                "rules did not run; declare the organization's citation keys under "
+                "'citations' in csf-verify.org.yaml.",
+            )
+        ]
     return [
         ctx.finding(
             Location(sheet=ctx.analysis.sheet),

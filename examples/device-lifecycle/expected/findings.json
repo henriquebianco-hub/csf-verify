@@ -913,6 +913,7 @@
   },
   "run": {
     "analysis": {
+      "format": "workbook",
       "outcome_ids": [
         "GV",
         "GV.OC",

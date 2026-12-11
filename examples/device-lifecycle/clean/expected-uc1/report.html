@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-pRUuNbgBmuyacor/6sptdkX/KOe8OCvJFbNI+cWAsJo='; base-uri 'none'; form-action 'none'">
+<meta name="generator" content="csf-verify 0.3.0">
+<meta name="referrer" content="no-referrer">
+<title>csf-verify review report: analysis-uc1-clean.docx</title>
+<style>/* csf-verify report. System fonts only; colors from the Okabe-Ito palette; WCAG 2.1 AA. */
+:root {
+  --ink: #1a1a1a;
+  --muted: #4d4d4d;
+  --line: #c8c8c8;
+  --bg: #ffffff;
+  --panel: #f6f6f6;
+  --link: #0b4f8a;
+  --focus: #0b4f8a;
+  --error: #d55e00;
+  --warning: #e69f00;
+  --info: #56b4e9;
+  --error-tint: #fbe3d3;
+  --warning-tint: #fcefd0;
+  --info-tint: #e1f1fb;
+  --fill-none: #f2f2f2;
+  --fill-missing: #ffffff;
+  color-scheme: light dark;
+}
+/* Dark theme follows the system setting (R15). Severity colors stay the same: their badges and
+   chart fills carry dark text, which meets AA on them in both themes. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ececec;
+    --muted: #b8b8b8;
+    --line: #5a5a5a;
+    --bg: #161616;
+    --panel: #242424;
+    --link: #8ab8ff;
+    --focus: #8ab8ff;
+    --error-tint: #3d2414;
+    --warning-tint: #3b2e10;
+    --info-tint: #14303f;
+    --fill-none: #2e2e2e;
+    --fill-missing: #161616;
+  }
+}
+/* Chart colors that follow the theme (CSS overrides the SVG presentation attributes, which
+   remain as the fallback). */
+.chart .ink { fill: var(--ink); }
+.chart .on-fill { fill: #1a1a1a; }
+.chart .line { stroke: var(--muted); }
+.chart .fill-none { fill: var(--fill-none); }
+.chart .fill-missing { fill: var(--fill-missing); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: 100%; }
+body {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0 1.25rem 3rem;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible,
+[tabindex]:focus-visible, .chart [role="button"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.chart [role="button"]:focus { outline: 3px solid var(--focus); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+code.hash { word-break: break-all; font-size: 0.8em; }
+h1 { font-size: 1.75rem; margin: 0.25rem 0 0.75rem; line-height: 1.25; word-break: break-word; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.25rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--bg); padding: 0.5rem; }
+.skip:focus { left: 0.5rem; z-index: 10; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.eyebrow { color: var(--muted); margin: 1.5rem 0 0; font-size: 0.9rem; }
+.notice { background: var(--info-tint); border-left: 4px solid var(--ink); padding: 0.6rem 0.9rem; }
+.not-run { background: var(--warning-tint); border-left: 4px solid var(--ink); padding: 0.2rem 0.9rem 0.4rem; margin: 1rem 0; }
+.not-run h3 { margin-top: 0.6rem; }
+.qualified { margin: 1rem 0; padding: 0.6rem 1rem; border-left: 4px solid var(--line); background: var(--panel); }
+.qualified p { margin: 0; font-size: 1.05rem; }
+.qualified footer { color: var(--muted); font-size: 0.85rem; }
+.tiles { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.tile { border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem 0.9rem; min-width: 8.5rem; background: var(--bg); }
+.tile-n { display: block; font-size: 1.6rem; font-weight: 700; }
+.tile-l { color: var(--muted); }
+.tile.sev-error { border-left: 6px solid var(--error); }
+.tile.sev-warning { border-left: 6px solid var(--warning); }
+.tile.sev-info { border-left: 6px solid var(--info); }
+.layers { padding-left: 1.2rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
+thead th { border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.meta th[scope="row"] { width: 9rem; color: var(--muted); font-weight: 600; }
+figure { margin: 1rem 0 2rem; }
+figcaption h3 { margin-top: 0.5rem; }
+.chart { width: 100%; max-width: 760px; height: auto; display: block; }
+.js .chart [role="button"] { cursor: pointer; }
+.js .chart [role="button"]:hover rect { stroke: var(--ink); stroke-width: 2; }
+.note, .hint { color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-end; background: var(--panel); padding: 0.75rem; border-radius: 6px; }
+.ctl { display: flex; flex-direction: column; min-width: 9rem; }
+.ctl-wide { min-width: 16rem; flex: 1; }
+.ctl label { font-size: 0.85rem; font-weight: 600; }
+select, input[type="search"], button {
+  font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--muted); border-radius: 4px;
+  background: var(--bg); color: var(--ink);
+}
+button { cursor: pointer; }
+.count { font-weight: 600; margin: 0.75rem 0; }
+.table-wrap { overflow-x: auto; }
+.findings td:nth-child(7) { min-width: 18rem; }
+.findings td:nth-child(2), .findings td:nth-child(3) { white-space: nowrap; }
+th button.sort {
+  border: none; background: none; padding: 0; font: inherit; font-weight: 700; color: inherit;
+}
+th[aria-sort="ascending"] button.sort::after { content: " ▲"; }
+th[aria-sort="descending"] button.sort::after { content: " ▼"; }
+.badge { display: inline-block; white-space: nowrap; border-radius: 3px; padding: 0 0.4rem; font-size: 0.85rem; font-weight: 700; color: #1a1a1a; border: 1px solid #1a1a1a; }
+.badge.sev-error { background: var(--error); }
+.badge.sev-warning { background: var(--warning); }
+.badge.sev-info { background: var(--info); }
+.finding { border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: 6px; padding: 0.25rem 1rem 0.75rem; margin: 1rem 0; }
+.finding.sev-error { border-left-color: var(--error); }
+.finding.sev-warning { border-left-color: var(--warning); }
+.finding.sev-info { border-left-color: var(--info); }
+.finding:target, .finding.is-current { box-shadow: 0 0 0 3px var(--focus); }
+.finding h3 { margin: 0.75rem 0 0.5rem; }
+.finding dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.3rem 1rem; margin: 0; }
+.finding dt { font-weight: 600; color: var(--muted); }
+.finding dd { margin: 0; overflow-wrap: anywhere; }
+.layer-label { display: inline-block; font-weight: 700; border: 2px solid var(--ink); padding: 0 0.4rem; }
+.cell-text { margin: 0; padding: 0.4rem 0.6rem; background: var(--panel); border-left: 3px solid var(--line); white-space: pre-wrap; }
+.page-footer { margin-top: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+@media screen {
+  .is-filtered { display: none; }
+  /* Large reports (R14): skip layout and paint of whatever is off screen. The placeholder
+     sizes come from the finding count, which the template sets on each container. */
+  .table-wrap { content-visibility: auto; contain-intrinsic-size: auto calc(var(--rows, 50) * 2.6rem); }
+  #details { content-visibility: auto; contain-intrinsic-size: auto calc(var(--rows, 50) * 16rem); }
+  .finding { content-visibility: auto; contain-intrinsic-size: auto 14rem; }
+}
+@media (max-width: 40rem) { .finding dl { grid-template-columns: 1fr; } }
+@media print {
+  :root { color-scheme: light; }
+  body { max-width: none; padding: 0; font-size: 10.5pt; }
+  .controls, .skip, .js-only, .hint { display: none !important; }
+  .is-filtered { display: revert !important; }
+  tr.is-filtered { display: table-row !important; }
+  h2 { break-after: avoid; }
+  .finding, figure, tr { break-inside: avoid; }
+  a { color: var(--ink); text-decoration: none; }
+  .finding:target, .finding.is-current { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#findings">Skip to findings</a>
+<header class="page-header">
+  <p class="eyebrow">csf-verify 0.3.0 · Use case UC1 · full prompt</p>
+  <h1>Review report: analysis-uc1-clean.docx</h1>
+  
+  <blockquote class="qualified">
+    <p>“AI-generated content should always be reviewed by qualified personnel.”</p>
+    <footer>NIST SP 1353 (Initial Public Draft), pp. 3 and 7</footer>
+  </blockquote>
+</header>
+
+<main>
+<section id="summary" aria-labelledby="h-summary">
+  <h2 id="h-summary">Summary</h2>
+  <ul class="tiles">
+    <li class="tile"><span class="tile-n">6</span> <span class="tile-l">Categories checked</span></li>
+    <li class="tile"><span class="tile-n">0</span> <span class="tile-l">findings</span></li>
+    
+    <li class="tile sev-error"><span class="tile-n"><span class="sym" aria-hidden="true">✕</span> 0</span> <span class="tile-l">errors</span></li>
+    
+    <li class="tile sev-warning"><span class="tile-n"><span class="sym" aria-hidden="true">!</span> 0</span> <span class="tile-l">warnings</span></li>
+    
+    <li class="tile sev-info"><span class="tile-n"><span class="sym" aria-hidden="true">i</span> 0</span> <span class="tile-l">info</span></li>
+    
+  </ul>
+  <h3>Findings by layer</h3>
+  <ul class="layers">
+    
+    <li><strong>0</strong> Baseline (NIST as written)</li>
+    
+    <li><strong>0</strong> Extension, not NIST guidance</li>
+    
+    <li><strong>0</strong> AI-assisted, advisory</li>
+    
+  </ul>
+  
+  <h3>Run</h3>
+  <table class="meta">
+    <tbody>
+      <tr><th scope="row">Tool</th><td>csf-verify 0.3.0</td></tr>
+      <tr><th scope="row">Use case</th><td>UC1 (full prompt)</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>csf-2.0</code> 0.1.0: CSF 2.0 Core identifiers and outcome text (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>sp1353-ipd.uc1</code> 0.1.0: SP 1353 IPD, Use Case 1: Governance Review (full prompt) (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">CSF Core</th><td>2.0 (NIST CSF 2.0 Organizational Profile Template v1.0, columns A-B), SHA256 <code class="hash">f9ade2f19a253e2c07ff181c3c7a63c8001226e272ee44002556aa690d94fa2e</code></td></tr>
+      <tr><th scope="row">Evaluation</th><td>Section “3. GV evaluation”</td></tr>
+    </tbody>
+  </table>
+  <h3>Input files</h3>
+  <table class="meta inputs">
+    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
+    <tbody>
+      
+      <tr><td>analysis</td><td>analysis-uc1-clean.docx</td><td><code class="hash">0d242fbdcdb7921a57ddb5d080fa0840a6487fe9d7ca79cf13f3c158da1e308a</code></td></tr>
+      
+      <tr><td>org-config</td><td>csf-verify.org.yaml</td><td><code class="hash">0d83352ad87bc1a604ae4390e64179564640024c7e59eb3bb75c9ac2e25a4e6c</code></td></tr>
+      
+      <tr><td>source</td><td>device-lifecycle-standard.md</td><td><code class="hash">f23d24203bb6d8ceccae3aa6e1eee6a611446f0eae58a493c2c18b40a6ea4bf3</code></td></tr>
+      
+      <tr><td>source</td><td>information-security-policy.md</td><td><code class="hash">acc97aad25c0191e7c7d6c4e13e281ec2773cae360a1e2ed78a83ec6096e3674</code></td></tr>
+      
+      <tr><td>source</td><td>risk-register.csv</td><td><code class="hash">f8d8a0afb2465163f391429f6e826a53fea4af6cb24576f6e10fd23c19f0b214</code></td></tr>
+      
+    </tbody>
+  </table>
+</section>
+
+<section id="charts" aria-labelledby="h-charts">
+  <h2 id="h-charts">Charts</h2>
+  <p class="js-only hint" hidden>Select a bar to filter the findings table.</p>
+  <figure>
+    <figcaption><h3>Rules with the most findings</h3></figcaption>
+    <svg xmlns="http://www.w3.org/2000/svg" class="chart" role="group" aria-labelledby="chart-rules-title" viewBox="0 0 760 50" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="chart-rules-title">Rules with the most findings</title><text x="0" y="24" font-size="13" fill="#1A1A1A" class="ink">No findings.</text></svg>
+  </figure>
+</section>
+
+<section id="findings" aria-labelledby="h-findings">
+  <h2 id="h-findings">Findings</h2>
+  <form id="controls" class="controls js-only" role="search" aria-label="Filter findings" hidden>
+    <div class="ctl"><label for="f-function">Function</label>
+      <select id="f-function" data-key="function"><option value="">All</option><option value="GV">GV Govern</option><option value="ID">ID Identify</option><option value="PR">PR Protect</option><option value="DE">DE Detect</option><option value="RS">RS Respond</option><option value="RC">RC Recover</option></select></div>
+    <div class="ctl"><label for="f-category">Category</label>
+      <select id="f-category" data-key="category"><option value="">All</option></select></div>
+    <div class="ctl"><label for="f-outcome">Outcome</label>
+      <select id="f-outcome" data-key="outcome"><option value="">All</option></select></div>
+    <div class="ctl"><label for="f-severity">Severity</label>
+      <select id="f-severity" data-key="severity"><option value="">All</option><option value="error">✕ Error</option><option value="warning">! Warning</option><option value="info">i Info</option></select></div>
+    <div class="ctl"><label for="f-layer">Layer</label>
+      <select id="f-layer" data-key="layer"><option value="">All</option><option value="baseline">Baseline (NIST as written)</option><option value="extension">Extension, not NIST guidance</option><option value="ai-advisory">AI-assisted, advisory</option></select></div>
+    <div class="ctl ctl-wide"><label for="f-rule">Rule</label>
+      <select id="f-rule" data-key="rule"><option value="">All</option></select></div>
+    <div class="ctl ctl-wide"><label for="f-search">Search</label>
+      <input id="f-search" type="search" autocomplete="off" placeholder="Text in any column"></div>
+    <div class="ctl"><button type="reset" id="f-reset">Clear filters</button></div>
+  </form>
+  <p id="count" class="count" aria-live="polite">0 findings</p>
+  <div class="table-wrap" style="--rows: 0">
+  <table id="findings-table" class="findings">
+    <caption class="visually-hidden">Findings, sorted by Function, outcome order, severity and rule</caption>
+    <thead>
+      <tr>
+        <th scope="col" data-sort="num">#</th>
+        <th scope="col" data-sort="order">Outcome</th>
+        <th scope="col" data-sort="text">Where</th>
+        <th scope="col" data-sort="sev">Severity</th>
+        <th scope="col" data-sort="text">Layer</th>
+        <th scope="col" data-sort="text">Rule</th>
+        <th scope="col" data-sort="text">Message</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  </div>
+  <p>No findings.</p>
+</section>
+
+<section id="details" aria-labelledby="h-details" style="--rows: 0">
+  <h2 id="h-details">Finding details</h2>
+  
+</section>
+</main>
+
+<footer class="page-footer">
+  <p>“AI-generated content should always be reviewed by qualified personnel.” (NIST SP 1353 (Initial Public Draft), pp. 3 and 7)</p>
+  <p>This report lists findings against the rules named in each finding. It is an aid to the human reviewer, not a compliance determination.</p>
+  <p>Generated by csf-verify 0.3.0. The same inputs and profile versions give a byte-identical report. This file is self-contained and makes no network requests.</p>
+</footer>
+<script>/* csf-verify report: filters, search, sorting and chart-to-table links.
+   Plain JavaScript, no dependencies. The page is complete without it. Text from the analysis
+   is only ever read with textContent; nothing is written as HTML. */
+(function () {
+  "use strict";
+  var doc = document;
+  doc.documentElement.classList.remove("no-js");
+  doc.documentElement.classList.add("js");
+
+  var form = doc.getElementById("controls");
+  var table = doc.getElementById("findings-table");
+  if (!form || !table) { return; }
+  var tbody = table.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var total = rows.length;
+  var count = doc.getElementById("count");
+  var search = doc.getElementById("f-search");
+  var selects = Array.prototype.slice.call(form.querySelectorAll("select[data-key]"));
+  var details = {};
+  Array.prototype.forEach.call(doc.querySelectorAll("article.finding"), function (a) {
+    details[a.getAttribute("data-id")] = a;
+  });
+  Array.prototype.forEach.call(doc.querySelectorAll(".js-only"), function (el) {
+    el.hidden = false;
+  });
+
+  function plural(n) { return n === 1 ? "finding" : "findings"; }
+
+  /* Large reports (R14): read each row's attributes and search text once, and touch the DOM
+     only for rows whose state changes. */
+  var items = rows.map(function (tr) {
+    var id = tr.getAttribute("data-id");
+    return { tr: tr, detail: details[id] || null, data: tr.dataset, text: null, hidden: false };
+  });
+  function searchText(item) {
+    if (item.text === null) {
+      item.text = (item.tr.textContent + " " +
+        (item.detail ? item.detail.textContent : "")).toLowerCase();
+    }
+    return item.text;
+  }
+
+  function apply() {
+    var query = search.value.trim().toLowerCase();
+    var wanted = selects.filter(function (s) { return s.value; }).map(function (s) {
+      return { key: s.getAttribute("data-key"), value: s.value };
+    });
+    var shown = 0;
+    items.forEach(function (item) {
+      var ok = wanted.every(function (w) { return item.data[w.key] === w.value; });
+      if (ok && query) { ok = searchText(item).indexOf(query) !== -1; }
+      if (item.hidden === ok) {
+        item.hidden = !ok;
+        item.tr.classList.toggle("is-filtered", !ok);
+        if (item.detail) { item.detail.classList.toggle("is-filtered", !ok); }
+      }
+      if (ok) { shown += 1; }
+    });
+    count.textContent = shown === total
+      ? "Showing all " + total + " " + plural(total)
+      : "Showing " + shown + " of " + total + " " + plural(total);
+  }
+
+  selects.forEach(function (s) { s.addEventListener("change", apply); });
+  var pending = null;
+  search.addEventListener("input", function () {
+    if (total <= 1000) { apply(); return; }
+    clearTimeout(pending);  /* debounce typing in large reports */
+    pending = setTimeout(apply, 120);
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("reset", function () { setTimeout(apply, 0); });
+
+  /* Sorting: each header becomes a button; aria-sort tells assistive technology the state. */
+  var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
+  headers.forEach(function (th, index) {
+    var button = doc.createElement("button");
+    button.type = "button";
+    button.className = "sort";
+    button.textContent = th.textContent;
+    th.textContent = "";
+    th.appendChild(button);
+    button.addEventListener("click", function () {
+      var dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+      headers.forEach(function (h) { h.removeAttribute("aria-sort"); });
+      th.setAttribute("aria-sort", dir);
+      var kind = th.getAttribute("data-sort");
+      var keyed = rows.map(function (tr) {
+        var key;
+        if (kind === "num" || kind === "order") { key = Number(tr.getAttribute("data-order")); }
+        else if (kind === "sev") { key = Number(tr.getAttribute("data-sev")); }
+        else { key = tr.cells[index].textContent.trim().toLowerCase(); }
+        return { tr: tr, key: key, order: Number(tr.getAttribute("data-order")) };
+      });
+      keyed.sort(function (a, b) {
+        var c = a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+        if (dir === "descending") { c = -c; }
+        return c || a.order - b.order;
+      });
+      keyed.forEach(function (k) { tbody.appendChild(k.tr); });
+    });
+  });
+
+  /* Charts: bars and map cells become buttons that filter the table. */
+  function filterTo(key, value) {
+    form.reset();
+    selects.forEach(function (s) { s.value = ""; });
+    search.value = "";
+    var select = form.querySelector('select[data-key="' + key + '"]');
+    if (select) { select.value = value; }
+    apply();
+    doc.getElementById("findings").scrollIntoView();
+    count.focus();
+  }
+  count.setAttribute("tabindex", "-1");
+  Array.prototype.forEach.call(doc.querySelectorAll(".chart [data-filter-key]"), function (el) {
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    function go() { filterTo(el.getAttribute("data-filter-key"), el.getAttribute("data-filter-value")); }
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  });
+
+  /* Stable links: #finding-<id> opens that finding, clearing filters that hide it. */
+  var current = null;
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id.indexOf("finding-") !== 0) { return; }
+    var el = doc.getElementById(id);
+    if (!el) { return; }
+    if (el.classList.contains("is-filtered")) {
+      form.reset();
+      selects.forEach(function (s) { s.value = ""; });
+      search.value = "";
+      apply();
+    }
+    if (current) { current.classList.remove("is-current"); }
+    current = el;
+    el.classList.add("is-current");
+    el.scrollIntoView();
+    el.focus();
+  }
+  window.addEventListener("hashchange", openFromHash);
+  apply();
+  openFromHash();
+})();
+</script>
+</body>
+</html>

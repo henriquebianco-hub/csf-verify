@@ -96,6 +96,13 @@ class CheckContext:
     def column_name(self, column: str) -> str:
         return self.layout.columns.get(column, "")
 
+    def where(self, column: str) -> str:
+        """How a message names a column: "Column G" in a workbook, "The status" in a report."""
+        if self.analysis.format != "workbook":
+            name = self.column_name(column) or column
+            return f"The {name[0].lower()}{name[1:]}"
+        return f"Column {column}"
+
     @cached_property
     def _patterns(self) -> list[tuple[str, re.Pattern[str]]]:
         return [(k, re.compile(p)) for k, p in sorted(self.citations.patterns.items())]

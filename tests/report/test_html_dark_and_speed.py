@@ -23,6 +23,7 @@ REPORTS = [
     EXAMPLE / "expected" / "report.html",
     EXAMPLE / "uc3" / "expected" / "report.html",
     EXAMPLE / "clean" / "expected-uc2" / "report.html",
+    EXAMPLE / "uc1" / "expected" / "report.html",
 ]
 
 
@@ -189,7 +190,7 @@ def _not_run_report(folder: Path) -> Path:
 
 
 @pytest.mark.browser
-@pytest.mark.parametrize("which", [*REPORTS, None], ids=["uc2", "uc3", "clean", "not-run"])
+@pytest.mark.parametrize("which", [*REPORTS, None], ids=["uc2", "uc3", "clean", "uc1", "not-run"])
 def test_dark_theme_follows_the_system_and_passes_the_scan(
     browser: Any, which: Path | None, tmp_path: Path
 ) -> None:

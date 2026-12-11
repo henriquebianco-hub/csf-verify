@@ -13,8 +13,8 @@ qualified personnel." csf-verify helps that reviewer. It checks an AI-generated 
 
 and produces a report that lists every finding, the rule it breaks, and where that rule comes from.
 
-> **Status: v0.3.0.** Use Case 2 (Current State Profile) and Use Case 3 (Target State Profile)
-> work end to end. Not yet on PyPI. See the [product spec](docs/product-spec.md) and
+> **Status: v0.3.0.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
+> Use Case 3 (Target State Profile) work end to end. Not yet on PyPI. See the [product spec](docs/product-spec.md) and
 > [technical design](docs/technical-design.md).
 
 New here? The [user guide](docs/guide/index.md) explains what csf-verify is for, how to install
@@ -52,6 +52,15 @@ A Use Case 3 analysis cites your own document keys, so declare them under `citat
 ```bash
 uv run csf-verify check my-target-profile.xlsx --use-case uc3 \
   --org-config csf-verify.org.yaml --records requirements.csv --out my-report
+```
+
+A Use Case 1 governance review is a written report: pass it as `.docx` or `.md`, with the
+documents it rests on and an org config that says how it cites them (see the
+[Use Case 1 example](examples/device-lifecycle/uc1/README.md)):
+
+```bash
+uv run csf-verify check my-governance-review.docx --use-case uc1 \
+  --sources my-sources/ --org-config csf-verify.org.yaml --out my-report
 ```
 
 If the analysis was made with NIST's shorter slide prompt rather than the full prompt, add

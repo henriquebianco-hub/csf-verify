@@ -1,0 +1,12 @@
+# Organization config for the fictional Larkspur Fleet Services Use Case 1 example.
+# Organization specifics live here, never in a baseline profile.
+organization: Larkspur Fleet Services (fictional)
+assessment_date: 2026-11-16
+
+# How the governance review cites the three artifacts (kind names from the UC1 profile):
+#   section  "Information Security Policy §3.2" or "Device Lifecycle Standard §6.1"
+#   risk     "Risk register R-01" (the ID is enough)
+citations:
+  patterns:
+    section: '(?P<id>\b(?:Information Security Policy|Device Lifecycle Standard))\s*§\s*(?P<locator>[0-9]+(?:\.[0-9]+)*)'
+    risk: '(?P<id>\bR-[0-9]{2})\b'

@@ -3,6 +3,16 @@
     "AnalysisSummary": {
       "additionalProperties": false,
       "properties": {
+        "format": {
+          "default": "workbook",
+          "enum": [
+            "workbook",
+            "docx",
+            "markdown"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
         "outcome_ids": {
           "items": {
             "type": "string"

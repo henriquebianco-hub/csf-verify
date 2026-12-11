@@ -5,6 +5,27 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Added
+
+- Use Case 1 (Governance Review). csf-verify now reads a written report in Word (`.docx`) or
+  Markdown (`.md`): it finds the six sections by their headings, one subsection per GOVERN
+  Category with its `Status:` line and evidence, and the status matrix in the appendix. Findings
+  point to the section and part, and in Markdown to the line.
+- Profiles `sp1353-ipd.uc1` (21 rules, full prompt) and `sp1353-ipd-abbreviated.uc1` (14 rules,
+  slide prompt). They check the sections and what each must cover, the six Categories in order,
+  the status vocabulary, that evidence cites document and locator, that a Not addressed Category
+  cites nothing, that the status matrix agrees with the body and has a legend, and (as warnings)
+  maturity scores, benchmarks and remediation advice.
+- New check `citation_in_sources`: every cited section, control or risk exists in the source
+  documents, which catches locators an AI made up. New check `matrix_matches` for summary status
+  tables. `row_set`, `prefix_constraint`, `citation_required`, `citation_kinds_declared` and
+  `forbidden_terms` gained options the UC1 rules use.
+- Use Case 1 example with 12 planted mistakes (`examples/device-lifecycle/uc1/`,
+  `csf-verify demo --use-case uc1`) and a clean version in Word and Markdown.
+- `--sources` takes a folder or a file and can be repeated. Source documents can also be CSV or
+  Excel files.
+- `findings.json` records the analysis format (`run.analysis.format`: workbook, docx or markdown).
+
 ## [0.3.0] - 2026-12-11
 
 ### Added

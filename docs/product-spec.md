@@ -31,7 +31,7 @@ them. A secondary user is a developer or tool vendor who wants to run the checks
 
 v0.1 covers Use Case 2 (Current State Profile) plus the checks that apply to every use case, and
 ships the interactive HTML report described under [Reviewer report](#reviewer-report); v0.2
-adds Use Case 3 (Target State Profile); v0.3 adds Use Case 1 (Governance Review). UC2 goes first
+adds Use Case 3 (Target State Profile); v0.4 adds Use Case 1 (Governance Review). UC2 goes first
 because it is a table on NIST's Organizational Profile template, has the most checkable rules, and is
 the base UC3 builds on. UC1 is free-form narrative, so it needs document parsing and more judgment.
 
@@ -80,8 +80,8 @@ opened with `csf-verify ui` and, from v1.0, hosted free on GitHub Pages.
 
 | Area | v1 | Later |
 | --- | --- | --- |
-| AI analysis | XLSX or CSV on NIST's Organizational Profile template (UC2, UC3); column mapping configurable for other layouts | Markdown or DOCX narrative for UC1 (v0.3) |
-| Organization sources | Markdown, TXT, DOCX, PDF text; a source register (CSV) listing each document and its ID | OSCAL inputs |
+| AI analysis | XLSX or CSV on NIST's Organizational Profile template (UC2, UC3); column mapping configurable for other layouts; DOCX or Markdown report for UC1 (v0.4) | |
+| Organization sources | Markdown, TXT, CSV, XLSX, DOCX, PDF text; a source register (CSV) listing each document and its ID | OSCAL inputs |
 | System of record | CSV or XLSX (inventory, control status) with a small declared schema | Connectors to CMDB or GRC tools |
 | CSF 2.0 Core | Vendored snapshot of NIST's [CPRT](https://csrc.nist.gov/projects/cprt/data-formats) JSON export, with version and checksum; a command to refresh it | |
 | Report for reviewers | Interactive, self-contained HTML (see [Reviewer report](#reviewer-report)) and Markdown: summary first, then findings by row with severity, rule, and source | |

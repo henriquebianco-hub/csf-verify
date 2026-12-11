@@ -45,7 +45,7 @@ def _output_text(folder: Path) -> str:
     return "\n".join(parts)
 
 
-@pytest.mark.parametrize("use_case", ["uc2", "uc3"])
+@pytest.mark.parametrize("use_case", ["uc1", "uc2", "uc3"])
 def test_reports_hold_no_user_machine_or_path_details(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, use_case: str
 ) -> None:

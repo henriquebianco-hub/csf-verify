@@ -33,6 +33,8 @@ DISCLAIMER = (
     "human reviewer, not a compliance determination."
 )
 ANALYSIS_LEVEL = "Analysis"
+# Columns of a written report's per-category rows (see loaders/document.py).
+DOCUMENT_COLUMNS = {"S": "Status", "E": "Evidence", "B": "Category"}
 
 
 @dataclass(frozen=True)
@@ -45,6 +47,21 @@ class FindingView:
     outcome_text: str
     rule: RuleInfo | None
     anchor: str
+    doc_format: str = "workbook"
+
+    @property
+    def document(self) -> bool:
+        return self.doc_format != "workbook"
+
+    def place(self, open_q: str = "“", close_q: str = "”") -> str:
+        """Where a finding in a written report is: section, part and (Markdown) line."""
+        loc = self.f.location
+        parts = [
+            f"Section {open_q}{loc.sheet}{close_q}" if loc.sheet else "",
+            DOCUMENT_COLUMNS.get(loc.column, loc.column) if loc.column else "",
+            f"line {loc.row}" if loc.row and self.doc_format == "markdown" else "",
+        ]
+        return ", ".join(p for p in parts if p) or "Whole analysis"
 
     @property
     def severity_label(self) -> str:
@@ -69,6 +86,12 @@ class FindingView:
     @property
     def cell(self) -> str:
         loc = self.f.location
+        if self.document:
+            parts = [
+                DOCUMENT_COLUMNS.get(loc.column, loc.column) if loc.column else "",
+                f"line {loc.row}" if loc.row and self.doc_format == "markdown" else "",
+            ]
+            return ", ".join(p for p in parts if p) or "—"
         if loc.cell:
             return loc.cell
         if loc.row:
@@ -133,6 +156,27 @@ class ReportView:
     analysis_level: int
     layer_counts: dict[str, int] = field(default_factory=dict)
 
+    @property
+    def document(self) -> bool:
+        return self.report.run.analysis.format != "workbook"
+
+    @property
+    def cell_label(self) -> str:
+        return "Where" if self.document else "Cell"
+
+    @property
+    def text_label(self) -> str:
+        return "Text" if self.document else "Cell text"
+
+    @property
+    def table_label(self) -> str:
+        return "Evaluation" if self.document else "Table"
+
+    @property
+    def table_value(self) -> str:
+        kind = "Section" if self.document else "Sheet"
+        return f"{kind} “{self.report.run.analysis.sheet}”"
+
 
 NOT_RUN_INTRO = (
     "These rules needed an input that was not given, so they did not run, or ran only in part. "
@@ -167,6 +211,7 @@ def build_view(report: FindingsReport, core: Core) -> ReportView:
                 outcome_text=element.text if element else "",
                 rule=report.rules.get(f.rule_id),
                 anchor=f"finding-{f.id}",
+                doc_format=report.run.analysis.format,
             )
         )
 

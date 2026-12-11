@@ -45,7 +45,8 @@ A web version that runs in your browser, with no installation and no upload, is 
 [How csf-verify is validated](../validation.md) lists every rule with its NIST quote, where it
 fires in the examples and the tests that cover it, plus the tests behind each report requirement
 and privacy promise. The examples list their planted mistakes
-([Use Case 2](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/README.md),
+([Use Case 1](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc1/README.md),
+[Use Case 2](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/README.md),
 [Use Case 3](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/README.md)), and the
 [clean examples](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/clean/README.md) show a report with zero
 findings.

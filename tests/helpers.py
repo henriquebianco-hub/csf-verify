@@ -19,7 +19,14 @@ from csf_verify.models import (
     Section,
     Source,
 )
-from csf_verify.profiles import ResolvedRule, RuleSpec, SourceSpec, load_profile
+from csf_verify.profiles import (
+    CitationsSpec,
+    LayoutSpec,
+    ResolvedRule,
+    RuleSpec,
+    SourceSpec,
+    load_profile,
+)
 
 SHEET = "Current and Target Profile"
 UC2 = load_profile("sp1353-ipd.uc2")
@@ -84,12 +91,14 @@ def ctx(
     sources: list[Source] | None = None,
     records: dict[str, list[Record]] | None = None,
     risk_register: list[Record] | None = None,
+    layout: LayoutSpec | None = None,
+    citations: CitationsSpec | None = None,
 ) -> CheckContext:
     return CheckContext(
         core=load_core(),
         analysis=a,
-        layout=LAYOUT,
-        citations=CITATIONS,
+        layout=layout or LAYOUT,
+        citations=citations or CITATIONS,
         org=org or OrgConfig(),
         org_register=org_register,
         sources=sources,

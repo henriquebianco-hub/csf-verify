@@ -14,11 +14,15 @@ from csf_verify.models import Finding
 class P(LevelParams):
     """``columns``: cells that must cite. ``exempt_prefixes``: cells starting with these make
     no claim to cite (for example a rating meaning "sources silent"). ``exempt_patterns``:
-    regular expressions marking a cell that states an absence rather than a claim."""
+    regular expressions marking a cell that states an absence rather than a claim.
+    ``exempt_column`` with ``exempt_column_prefixes``: rows whose other column starts with one of
+    these (for example a status meaning "absent from the artifacts") need no citation."""
 
     columns: list[str]
     exempt_prefixes: list[str] = Field(default_factory=list)
     exempt_patterns: list[str] = Field(default_factory=list)
+    exempt_column: str = ""
+    exempt_column_prefixes: list[str] = Field(default_factory=list)
 
 
 def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
@@ -28,6 +32,8 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
     exempt = [re.compile(x) for x in p.exempt_patterns]
     out: list[Finding] = []
     for row in ctx.rows(p.level):
+        if p.exempt_column and split_prefix(row.cell(p.exempt_column), p.exempt_column_prefixes)[0]:
+            continue
         for col in p.columns:
             text = row.cell(col)
             if not text.strip():
@@ -40,7 +46,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                 out.append(
                     ctx.finding(
                         ctx.at(row, col),
-                        f"Column {col} for {row.outcome_id} makes a claim with no citation ID.",
+                        f"{ctx.where(col)} for {row.outcome_id} makes a claim with no citation ID.",
                         evidence=text,
                     )
                 )

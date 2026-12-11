@@ -421,4 +421,5 @@ print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 a
   page also makes no third-party requests. Confirm size and load time before v1.x.
 - [ ] Confirm the CPRT JSON export URL and whether a CSF 2.0 OSCAL catalog exists to load instead.
   The NIST template's columns A and B are a fallback source for IDs and outcome text.
-- [ ] Decide how UC1's .docx output is parsed into sections and per-category statuses (v0.3).
+- [x] Decide how UC1's .docx output is parsed into sections and per-category statuses: by
+  headings, with one subsection per Category ID and a `Status:` line (v0.4, `loaders/document.py`).

@@ -28,7 +28,7 @@
 <section id="summary" aria-labelledby="h-summary">
   <h2 id="h-summary">Summary</h2>
   <ul class="tiles">
-    <li class="tile"><span class="tile-n">{{ run.analysis.rows_checked }}</span> <span class="tile-l">rows checked</span></li>
+    <li class="tile"><span class="tile-n">{{ run.analysis.rows_checked }}</span> <span class="tile-l">{{ "Categories checked" if view.document else "rows checked" }}</span></li>
     <li class="tile"><span class="tile-n">{{ summary.total }}</span> <span class="tile-l">findings</span></li>
     {% for sev in severities %}
     <li class="tile sev-{{ sev }}"><span class="tile-n"><span class="sym" aria-hidden="true">{{ symbols[sev] }}</span> {{ summary.by_severity[sev] }}</span> <span class="tile-l">{{ sev_labels[sev] | lower }}{{ "s" if sev != "info" else "" }}</span></li>
@@ -60,7 +60,7 @@
       <tr><th scope="row">Profile</th><td><code>{{ p.id }}</code> {{ p.version }}: {{ p.title }} ({{ layer_labels[p.layer] }})</td></tr>
       {% endfor %}
       <tr><th scope="row">CSF Core</th><td>{{ run.core.version }} ({{ run.core.source }}), SHA256 <code class="hash">{{ run.core.sha256 }}</code></td></tr>
-      <tr><th scope="row">Table</th><td>Sheet “{{ run.analysis.sheet }}”</td></tr>
+      <tr><th scope="row">{{ view.table_label }}</th><td>{{ view.table_value }}</td></tr>
     </tbody>
   </table>
   <h3>Input files</h3>
@@ -76,6 +76,9 @@
 
 <section id="charts" aria-labelledby="h-charts">
   <h2 id="h-charts">Charts</h2>
+  {%- if view.document %}
+  <p class="js-only hint" hidden>Select a bar to filter the findings table.</p>
+  {%- else %}
   <p class="js-only hint" hidden>Select a bar or a map cell to filter the findings table.</p>
   <figure>
     <figcaption><h3>Findings by Function</h3></figcaption>
@@ -86,9 +89,12 @@
     <figcaption><h3>Outcome map</h3></figcaption>
     {{ chart_map }}
   </figure>
+  {%- endif %}
   <figure>
     <figcaption><h3>Rules with the most findings</h3></figcaption>
     {{ chart_rules }}
+    {%- if view.document and view.analysis_level %}
+    <p class="note">{{ view.analysis_level }} finding{{ "s are" if view.analysis_level != 1 else " is" }} about the report as a whole (not one Category).</p>{% endif %}
   </figure>
 </section>
 
@@ -119,7 +125,7 @@
       <tr>
         <th scope="col" data-sort="num">#</th>
         <th scope="col" data-sort="order">Outcome</th>
-        <th scope="col" data-sort="text">Cell</th>
+        <th scope="col" data-sort="text">{{ view.cell_label }}</th>
         <th scope="col" data-sort="sev">Severity</th>
         <th scope="col" data-sort="text">Layer</th>
         <th scope="col" data-sort="text">Rule</th>
@@ -155,13 +161,13 @@
     {% if v.f.layer != "baseline" %}<p class="layer-label">{{ v.layer_label }}</p>{% endif %}
     <dl>
       <dt>Location</dt>
-      <dd>{% if loc.sheet %}Sheet “{{ loc.sheet }}”{% endif %}{% if loc.column %}, column {{ loc.column }}{% endif %}{% if loc.row %}, row {{ loc.row }}{% endif %}{% if loc.cell %} (cell {{ loc.cell }}){% endif %}{% if not loc.sheet and not loc.row %}Whole analysis{% endif %}</dd>
+      <dd>{% if v.document %}{{ v.place() }}{% else %}{% if loc.sheet %}Sheet “{{ loc.sheet }}”{% endif %}{% if loc.column %}, column {{ loc.column }}{% endif %}{% if loc.row %}, row {{ loc.row }}{% endif %}{% if loc.cell %} (cell {{ loc.cell }}){% endif %}{% if not loc.sheet and not loc.row %}Whole analysis{% endif %}{% endif %}</dd>
       {% if loc.outcome_id %}
       <dt>Outcome</dt>
       <dd><strong>{{ loc.outcome_id }}</strong>{% if v.outcome_text %}: {{ v.outcome_text }}{% else %} (not in the CSF {{ run.core.version }} Core){% endif %}</dd>
       {% endif %}
       {% if v.f.evidence %}
-      <dt>Cell text</dt>
+      <dt>{{ view.text_label }}</dt>
       <dd><blockquote class="cell-text">{{ v.f.evidence }}</blockquote></dd>
       {% endif %}
       <dt>Rule</dt>

@@ -18,6 +18,7 @@ from csf_verify.config import OrgConfig, load_org_config_bytes
 from csf_verify.core import Core, load_core
 from csf_verify.loaders import InputFile
 from csf_verify.loaders.analysis import load_analysis
+from csf_verify.loaders.document import load_document
 from csf_verify.loaders.records import load_records
 from csf_verify.loaders.register import load_register
 from csf_verify.loaders.sources import load_sources
@@ -119,13 +120,16 @@ def run(inputs: RunInputs) -> RunResult:
     if org.citations is not None:
         profile = with_citation_overrides(profile, org.citations.patterns)
 
-    analysis = load_analysis(
-        inputs.analysis,
-        profile.layout,
-        profile.citations,
-        register_file=inputs.ai_register,
-        assumptions_file=inputs.assumptions,
-    )
+    if profile.layout.format == "document":
+        analysis = load_document(inputs.analysis, profile.layout)
+    else:
+        analysis = load_analysis(
+            inputs.analysis,
+            profile.layout,
+            profile.citations,
+            register_file=inputs.ai_register,
+            assumptions_file=inputs.assumptions,
+        )
     ctx = CheckContext(
         core=core,
         analysis=analysis,
@@ -195,6 +199,7 @@ def run(inputs: RunInputs) -> RunResult:
                 sheet=analysis.sheet,
                 rows_checked=len(analysis.rows),
                 outcome_ids=[r.outcome_id for r in analysis.rows],
+                format=analysis.format,
             ),
             notices=notices,
             not_run=sorted(not_run, key=lambda r: r.rule_id),

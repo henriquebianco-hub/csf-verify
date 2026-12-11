@@ -72,18 +72,24 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
     for i in run.inputs:
         out.append(f"| {i.role} | {_cell(i.name)} | `{i.sha256}` |")
 
-    out += [
-        "",
-        "## Findings by Function",
-        "",
-        "| Function | Rows | ✕ Errors | ! Warnings only | i Info only | No findings |",
-        "| --- | --- | --- | --- | --- | --- |",
-    ]
-    for b in view.function_bars:
-        out.append(
-            f"| {b.code} {b.name} | {b.rows} | {b.errors} | {b.warnings} | {b.infos} | {b.clean} |"
-        )
-    if view.analysis_level:
+    if view.document:  # a written report: Categories, not a table of Function rows
+        out += ["", f"Categories checked: {run.analysis.rows_checked}"]
+        if view.analysis_level:
+            out += [f"Findings about the report as a whole: {view.analysis_level}"]
+    else:
+        out += [
+            "",
+            "## Findings by Function",
+            "",
+            "| Function | Rows | ✕ Errors | ! Warnings only | i Info only | No findings |",
+            "| --- | --- | --- | --- | --- | --- |",
+        ]
+        for b in view.function_bars:
+            out.append(
+                f"| {b.code} {b.name} | {b.rows} | {b.errors} | {b.warnings} | {b.infos} "
+                f"| {b.clean} |"
+            )
+    if view.analysis_level and not view.document:
         out += ["", f"Findings about the analysis as a whole (not one row): {view.analysis_level}"]
 
     out += ["", "## Findings", ""]
@@ -91,7 +97,7 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
         out.append("No findings.")
     else:
         out += [
-            "| # | Outcome | Cell | Severity | Layer | Rule | Message |",
+            f"| # | Outcome | {view.cell_label} | Severity | Layer | Rule | Message |",
             "| --- | --- | --- | --- | --- | --- | --- |",
         ]
         for v in view.findings:
@@ -115,6 +121,8 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
                 ]
                 if x
             )
+            if v.document:
+                where = _cell(v.place('"', '"'))
             out.append(f"- Location: {where or '—'}")
             if loc.outcome_id:
                 text = f" — {_cell(v.outcome_text)}" if v.outcome_text else ""
@@ -125,7 +133,7 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
             if src.quote:
                 out.append(f'- Quote: "{_cell(src.quote)}"')
             if f.evidence:
-                out += ["- Cell text:", "", _quote(f.evidence)]
+                out += [f"- {view.text_label}:", "", _quote(f.evidence)]
             out.append("")
     out += ["---", "", f"*{QUALIFIED_REVIEW_QUOTE}* ({QUALIFIED_REVIEW_SOURCE}). {DISCLAIMER}", ""]
     return "\n".join(out)

@@ -35,7 +35,8 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                 out.append(
                     ctx.finding(
                         ctx.at(row, col),
-                        f"Column {col} for {row.outcome_id} contains citations ({listed}).{tail}",
+                        f"{ctx.where(col)} for {row.outcome_id} contains citations "
+                        f"({listed}).{tail}",
                         evidence=text,
                     )
                 )

@@ -24,8 +24,10 @@ nav = [
   { "Rule reference" = [
     "rules/index.md",
     "rules/csf-2.0.md",
+    "rules/sp1353-ipd.uc1.md",
     "rules/sp1353-ipd.uc2.md",
     "rules/sp1353-ipd.uc3.md",
+    "rules/sp1353-ipd-abbreviated.uc1.md",
     "rules/sp1353-ipd-abbreviated.uc2.md",
     "rules/sp1353-ipd-abbreviated.uc3.md",
   ] },

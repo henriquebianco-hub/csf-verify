@@ -24,10 +24,18 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
     if section is None:
         return []
     if not section.present:
+        kind = "sheet" if ctx.analysis.format == "workbook" else "heading"
         return [
             ctx.finding(
                 Location(sheet=section.sheet),
-                f"The analysis has no {p.label} (looked for a sheet named '{section.sheet}').",
+                f"The analysis has no {p.label} (looked for a {kind} named '{section.sheet}').",
+            )
+        ]
+    if ctx.analysis.format != "workbook" and not section.text.strip():
+        return [
+            ctx.finding(
+                Location(sheet=section.sheet),
+                f"The {p.label} ('{section.sheet}') has a heading but no text.",
             )
         ]
     entries: list[object] | None = {
