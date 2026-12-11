@@ -5,6 +5,9 @@ identifiers and outcome text from columns A and B of NIST's template, which ship
 reference/nist-sp1353-ipd/. The output records the template's SHA256 so the snapshot can be
 traced to its source.
 
+Where the template's wording differs from the CSF 2.0 itself (NIST CSWP 29, February 2024), the
+CSWP 29 wording wins: CORRECTIONS lists those outcomes, and the snapshot records each one.
+
 Usage: uv run python scripts/build_core_from_template.py
 """
 
@@ -33,6 +36,16 @@ FUNCTION_NAMES = {
     "RC": "Recover",
 }
 
+# Outcomes whose template text differs from NIST CSWP 29 (Appendix A), with the CSWP 29 text.
+# GV.OC-04: the template drops "external" before "stakeholders".
+CSWP29 = "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0, February 26, 2024"
+CORRECTIONS = {
+    "GV.OC-04": (
+        "Critical objectives, capabilities, and services that external stakeholders depend on or "
+        "expect from the organization are understood and communicated"
+    ),
+}
+
 LEVELS = [
     (re.compile(r"^[A-Z]{2}$"), "function"),
     (re.compile(r"^[A-Z]{2}\.[A-Z]{2}$"), "category"),
@@ -52,6 +65,9 @@ def main() -> None:
         ident = str(ident).strip()
         level = next(name for rx, name in LEVELS if rx.match(ident))
         element = {"id": ident, "level": level, "text": " ".join(str(text).split())}
+        if ident in CORRECTIONS:
+            element["template_text"] = element["text"]
+            element["text"] = CORRECTIONS[ident]
         if level == "function":
             element["name"] = FUNCTION_NAMES[ident]
         elements.append(element)
@@ -64,6 +80,11 @@ def main() -> None:
             "sha256": hashlib.sha256(data).hexdigest(),
             "url": "https://csrc.nist.gov/pubs/sp/1353/ipd",
             "note": "Fallback source until the CPRT JSON export URL is confirmed.",
+            "corrections": {
+                "document": CSWP29,
+                "url": "https://doi.org/10.6028/NIST.CSWP.29",
+                "ids": sorted(CORRECTIONS),
+            },
         },
         "elements": elements,
     }

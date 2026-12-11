@@ -17,9 +17,14 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 - `csf-verify examples --out FOLDER` copies the example files, with the commands to check them.
 - `csf-verify --version`.
+- User guide page on the 16 NIST CSF 2.0 Community Profiles: which ones csf-verify checks as they
+  are, and which add outcomes from other catalogs.
 
 ### Fixed
 
+- GV.OC-04 outcome text now follows the CSF 2.0 (NIST CSWP 29): "external stakeholders". NIST's
+  Organizational Profile Template v1.0 drops "external"; analyses using that wording still pass.
+  The CSF Core SHA256 in reports changes accordingly.
 - Windows: text read as UTF-8 everywhere; text files checked out with LF; the browser page no
   longer binds a port that another program is using.
 

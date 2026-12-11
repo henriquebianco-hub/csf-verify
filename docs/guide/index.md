@@ -67,7 +67,7 @@ either. See the [privacy page](../PRIVACY.md).
 
 1. [Install csf-verify](install.md)
 2. [Run the demo and your first check](quickstart.md), or [use the browser page](web.md)
-3. [Prepare your inputs](inputs.md)
+3. [Prepare your inputs](inputs.md); if your Target Profile started from a sector baseline, see [CSF 2.0 Community Profiles](community-profiles.md)
 4. [Read the report](reading-the-report.md)
 5. [Troubleshooting](troubleshooting.md) and [FAQ](faq.md)
 6. [How csf-verify is validated](../validation.md)

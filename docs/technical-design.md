@@ -473,6 +473,8 @@ package, not a rewrite, so the CLI's tests and golden files cover it too.
   Pyodide (core plus nine packages, `scripts/fetch_pyodide.py`), and with a warm cache it is ready
   in about 4 seconds. Decide at v1.0.
 - [ ] Confirm the CPRT JSON export URL and whether a CSF 2.0 OSCAL catalog exists to load instead.
-  The NIST template's columns A and B are a fallback source for IDs and outcome text.
+  The NIST template's columns A and B are a fallback source for IDs and outcome text. Where the
+  template's wording differs from CSWP 29, CSWP 29 wins (`CORRECTIONS` in
+  `scripts/build_core_from_template.py`; so far only GV.OC-04).
 - [x] Decide how UC1's .docx output is parsed into sections and per-category statuses: by
   headings, with one subsection per Category ID and a `Status:` line (v0.4, `loaders/document.py`).

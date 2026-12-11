@@ -24,7 +24,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | Use case | uc2 (full prompt) |
 | Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
 | Profile | sp1353-ipd.uc2 0.1.0 (Baseline (NIST as written)) |
-| CSF Core | 2.0, SHA256 `f9ade2f19a253e2c07ff181c3c7a63c8001226e272ee44002556aa690d94fa2e` |
+| CSF Core | 2.0, SHA256 `62c6a9318bb461c004b0f5ba7b56306c543efd068caab11d7956bcc9fcc0f2ac` |
 
 | Input | File | SHA256 |
 | --- | --- | --- |
