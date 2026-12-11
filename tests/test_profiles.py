@@ -46,10 +46,13 @@ def test_every_quote_appears_in_the_reference_file(pid: str) -> None:
         assert _norm(r.source.quote) in text, f"{r.id}: quote not found in {p.source.file}"
 
 
-def test_reference_file_hash_matches_profile() -> None:
+@pytest.mark.parametrize("pid", PROFILE_IDS)
+def test_reference_file_hash_matches_profile(pid: str) -> None:
     import hashlib
 
-    p = load_profile("sp1353-ipd.uc2")
+    p = load_profile(pid)
+    if not p.source.file:
+        pytest.skip("profile does not quote a reference file")
     data = (REFERENCE / p.source.file).read_bytes()
     assert hashlib.sha256(data).hexdigest() == p.source.file_sha256
 
@@ -58,6 +61,7 @@ def test_no_nist_strings_in_check_code() -> None:
     """Rules live in profiles: check modules hold no SP 1353 vocabulary."""
     banned = re.compile(
         r"Strength|Undetermined|POL-|RR-|INT-|documented process|GV\.OC|Current Polic"
+        r"|Mandatory|Best practice applied|Not addressed|Partially addressed|HCB-|Target Polic"
     )
     for path in (ROOT / "src" / "csf_verify" / "checks").glob("*.py"):
         assert not banned.search(path.read_text(encoding="utf-8")), path.name
