@@ -5,8 +5,8 @@
 - model: ``--ai-model`` or CSFV_AI_MODEL; required except for anthropic.
 - endpoint: ``--ai-endpoint`` or CSFV_AI_ENDPOINT; defaults to the provider's.
 - API key: CSFV_AI_API_KEY, else ANTHROPIC_API_KEY (anthropic) or OPENAI_API_KEY.
-- options: CSFV_AI_OPTIONS, a JSON object added to each request (for example to turn off a
-  local model's thinking).
+- options: CSFV_AI_OPTIONS, a JSON object added to each request. For ollama the default is
+  ``{"reasoning_effort": "none"}`` (no "thinking"); ``{"reasoning_effort": "low"}`` brings it back.
 
 An API key is only ever read from the environment, never from an option or a file, and is
 never written to a report, the cache or the terminal.
@@ -28,6 +28,7 @@ from csf_verify.ai.adapters.openai_compat import OLLAMA, OpenAICompatJudge
 from csf_verify.ai.judge import Judge
 
 PROVIDERS = ("ollama", "openai-compatible", "anthropic")
+OLLAMA_DEFAULTS: dict[str, Any] = {"reasoning_effort": "none"}
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}
 
 
@@ -89,6 +90,11 @@ def settings_from(
         raise AIConfigError(f"CSFV_AI_OPTIONS is not valid JSON: {exc.msg}") from None
     if not isinstance(options, dict):
         raise AIConfigError("CSFV_AI_OPTIONS must be a JSON object")
+    if provider == "ollama":
+        # Small local models answer this question as well without "thinking", and many times
+        # faster on a CPU (measured: about 40 s a question with it, and no answer within the
+        # token limit). CSFV_AI_OPTIONS can turn it back on.
+        options = {**OLLAMA_DEFAULTS, **options}
     return AISettings(provider, model, endpoint, key, options)
 
 

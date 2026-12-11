@@ -65,7 +65,7 @@ def test_a_matching_verdict_is_an_auditable_finding() -> None:
     assert f.location.column == "G" and f.location.row == 10
     assert f.message.startswith(
         "AI-assisted: the passage POL-A §3.2 points to (policy.md) does "
-        "not support what column g for GV.RM-03 says."
+        "not support what column G for GV.RM-03 says."
     )
     assert "Says six hours." in f.message
     assert "Model fake-model, prompt support-v1, verdict does_not_support." in f.evidence
