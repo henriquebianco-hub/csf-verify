@@ -228,4 +228,7 @@ tests.
 The [privacy page](PRIVACY.md) makes promises that these tests enforce.
 
 - the core checks contain no networking code. (`test_no_networking_code_outside_ai_adapters` in [test_privacy.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_privacy.py))
+- `csf-verify ui` serves the page to this computer only and connects nowhere. (`test_local_server_only_listens_on_this_computer` in [test_privacy.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_privacy.py))
 - no user name, computer name, folder path or date in the outputs. (`test_reports_hold_no_user_machine_or_path_details` in [test_privacy.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_privacy.py))
+- the browser page loads nothing from the internet itself (its policy allows only its own origin); only its worker downloads Pyodide. (`test_page_makes_no_third_party_requests_of_its_own` in [test_build.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/web/test_build.py))
+- the browser page does not upload your files; every request it makes goes to your computer or Pyodide's site, and is a download (GET). (`test_chosen_files_are_checked_and_never_sent` in [test_page_browser.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/web/test_page_browser.py))

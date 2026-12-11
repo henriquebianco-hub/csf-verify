@@ -9,8 +9,9 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from csf_verify.cli import FORMATS, app, clean_example_inputs, demo_inputs, write_reports
+from csf_verify.cli import FORMATS, app, write_reports
 from csf_verify.engine import RunInputs, run
+from csf_verify.examples import clean_example_inputs, demo_inputs
 from csf_verify.loaders import InputFile
 from csf_verify.profiles import resolve
 from tests.conftest import EXAMPLE, HALVERSTON, NIST_TEMPLATE

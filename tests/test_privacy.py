@@ -17,6 +17,8 @@ from tests.conftest import EXAMPLE
 SRC = Path(__file__).resolve().parents[1] / "src" / "csf_verify"
 # Only AI provider adapters may talk to a network (CLAUDE.md, "No provider lock-in").
 NETWORK_ALLOWED = SRC / "ai" / "adapters"
+# The browser page's server for `csf-verify ui`: listens on this computer only, connects nowhere.
+LOCAL_SERVER = SRC / "web" / "server.py"
 NETWORK_IMPORT = re.compile(
     r"^\s*(?:import|from)\s+(?:socket|ssl|http|urllib|httpx|requests|aiohttp|ftplib|smtplib)\b",
     re.MULTILINE,
@@ -28,9 +30,18 @@ def test_no_networking_code_outside_ai_adapters() -> None:
     offenders = [
         str(path.relative_to(SRC))
         for path in SRC.rglob("*.py")
-        if NETWORK_ALLOWED not in path.parents and NETWORK_IMPORT.search(path.read_text("utf-8"))
+        if NETWORK_ALLOWED not in path.parents
+        and path != LOCAL_SERVER
+        and NETWORK_IMPORT.search(path.read_text("utf-8"))
     ]
     assert offenders == []
+
+
+def test_local_server_only_listens_on_this_computer() -> None:
+    """PRIVACY.md: `csf-verify ui` serves the page to this computer only and connects nowhere."""
+    text = LOCAL_SERVER.read_text("utf-8")
+    assert '("127.0.0.1", candidate)' in text
+    assert "0.0.0.0" not in text and "urllib" not in text and "http.client" not in text
 
 
 def _output_text(folder: Path) -> str:

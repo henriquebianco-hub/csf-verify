@@ -1,7 +1,11 @@
 # Install csf-verify
 
-csf-verify is a command-line tool written in Python. A web version that needs no installation is
-planned for v0.5. Until then, installation takes about five minutes.
+csf-verify is a command-line tool written in Python, with a [browser page](web.md) for those who
+prefer not to use the command line. Installation takes about five minutes.
+
+**Just want the browser page?** Download the csf-verify folder and double-click
+`csf-verify-ui.cmd` (Windows), or run `./csf-verify-ui.sh` (macOS, Linux). If Python is missing it
+tells you where to get it, and it installs the rest by itself. See [Use the browser page](web.md).
 
 ## What you need
 

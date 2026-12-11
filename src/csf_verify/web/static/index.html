@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' '__REPORT_SCRIPT_HASH__'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>csf-verify</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+<header>
+  <p class="eyebrow">csf-verify <span id="version"></span></p>
+  <h1>Check an AI-generated CSF 2.0 analysis</h1>
+  <p class="lede">Choose the analysis and your own documents, then select <strong>Run the checks</strong>.
+    Everything runs inside this browser tab: <strong>your files are not uploaded anywhere.</strong></p>
+</header>
+
+<main id="main">
+  <div id="status" class="status" role="status" aria-live="polite">Loading the checker (Python in your browser). The first time takes about half a minute.</div>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>1. Which SP 1353 use case?</legend>
+      <div class="choices">
+        <label><input type="radio" name="use_case" value="uc1"> <span><strong>Use Case 1</strong>: Governance Review (a Word or Markdown report)</span></label>
+        <label><input type="radio" name="use_case" value="uc2" checked> <span><strong>Use Case 2</strong>: Current State Profile (a workbook)</span></label>
+        <label><input type="radio" name="use_case" value="uc3"> <span><strong>Use Case 3</strong>: Target State Profile (a workbook)</span></label>
+      </div>
+      <label class="inline" for="prompt_variant">Made with NIST's</label>
+      <select id="prompt_variant" name="prompt_variant">
+        <option value="full" selected>full prompt (the "Full Prompt.txt" files)</option>
+        <option value="abbreviated">short slide prompt from the SP 1353 PDF</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Your files</legend>
+      <p class="hint">Only the analysis is required. Each extra file turns on more checks; the report lists any check that could not run.</p>
+      <div class="file">
+        <label for="analysis">AI-generated analysis <span class="req">(required)</span></label>
+        <input type="file" id="analysis" name="analysis" accept=".xlsx,.xlsm,.csv,.docx,.md,.markdown,.txt" aria-describedby="analysis-hint" required>
+        <p class="hint" id="analysis-hint" data-uc="uc1">Use Case 1: the report as .docx or .md.</p>
+        <p class="hint" id="analysis-hint-table" data-uc="uc2 uc3">An .xlsx (or .csv) on NIST's Organizational Profile template.</p>
+      </div>
+      <div class="file">
+        <label for="sources">Source documents</label>
+        <input type="file" id="sources" name="sources" multiple aria-describedby="sources-hint">
+        <p class="hint" id="sources-hint">Policies, standards, risk register and so on (Markdown, text, CSV, Excel, Word, PDF). Select several at once.</p>
+      </div>
+      <div class="file">
+        <label for="org_config">Organization config (csf-verify.org.yaml)</label>
+        <input type="file" id="org_config" name="org_config" accept=".yaml,.yml" aria-describedby="org-hint">
+        <p class="hint" id="org-hint">Your citation keys (needed for Use Cases 1 and 3), assessment date and record comparisons.</p>
+      </div>
+      <div class="file" data-uc="uc2">
+        <label for="register">Your source register</label>
+        <input type="file" id="register" name="register" accept=".csv,.xlsx">
+      </div>
+      <div class="file" data-uc="uc2">
+        <label for="risk_register">Risk register</label>
+        <input type="file" id="risk_register" name="risk_register" accept=".csv,.xlsx">
+      </div>
+      <div class="file" data-uc="uc2 uc3">
+        <label for="records">System of record (inventory, requirements)</label>
+        <input type="file" id="records" name="records" accept=".csv,.xlsx" multiple>
+      </div>
+      <details data-uc="uc2 uc3">
+        <summary>Parts of the response in separate files</summary>
+        <div class="file">
+          <label for="ai_register">The AI's source register</label>
+          <input type="file" id="ai_register" name="ai_register" accept=".csv,.xlsx">
+        </div>
+        <div class="file">
+          <label for="assumptions">The AI's assumptions table</label>
+          <input type="file" id="assumptions" name="assumptions" accept=".csv,.xlsx">
+        </div>
+      </details>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" id="run" disabled>Run the checks</button>
+      <button type="button" id="example" class="secondary" disabled>Try the example for this use case</button>
+    </div>
+  </form>
+
+  <section id="results" aria-labelledby="results-h" hidden>
+    <h2 id="results-h" tabindex="-1">Results</h2>
+    <p id="summary"></p>
+    <ul id="downloads" class="downloads" aria-label="Download the reports"></ul>
+    <iframe id="report" title="Review report" sandbox="allow-scripts"></iframe>
+  </section>
+</main>
+
+<footer>
+  <p>csf-verify is an independent open-source project (Apache-2.0), not affiliated with or endorsed by NIST.
+    The page loads Pyodide, the Python runtime for browsers, from its download site; your files are never sent.
+    <a href="licenses/">Licenses of the bundled components</a>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

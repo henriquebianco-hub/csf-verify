@@ -11,8 +11,9 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from csf_verify.cli import FORMATS, clean_example_inputs, demo_inputs, write_reports
+from csf_verify.cli import FORMATS, write_reports
 from csf_verify.engine import run
+from csf_verify.examples import clean_example_inputs, demo_inputs
 
 ROOT = Path(__file__).resolve().parent.parent
 

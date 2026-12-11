@@ -1,7 +1,8 @@
 # Third-party components
 
 csf-verify is Apache-2.0. It uses the components below; none is copied into this repository or
-into generated reports, so each one's license travels with its own package. NIST material is listed
+into generated reports, so each one's license travels with its own package. The one exception is
+the browser page's bundle (below), which carries those licenses with it. NIST material is listed
 separately in [NOTICE](NOTICE).
 
 ## Runtime dependencies
@@ -18,7 +19,18 @@ Installed from PyPI as normal dependencies (see `pyproject.toml`; exact versions
 | PyYAML | MIT | Profiles and config | https://github.com/yaml/pyyaml |
 | python-docx | MIT | DOCX source text | https://github.com/python-openxml/python-docx |
 | pypdf | BSD-3-Clause | PDF source text | https://github.com/py-pdf/pypdf |
-| RapidFuzz | MIT | Fuzzy text comparison | https://github.com/rapidfuzz/RapidFuzz |
+
+## Browser page
+
+`csf-verify ui` builds the [browser page](docs/guide/web.md) when it starts. The page's bundle
+(`csf-verify-bundle.zip`) contains copies of openpyxl, et_xmlfile, python-docx and pypdf taken
+from your installation, and the page serves their license files at `licenses/`. The page loads
+the rest from Pyodide's download site; nothing from Pyodide is copied into this repository.
+
+| Component | License | Use | Project |
+| --- | --- | --- | --- |
+| Pyodide 314.0.8 | MPL-2.0 | Python in the browser (loaded from cdn.jsdelivr.net, or from a folder you give with `--pyodide-dir`) | https://github.com/pyodide/pyodide |
+| Pyodide's builds of pydantic, pydantic-core, PyYAML, Jinja2, MarkupSafe, lxml, typing-extensions, annotated-types, typing-inspection | As listed above; lxml BSD-3-Clause; annotated-types and typing-inspection MIT; typing-extensions PSF-2.0 | The same libraries as the command line, compiled for the browser | https://pyodide.org |
 
 ## Development and test tools (not distributed)
 
@@ -31,6 +43,7 @@ Installed from PyPI as normal dependencies (see `pyproject.toml`; exact versions
 | Python-Markdown | BSD-3-Clause | https://github.com/Python-Markdown/markdown |
 | PyMdown Extensions | MIT | https://github.com/facelessuser/pymdown-extensions |
 | axe-playwright-python | MIT (license file checked in the 0.1.10 wheel, Dec 3, 2026); bundles axe-core 4.14.1 (MPL-2.0) | https://github.com/pamelafox/axe-playwright-python |
+| RapidFuzz | MIT | https://github.com/rapidfuzz/RapidFuzz (tests compare csf-verify's own similarity scores with it) |
 | pytest, pytest-cov, ruff, mypy, jsonschema | MIT / Apache-2.0 | Tests, lint, types, schema validation | PyPI |
 
 ## Design references

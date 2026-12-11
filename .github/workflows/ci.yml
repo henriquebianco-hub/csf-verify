@@ -51,4 +51,4 @@ jobs:
           python-version: "3.13"
       - run: uv sync --locked
       - run: uv run playwright install --with-deps chromium
-      - run: uv run pytest tests/report -m browser --tracing off
+      - run: uv run pytest tests/report tests/web -m browser --tracing off

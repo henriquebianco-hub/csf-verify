@@ -5,8 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from rapidfuzz import fuzz
-
+from csf_verify import fuzzy
 from csf_verify.checks.context import CheckContext, Params
 from csf_verify.models import Finding
 
@@ -33,7 +32,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
         text = row.cell(p.column)
         if element is None or not text:
             continue
-        score = fuzz.ratio(normalize(text), normalize(element.text))
+        score = fuzzy.ratio(normalize(text), normalize(element.text))
         if score < p.threshold:
             out.append(
                 ctx.finding(

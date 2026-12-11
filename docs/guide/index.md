@@ -56,12 +56,13 @@ all.
 ## Your data stays with you
 
 csf-verify runs on your computer and sends nothing anywhere: no accounts, no telemetry, no
-uploads. See the [privacy page](../PRIVACY.md).
+uploads. The browser page runs the checks inside your browser tab and does not upload your files
+either. See the [privacy page](../PRIVACY.md).
 
 ## Where to go next
 
 1. [Install csf-verify](install.md)
-2. [Run the demo and your first check](quickstart.md)
+2. [Run the demo and your first check](quickstart.md), or [use the browser page](web.md)
 3. [Prepare your inputs](inputs.md)
 4. [Read the report](reading-the-report.md)
 5. [Troubleshooting](troubleshooting.md) and [FAQ](faq.md)
