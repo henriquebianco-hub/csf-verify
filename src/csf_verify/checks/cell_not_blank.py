@@ -22,5 +22,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
             if not row.cell(col).strip():
                 name = ctx.column_name(col)
                 label = f"Column {col} ({name})" if name else f"Column {col}"
+                if ctx.analysis.format != "workbook":
+                    label = ctx.where(col)
                 out.append(ctx.finding(ctx.at(row, col), f"{label} is blank for {row.outcome_id}."))
     return out

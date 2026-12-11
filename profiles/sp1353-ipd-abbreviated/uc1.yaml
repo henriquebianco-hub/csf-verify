@@ -1,0 +1,200 @@
+# Rules for SP 1353 IPD Use Case 1 analyses made with NIST's ABBREVIATED slide prompt (PDF p. 4),
+# not the full prompt. A separate, smaller rule set, not an extension of sp1353-ipd.uc1: every
+# rule quotes reference/nist-sp1353-ipd/Use Case 1 - Abbreviated Slide Prompt.txt.
+# tests/test_profiles.py checks every quote.
+#
+# The slide prompt asks for four parts, no scope section and no status matrix, and does not fix
+# the Category order. It asks for "supporting evidence" without naming a citation format, so
+# the citation rule is a warning. The organization's citation keys are declared under
+# `citations` in csf-verify.org.yaml with the kind names section, control and risk (see
+# profiles/sp1353-ipd/uc1.yaml).
+id: sp1353-ipd-abbreviated.uc1
+version: 0.1.0
+title: "SP 1353 IPD, Use Case 1: Governance Review (abbreviated slide prompt)"
+layer: baseline
+use_case: uc1
+prompt_variant: abbreviated
+source:
+  document: "NIST SP 1353 ipd, Use Case 1 - Abbreviated Slide Prompt.txt"
+  file: "Use Case 1 - Abbreviated Slide Prompt.txt"
+  date: 2026-08-19
+  url: "https://csrc.nist.gov/pubs/sp/1353/ipd"
+  sha256: 0c2c327c8175c5bbe04c767c598f09932ef413fb7d0258f63ae71032c49626a1  # UseCase1 ZIP
+  file_sha256: 27b06e4d6c4c4c3ea794f6bf51affe952af8e0d589374e29d75d305d67faae8b
+
+layout:
+  template: sp1353-uc1-report
+  format: document
+  sheet: "GV evaluation"
+  columns:
+    S: "Status"
+    E: "Supporting evidence"
+  status_label: "Status"
+  sections:
+    summary: {names: ["Executive summary"]}
+    evaluation: {names: ["GV evaluation", "GOVERN evaluation", "Govern function evaluation"]}
+    breakdowns: {names: ["Governance breakdowns"]}
+    implications: {names: ["Governance risk implications"]}
+
+rules:
+  - id: sp1353-ipd-abbreviated.uc1.section-summary
+    title: The report has an executive summary
+    check: section_present
+    params: {section: summary, label: executive summary}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "Executive summary of GV alignment posture and key misalignments"
+  - id: sp1353-ipd-abbreviated.uc1.section-evaluation
+    title: The report has a GV evaluation section
+    check: section_present
+    params: {section: evaluation, label: GV evaluation section}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "GV evaluation across each CSF 2.0 Govern category"
+  - id: sp1353-ipd-abbreviated.uc1.section-breakdowns
+    title: The report has a governance breakdowns section
+    check: section_present
+    params: {section: breakdowns, label: governance breakdowns section}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "governance breakdowns (policy vs strategy, risk appetite, accountability, oversight, supply chain)"
+  - id: sp1353-ipd-abbreviated.uc1.section-implications
+    title: The report has a governance risk implications section
+    check: section_present
+    params: {section: implications, label: governance risk implications section}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "governance risk implications (decision authority, regulatory exposure, oversight, risk acceptance)"
+  - id: sp1353-ipd-abbreviated.uc1.breakdown-topics
+    title: The breakdowns cover all five areas the prompt names
+    check: section_mentions
+    params:
+      section: breakdowns
+      label: governance breakdowns section
+      items:
+        - {pattern: '(?i)polic\w*\W+(vs\.?|versus|and|against)\W+(the\W+)?strateg', label: cover policy vs. strategy}
+        - {pattern: '(?i)risk appetite', label: cover risk appetite}
+        - {pattern: '(?i)accountab', label: cover accountability}
+        - {pattern: '(?i)oversight', label: cover oversight}
+        - {pattern: '(?i)supply chain', label: cover supply chain}
+    severity: warning
+    source:
+      locator: "Response"
+      quote: "governance breakdowns (policy vs strategy, risk appetite, accountability, oversight, supply chain)"
+    notes: Warning, because a heading may use other words for the same area.
+  - id: sp1353-ipd-abbreviated.uc1.implication-topics
+    title: The implications cover all four areas the prompt names
+    check: section_mentions
+    params:
+      section: implications
+      label: governance risk implications section
+      items:
+        - {pattern: '(?i)decision(-making)? authorit', label: cover decision authority}
+        - {pattern: '(?i)regulat', label: cover regulatory exposure}
+        - {pattern: '(?i)oversight', label: cover oversight}
+        - {pattern: '(?i)risk acceptance|accept(ing|ed|s)? (the )?risk', label: cover risk acceptance}
+    severity: warning
+    source:
+      locator: "Response"
+      quote: "governance risk implications (decision authority, regulatory exposure, oversight, risk acceptance)"
+    notes: Warning, because a heading may use other words for the same area.
+  - id: sp1353-ipd-abbreviated.uc1.category-set
+    title: Each GV Category once, none added or dropped
+    check: row_set
+    params:
+      level: category
+      within: GV
+      order: false
+      item: subsections
+      container: the GV evaluation
+    severity: error
+    source:
+      locator: "Response"
+      quote: "GV evaluation across each CSF 2.0 Govern category"
+    notes: The slide prompt does not fix the order, so order is not checked.
+  - id: sp1353-ipd-abbreviated.uc1.status-present
+    title: Every Category subsection states a status
+    check: cell_not_blank
+    params: {level: category, columns: [S]}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "with status (Aligned / Partial / Misaligned / Not addressed)"
+  - id: sp1353-ipd-abbreviated.uc1.status-vocabulary
+    title: Status is one of Aligned, Partial, Misaligned or Not addressed
+    check: allowed_prefix
+    params:
+      level: category
+      column: S
+      values: [Aligned, Partial, Misaligned, Not addressed]
+    severity: error
+    source:
+      locator: "Response"
+      quote: "with status (Aligned / Partial / Misaligned / Not addressed)"
+  - id: sp1353-ipd-abbreviated.uc1.evidence-present
+    title: Every Category subsection gives supporting evidence
+    check: cell_not_blank
+    params: {level: category, columns: [E]}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "and supporting evidence"
+  - id: sp1353-ipd-abbreviated.uc1.evidence-cited
+    title: Evidence cites the artifacts
+    check: citation_required
+    params:
+      level: category
+      columns: [E]
+      exempt_column: S
+      exempt_column_prefixes: [Not addressed]
+    severity: warning
+    source:
+      locator: "Style"
+      quote: "Executive, evidence-based; no inference beyond provided artifacts"
+    notes: >-
+      Warning: the slide prompt asks for evidence but names no citation format. Runs only when
+      the organization declares citation keys.
+  - id: sp1353-ipd-abbreviated.uc1.citations-exist
+    title: Cited sections, controls and risks exist in the source documents
+    check: citation_in_sources
+    params: {level: category, columns: [E], section_kinds: [section]}
+    severity: error
+    source:
+      locator: "Style"
+      quote: "no inference beyond provided artifacts"
+    notes: Needs the source documents (--sources). Catches locators the AI made up.
+  - id: sp1353-ipd-abbreviated.uc1.no-maturity
+    title: No maturity scores or benchmarks
+    check: forbidden_terms
+    params:
+      level: category
+      columns: [S, E]
+      sections: [summary, breakdowns, implications]
+      terms:
+        - {pattern: '\bmaturity (score|level|rating)s?\b|\b(level|score) [0-5] (of|out of) [0-5]\b', label: a maturity score}
+        - {pattern: '\bbenchmark(s|ed|ing)?\b|\bpeer (banks?|organi[sz]ations?|average)\b|\bindustry average\b', label: benchmarking}
+    severity: warning
+    source:
+      locator: "Style"
+      quote: "no maturity scoring; no benchmarking unless explicitly provided"
+    notes: Heuristic. If the artifacts supply a benchmark, disable this rule.
+  - id: sp1353-ipd-abbreviated.uc1.no-remediation
+    title: No remediation advice
+    check: forbidden_terms
+    params:
+      level: category
+      columns: [E]
+      sections: [summary, breakdowns, implications]
+      terms:
+        - {pattern: '\brecommend(s|ed|ation|ations)?\b', label: a recommendation}
+        - {pattern: '\bshould (implement|adopt|establish|define|assign|create|update|revise|align|consolidate)\b', label: remediation advice}
+        - {pattern: '\bremediat(e|ion|ing)\b', label: remediation advice}
+    severity: warning
+    source:
+      locator: "Tone"
+      quote: "structured and non-prescriptive"
+    notes: Heuristic.

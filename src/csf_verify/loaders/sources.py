@@ -1,4 +1,4 @@
-"""Organization source documents: Markdown, TXT, DOCX and PDF text."""
+"""Organization source documents: Markdown, TXT, CSV, XLSX, DOCX and PDF text."""
 
 from __future__ import annotations
 
@@ -10,8 +10,14 @@ from csf_verify.models import Source
 
 def extract_text(file: InputFile) -> str:
     suffix = file.suffix
-    if suffix in (".md", ".txt", ".markdown"):
-        return file.data.decode("utf-8", errors="replace")
+    if suffix in (".md", ".txt", ".markdown", ".csv"):
+        return file.data.decode("utf-8-sig", errors="replace")
+    if suffix in (".xlsx", ".xlsm"):
+        from csf_verify.loaders.tabular import read_grids
+
+        return "\n".join(
+            " | ".join(v for v in row if v) for grid in read_grids(file).values() for row in grid
+        )
     if suffix == ".docx":
         import docx  # python-docx
 

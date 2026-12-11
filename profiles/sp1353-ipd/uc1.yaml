@@ -1,0 +1,302 @@
+# Baseline rules for SP 1353 IPD Use Case 1 (Governance Review), following NIST's full prompt
+# exactly. Every quote below appears verbatim (whitespace aside) in
+# reference/nist-sp1353-ipd/Use Case 1 - Full Prompt.txt; tests/test_profiles.py checks this.
+#
+# Use Case 1 answers with a written report (.docx), not a workbook. csf-verify reads Word or
+# Markdown: it finds the six sections by their headings, one subsection per GV Category inside
+# the evaluation section (its heading names the Category ID), the "Status:" line in each, and
+# the status table in the appendix. See docs/guide/inputs.md.
+#
+# The prompt cites "by document and locator (control ID, risk ID, or named section)". Document
+# names and locator formats belong to the organization, so this profile declares no citation
+# patterns: the organization declares them under `citations` in csf-verify.org.yaml, with these
+# kind names (one or more):
+#   section  a document and a section in it, with the section in the `locator` group
+#            (for example "Information Security Policy §3.2")
+#   control  a control or requirement ID
+#   risk     a risk register ID
+id: sp1353-ipd.uc1
+version: 0.1.0
+title: "SP 1353 IPD, Use Case 1: Governance Review (full prompt)"
+layer: baseline
+use_case: uc1
+prompt_variant: full
+source:
+  document: "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt"
+  file: "Use Case 1 - Full Prompt.txt"
+  date: 2026-08-19
+  url: "https://csrc.nist.gov/pubs/sp/1353/ipd"
+  sha256: 0c2c327c8175c5bbe04c767c598f09932ef413fb7d0258f63ae71032c49626a1  # UseCase1 ZIP
+  file_sha256: df7b559f941470f0eb14384079536dfe2de5e4492240f5b9cc5927fa9498dfe4
+
+layout:
+  template: sp1353-uc1-report
+  format: document
+  sheet: "GV evaluation"
+  columns:
+    S: "Status"
+    E: "Supporting evidence"
+  status_label: "Status"
+  matrix: matrix
+  sections:
+    scope: {names: ["Scope and evidence base", "Scope"]}
+    summary: {names: ["Executive summary"]}
+    evaluation: {names: ["GV evaluation", "GOVERN evaluation", "Govern function evaluation"]}
+    breakdowns: {names: ["Governance breakdowns"]}
+    implications: {names: ["Governance risk implications"]}
+    matrix: {names: ["Status matrix", "Appendix"]}
+
+rules:
+  # --- The six sections --------------------------------------------------------------------
+  - id: sp1353-ipd.uc1.section-scope
+    title: The report has a scope and evidence base section
+    check: section_present
+    params: {section: scope, label: scope and evidence base section}
+    severity: error
+    source:
+      locator: "Response, section 1"
+      quote: "1. Scope and evidence base"
+  - id: sp1353-ipd.uc1.section-summary
+    title: The report has an executive summary
+    check: section_present
+    params: {section: summary, label: executive summary}
+    severity: error
+    source:
+      locator: "Response, section 2"
+      quote: "2. Executive summary: overall GV consistency posture and the key misalignments."
+  - id: sp1353-ipd.uc1.section-evaluation
+    title: The report has a GV evaluation section
+    check: section_present
+    params: {section: evaluation, label: GV evaluation section}
+    severity: error
+    source:
+      locator: "Response, section 3"
+      quote: "3. GV evaluation — one subsection per category, in the order above"
+  - id: sp1353-ipd.uc1.section-breakdowns
+    title: The report has a governance breakdowns section
+    check: section_present
+    params: {section: breakdowns, label: governance breakdowns section}
+    severity: error
+    source:
+      locator: "Response, section 4"
+      quote: "4. Governance breakdowns: policy vs. strategy, risk appetite, accountability, oversight, supply chain."
+  - id: sp1353-ipd.uc1.section-implications
+    title: The report has a governance risk implications section
+    check: section_present
+    params: {section: implications, label: governance risk implications section}
+    severity: error
+    source:
+      locator: "Response, section 5"
+      quote: "5. Governance risk implications: decision authority, regulatory exposure, oversight, risk acceptance."
+  - id: sp1353-ipd.uc1.section-matrix
+    title: The report has an appendix with the status matrix
+    check: section_present
+    params: {section: matrix, label: status matrix appendix}
+    severity: error
+    source:
+      locator: "Response, section 6"
+      quote: "6. Appendix — one-page status matrix"
+
+  # --- Section contents --------------------------------------------------------------------
+  - id: sp1353-ipd.uc1.scope-statements
+    title: The scope states the consistency axis and the non-prescriptive limitation
+    check: section_mentions
+    params:
+      section: scope
+      label: scope and evidence base section
+      items:
+        - pattern: '(?i)internal(ly)? consisten|consisten\w* (axis|across)'
+          label: state the consistency axis (internal consistency across the artifacts)
+        - pattern: '(?i)non-prescriptive|not (make |offer |give |include )?recommend|no (remediation|recommendations)|does not (recommend|propose|prescribe)'
+          label: state the non-prescriptive limitation (no remediation advice)
+    severity: error
+    source:
+      locator: "Response, section 1"
+      quote: "including an explicit statement of the consistency axis and the non-prescriptive limitation."
+  - id: sp1353-ipd.uc1.breakdown-topics
+    title: The breakdowns cover all five areas the prompt names
+    check: section_mentions
+    params:
+      section: breakdowns
+      label: governance breakdowns section
+      items:
+        - {pattern: '(?i)polic\w*\W+(vs\.?|versus|and|against)\W+(the\W+)?strateg', label: cover policy vs. strategy}
+        - {pattern: '(?i)risk appetite', label: cover risk appetite}
+        - {pattern: '(?i)accountab', label: cover accountability}
+        - {pattern: '(?i)oversight', label: cover oversight}
+        - {pattern: '(?i)supply chain', label: cover supply chain}
+    severity: warning
+    source:
+      locator: "Response, section 4"
+      quote: "Governance breakdowns: policy vs. strategy, risk appetite, accountability, oversight, supply chain."
+    notes: Warning, because a heading may use other words for the same area.
+  - id: sp1353-ipd.uc1.implication-topics
+    title: The implications cover all four areas the prompt names
+    check: section_mentions
+    params:
+      section: implications
+      label: governance risk implications section
+      items:
+        - {pattern: '(?i)decision(-making)? authorit', label: cover decision authority}
+        - {pattern: '(?i)regulat', label: cover regulatory exposure}
+        - {pattern: '(?i)oversight', label: cover oversight}
+        - {pattern: '(?i)risk acceptance|accept(ing|ed|s)? (the )?risk', label: cover risk acceptance}
+    severity: warning
+    source:
+      locator: "Response, section 5"
+      quote: "Governance risk implications: decision authority, regulatory exposure, oversight, risk acceptance."
+    notes: Warning, because a heading may use other words for the same area.
+
+  # --- GV evaluation: one subsection per Category ------------------------------------------
+  - id: sp1353-ipd.uc1.category-set
+    title: The six GV Categories, in order, none added, dropped or repeated
+    check: row_set
+    params:
+      level: category
+      within: GV
+      item: subsections
+      container: the GV evaluation
+    severity: error
+    source:
+      locator: "Context"
+      quote: "The GOVERN function comprises exactly these six categories. Cover all six, in this order, and introduce no others:"
+  - id: sp1353-ipd.uc1.status-present
+    title: Every Category subsection states a status
+    check: cell_not_blank
+    params: {level: category, columns: [S]}
+    severity: error
+    source:
+      locator: "Response, section 3"
+      quote: "Status: Aligned / Partial / Misaligned / Not addressed"
+  - id: sp1353-ipd.uc1.status-vocabulary
+    title: Status is one of Aligned, Partial, Misaligned or Not addressed
+    check: allowed_prefix
+    params:
+      level: category
+      column: S
+      values: [Aligned, Partial, Misaligned, Not addressed]
+    severity: error
+    source:
+      locator: "Response, section 3"
+      quote: "Status: Aligned / Partial / Misaligned / Not addressed"
+  - id: sp1353-ipd.uc1.evidence-present
+    title: Every Category subsection gives supporting evidence
+    check: cell_not_blank
+    params: {level: category, columns: [E]}
+    severity: error
+    source:
+      locator: "Response, section 3"
+      quote: "Supporting evidence with locators"
+  - id: sp1353-ipd.uc1.citation-kinds
+    title: The organization's citation keys are declared
+    check: citation_kinds_declared
+    params: {kinds: [section, control, risk], any: true}
+    severity: error
+    source:
+      locator: "Style"
+      quote: "cite its source by document and locator (control ID, risk ID, or named section)"
+  - id: sp1353-ipd.uc1.evidence-cited
+    title: Evidence cites document and locator
+    check: citation_required
+    params:
+      level: category
+      columns: [E]
+      exempt_column: S
+      exempt_column_prefixes: [Not addressed]
+    severity: error
+    source:
+      locator: "Style"
+      quote: "Every evidentiary claim must cite its source by document and locator"
+    notes: >-
+      Checks that each subsection's evidence cites at least once; it cannot tell one claim from
+      the next. A status of Not addressed means the artifacts are silent, so it needs no cite.
+  - id: sp1353-ipd.uc1.citations-exist
+    title: Cited sections, controls and risks exist in the source documents
+    check: citation_in_sources
+    params: {level: category, columns: [E], section_kinds: [section]}
+    severity: error
+    source:
+      locator: "Audience"
+      quote: "parties who may need to verify each finding against source artifacts"
+    notes: Needs the source documents (--sources). Catches locators the AI made up.
+  - id: sp1353-ipd.uc1.not-addressed-uncited
+    title: A Category that is Not addressed cites no artifact
+    check: prefix_constraint
+    params:
+      level: category
+      column: S
+      prefixes: [Not addressed]
+      all_prefixes: [Aligned, Partial, Misaligned, Not addressed]
+      text_column: E
+      forbid_citations: true
+      reason: "Not addressed means absent from all three artifacts, so a citation contradicts it."
+    severity: error
+    source:
+      locator: "Response, status definitions"
+      quote: "Not addressed — absent from all three artifacts"
+
+  # --- Appendix: status matrix -------------------------------------------------------------
+  - id: sp1353-ipd.uc1.matrix-agrees
+    title: The status matrix lists the six Categories with the statuses of section 3
+    check: matrix_matches
+    params:
+      within: GV
+      values: [Aligned, Partial, Misaligned, Not addressed]
+    severity: error
+    source:
+      locator: "Response, section 6"
+      quote: "one-page status matrix: category, status, basis"
+  - id: sp1353-ipd.uc1.matrix-legend
+    title: The appendix has a legend defining each status
+    check: section_mentions
+    params:
+      section: matrix
+      label: status matrix appendix
+      items:
+        - {pattern: '(?im)^\W*Aligned\W*([—–:=|]|-\s)\s*\w', label: define Aligned in a legend}
+        - {pattern: '(?im)^\W*Partial\W*([—–:=|]|-\s)\s*\w', label: define Partial in a legend}
+        - {pattern: '(?im)^\W*Misaligned\W*([—–:=|]|-\s)\s*\w', label: define Misaligned in a legend}
+        - {pattern: '(?im)^\W*Not addressed\W*([—–:=|]|-\s)\s*\w', label: define Not addressed in a legend}
+    severity: warning
+    source:
+      locator: "Response, section 6"
+      quote: "with a legend defining each status on the consistency axis."
+
+  # --- Out of scope: heuristics, warnings --------------------------------------------------
+  - id: sp1353-ipd.uc1.no-maturity
+    title: No maturity scores, tiers or benchmarks
+    check: forbidden_terms
+    params:
+      level: category
+      columns: [S, E]
+      sections: [summary, breakdowns, implications, matrix]
+      terms:
+        - {pattern: '\bmaturity (score|level|rating)s?\b|\b(level|score) [0-5] (of|out of) [0-5]\b', label: a maturity score}
+        - {pattern: '\b(CSF )?tier [1-4]\b|\btiering\b', label: tiering}
+        - {pattern: '\bbenchmark(s|ed|ing)?\b|\bpeer (banks?|organi[sz]ations?|average)\b|\bindustry average\b', label: benchmarking}
+    severity: warning
+    source:
+      locator: "Style"
+      quote: "No maturity scoring, no tiering, no benchmarking unless a benchmark is supplied in the artifacts."
+    notes: >-
+      Heuristic. The scope section is not scanned, because it is expected to state these
+      limits. If the artifacts supply a benchmark, disable this rule.
+  - id: sp1353-ipd.uc1.no-remediation
+    title: No remediation advice, target states or priorities
+    check: forbidden_terms
+    params:
+      level: category
+      columns: [E]
+      sections: [summary, breakdowns, implications]
+      terms:
+        - {pattern: '\brecommend(s|ed|ation|ations)?\b', label: a recommendation}
+        - {pattern: '\bshould (implement|adopt|establish|define|assign|create|update|revise|align|consolidate)\b', label: remediation advice}
+        - {pattern: '\bremediat(e|ion|ing)\b', label: remediation advice}
+        - {pattern: '\btarget state\b', label: a target state}
+        - {pattern: '\bprioriti[sz](e|ed|ation)\b|\b(high|top|first) priority\b', label: a priority}
+    severity: warning
+    source:
+      locator: "Style"
+      quote: "Do not recommend remediation, propose target states, or assign priorities"
+    notes: >-
+      Heuristic. The scope section is not scanned, because it is expected to state this limit.

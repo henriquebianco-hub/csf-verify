@@ -33,7 +33,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
             out.append(
                 ctx.finding(
                     ctx.at(row, p.column),
-                    f"Column {p.column} for {row.outcome_id} does not start with one of: "
+                    f"{ctx.where(p.column)} for {row.outcome_id} does not start with one of: "
                     f"{', '.join(allowed)}.",
                     evidence=text,
                 )
@@ -42,7 +42,8 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
             out.append(
                 ctx.finding(
                     ctx.at(row, p.column),
-                    f"'{prefix}' in column {p.column} for {row.outcome_id} gives no reason.",
+                    f"'{prefix}' in {ctx.where(p.column).lower()} for {row.outcome_id} "
+                    "gives no reason.",
                     evidence=text,
                 )
             )

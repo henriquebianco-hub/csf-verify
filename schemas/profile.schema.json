@@ -35,10 +35,31 @@
           "title": "Columns",
           "type": "object"
         },
+        "format": {
+          "default": "workbook",
+          "enum": [
+            "workbook",
+            "document"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
         "header_row": {
           "default": 1,
           "title": "Header Row",
           "type": "integer"
+        },
+        "matrix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matrix"
         },
         "outcome_id_column": {
           "default": "A",
@@ -49,6 +70,13 @@
           "default": "B",
           "title": "Outcome Text Column",
           "type": "string"
+        },
+        "sections": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SheetSpec"
+          },
+          "title": "Sections",
+          "type": "object"
         },
         "sheet": {
           "title": "Sheet",
@@ -64,6 +92,11 @@
             }
           ],
           "default": null
+        },
+        "status_label": {
+          "default": "Status",
+          "title": "Status Label",
+          "type": "string"
         },
         "template": {
           "title": "Template",
@@ -218,6 +251,22 @@
             "properties": {
               "params": {
                 "$ref": "#/$defs/params_citation_absent"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "citation_in_sources"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_citation_in_sources"
               }
             }
           }
@@ -402,6 +451,22 @@
           "if": {
             "properties": {
               "check": {
+                "const": "matrix_matches"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_matrix_matches"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
                 "const": "prefix_constraint"
               }
             }
@@ -550,6 +615,7 @@
             "cell_blank",
             "cell_not_blank",
             "citation_absent",
+            "citation_in_sources",
             "citation_kinds_declared",
             "citation_order",
             "citation_required",
@@ -561,6 +627,7 @@
             "forbidden_terms",
             "list_items",
             "marker_required",
+            "matrix_matches",
             "prefix_constraint",
             "record_consistency",
             "register_matches_sources",
@@ -799,10 +866,46 @@
       "title": "P",
       "type": "object"
     },
+    "params_citation_in_sources": {
+      "additionalProperties": false,
+      "description": "``columns``: cells whose citations are checked. ``section_kinds``: citation kinds whose ID names a document and whose locator names a section in it (for example \"Policy \u00a73.2\"). Every other kind's ID must appear word for word in at least one source.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "section_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Kinds",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "section_kinds"
+      ],
+      "title": "P",
+      "type": "object"
+    },
     "params_citation_kinds_declared": {
       "additionalProperties": false,
-      "description": "``kinds``: citation kinds that must have a pattern.",
+      "description": "``kinds``: citation kinds that must have a pattern. ``any``: one of them is enough.",
       "properties": {
+        "any": {
+          "default": false,
+          "title": "Any",
+          "type": "boolean"
+        },
         "kinds": {
           "items": {
             "type": "string"
@@ -847,13 +950,25 @@
     },
     "params_citation_required": {
       "additionalProperties": false,
-      "description": "``columns``: cells that must cite. ``exempt_prefixes``: cells starting with these make no claim to cite (for example a rating meaning \"sources silent\"). ``exempt_patterns``: regular expressions marking a cell that states an absence rather than a claim.",
+      "description": "``columns``: cells that must cite. ``exempt_prefixes``: cells starting with these make no claim to cite (for example a rating meaning \"sources silent\"). ``exempt_patterns``: regular expressions marking a cell that states an absence rather than a claim. ``exempt_column`` with ``exempt_column_prefixes``: rows whose other column starts with one of these (for example a status meaning \"absent from the artifacts\") need no citation.",
       "properties": {
         "columns": {
           "items": {
             "type": "string"
           },
           "title": "Columns",
+          "type": "array"
+        },
+        "exempt_column": {
+          "default": "",
+          "title": "Exempt Column",
+          "type": "string"
+        },
+        "exempt_column_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exempt Column Prefixes",
           "type": "array"
         },
         "exempt_patterns": {
@@ -1058,7 +1173,7 @@
     },
     "params_forbidden_terms": {
       "additionalProperties": false,
-      "description": "``columns``: cells to scan. ``terms``: regular expressions with a label naming what they detect. Matching is case-insensitive.",
+      "description": "``columns``: cells to scan. ``sections``: parts of the analysis outside the table to scan as well (for example a written report's summary). ``terms``: regular expressions with a label naming what they detect. Matching is case-insensitive.",
       "properties": {
         "columns": {
           "items": {
@@ -1072,6 +1187,13 @@
           "title": "Level",
           "type": "string"
         },
+        "sections": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
         "terms": {
           "items": {
             "$ref": "#/$defs/Term"
@@ -1081,7 +1203,6 @@
         }
       },
       "required": [
-        "columns",
         "terms"
       ],
       "title": "P",
@@ -1172,9 +1293,42 @@
       "title": "P",
       "type": "object"
     },
+    "params_matrix_matches": {
+      "additionalProperties": false,
+      "description": "``within``: the Core Categories the table must list (ID prefix, for example \"GV\"). ``values``: the status vocabulary, used to compare statuses. ``column``: the status column. ``label``: how messages name the table.",
+      "properties": {
+        "column": {
+          "default": "S",
+          "title": "Column",
+          "type": "string"
+        },
+        "label": {
+          "default": "status matrix",
+          "title": "Label",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "within": {
+          "title": "Within",
+          "type": "string"
+        }
+      },
+      "required": [
+        "within",
+        "values"
+      ],
+      "title": "P",
+      "type": "object"
+    },
     "params_prefix_constraint": {
       "additionalProperties": false,
-      "description": "``column`` and ``prefixes``: which cells the rule applies to. ``all_prefixes``: every prefix the column may use (to split the prefix off). ``forbid_contains``: literal text the cell must not contain. ``require_citation_kinds``: at least one citation of one of these kinds. ``forbid_text_patterns``: regular expressions the text after the prefix must not match. ``reason``: a short clause appended to the message, explaining the definition.",
+      "description": "``column`` and ``prefixes``: which cells the rule applies to. ``all_prefixes``: every prefix the column may use (to split the prefix off). ``forbid_contains``: literal text the cell must not contain. ``require_citation_kinds``: at least one citation of one of these kinds. ``forbid_text_patterns``: regular expressions the text after the prefix must not match. ``forbid_citations``: the text must cite nothing. ``text_column``: apply the conditions to this column instead of ``column`` (for example a status in one column and its evidence in another). ``reason``: a short clause appended to the message, explaining the definition.",
       "properties": {
         "all_prefixes": {
           "items": {
@@ -1186,6 +1340,11 @@
         "column": {
           "title": "Column",
           "type": "string"
+        },
+        "forbid_citations": {
+          "default": false,
+          "title": "Forbid Citations",
+          "type": "boolean"
         },
         "forbid_contains": {
           "items": {
@@ -1224,6 +1383,11 @@
           },
           "title": "Require Citation Kinds",
           "type": "array"
+        },
+        "text_column": {
+          "default": "",
+          "title": "Text Column",
+          "type": "string"
         }
       },
       "required": [
@@ -1316,6 +1480,16 @@
       "additionalProperties": false,
       "description": "``level``: which Core rows form the set (function, category, subcategory or all). ``order``: also require Core order.",
       "properties": {
+        "container": {
+          "default": "the table",
+          "title": "Container",
+          "type": "string"
+        },
+        "item": {
+          "default": "rows",
+          "title": "Item",
+          "type": "string"
+        },
         "level": {
           "default": "subcategory",
           "title": "Level",
@@ -1325,6 +1499,11 @@
           "default": true,
           "title": "Order",
           "type": "boolean"
+        },
+        "within": {
+          "default": "",
+          "title": "Within",
+          "type": "string"
         }
       },
       "title": "P",

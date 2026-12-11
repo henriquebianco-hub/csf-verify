@@ -21,7 +21,10 @@ class P(LevelParams):
     prefix the column may use (to split the prefix off). ``forbid_contains``: literal text the
     cell must not contain. ``require_citation_kinds``: at least one citation of one of these
     kinds. ``forbid_text_patterns``: regular expressions the text after the prefix must not
-    match. ``reason``: a short clause appended to the message, explaining the definition."""
+    match. ``forbid_citations``: the text must cite nothing. ``text_column``: apply the
+    conditions to this column instead of ``column`` (for example a status in one column and its
+    evidence in another). ``reason``: a short clause appended to the message, explaining the
+    definition."""
 
     column: str
     prefixes: list[str]
@@ -29,6 +32,8 @@ class P(LevelParams):
     forbid_contains: list[str] = Field(default_factory=list)
     require_citation_kinds: list[str] = Field(default_factory=list)
     forbid_text_patterns: list[str] = Field(default_factory=list)
+    forbid_citations: bool = False
+    text_column: str = ""
     reason: str = ""
 
 
@@ -41,7 +46,10 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
         prefix, rest = split_prefix(text, p.all_prefixes or p.prefixes)
         if prefix not in p.prefixes:
             continue
-        loc = ctx.at(row, p.column)
+        col = p.text_column or p.column
+        if p.text_column:
+            text = rest = row.cell(col)
+        loc = ctx.at(row, col)
         tail = f" {p.reason}" if p.reason else ""
         for literal in p.forbid_contains:
             if literal.lower() in text.lower():
@@ -54,7 +62,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                     )
                 )
         if p.require_citation_kinds:
-            kinds = {c.kind for c in ctx.citations_in(text, p.column, row.row)}
+            kinds = {c.kind for c in ctx.citations_in(text, col, row.row)}
             if not kinds & set(p.require_citation_kinds):
                 wanted = " or ".join(p.require_citation_kinds)
                 article = "an" if wanted[:1].lower() in "aeiou" else "a"
@@ -65,6 +73,18 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                         f"citation.{tail}",
                         evidence=text,
                         discriminator="kinds",
+                    )
+                )
+        if p.forbid_citations:
+            cited = ctx.citations_in(text, col, row.row)
+            if cited:
+                listed = ", ".join(dict.fromkeys(c.raw for c in cited))
+                out.append(
+                    ctx.finding(
+                        loc,
+                        f"{row.outcome_id} is rated {prefix} but cites {listed}.{tail}",
+                        evidence=text,
+                        discriminator="citations",
                     )
                 )
         for rx in patterns:

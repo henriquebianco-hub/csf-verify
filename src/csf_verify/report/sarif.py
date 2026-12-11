@@ -58,17 +58,22 @@ def _rule(rule_id: str, info: RuleInfo) -> dict[str, Any]:
     return rule
 
 
-def _result(f: Finding, rule_index: int | None, artifact: str) -> dict[str, Any]:
+def _result(
+    f: Finding, rule_index: int | None, artifact: str, fmt: str = "workbook"
+) -> dict[str, Any]:
     loc = f.location
     physical: dict[str, Any] = {"artifactLocation": {"uri": artifact, "index": 0}}
-    if loc.row:
+    if loc.row and fmt != "docx":  # a .docx paragraph number is not a line
         physical["region"] = {"startLine": loc.row}
     logical = []
     if loc.outcome_id:
         logical.append({"name": loc.outcome_id, "kind": "csfOutcome"})
     if loc.sheet:
         cell = f"{loc.sheet}!{loc.cell}" if loc.cell else loc.sheet
-        logical.append({"name": cell, "kind": "sheet" if not loc.cell else "cell"})
+        if fmt != "workbook":
+            logical.append({"name": loc.sheet, "kind": "section"})
+        else:
+            logical.append({"name": cell, "kind": "sheet" if not loc.cell else "cell"})
     location: dict[str, Any] = {"physicalLocation": physical}
     if logical:
         location["logicalLocations"] = logical
@@ -139,7 +144,10 @@ def to_sarif(report: FindingsReport) -> str:
                         ],
                     }
                 ],
-                "results": [_result(f, index.get(f.rule_id), artifact) for f in report.findings],
+                "results": [
+                    _result(f, index.get(f.rule_id), artifact, report.run.analysis.format)
+                    for f in report.findings
+                ],
                 "columnKind": "unicodeCodePoints",
                 "properties": {
                     "useCase": run_info.use_case,

@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 Severity = Literal["error", "warning", "info"]
+AnalysisFormat = Literal["workbook", "docx", "markdown"]
 Layer = Literal["baseline", "extension", "ai-advisory"]
 
 SEVERITY_RANK: dict[str, int] = {"error": 0, "warning": 1, "info": 2}
@@ -66,6 +67,11 @@ class Analysis(_Frozen):
     assumptions: list[AssumptionEntry] | None = None
     assumptions_sheet: str | None = None
     sections: dict[str, Section] = Field(default_factory=dict)
+    # "docx" or "markdown" for a written report (Use Case 1). Its rows are the report's
+    # per-category subsections; ``row`` is the paragraph (docx) or line (markdown) number.
+    format: AnalysisFormat = "workbook"
+    matrix: list[Row] | None = None  # rows of a summary status table, when the report has one
+    matrix_sheet: str | None = None
 
 
 class Citation(_Frozen):
@@ -165,6 +171,7 @@ class AnalysisSummary(_Frozen):
     sheet: str
     rows_checked: int
     outcome_ids: list[str]
+    format: AnalysisFormat = "workbook"
 
 
 class RuleNotRun(_Frozen):

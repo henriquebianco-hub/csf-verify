@@ -16,19 +16,23 @@ class P(LevelParams):
     ``order``: also require Core order."""
 
     order: bool = True
+    within: str = ""  # only Core rows whose ID starts with this (for example "GV")
+    item: str = "rows"  # what one entry is called in messages ("subsections" in a report)
+    container: str = "the table"
 
 
 def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
     p = P.model_validate(params)
-    expected = ctx.core.ids(p.level)
+    expected = [oid for oid in ctx.core.ids(p.level) if oid.startswith(p.within)]
     index = {oid: i for i, oid in enumerate(expected)}
     noun = p.level if p.level != "all" else "outcome"
+    noun = f"{p.within} {noun}" if p.within else noun
     rows = [
         r
         for r in ctx.analysis.rows
         if (p.level == "all" and level_of(r.outcome_id)) or level_of(r.outcome_id) == p.level
     ]
-    col = ctx.layout.outcome_id_column
+    col = ctx.layout.outcome_id_column if ctx.analysis.format == "workbook" else None
     out: list[Finding] = []
 
     counts = Counter(r.outcome_id for r in rows)
@@ -40,7 +44,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                     ctx.at(r, col),
                     f"{r.outcome_id} appears {counts[r.outcome_id]} times; each {noun} must "
                     "appear once.",
-                    evidence=r.cell(col),
+                    evidence=r.cell(col) if col else "",
                 )
             )
         seen.add(r.outcome_id)
@@ -51,8 +55,8 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                 ctx.finding(
                     ctx.at(r, col),
                     f"{r.outcome_id} is not one of the {len(expected)} CSF {ctx.core.version} "
-                    f"{noun} rows; rows may not be added.",
-                    evidence=r.cell(col),
+                    f"{noun} {p.item}; {p.item} may not be added.",
+                    evidence=r.cell(col) if col else "",
                 )
             )
 
@@ -62,7 +66,8 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
             out.append(
                 ctx.finding(
                     Location(sheet=ctx.analysis.sheet, outcome_id=oid),
-                    f"{oid} is missing; the table must list all {len(expected)} {noun} rows.",
+                    f"{oid} is missing; {p.container} must list all {len(expected)} {noun} "
+                    f"{p.item}.",
                 )
             )
 
@@ -80,7 +85,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                         ctx.at(r, col),
                         f"{r.outcome_id} is out of Core order; it should come before "
                         f"{expected[last]}.",
-                        evidence=r.cell(col),
+                        evidence=r.cell(col) if col else "",
                     )
                 )
             else:

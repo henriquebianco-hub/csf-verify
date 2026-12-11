@@ -12,7 +12,7 @@ import re
 from functools import cache
 from importlib import resources
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -72,6 +72,13 @@ class LayoutSpec(_Strict):
     source_register: SheetSpec | None = None
     assumptions: SheetSpec | None = None
     verification: SheetSpec | None = None
+    # A written report (Use Case 1) instead of a workbook. ``sheet`` then names the section
+    # holding the per-category subsections, ``sections`` the report's headings and ``matrix``
+    # the section holding the summary status table.
+    format: Literal["workbook", "document"] = "workbook"
+    sections: dict[str, SheetSpec] = Field(default_factory=dict)
+    matrix: str | None = None
+    status_label: str = "Status"
 
 
 class CitationsSpec(_Strict):
