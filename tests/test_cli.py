@@ -61,3 +61,19 @@ def test_profiles_and_rules_commands() -> None:
     assert "An open risk item corroborates a gap, not a control." in r.output
     assert runner.invoke(app, ["rules", "explain", "nope"]).exit_code == 2
     assert "csf-verify" in runner.invoke(app, ["version"]).output
+
+
+def test_input_problem_gives_one_clear_message_and_exit_2(tmp_path: Path) -> None:
+    bad = tmp_path / "not-an-analysis.csv"
+    bad.write_text("a,b\n1,2\n", encoding="utf-8")
+    r = runner.invoke(app, ["check", str(bad), "--out", str(tmp_path / "out")])
+    assert r.exit_code == 2
+    assert "could not check not-an-analysis.csv" in r.output
+    assert "docs/guide/troubleshooting.md" in r.output
+    assert "Traceback" not in r.output
+    assert not (tmp_path / "out").exists()
+
+
+def test_unknown_use_case_is_a_usage_error(tmp_path: Path) -> None:
+    r = runner.invoke(app, ["check", str(EXAMPLE / "analysis-uc2.xlsx"), "--use-case", "uc9"])
+    assert r.exit_code == 2
