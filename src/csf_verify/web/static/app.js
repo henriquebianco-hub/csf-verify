@@ -105,6 +105,16 @@ worker.onmessage = (event) => {
       const details = (msg.result.details || []).join("\n");
       setStatus(`csf-verify could not check this: ${msg.result.error}${details ? "\n" + details : ""}`, "error");
     }
+  } else if (msg.type === "example-files") {
+    fillPickers(msg.files);
+    setBusy(false);
+    const names = msg.files.map((f) => f.name).join(", ");
+    setStatus(
+      `The example's files (fictional, with mistakes planted on purpose) are now in the boxes ` +
+        `above: ${names}. Select "Run the checks" to check them like any other files.`,
+      "ok",
+    );
+    runButton.focus();
   } else if (msg.type === "failed") {
     if (!msg.fatal) setBusy(false);
     setStatus(msg.text, "error");
@@ -134,11 +144,25 @@ $("#form").addEventListener("submit", async (e) => {
   worker.postMessage({ type: "run", request }, transfer);
 });
 
+function fillPickers(files) {
+  // Put the example's files in the ordinary file pickers, so the example is checked exactly
+  // like files the user chooses.
+  for (const role of [...SINGLE, ...MULTI]) {
+    const input = document.getElementById(role);
+    if (!input) continue;
+    const transfer = new DataTransfer();
+    for (const f of files.filter((x) => x.role === role)) {
+      transfer.items.add(new File([f.data], f.name));
+    }
+    input.files = transfer.files;
+  }
+}
+
 exampleButton.addEventListener("click", () => {
   if (busy) return;
   setBusy(true);
-  setStatus("Checking the built-in fictional example (it has mistakes planted on purpose)…");
-  worker.postMessage({ type: "run", request: { example: useCase() } });
+  setStatus("Loading the example's files…");
+  worker.postMessage({ type: "example", useCase: useCase() });
 });
 
 showRelevant();

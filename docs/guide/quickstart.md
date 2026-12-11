@@ -11,6 +11,13 @@ see what a report looks like before using your own files.
 uv run csf-verify demo --out demo-report
 ```
 
+The demo is an ordinary check, not a special mode. It copies the example files to
+`demo-report/example-files/`, prints the exact `csf-verify check ...` command, and runs it. Open the
+files to see what was checked, and run the printed command yourself (or change it) to get the same
+reports. To get the example files without running anything, use
+`uv run csf-verify examples --out my-examples`. `--clean` runs the corrected analysis, which has
+no findings.
+
 Open `demo-report/report.html` in any browser. You'll see a summary, charts, and a table of
 findings. Click a finding's number to see the cell, the rule it breaks and the NIST text the rule
 comes from. [Reading the report](reading-the-report.md) explains each part.

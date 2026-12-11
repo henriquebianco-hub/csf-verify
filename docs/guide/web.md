@@ -39,7 +39,9 @@ while the launcher installs csf-verify into a `.venv-ui` folder inside the csf-v
 
 The report appears below the form, with links to download it as HTML or Markdown, the findings as
 JSON or SARIF, and for a workbook the annotated copy. They are the same files the command line
-writes. To see what a result looks like first, select **Try the example for this use case**.
+writes. To see what a result looks like first, select **Load the example files for this use case**: it puts the fictional example's files in
+the file boxes, so you can see what goes where, and **Run the checks** then checks them like
+any other files.
 
 ## Good to know
 

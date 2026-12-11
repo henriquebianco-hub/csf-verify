@@ -357,7 +357,9 @@ def test_every_abbreviated_uc1_rule_fires() -> None:
 def test_uc1_demo_reproduces_expected_reports(tmp_path: Path) -> None:
     result = CliRunner().invoke(app, ["demo", "--use-case", "uc1", "--out", str(tmp_path)])
     assert result.exit_code == 0, result.output
-    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(OUTPUTS)  # no annotated workbook
+    assert sorted(p.name for p in tmp_path.iterdir() if p.is_file()) == sorted(
+        OUTPUTS
+    )  # no annotated workbook
     for name in OUTPUTS:
         assert (tmp_path / name).read_bytes() == (UC1_EXPECTED / name).read_bytes(), (
             f"{name} differs from examples/device-lifecycle/uc1/expected; if the change is "

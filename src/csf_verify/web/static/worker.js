@@ -1,5 +1,6 @@
 // Runs Pyodide and csf-verify off the page's main thread (a module worker). Messages:
 //   in:  {type: "run", request}   request as for csf_verify.browser.check, with file bytes
+//   in:  {type: "example", useCase} -> out: {type: "example-files", files: [{role, name, data}]}
 //   out: {type: "status", text} | {type: "ready", version} | {type: "result", result, files}
 //        | {type: "failed", text}
 let pyodide = null;
@@ -53,6 +54,18 @@ function removeTree(path) {
 
 onmessage = async (event) => {
   const msg = event.data;
+  if (msg.type === "example") {
+    try {
+      const list = JSON.parse(pyodide.globals.get("csf_verify").browser.example_files(msg.useCase));
+      const files = list.map((f) => ({
+        role: f.role, name: f.name, data: pyodide.FS.readFile(f.path).buffer,
+      }));
+      postMessage({ type: "example-files", useCase: msg.useCase, files }, files.map((f) => f.data));
+    } catch (err) {
+      postMessage({ type: "failed", text: String(err && err.message ? err.message : err) });
+    }
+    return;
+  }
   if (msg.type !== "run") return;
   try {
     const request = { ...msg.request };

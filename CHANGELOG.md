@@ -5,6 +5,24 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Changed
+
+- `csf-verify demo` is now an ordinary `csf-verify check`: it copies the example files to
+  `OUT/example-files/`, prints the exact command and runs it, so you can open the files and rerun
+  or change the command. `--clean` uses the corrected analysis. The output is unchanged.
+- The browser page's example button now loads the example's files into the file pickers, and
+  **Run the checks** checks them like any other files.
+
+### Added
+
+- `csf-verify examples --out FOLDER` copies the example files, with the commands to check them.
+- `csf-verify --version`.
+
+### Fixed
+
+- Windows: text read as UTF-8 everywhere; text files checked out with LF; the browser page no
+  longer binds a port that another program is using.
+
 ## [0.6.0] - 2026-12-11
 
 ### Added

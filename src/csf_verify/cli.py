@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import dataclasses
 import os
+import shlex
 from pathlib import Path
 from typing import Annotated
 
@@ -18,7 +19,8 @@ from csf_verify.ai.judge import JudgeError
 from csf_verify.engine import RunInputs, RunResult, run
 from csf_verify.examples import (
     DEMO_USE_CASES,
-    demo_inputs,
+    check_args,
+    copy_examples,
     files_in,
 )
 from csf_verify.loaders import InputFile
@@ -345,15 +347,49 @@ def demo(
             "(Target State)."
         ),
     ] = "uc2",
+    clean: Annotated[
+        bool, typer.Option("--clean", help="Use the clean analysis, with every mistake corrected.")
+    ] = False,
 ) -> None:
-    """Run on the built-in device lifecycle example (fictional data with planted mistakes)."""
+    """Try csf-verify on the fictional example: an ordinary `check` on files you can open.
+
+    The example files are copied to OUT/example-files, and the exact `csf-verify check` command
+    is printed and run, so you can run it yourself or change it.
+    """
     if use_case not in DEMO_USE_CASES:
         raise typer.BadParameter(f"use {' or '.join(DEMO_USE_CASES)}", param_hint="--use-case")
-    inputs = demo_inputs(_source_date_epoch(), use_case)
-    result = run(inputs)
-    written = write_reports(result.report, out, list(FORMATS), inputs.analysis)
-    _summary(result.report, written)
-    typer.echo("This is a demo on fictional data; the findings are expected.")
+    folder = copy_examples(out / "example-files")
+    args = [*check_args(use_case, folder, clean), "--out", str(out), "--fail-on", "none"]
+    typer.echo("The example files (fictional, with mistakes planted on purpose) are in")
+    typer.echo(f"  {folder}")
+    typer.echo("Running:")
+    typer.echo(f"  csf-verify check {shlex.join(_shorter(a) for a in args)}")
+    typer.echo("")
+    code = typer.main.get_command(app).main(["check", *args], standalone_mode=False)
+    if code:
+        raise typer.Exit(code)
+
+
+def _shorter(arg: str) -> str:
+    """A path relative to the current folder when that is shorter, for the printed command."""
+    try:
+        rel = os.path.relpath(arg)
+    except ValueError:  # another drive on Windows
+        return arg
+    return rel if len(rel) < len(arg) and not rel.startswith("..") else arg
+
+
+@app.command()
+def examples(
+    out: Annotated[Path, typer.Option(help="Folder to copy the example files into.")] = Path(
+        "csf-verify-examples"
+    ),
+) -> None:
+    """Copy the fictional example files to a folder, to try csf-verify on them."""
+    folder = copy_examples(out)
+    typer.echo(f"Copied the example files to {folder}. See README.md there. To check them:")
+    for uc in DEMO_USE_CASES:
+        typer.echo(f"  csf-verify check {shlex.join(_shorter(a) for a in check_args(uc, folder))}")
 
 
 @app.command()
