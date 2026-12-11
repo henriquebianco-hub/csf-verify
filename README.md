@@ -90,7 +90,12 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 
 ## Features
 
-- Reads the AI output as Excel or CSV on NIST's CSF 2.0 Organizational Profile template.
+- Reads the AI output as Excel or CSV on NIST's CSF 2.0 Organizational Profile template (Use
+  Cases 2 and 3), or as a Word or Markdown report (Use Case 1).
+- Checks identifiers and outcome text against the CSF 2.0 Core, built from NIST's CSF 2.0
+  Reference Tool export. An outdated CSF 1.1 identifier is reported with where NIST moved it.
+- Works with Target Profiles that start from 9 of NIST's 16 CSF 2.0 Community Profiles as they
+  are ([review and record](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/community-profiles.md)).
 - Baseline checks are derived from the SP 1353 prompts and the CSF 2.0 Core, kept in versioned
   YAML profiles, each quoting the NIST passage it comes from.
 - Optional extension profiles for rules beyond NIST (none ships), off by default and always
@@ -103,8 +108,8 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
   GitHub code scanning and other CI tools, and an annotated copy of your spreadsheet with each
   finding written next to the cell it concerns (your original file is never changed).
 - Optional AI-assisted checks (`--ai`): does each cited passage really support its claim? Works
-  with a small local model through Ollama (nothing leaves your computer) or your own API key for a
-  hosted provider. Off by default; every core check works without AI.
+  with a small local model through Ollama or llama.cpp (nothing leaves your computer) or your own
+  API key for a hosted provider. Off by default; every core check works without AI.
 - Runs on your own machine. Your documents are never uploaded anywhere.
 
 ## Roadmap
@@ -117,7 +122,11 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 | v0.4 | Use Case 1 (Governance Review) |
 | v0.5 | Web interface: the same checks in a page that runs in your browser, with no install and no upload; also `csf-verify ui` to open it locally |
 | v0.6 | Optional AI-assisted checks, with any provider or a local model |
-| v1.0 | Public repository, documentation site, PyPI release, submission to NIST's community resources page |
+| v1.0 | Core from NIST's CSF 2.0 Reference Tool export, CSF 1.1 identifier messages, community profiles review; public repository and documentation site |
+| v1.1 | Check that a Target Profile covers the outcomes its community profile selects (from NIST's Community Profile template) |
+| v1.2 | NIST Privacy Framework outcomes, for the Genomic Data community profile |
+| v1.3 | Informative references: each cited control (such as SP 800-53 AC-2) exists and maps to its outcome in NIST's published mappings |
+| Later | Official CSF 2.0 translations (with NIST's permission); CSA and CRI catalogs if their terms allow |
 
 ## Privacy, security and contributing
 

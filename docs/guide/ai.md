@@ -150,5 +150,5 @@ analyses are messier. Read the passage quoted in each AI finding before acting o
 
 ## Not in the browser page
 
-The browser page (`csf-verify ui`) runs only the deterministic checks in v0.6. The AI-assisted
+The browser page (`csf-verify ui`) runs only the deterministic checks. The AI-assisted
 checks need the command line.

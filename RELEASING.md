@@ -6,15 +6,17 @@ maintainer does each one deliberately, in this order.
 
 ## 1. Before going public (reversible)
 
-- [x] **Commit history privacy.** 22 early commits carry the maintainer's personal email address
-  as author. Decided 2026-12-11: keep the history as it is.
+- [x] **Commit history privacy.** The maintainer's personal email address is the author of the
+  initial commit and of every pull request merge commit (31 commits on 2026-12-11). Decided
+  2026-12-11: keep the history as it is.
 - [ ] **History scan.** The full history was searched for API keys, tokens, private keys and email
-  addresses (2026-12-11). Nothing was found apart from the address above. Repeat the scan just
-  before going public if there are new commits.
+  addresses (2026-12-11, twice). Nothing was found apart from the address above. Repeat the scan
+  just before going public if there are new commits.
 - [ ] **Text that says "until v1.0".** Update it in the v1.0 release PR:
-  - `README.md`: status line, remove "Not yet on PyPI", add `uv tool install csf-verify` /
-    `pipx install csf-verify` to the quick start.
-  - `docs/guide/install.md`: install from PyPI first; drop "Access to the repository".
+  - `README.md`: status line. Only if publishing to PyPI: remove "Not yet on PyPI", add
+    `uv tool install csf-verify` / `pipx install csf-verify` to the quick start.
+  - `docs/guide/install.md`: drop "Access to the repository"; only if publishing to PyPI, install
+    from PyPI first.
   - `docs/guide/web.md`, `docs/guide/faq.md`: the hosted page at
     `https://henriquebianco-hub.github.io/csf-verify/app/`.
   - `docs/PRIVACY.md`: the documentation site and hosted page rows become "Available".
@@ -44,7 +46,7 @@ public cannot be recalled. Then:
 - [ ] Open `https://henriquebianco-hub.github.io/csf-verify/` and `/app/`; run the demo in the
   page.
 
-## 4. Publish to PyPI (irreversible)
+## 4. Publish to PyPI (irreversible; on hold since 2026-12-11)
 
 A version number, once uploaded, can never be reused, even after deletion.
 

@@ -16,7 +16,6 @@ tells you where to get it, and it installs the rest by itself. See [Use the brow
   [Install uv](https://docs.astral.sh/uv/getting-started/installation/). uv can also download
   Python for you if you don't have a suitable version.
 - **Access to the repository.** Until v1.0 the repository is private, and you need to be invited.
-  From v1.0, csf-verify will also be available from PyPI.
 
 ## Install
 
