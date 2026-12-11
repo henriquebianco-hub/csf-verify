@@ -33,15 +33,19 @@ The analysis is what the AI produced by following an SP 1353 prompt.
   files, pass them with `--ai-register` and `--assumptions`.
 
 NIST's own fictional example files, including a blank template, are in
-[examples/nist-sp1353-halverston](../../examples/nist-sp1353-halverston/NOTICE.md).
+[examples/nist-sp1353-halverston](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/nist-sp1353-halverston/NOTICE.md).
 
-## Source documents (`--sources`)
+## Source documents
+
+Option: `--sources`.
 
 A folder with the documents the AI was given: policies, standards, procedures, interview notes.
 csf-verify reads `.md`, `.txt`, `.docx` and `.pdf` files. Together with `--register`, it checks
 that every document in your register is really in the folder.
 
-## Source register (`--register`)
+## Source register
+
+Option: `--register`.
 
 Your own list of sources, as a CSV with the columns `id,title,path,type`:
 
@@ -56,7 +60,9 @@ csf-verify compares the source register the AI wrote with this one, by ID or by 
 match, so it can spot a source the AI listed that you never supplied. (Whether each citation
 appears in the AI's own register is checked from the analysis alone.)
 
-## Risk register (`--risk-register`)
+## Risk register
+
+Option: `--risk-register`.
 
 CSV or Excel. csf-verify needs an ID column and a status column; by default it looks for columns
 named `id` (or `ID`, `Risk ID`) and `status` (or `Status`). An entry whose status is Open,
@@ -69,7 +75,9 @@ risk_register:
   status_columns: ["Current Status"]
 ```
 
-## System of record (`--records`)
+## System of record
+
+Option: `--records`.
 
 Any table of facts the analysis makes claims about: a device inventory, a requirements list, a
 supplier list. Pass each file with its own `--records`. csf-verify names each set after its file,
@@ -81,7 +89,9 @@ so `inventory.csv` becomes the record set `inventory`.
 - **Comparing claims with records:** declare which claim to look for and what the records must
   show in the organization config (below).
 
-## Organization config (`--org-config`)
+## Organization config
+
+Option: `--org-config`.
 
 A small YAML file, usually named `csf-verify.org.yaml`, for everything specific to your
 organization. Nothing in it changes NIST's rules.
@@ -110,8 +120,8 @@ record_checks:
     value: "{assessment_date}"
 ```
 
-Working examples: [Use Case 2](../../examples/device-lifecycle/csf-verify.org.yaml) and
-[Use Case 3](../../examples/device-lifecycle/uc3/csf-verify.org.yaml).
+Working examples: [Use Case 2](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/csf-verify.org.yaml) and
+[Use Case 3](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/csf-verify.org.yaml).
 
 ## Full or abbreviated prompt
 

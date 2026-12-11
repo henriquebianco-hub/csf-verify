@@ -41,8 +41,12 @@ def _short(text: str, limit: int = 140) -> str:
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
+REPO = "https://github.com/henriquebianco-hub/csf-verify/blob/main/"
+
+
 def _link(path: str, label: str | None = None) -> str:
-    return f"[{label or path}](../{path})"
+    """Files outside docs/ link to GitHub, so the links work on the docs site too."""
+    return f"[{label or path}]({REPO}{path})"
 
 
 def _example_hits() -> dict[str, list[str]]:
@@ -210,7 +214,7 @@ def page() -> str:
         "",
         "## Privacy promises",
         "",
-        f"The {_link('PRIVACY.md', 'privacy page')} makes promises that these tests enforce.",
+        "The [privacy page](PRIVACY.md) makes promises that these tests enforce.",
         "",
     ]
     out += [f"- {item}" for item in tagged.get("privacy", [])]

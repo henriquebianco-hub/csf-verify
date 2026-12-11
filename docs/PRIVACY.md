@@ -44,9 +44,10 @@ None of these are on by default, and the core checks never need them.
 | Feature | Status | What leaves your computer |
 | --- | --- | --- |
 | AI-assisted checks (`--ai`) | Planned | Only the claim being checked and the passage it cites, sent to the AI provider **you** configure. With a local model (for example through Ollama), nothing leaves your computer. Your API key is read from your environment and never written to a report or cache. |
+| Documentation website | From v1.0 | Opening the site on GitHub Pages sends GitHub the usual web request details (such as your IP address), under GitHub's privacy statement. The site loads no web fonts, analytics or trackers. |
 | Browser version | Planned | Your files are read inside your browser and are not uploaded. The website host receives the usual web request details (such as your IP address) when you open the page, under its own privacy policy. |
 
-This table will be updated before either feature ships.
+This table will be updated before any of these ships.
 
 ## Installing and updating
 

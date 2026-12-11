@@ -35,7 +35,7 @@ password, and save a fresh `.xlsx`.
 
 **`source register needs columns id, title, path, type`**
 Your `--register` CSV needs a header row with exactly those column names. See
-[Source register](inputs.md#source-register---register).
+[Source register](inputs.md#source-register).
 
 ## Problems with the organization config
 
@@ -71,13 +71,13 @@ If the analysis was made with the short slide prompt from the SP 1353 PDF, add
 
 **A Use Case 3 analysis gets no citation findings at all, or every citation is flagged.**
 Use Case 3 cites your organization's own keys. Declare them under `citations` in the
-[organization config](inputs.md#organization-config---org-config) and pass it with `--org-config`.
+[organization config](inputs.md#organization-config) and pass it with `--org-config`.
 
 **A mistake I know is there isn't reported.**
 The check that catches it may need an input you didn't supply (for example `--records` or
 `--risk-register`). Look for **Checks not run** in the report's summary: it lists each skipped
 check and the option that turns it on. See also [Preparing your inputs](inputs.md). If you supplied everything, please report it with a small
-synthetic example (see [CONTRIBUTING](../../CONTRIBUTING.md)).
+synthetic example (see [CONTRIBUTING](../CONTRIBUTING.md)).
 
 **The report shows everything but the filters and search do nothing.**
 JavaScript is turned off or blocked, for example in an email preview. The report is still complete

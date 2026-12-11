@@ -56,7 +56,7 @@ all.
 ## Your data stays with you
 
 csf-verify runs on your computer and sends nothing anywhere: no accounts, no telemetry, no
-uploads. See the [privacy page](../../PRIVACY.md).
+uploads. See the [privacy page](../PRIVACY.md).
 
 ## Where to go next
 

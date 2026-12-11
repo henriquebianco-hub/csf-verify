@@ -6,7 +6,7 @@ NIST's published SP 1353 prompts and quotes them in every rule.
 
 **Does it send my documents anywhere?**
 No. It runs on your computer, makes no network connections and has no telemetry. See the
-[privacy page](../../PRIVACY.md).
+[privacy page](../PRIVACY.md).
 
 **Which AI tool must I use?**
 Any. csf-verify checks the output, not the tool that made it, as long as the analysis follows an
@@ -45,7 +45,7 @@ A web version that runs in your browser, with no installation and no upload, is 
 [How csf-verify is validated](../validation.md) lists every rule with its NIST quote, where it
 fires in the examples and the tests that cover it, plus the tests behind each report requirement
 and privacy promise. The examples list their planted mistakes
-([Use Case 2](../../examples/device-lifecycle/README.md),
-[Use Case 3](../../examples/device-lifecycle/uc3/README.md)), and the
-[clean examples](../../examples/device-lifecycle/clean/README.md) show a report with zero
+([Use Case 2](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/README.md),
+[Use Case 3](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/README.md)), and the
+[clean examples](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/clean/README.md) show a report with zero
 findings.
