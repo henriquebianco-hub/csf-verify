@@ -6,13 +6,8 @@ maintainer does each one deliberately, in this order.
 
 ## 1. Before going public (reversible)
 
-- [ ] **Commit history privacy.** 22 early commits carry the maintainer's personal email address
-  as author. Once the repository is public, anyone can read it. Choose one:
-  - keep it as it is, or
-  - rewrite those commits to the GitHub no-reply address
-    (`333962560+henriquebianco-hub@users.noreply.github.com`) with `git filter-repo --mailmap`, then
-    force-push `main` and the tags, and recreate the GitHub releases. Do this before going public:
-    after that, old copies may already exist.
+- [x] **Commit history privacy.** 22 early commits carry the maintainer's personal email address
+  as author. Decided 2026-12-11: keep the history as it is.
 - [ ] **History scan.** The full history was searched for API keys, tokens, private keys and email
   addresses (2026-12-11). Nothing was found apart from the address above. Repeat the scan just
   before going public if there are new commits.
