@@ -16,6 +16,7 @@ from csf_verify.profiles import resolve
 from tests.conftest import EXAMPLE, HALVERSTON, NIST_TEMPLATE
 
 EXPECTED = EXAMPLE / "expected"
+OUTPUTS = ("findings.json", "findings.sarif", "report.md", "report.html")
 
 
 def _demo(tmp_path: Path) -> Path:
@@ -26,7 +27,7 @@ def _demo(tmp_path: Path) -> Path:
 
 def test_demo_reproduces_expected_reports(tmp_path: Path) -> None:
     out = _demo(tmp_path)
-    for name in ("findings.json", "report.md", "report.html"):
+    for name in OUTPUTS:
         assert (out / name).read_bytes() == (EXPECTED / name).read_bytes(), (
             f"{name} differs from examples/device-lifecycle/expected; if the change is deliberate, "
             "run scripts/update_golden.py and explain it in the commit message"
@@ -38,7 +39,7 @@ def test_reruns_are_byte_identical(tmp_path: Path) -> None:
     a, b = tmp_path / "a", tmp_path / "b"
     for out in (a, b):
         write_reports(run(demo_inputs()).report, out, list(FORMATS))
-    for name in ("findings.json", "report.md", "report.html"):
+    for name in OUTPUTS:
         assert (a / name).read_bytes() == (b / name).read_bytes()
 
 
@@ -98,7 +99,7 @@ COMPLIANT = re.compile(r"\b(non-?)?compliant\b", re.IGNORECASE)
 
 def test_no_compliance_verdict_wording() -> None:
     """R13: no "compliant" or "non-compliant" wording anywhere in the reports."""
-    for name in ("report.html", "report.md", "findings.json"):
+    for name in ("report.html", "report.md", "findings.json", "findings.sarif"):
         assert not COMPLIANT.search((EXPECTED / name).read_text()), name
 
 
@@ -156,7 +157,7 @@ UC3_EXPECTED = EXAMPLE / "uc3" / "expected"
 def test_uc3_demo_reproduces_expected_reports(tmp_path: Path) -> None:
     result = CliRunner().invoke(app, ["demo", "--use-case", "uc3", "--out", str(tmp_path)])
     assert result.exit_code == 0, result.output
-    for name in ("findings.json", "report.md", "report.html"):
+    for name in OUTPUTS:
         assert (tmp_path / name).read_bytes() == (UC3_EXPECTED / name).read_bytes(), (
             f"{name} differs from examples/device-lifecycle/uc3/expected; if the change is "
             "deliberate, run scripts/update_golden.py and explain it in the commit message"
@@ -167,7 +168,7 @@ def test_uc3_reruns_are_byte_identical(tmp_path: Path) -> None:
     a, b = tmp_path / "a", tmp_path / "b"
     for out in (a, b):
         write_reports(run(demo_inputs(use_case="uc3")).report, out, list(FORMATS))
-    for name in ("findings.json", "report.md", "report.html"):
+    for name in OUTPUTS:
         assert (a / name).read_bytes() == (b / name).read_bytes()
 
 
@@ -180,7 +181,7 @@ def test_uc3_report_names_the_run_and_avoids_verdicts() -> None:
         assert p["id"] in html and p["version"] in html
     for i in data["run"]["inputs"]:
         assert i["name"] in html and i["sha256"] in html
-    for name in ("report.html", "report.md", "findings.json"):
+    for name in ("report.html", "report.md", "findings.json", "findings.sarif"):
         assert not COMPLIANT.search((UC3_EXPECTED / name).read_text()), name
 
 

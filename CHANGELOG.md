@@ -22,6 +22,10 @@ versioning. Profiles carry their own versions, recorded in every report.
   `--prompt-variant abbreviated`. They are separate rule sets that quote only the abbreviated
   prompt files: no Undetermined prefix in UC2, citations inline in column N and notes (a) to (c)
   in UC3.
+- `findings.sarif` (SARIF 2.1.0), written by default by `check` and `demo` and by `report` from a
+  saved findings.json. Rules carry their source and help text; results keep the finding ID as a
+  fingerprint, the spreadsheet row as the line, and the sheet, cell and outcome as logical
+  locations. Extension and AI findings are labeled.
 - Use Case 3 example (`examples/device-lifecycle/uc3/`) with 24 planted mistakes, a requirements
   file and golden reports; `csf-verify demo --use-case uc3` runs it.
 

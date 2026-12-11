@@ -18,6 +18,7 @@ from csf_verify.profiles import available_profiles, load_profile
 from csf_verify.report.html import render_html
 from csf_verify.report.json import from_json, to_json
 from csf_verify.report.markdown import render_markdown
+from csf_verify.report.sarif import to_sarif
 
 app = typer.Typer(
     help="Check AI-generated NIST CSF 2.0 analyses against NIST SP 1353 rules, the CSF 2.0 Core "
@@ -30,7 +31,7 @@ rules_app = typer.Typer(help="Explain rules.", no_args_is_help=True)
 app.add_typer(profiles_app, name="profiles")
 app.add_typer(rules_app, name="rules")
 
-FORMATS = ("html", "md", "json")
+FORMATS = ("html", "md", "json", "sarif")
 
 
 def _source_date_epoch() -> int | None:
@@ -51,11 +52,18 @@ def write_reports(report: FindingsReport, out: Path, formats: list[str]) -> list
     out.mkdir(parents=True, exist_ok=True)
     core = load_core()
     written: list[Path] = []
-    for fmt, name in (("json", "findings.json"), ("md", "report.md"), ("html", "report.html")):
+    for fmt, name in (
+        ("json", "findings.json"),
+        ("sarif", "findings.sarif"),
+        ("md", "report.md"),
+        ("html", "report.html"),
+    ):
         if fmt not in formats:
             continue
         if fmt == "json":
             text = to_json(report)
+        elif fmt == "sarif":
+            text = to_sarif(report)
         elif fmt == "md":
             text = render_markdown(report, core)
         else:
@@ -162,8 +170,8 @@ def check(
     ] = None,
     out: Annotated[Path, typer.Option(help="Output folder.")] = Path("csf-verify-report"),
     formats: Annotated[
-        str, typer.Option("--format", help="Comma-separated outputs: html, md, json.")
-    ] = "html,md,json",
+        str, typer.Option("--format", help="Comma-separated outputs: html, md, json, sarif.")
+    ] = "html,md,json,sarif",
     fail_on: Annotated[
         str,
         typer.Option(
@@ -254,8 +262,8 @@ def report(
     ],
     out: Annotated[Path, typer.Option(help="Output folder.")] = Path("csf-verify-report"),
     formats: Annotated[
-        str, typer.Option("--format", help="Comma-separated outputs: html, md.")
-    ] = "html,md",
+        str, typer.Option("--format", help="Comma-separated outputs: html, md, sarif.")
+    ] = "html,md,sarif",
 ) -> None:
     """Re-render the reports from a saved findings.json."""
     data = from_json(findings.read_text(encoding="utf-8"))
