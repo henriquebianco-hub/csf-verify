@@ -32,6 +32,7 @@ from csf_verify.models import (
     FindingsReport,
     InputRef,
     RuleInfo,
+    RuleNotRun,
     RunInfo,
 )
 from csf_verify.profiles import (
@@ -145,9 +146,20 @@ def run(inputs: RunInputs) -> RunResult:
     )
 
     findings: list[Finding] = []
+    not_run: list[RuleNotRun] = []
     for rule in profile.rules:
         fn, _ = registry.get(rule.spec.check)
-        findings.extend(fn(ctx.for_rule(rule), dict(rule.spec.params)))
+        rule_ctx, params = ctx.for_rule(rule), dict(rule.spec.params)
+        findings.extend(fn(rule_ctx, params))
+        missing = registry.missing_inputs(rule.spec.check, rule_ctx, params)
+        if missing:
+            not_run.append(
+                RuleNotRun(
+                    rule_id=rule.spec.id,
+                    missing=[m.input for m in missing],
+                    partial=all(m.partial for m in missing),
+                )
+            )
     findings = _unique(sorted(findings, key=sort_key(core)))
 
     files: list[tuple[str, InputFile]] = [("analysis", inputs.analysis)]
@@ -185,6 +197,7 @@ def run(inputs: RunInputs) -> RunResult:
                 outcome_ids=[r.outcome_id for r in analysis.rows],
             ),
             notices=notices,
+            not_run=sorted(not_run, key=lambda r: r.rule_id),
             source_date_epoch=inputs.source_date_epoch,
         ),
         summary=Counts(

@@ -39,6 +39,15 @@ class LevelParams(Params):
 ROLLUP_LEVELS = ("function", "category")
 
 
+class Missing(BaseModel):
+    """An input a rule needed and did not get. ``partial``: the rule still ran in part."""
+
+    model_config = ConfigDict(frozen=True)
+
+    input: str
+    partial: bool = False
+
+
 @dataclass(frozen=True)
 class CheckContext:
     core: Core

@@ -17,6 +17,10 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Changed
 
+- Rules that need an input that wasn't given (for example `--risk-register` or a records file)
+  are now listed under "Checks not run" in the HTML and Markdown reports, in `findings.json`
+  (`run.not_run`), in the SARIF invocation's notifications and on the annotated workbook's
+  findings sheet, each with the option that would turn it on. Before, they were skipped silently.
 - `csf-verify check` explains a problem with the input files in one message (with a pointer to the
   troubleshooting guide) and exits with status 2, instead of printing a Python traceback. Unknown
   `--use-case` and `--prompt-variant` values are rejected up front.

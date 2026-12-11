@@ -12,6 +12,7 @@ import json
 from typing import Any
 
 from csf_verify.models import Finding, FindingsReport, RuleInfo
+from csf_verify.report.view import not_run_text
 
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 SARIF_VERSION = "2.1.0"
@@ -121,6 +122,23 @@ def to_sarif(report: FindingsReport) -> str:
                     }
                 },
                 "artifacts": artifacts,
+                "invocations": [
+                    {
+                        "executionSuccessful": True,
+                        "toolConfigurationNotifications": [
+                            {
+                                "level": "warning",
+                                "message": {"text": not_run_text(item)},
+                                "associatedRule": {
+                                    "id": item.rule_id,
+                                    "index": index[item.rule_id],
+                                },
+                            }
+                            for item in run_info.not_run
+                            if item.rule_id in index
+                        ],
+                    }
+                ],
                 "results": [_result(f, index.get(f.rule_id), artifact) for f in report.findings],
                 "columnKind": "unicodeCodePoints",
                 "properties": {

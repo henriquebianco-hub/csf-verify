@@ -31,10 +31,11 @@ from csf_verify.checks import (
     text_pattern,
     word_limit,
 )
-from csf_verify.checks.context import CheckContext, Params
+from csf_verify.checks.context import CheckContext, Missing, Params
 from csf_verify.models import Finding
 
 CheckFn = Callable[[CheckContext, dict[str, Any]], list[Finding]]
+NeedsFn = Callable[[CheckContext, dict[str, Any]], list[Missing]]
 
 _MODULES = (
     allowed_prefix,
@@ -66,6 +67,18 @@ _MODULES = (
 REGISTRY: dict[str, tuple[CheckFn, type[Params]]] = {
     m.__name__.rsplit(".", 1)[-1]: (m.check, m.P) for m in _MODULES
 }
+
+
+def _nothing_missing(ctx: CheckContext, params: dict[str, Any]) -> list[Missing]:
+    return []
+
+
+def missing_inputs(name: str, ctx: CheckContext, params: dict[str, Any]) -> list[Missing]:
+    """Inputs a rule of this check type needed but did not get, so it did not run (or ran in
+    part). A check type that reads only the analysis has no ``needs`` function."""
+    module = next(m for m in _MODULES if m.__name__.rsplit(".", 1)[-1] == name)
+    needs: NeedsFn = getattr(module, "needs", _nothing_missing)
+    return needs(ctx, params)
 
 
 def get(name: str) -> tuple[CheckFn, type[Params]]:

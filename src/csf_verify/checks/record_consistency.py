@@ -11,7 +11,7 @@ import re
 from datetime import date
 from typing import Any
 
-from csf_verify.checks.context import CheckContext, Params
+from csf_verify.checks.context import CheckContext, Missing, Params
 from csf_verify.config import RecordCheck
 from csf_verify.loaders.records import field
 from csf_verify.models import Finding, Record
@@ -90,3 +90,14 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                         )
                     )
     return out
+
+
+def needs(ctx: CheckContext, params: dict[str, Any]) -> list[Missing]:
+    checks = ctx.org.record_checks
+    if not checks:
+        return [Missing(input="record_checks in --org-config")]
+    # A missing assessment_date is reported as a finding where the claim appears.
+    blocked = [rc for rc in checks if rc.record_set not in ctx.records]
+    partial = len(blocked) < len(checks)
+    sets = sorted({rc.record_set for rc in blocked})
+    return [Missing(input=f"--records {name}.csv", partial=partial) for name in sets]

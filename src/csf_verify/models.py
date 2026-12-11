@@ -167,6 +167,14 @@ class AnalysisSummary(_Frozen):
     outcome_ids: list[str]
 
 
+class RuleNotRun(_Frozen):
+    """A rule that did not run, or ran only in part, because an input it needs was not given."""
+
+    rule_id: str
+    missing: list[str]
+    partial: bool = False
+
+
 class RunInfo(_Frozen):
     tool: str = "csf-verify"
     tool_version: str
@@ -177,6 +185,7 @@ class RunInfo(_Frozen):
     inputs: list[InputRef]
     analysis: AnalysisSummary
     notices: list[str] = Field(default_factory=list)
+    not_run: list[RuleNotRun] = Field(default_factory=list)
     source_date_epoch: int | None = None
 
 

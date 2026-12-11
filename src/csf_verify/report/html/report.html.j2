@@ -40,6 +40,17 @@
     <li><strong>{{ summary.by_layer[layer] }}</strong> {{ layer_labels[layer] }}</li>
     {% endfor %}
   </ul>
+  {% if run.not_run %}
+  <div class="not-run" role="note" aria-labelledby="h-not-run">
+    <h3 id="h-not-run">Checks not run</h3>
+    <p>{{ not_run_intro }}</p>
+    <ul>
+      {% for item in run.not_run %}
+      <li><code>{{ item.rule_id }}</code>{% if item.rule_id in rules %} {{ rules[item.rule_id].title }}{% endif %}: {{ not_run_text(item) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
   <h3>Run</h3>
   <table class="meta">
     <tbody>

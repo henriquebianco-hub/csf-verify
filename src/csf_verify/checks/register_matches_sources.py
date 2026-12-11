@@ -7,7 +7,7 @@ from typing import Any
 
 from rapidfuzz import fuzz
 
-from csf_verify.checks.context import CheckContext, Params
+from csf_verify.checks.context import CheckContext, Missing, Params
 from csf_verify.models import Finding, Location, RegisterEntry
 
 
@@ -62,3 +62,12 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                     )
                 )
     return out
+
+
+def needs(ctx: CheckContext, params: dict[str, Any]) -> list[Missing]:
+    p = P.model_validate(params)
+    if ctx.org_register is None:
+        return [Missing(input="--register")]
+    if p.check_paths and ctx.sources is None:
+        return [Missing(input="--sources", partial=True)]
+    return []

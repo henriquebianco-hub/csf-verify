@@ -31,10 +31,12 @@ from csf_verify.report.html.charts import FILL
 from csf_verify.report.view import (
     DISCLAIMER,
     LAYER_LABEL,
+    NOT_RUN_INTRO,
     QUALIFIED_REVIEW_QUOTE,
     QUALIFIED_REVIEW_SOURCE,
     SEVERITY_LABEL,
     SEVERITY_SYMBOL,
+    not_run_text,
 )
 
 FINDINGS_HEADER = "csf-verify findings"
@@ -174,6 +176,9 @@ def _list_sheet(wb: openpyxl.Workbook, report: FindingsReport) -> None:
         + ".",
         *report.run.notices,
     ]
+    if report.run.not_run:
+        notes.append(NOT_RUN_INTRO)
+        notes += [f"{item.rule_id}: {not_run_text(item)}" for item in report.run.not_run]
     for i, note in enumerate(notes, start=end + 2):
         _text(ws.cell(row=i, column=1), note)
 

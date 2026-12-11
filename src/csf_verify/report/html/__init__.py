@@ -18,12 +18,14 @@ from csf_verify.report.view import (
     DISCLAIMER,
     LAYER_LABEL,
     LAYERS,
+    NOT_RUN_INTRO,
     QUALIFIED_REVIEW_QUOTE,
     QUALIFIED_REVIEW_SOURCE,
     SEVERITIES,
     SEVERITY_LABEL,
     SEVERITY_SYMBOL,
     build_view,
+    not_run_text,
 )
 
 from . import charts
@@ -91,4 +93,7 @@ def render_html(report: FindingsReport, core: Core) -> str:
         css=Markup(_asset("report.css")),
         js=Markup(js),
         script_hash=script_hash(js),
+        rules=report.rules,
+        not_run_intro=NOT_RUN_INTRO,
+        not_run_text=not_run_text,
     )
