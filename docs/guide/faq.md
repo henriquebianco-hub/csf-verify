@@ -42,7 +42,10 @@ so analyses made under the draft can still be checked against the rules they fol
 A web version that runs in your browser, with no installation and no upload, is planned for v0.5.
 
 **Where can I see that the checks work?**
-Each example has a list of planted mistakes and the rule that catches each one, and the test suite
-asserts that every one is found:
-[Use Case 2](../../examples/device-lifecycle/README.md),
-[Use Case 3](../../examples/device-lifecycle/uc3/README.md).
+[How csf-verify is validated](../validation.md) lists every rule with its NIST quote, where it
+fires in the examples and the tests that cover it, plus the tests behind each report requirement
+and privacy promise. The examples list their planted mistakes
+([Use Case 2](../../examples/device-lifecycle/README.md),
+[Use Case 3](../../examples/device-lifecycle/uc3/README.md)), and the
+[clean examples](../../examples/device-lifecycle/clean/README.md) show a report with zero
+findings.

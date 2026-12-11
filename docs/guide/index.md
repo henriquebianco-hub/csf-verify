@@ -65,3 +65,4 @@ uploads. See the [privacy page](../../PRIVACY.md).
 3. [Prepare your inputs](inputs.md)
 4. [Read the report](reading-the-report.md)
 5. [Troubleshooting](troubleshooting.md) and [FAQ](faq.md)
+6. [How csf-verify is validated](../validation.md)
