@@ -30,6 +30,9 @@ csf-verify check analysis-uc2.xlsx --use-case uc2 \
 | `inventory.csv` | System of record: 24 devices with model, firmware and vendor support end date. |
 | `csf-verify.org.yaml` | Organization config: assessment date, risk register columns, and one declared comparison between a claim and the inventory. |
 | `expected/` | The reports `csf-verify demo` must reproduce byte for byte (golden files). |
+| `uc1/` | The Use Case 1 (Governance Review) example: a written report checked against three of the sources. See [uc1/README.md](uc1/README.md). |
+| `uc3/` | The Use Case 3 (Target State Profile) example. See [uc3/README.md](uc3/README.md). |
+| `clean/` | Every example with its mistakes corrected: zero findings. See [clean/README.md](clean/README.md). |
 
 ## Planted mistakes
 

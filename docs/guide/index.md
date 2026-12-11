@@ -49,7 +49,7 @@ all.
 
 | SP 1353 use case | What the AI produces | csf-verify |
 | --- | --- | --- |
-| Use Case 1: Governance Review | A narrative report on the six GOVERN categories | Planned for v0.4 |
+| Use Case 1: Governance Review | A written report (Word or Markdown) on the six GOVERN Categories | Supported |
 | Use Case 2: Current State Profile | A spreadsheet on NIST's Organizational Profile template, describing current practice | Supported |
 | Use Case 3: Target State Profile | The same template, describing targets | Supported |
 

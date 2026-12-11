@@ -7,12 +7,12 @@ have.
 
 | File | Option | Turns on |
 | --- | --- | --- |
-| The AI-generated analysis | (first argument) | Row set and order, CSF Core IDs and text, allowed values, blank cells, word limits, citation format, wording |
+| The AI-generated analysis | (first argument) | Row set and order, CSF Core IDs and text, allowed values, blank cells, word limits, citation format, wording; for Use Case 1, the report's sections, statuses and status matrix |
 | Your source register | `--register <file>` | Whether every source the analysis lists is one of your documents |
-| Your source documents | `--sources <folder>` | With `--register`: whether every document in your register was actually supplied |
+| Your source documents | `--sources <folder or file>` (repeatable) | With `--register`: whether every document in your register was actually supplied. In Use Case 1: whether every cited section, control and risk exists |
 | Your risk register | `--risk-register <file>` | Whether an open risk is being used as evidence of a working control |
 | System of record (inventory, requirements) | `--records <file>` (repeatable) | Whether claims agree with your records; in Use Case 3, the Mandatory priority floor |
-| Organization config | `--org-config <file>` | Your own citation keys (needed for Use Case 3), the assessment date, record comparisons |
+| Organization config | `--org-config <file>` | Your own citation keys (needed for Use Cases 1 and 3), the assessment date, record comparisons |
 
 ## The analysis
 
@@ -32,12 +32,33 @@ The analysis is what the AI produced by following an SP 1353 prompt.
   "Assumptions & Evidence Gaps") and "Verification", and csf-verify finds them. If they are separate
   files, pass them with `--ai-register` and `--assumptions`.
 
+### A Use Case 1 report
+
+Use Case 1 answers with a written report, not a spreadsheet. Save it as Word (`.docx`) or
+Markdown (`.md`); csf-verify reads it as a reviewer would:
+
+- **Sections** are found by their headings: "Scope and evidence base", "Executive summary",
+  "GV evaluation", "Governance breakdowns", "Governance risk implications" and an appendix
+  "Status matrix". Numbering such as "3." or "Section 3:" is ignored, and Word's heading styles,
+  Markdown `#` headings and short bold lines all count as headings.
+- **One subsection per Category** inside the GV evaluation, each with a heading that names the
+  Category ID, such as "Organizational Context (GV.OC)" or "GV.OC — Organizational Context".
+- **The status** on a line starting `Status:` (for example `Status: Partial`), or in a two-cell
+  table row `Status | Partial`. Everything else in the subsection is its supporting evidence.
+- **The status matrix:** the first table in the appendix whose rows name Category IDs, with a
+  "Status" column. A second table (or lines) such as `Aligned | The artifacts resolve
+  consistently` is read as the legend.
+
+Findings in a report point to the section and part (status or evidence); in a Markdown file
+they also give the line.
+
 NIST's own fictional example files, including a blank template, are in
 [examples/nist-sp1353-halverston](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/nist-sp1353-halverston/NOTICE.md).
 
 ## Source documents
 
-Option: `--sources`.
+Option: `--sources`. Give a folder, a file, or several (`--sources a.docx --sources b.xlsx`).
+Markdown, text, CSV, Excel, Word and PDF files are read.
 
 A folder with the documents the AI was given: policies, standards, procedures, interview notes.
 csf-verify reads `.md`, `.txt`, `.docx` and `.pdf` files. Together with `--register`, it checks
@@ -120,8 +141,22 @@ record_checks:
     value: "{assessment_date}"
 ```
 
+A Use Case 1 report cites "by document and locator (control ID, risk ID, or named section)", so
+its kinds are `section`, `control` and `risk`; declare the ones the report uses. For `section`,
+the `id` group names the document and a `locator` group the section, so csf-verify can check
+that the section exists in that document:
+
+```yaml
+citations:
+  patterns:
+    section: '(?P<id>\b(?:Policy Handbook|Requirements))\s*§\s*(?P<locator>[0-9]+(?:\.[0-9]+)*)'
+    control: '(?P<id>\bREQ-[A-Z]{2}-[0-9]{2})\b'
+    risk: '(?P<id>\bR-[0-9]{2})\b'
+```
+
 Working examples: [Use Case 2](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/csf-verify.org.yaml) and
-[Use Case 3](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/csf-verify.org.yaml).
+[Use Case 3](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/csf-verify.org.yaml) and
+[Use Case 1](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc1/csf-verify.org.yaml).
 
 ## Full or abbreviated prompt
 

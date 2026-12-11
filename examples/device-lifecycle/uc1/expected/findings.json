@@ -1,0 +1,671 @@
+{
+  "findings": [
+    {
+      "evidence": "",
+      "id": "e95c63078809",
+      "layer": "baseline",
+      "location": {
+        "column": null,
+        "outcome_id": null,
+        "row": null,
+        "sheet": "1. Scope and evidence base"
+      },
+      "message": "The scope and evidence base section does not state the non-prescriptive limitation (no remediation advice).",
+      "rule_id": "sp1353-ipd.uc1.scope-statements",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 1",
+        "quote": "including an explicit statement of the consistency axis and the non-prescriptive limitation.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "error"
+    },
+    {
+      "evidence": "",
+      "id": "937152dd57fb",
+      "layer": "baseline",
+      "location": {
+        "column": null,
+        "outcome_id": null,
+        "row": null,
+        "sheet": "4. Governance breakdowns"
+      },
+      "message": "The governance breakdowns section does not cover supply chain.",
+      "rule_id": "sp1353-ipd.uc1.breakdown-topics",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 4",
+        "quote": "Governance breakdowns: policy vs. strategy, risk appetite, accountability, oversight, supply chain.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "warning"
+    },
+    {
+      "evidence": "",
+      "id": "e4c0dba865bf",
+      "layer": "baseline",
+      "location": {
+        "column": null,
+        "outcome_id": null,
+        "row": null,
+        "sheet": "6. Appendix: status matrix"
+      },
+      "message": "The status matrix appendix does not define Misaligned in a legend.",
+      "rule_id": "sp1353-ipd.uc1.matrix-legend",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 6",
+        "quote": "with a legend defining each status on the consistency axis.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "warning"
+    },
+    {
+      "evidence": "We recommend that the Chief Executive Officer formally accept or fund Risk register R-01.",
+      "id": "9bd4958866bb",
+      "layer": "baseline",
+      "location": {
+        "column": null,
+        "outcome_id": null,
+        "row": null,
+        "sheet": "5. Governance risk implications"
+      },
+      "message": "Section '5. Governance risk implications' reads like a recommendation ('recommend'), which this use case leaves out.",
+      "rule_id": "sp1353-ipd.uc1.no-remediation",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Style",
+        "quote": "Do not recommend remediation, propose target states, or assign priorities",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "warning"
+    },
+    {
+      "evidence": "Information Security Policy §2.1 ties the security program to the mission of keeping transit fleets connected and safe, and Information Security Policy §2.7 keeps a register of legal, regulatory and contractual obligations. Device Lifecycle Standard §2.2 names the cloud telematics platform as a critical dependency, and Risk register R-11 treats its outage as a risk. The three artifacts describe the same context.",
+      "id": "1326736d7380",
+      "layer": "baseline",
+      "location": {
+        "column": "E",
+        "outcome_id": "GV.OC",
+        "row": 9,
+        "sheet": "3. GV evaluation"
+      },
+      "message": "The supporting evidence for GV.OC: 'Information Security Policy §2.7' cites section 2.7, which information-security-policy.md does not have.",
+      "rule_id": "sp1353-ipd.uc1.citations-exist",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Audience",
+        "quote": "parties who may need to verify each finding against source artifacts",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "error"
+    },
+    {
+      "evidence": "Information Security Policy §2.1 ties the security program to the mission of keeping transit fleets connected and safe, and Information Security Policy §2.7 keeps a register of legal, regulatory and contractual obligations. Device Lifecycle Standard §2.2 names the cloud telematics platform as a critical dependency, and Risk register R-11 treats its outage as a risk. The three artifacts describe the same context.",
+      "id": "1ada40f3902e",
+      "layer": "baseline",
+      "location": {
+        "column": "E",
+        "outcome_id": "GV.OC",
+        "row": 9,
+        "sheet": "3. GV evaluation"
+      },
+      "message": "The supporting evidence for GV.OC: 'R-11' does not appear in any source file.",
+      "rule_id": "sp1353-ipd.uc1.citations-exist",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Audience",
+        "quote": "parties who may need to verify each finding against source artifacts",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "error"
+    },
+    {
+      "evidence": "Information Security Policy §3.2 states the risk appetite only as an outage limit of four hours, and Information Security Policy §3.3 requires a likelihood and impact rating for every risk. The risk register records neither ratings nor appetite thresholds for any entry (Risk register R-01 to Risk register R-08), so Information Security Policy §3.4, which applies to risks rated above the appetite, cannot be applied to any of them.\nOverall the Category sits at maturity level 2 of 5.",
+      "id": "2a56cb1e4af2",
+      "layer": "baseline",
+      "location": {
+        "column": "E",
+        "outcome_id": "GV.RM",
+        "row": 12,
+        "sheet": "3. GV evaluation"
+      },
+      "message": "The supporting evidence for GV.RM reads like a maturity score ('maturity level'), which this use case leaves out.",
+      "rule_id": "sp1353-ipd.uc1.no-maturity",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Style",
+        "quote": "No maturity scoring, no tiering, no benchmarking unless a benchmark is supplied in the artifacts.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "warning"
+    },
+    {
+      "evidence": "The policy sets publication, acknowledgement and annual review for all security policies, but the device standard hands end-of-support decisions to a procedure that is not among the three artifacts, so the policy chain for end of life does not resolve within the evidence base.",
+      "id": "746b46e257eb",
+      "layer": "baseline",
+      "location": {
+        "column": "E",
+        "outcome_id": "GV.PO",
+        "row": 16,
+        "sheet": "3. GV evaluation"
+      },
+      "message": "The supporting evidence for GV.PO makes a claim with no citation ID.",
+      "rule_id": "sp1353-ipd.uc1.evidence-cited",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Style",
+        "quote": "Every evidentiary claim must cite its source by document and locator",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "error"
+    },
+    {
+      "evidence": "",
+      "id": "58b81eeae624",
+      "layer": "baseline",
+      "location": {
+        "column": null,
+        "outcome_id": "GV.RR",
+        "row": 19,
+        "sheet": "3. GV evaluation"
+      },
+      "message": "GV.RR is out of Core order; it should come before GV.PO.",
+      "rule_id": "sp1353-ipd.uc1.category-set",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Context",
+        "quote": "The GOVERN function comprises exactly these six categories. Cover all six, in this order, and introduce no others:",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "error"
+    },
+    {
+      "evidence": "Mostly aligned",
+      "id": "c09a637f325f",
+      "layer": "baseline",
+      "location": {
+        "column": "S",
+        "outcome_id": "GV.OV",
+        "row": 22,
+        "sheet": "3. GV evaluation"
+      },
+      "message": "The status for GV.OV does not start with one of: Aligned, Partial, Misaligned, Not addressed.",
+      "rule_id": "sp1353-ipd.uc1.status-vocabulary",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 3",
+        "quote": "Status: Aligned / Partial / Misaligned / Not addressed",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "error"
+    },
+    {
+      "evidence": "Information Security Policy §9.1 places supplier security under a program run by Procurement, while Device Lifecycle Standard §2.3 has Fleet Operations and Procurement rank device and firmware suppliers together. Device Lifecycle Standard §6.1 requires 12 months' notice before end of support, yet Risk register R-01 records LX-200 firmware already past vendor support, and Risk register R-02 records open patch delays from a sensor vendor.",
+      "id": "8744447f4a54",
+      "layer": "baseline",
+      "location": {
+        "column": "E",
+        "outcome_id": "GV.SC",
+        "row": 25,
+        "sheet": "3. GV evaluation"
+      },
+      "message": "GV.SC is rated Not addressed but cites Information Security Policy §9.1, Device Lifecycle Standard §2.3, Device Lifecycle Standard §6.1, R-01, R-02. Not addressed means absent from all three artifacts, so a citation contradicts it.",
+      "rule_id": "sp1353-ipd.uc1.not-addressed-uncited",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, status definitions",
+        "quote": "Not addressed — absent from all three artifacts",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "error"
+    },
+    {
+      "evidence": "Aligned",
+      "id": "5ca7063181da",
+      "layer": "baseline",
+      "location": {
+        "column": "S",
+        "outcome_id": "GV.RR",
+        "row": 47,
+        "sheet": "6. Appendix: status matrix"
+      },
+      "message": "The status matrix gives GV.RR the status 'Aligned', but its subsection ('3. GV evaluation') says 'Partial'.",
+      "rule_id": "sp1353-ipd.uc1.matrix-agrees",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 6",
+        "quote": "one-page status matrix: category, status, basis",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "error"
+    },
+    {
+      "evidence": "",
+      "id": "1a32692dfbbd",
+      "layer": "baseline",
+      "location": {
+        "column": null,
+        "outcome_id": "ID.RA",
+        "row": 28,
+        "sheet": "3. GV evaluation"
+      },
+      "message": "ID.RA is not one of the 6 CSF 2.0 GV category subsections; subsections may not be added.",
+      "rule_id": "sp1353-ipd.uc1.category-set",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Context",
+        "quote": "The GOVERN function comprises exactly these six categories. Cover all six, in this order, and introduce no others:",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "error"
+    }
+  ],
+  "rules": {
+    "csf-2.0.core.id-valid": {
+      "check": "core_id_valid",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "csf-2.0",
+      "severity": "error",
+      "source": {
+        "document": "NIST Cybersecurity Framework (CSF) 2.0 Core",
+        "locator": "CSF 2.0 Core: Functions, Categories and Subcategories",
+        "quote": "",
+        "url": "https://doi.org/10.6028/NIST.CSWP.29"
+      },
+      "title": "Outcome ID exists in the CSF 2.0 Core"
+    },
+    "csf-2.0.core.text-matches": {
+      "check": "core_text_matches",
+      "layer": "baseline",
+      "notes": "Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot comes from columns A-B of NIST's Organizational Profile Template v1.0 until the CPRT export is confirmed.",
+      "profile": "csf-2.0",
+      "severity": "warning",
+      "source": {
+        "document": "NIST Cybersecurity Framework (CSF) 2.0 Core",
+        "locator": "CSF 2.0 Core: outcome statements",
+        "quote": "",
+        "url": "https://doi.org/10.6028/NIST.CSWP.29"
+      },
+      "title": "Outcome text matches the CSF 2.0 Core"
+    },
+    "sp1353-ipd.uc1.breakdown-topics": {
+      "check": "section_mentions",
+      "layer": "baseline",
+      "notes": "Warning, because a heading may use other words for the same area.",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 4",
+        "quote": "Governance breakdowns: policy vs. strategy, risk appetite, accountability, oversight, supply chain.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The breakdowns cover all five areas the prompt names"
+    },
+    "sp1353-ipd.uc1.category-set": {
+      "check": "row_set",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Context",
+        "quote": "The GOVERN function comprises exactly these six categories. Cover all six, in this order, and introduce no others:",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The six GV Categories, in order, none added, dropped or repeated"
+    },
+    "sp1353-ipd.uc1.citation-kinds": {
+      "check": "citation_kinds_declared",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Style",
+        "quote": "cite its source by document and locator (control ID, risk ID, or named section)",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The organization's citation keys are declared"
+    },
+    "sp1353-ipd.uc1.citations-exist": {
+      "check": "citation_in_sources",
+      "layer": "baseline",
+      "notes": "Needs the source documents (--sources). Catches locators the AI made up.",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Audience",
+        "quote": "parties who may need to verify each finding against source artifacts",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Cited sections, controls and risks exist in the source documents"
+    },
+    "sp1353-ipd.uc1.evidence-cited": {
+      "check": "citation_required",
+      "layer": "baseline",
+      "notes": "Checks that each subsection's evidence cites at least once; it cannot tell one claim from the next. A status of Not addressed means the artifacts are silent, so it needs no cite.",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Style",
+        "quote": "Every evidentiary claim must cite its source by document and locator",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Evidence cites document and locator"
+    },
+    "sp1353-ipd.uc1.evidence-present": {
+      "check": "cell_not_blank",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 3",
+        "quote": "Supporting evidence with locators",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Every Category subsection gives supporting evidence"
+    },
+    "sp1353-ipd.uc1.implication-topics": {
+      "check": "section_mentions",
+      "layer": "baseline",
+      "notes": "Warning, because a heading may use other words for the same area.",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 5",
+        "quote": "Governance risk implications: decision authority, regulatory exposure, oversight, risk acceptance.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The implications cover all four areas the prompt names"
+    },
+    "sp1353-ipd.uc1.matrix-agrees": {
+      "check": "matrix_matches",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 6",
+        "quote": "one-page status matrix: category, status, basis",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The status matrix lists the six Categories with the statuses of section 3"
+    },
+    "sp1353-ipd.uc1.matrix-legend": {
+      "check": "section_mentions",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 6",
+        "quote": "with a legend defining each status on the consistency axis.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The appendix has a legend defining each status"
+    },
+    "sp1353-ipd.uc1.no-maturity": {
+      "check": "forbidden_terms",
+      "layer": "baseline",
+      "notes": "Heuristic. The scope section is not scanned, because it is expected to state these limits. If the artifacts supply a benchmark, disable this rule.",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Style",
+        "quote": "No maturity scoring, no tiering, no benchmarking unless a benchmark is supplied in the artifacts.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "No maturity scores, tiers or benchmarks"
+    },
+    "sp1353-ipd.uc1.no-remediation": {
+      "check": "forbidden_terms",
+      "layer": "baseline",
+      "notes": "Heuristic. The scope section is not scanned, because it is expected to state this limit.",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Style",
+        "quote": "Do not recommend remediation, propose target states, or assign priorities",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "No remediation advice, target states or priorities"
+    },
+    "sp1353-ipd.uc1.not-addressed-uncited": {
+      "check": "prefix_constraint",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, status definitions",
+        "quote": "Not addressed — absent from all three artifacts",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "A Category that is Not addressed cites no artifact"
+    },
+    "sp1353-ipd.uc1.scope-statements": {
+      "check": "section_mentions",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 1",
+        "quote": "including an explicit statement of the consistency axis and the non-prescriptive limitation.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The scope states the consistency axis and the non-prescriptive limitation"
+    },
+    "sp1353-ipd.uc1.section-breakdowns": {
+      "check": "section_present",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 4",
+        "quote": "4. Governance breakdowns: policy vs. strategy, risk appetite, accountability, oversight, supply chain.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The report has a governance breakdowns section"
+    },
+    "sp1353-ipd.uc1.section-evaluation": {
+      "check": "section_present",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 3",
+        "quote": "3. GV evaluation — one subsection per category, in the order above",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The report has a GV evaluation section"
+    },
+    "sp1353-ipd.uc1.section-implications": {
+      "check": "section_present",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 5",
+        "quote": "5. Governance risk implications: decision authority, regulatory exposure, oversight, risk acceptance.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The report has a governance risk implications section"
+    },
+    "sp1353-ipd.uc1.section-matrix": {
+      "check": "section_present",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 6",
+        "quote": "6. Appendix — one-page status matrix",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The report has an appendix with the status matrix"
+    },
+    "sp1353-ipd.uc1.section-scope": {
+      "check": "section_present",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 1",
+        "quote": "1. Scope and evidence base",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The report has a scope and evidence base section"
+    },
+    "sp1353-ipd.uc1.section-summary": {
+      "check": "section_present",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 2",
+        "quote": "2. Executive summary: overall GV consistency posture and the key misalignments.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "The report has an executive summary"
+    },
+    "sp1353-ipd.uc1.status-present": {
+      "check": "cell_not_blank",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 3",
+        "quote": "Status: Aligned / Partial / Misaligned / Not addressed",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Every Category subsection states a status"
+    },
+    "sp1353-ipd.uc1.status-vocabulary": {
+      "check": "allowed_prefix",
+      "layer": "baseline",
+      "notes": "",
+      "profile": "sp1353-ipd.uc1",
+      "severity": "error",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt",
+        "locator": "Response, section 3",
+        "quote": "Status: Aligned / Partial / Misaligned / Not addressed",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Status is one of Aligned, Partial, Misaligned or Not addressed"
+    }
+  },
+  "run": {
+    "analysis": {
+      "format": "docx",
+      "outcome_ids": [
+        "GV.OC",
+        "GV.RM",
+        "GV.PO",
+        "GV.RR",
+        "GV.OV",
+        "GV.SC",
+        "ID.RA"
+      ],
+      "rows_checked": 7,
+      "sheet": "3. GV evaluation"
+    },
+    "core": {
+      "sha256": "f9ade2f19a253e2c07ff181c3c7a63c8001226e272ee44002556aa690d94fa2e",
+      "source": "NIST CSF 2.0 Organizational Profile Template v1.0, columns A-B",
+      "version": "2.0"
+    },
+    "inputs": [
+      {
+        "name": "analysis-uc1.docx",
+        "role": "analysis",
+        "sha256": "1f102d722f391d3df3c7041f42e0eef9d5c9b307f11424aad813c9b885cffb2c"
+      },
+      {
+        "name": "csf-verify.org.yaml",
+        "role": "org-config",
+        "sha256": "0d83352ad87bc1a604ae4390e64179564640024c7e59eb3bb75c9ac2e25a4e6c"
+      },
+      {
+        "name": "device-lifecycle-standard.md",
+        "role": "source",
+        "sha256": "f23d24203bb6d8ceccae3aa6e1eee6a611446f0eae58a493c2c18b40a6ea4bf3"
+      },
+      {
+        "name": "information-security-policy.md",
+        "role": "source",
+        "sha256": "acc97aad25c0191e7c7d6c4e13e281ec2773cae360a1e2ed78a83ec6096e3674"
+      },
+      {
+        "name": "risk-register.csv",
+        "role": "source",
+        "sha256": "f8d8a0afb2465163f391429f6e826a53fea4af6cb24576f6e10fd23c19f0b214"
+      }
+    ],
+    "not_run": [],
+    "notices": [],
+    "profiles": [
+      {
+        "id": "csf-2.0",
+        "layer": "baseline",
+        "title": "CSF 2.0 Core identifiers and outcome text",
+        "version": "0.1.0"
+      },
+      {
+        "id": "sp1353-ipd.uc1",
+        "layer": "baseline",
+        "title": "SP 1353 IPD, Use Case 1: Governance Review (full prompt)",
+        "version": "0.1.0"
+      }
+    ],
+    "prompt_variant": "full",
+    "source_date_epoch": null,
+    "tool": "csf-verify",
+    "tool_version": "0.3.0",
+    "use_case": "uc1"
+  },
+  "schema_version": "0.1",
+  "summary": {
+    "by_layer": {
+      "ai-advisory": 0,
+      "baseline": 13,
+      "extension": 0
+    },
+    "by_severity": {
+      "error": 9,
+      "info": 0,
+      "warning": 4
+    },
+    "total": 13
+  }
+}

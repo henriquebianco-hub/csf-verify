@@ -54,7 +54,7 @@ Each pattern must mark the key with `(?P<id>...)`, for example `'(?P<id>\bREQ-[0
 ## Problems with the options
 
 **`Invalid value for --use-case`**
-Use `uc2` (Current State Profile) or `uc3` (Target State Profile). Use Case 1 is planned for v0.4.
+Use `uc1` (Governance Review), `uc2` (Current State Profile) or `uc3` (Target State Profile).
 
 **`Invalid value for --prompt-variant`**
 Use `full` (the default) or `abbreviated`.
@@ -69,9 +69,19 @@ Case 3 lists all 134 rows, including Functions and Categories. Check `--use-case
 If the analysis was made with the short slide prompt from the SP 1353 PDF, add
 `--prompt-variant abbreviated`.
 
-**A Use Case 3 analysis gets no citation findings at all, or every citation is flagged.**
-Use Case 3 cites your organization's own keys. Declare them under `citations` in the
+**A Use Case 1 or 3 analysis gets no citation findings at all, or every citation is flagged.**
+Use Cases 1 and 3 cite your organization's own keys. Declare them under `citations` in the
 [organization config](inputs.md#organization-config) and pass it with `--org-config`.
+
+**A Use Case 1 report: every section is "missing", or no Category subsections are found.**
+csf-verify finds sections by their headings (see [A Use Case 1 report](inputs.md#a-use-case-1-report)).
+Check that the report uses headings (Word heading styles, Markdown `#`, or short bold lines) and
+that each Category subsection's heading names its ID, such as "Policy (GV.PO)". A report pasted
+as plain paragraphs has no headings to find.
+
+**`unsupported report format` or `not a readable Word file`.**
+Use Case 1 reads `.docx` and `.md`. Save the report from your editor as a Word document or as
+Markdown; a `.doc`, `.pdf` or `.odt` file needs converting first.
 
 **A mistake I know is there isn't reported.**
 The check that catches it may need an input you didn't supply (for example `--records` or

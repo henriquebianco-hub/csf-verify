@@ -72,7 +72,8 @@ src/csf_verify/
   cli.py            Typer CLI
   models.py         Pydantic models: Analysis, Row, Citation, Source, Record, Finding
   core/             CSF 2.0 Core loader + vendored CPRT JSON snapshot (with SHA256 + export date)
-  loaders/          xlsx/csv tables, sources (md/txt/docx/pdf), source register, system of record
+  loaders/          xlsx/csv tables, UC1 reports (document.py: docx/md into sections and Category
+                    rows), sources (md/txt/csv/xlsx/docx/pdf), source register, system of record
   checks/           one module per check type; registered by name in checks/registry.py
   profiles/         profile loading, schema validation, extends/override merge
   ai/               Judge protocol, adapters/ (openai_compat, anthropic), cache, prompts/
@@ -82,7 +83,9 @@ profiles/           csf-2.0/, sp1353-ipd/, sp1353-ipd-abbreviated/
 reference/          pinned copies of source documents (NIST prompts, template) with SHA256
 schemas/            profile.schema.json, findings.schema.json
 examples/device-lifecycle/   synthetic org, sources, register, inventory, AI analysis, expected/
+  uc1/                       UC1 report (.docx), org config (citation keys), expected/
   uc3/                       UC3 analysis, requirements, org config (citation keys), expected/
+  clean/                     every example with its mistakes corrected (zero findings)
 tests/              unit tests per check type, profile tests, golden tests on examples
 docs/               docs site (Zensical, zensical.toml); docs/rules/ and docs/validation.md are
                     generated, do not hand-edit. Links to files outside docs/ use GitHub URLs
@@ -98,14 +101,16 @@ uv run ruff check . && uv run ruff format --check .
 uv run mypy src
 uv run csf-verify demo                    # run on the example pack (UC2)
 uv run csf-verify demo --use-case uc3     # run on the UC3 example (examples/device-lifecycle/uc3)
+uv run csf-verify demo --use-case uc1     # run on the UC1 example (a Word report)
 uv run csf-verify check examples/device-lifecycle/analysis-uc2.xlsx --use-case uc2 \
   --sources examples/device-lifecycle/sources --register examples/device-lifecycle/register.csv \
   --records examples/device-lifecycle/inventory.csv --out /tmp/report
 uv run csf-verify report /tmp/report/findings.json --out /tmp/report   # re-render reports
 uv run pytest tests/report -m browser     # HTML report browser tests (Playwright, network blocked)
                                           # (CSFV_CHROMIUM=/path/to/chrome uses a local Chromium)
-uv run python scripts/update_golden.py    # rewrite both examples' expected/ (deliberate changes only)
+uv run python scripts/update_golden.py    # rewrite every example's expected/ (deliberate changes only)
 uv run python scripts/make_device_lifecycle_uc3.py   # regenerate the UC3 example workbook
+uv run python scripts/make_device_lifecycle_uc1.py   # regenerate the UC1 example report (--clean too)
 uv run python scripts/gen_schemas.py      # regenerate schemas/ from the models
 uv run python scripts/gen_rule_docs.py    # regenerate docs/rules/ from profiles
 uv run python scripts/gen_validation.py   # regenerate docs/validation.md (rules, tests, examples)
@@ -154,7 +159,8 @@ Short reference; the profiles are authoritative.
   Status Aligned / Partial / Misaligned / Not addressed, judged on *internal consistency across the
   artifacts*, not alignment to CSF. Every evidentiary claim cites document + locator. Six required
   sections plus a status matrix with legend. No maturity scoring, tiering, benchmarking or
-  remediation advice.
+  remediation advice. The answer is a .docx: csf-verify reads it (or Markdown) by headings, one
+  subsection per Category ID with a `Status:` line; rows use columns S (status) and E (evidence).
 - **UC2:** part 1 source register with POL-xx / RR-xx / INT-xx IDs; all 106 Subcategories in
   template order; G and H never blank, each <= 40 words; H prefix Strength / Partial / Gap /
   Undetermined; "(documented process; not observed)" marker; "Not applicable - [reason]" for

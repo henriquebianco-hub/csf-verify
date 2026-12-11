@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "validation.md"
 EX = "examples/device-lifecycle"
 EXAMPLES = {  # golden findings of the planted-mistake examples, by use case
+    "uc1": (f"{EX}/uc1/expected/findings.json", f"{EX}/uc1/README.md", "UC1 example"),
     "uc2": (f"{EX}/expected/findings.json", f"{EX}/README.md", "UC2 example"),
     "uc3": (f"{EX}/uc3/expected/findings.json", f"{EX}/uc3/README.md", "UC3 example"),
 }
@@ -59,12 +60,17 @@ def _example_hits() -> dict[str, list[str]]:
             where = loc.get("outcome_id") or loc.get("sheet") or "analysis"
             cell = loc.get("cell") or ""
             hits[f["rule_id"]].append(f"{name}, {where}{' ' + cell if cell else ''}")
-    # Rules about missing parts of the response fire on NIST's blank template instead.
+    # Rules about missing parts of the response fire on NIST's blank template instead, or for
+    # Use Case 1 (a written report) on an empty report.
     for use_case in EXAMPLES:
-        blank = run(RunInputs(analysis=InputFile.from_path(TEMPLATE), use_case=use_case))
+        if use_case == "uc1":
+            analysis, label = InputFile("empty.md", b"# Nothing here\n"), "an empty report"
+        else:
+            analysis, label = InputFile.from_path(TEMPLATE), "NIST's blank template"
+        blank = run(RunInputs(analysis=analysis, use_case=use_case))
         for f in blank.report.findings:
             if f.rule_id not in hits:
-                hits[f.rule_id].append("NIST's blank template")
+                hits[f.rule_id].append(label)
     return hits
 
 
@@ -99,13 +105,14 @@ def _rule_rows(p: Profile, hits: dict[str, list[str]]) -> list[str]:
         rule = f"[`{r.id}`](rules/{p.id}.md#{anchor})<br>{_cell(r.title)}"
         quote = f"{_cell(r.source.locator)}: “{_cell(_short(r.source.quote))}”"
         if abbreviated:
-            caught = "Fixture in " + _link("tests/test_abbreviated.py", "test_abbreviated.py")
+            fixture = "tests/test_uc1.py" if p.use_case == "uc1" else "tests/test_abbreviated.py"
+            caught = "Fixture in " + _link(fixture, fixture.rsplit("/", 1)[-1])
         elif hits.get(r.id):
             first = hits[r.id][:2]
             more = len(hits[r.id]) - len(first)
             caught = "; ".join(first) + (f"; and {more} more" if more else "")
         else:
-            caught = "—"
+            caught = "Fixture in " + _link("tests/test_uc1.py", "test_uc1.py")
         unit = f"tests/checks/test_{r.check}.py"
         tests = f"{_link(unit, f'{r.check} unit tests')}"
         rows.append(f"| {rule} | {r.severity} | {quote} | {_cell(caught)} | {tests} |")
@@ -134,9 +141,9 @@ def page() -> str:
         "  (`test_every_quote_appears_in_the_reference_file` in",
         f"  {_link('tests/test_profiles.py', 'test_profiles.py')}), whose SHA-256 values are also",
         "  checked.",
-        "- **Planted-mistake examples** for Use Case 2 and Use Case 3: fictional analyses with",
-        "  known mistakes. Tests assert that every rule fires and that each planted mistake is",
-        "  caught by the rule listed in the example's README.",
+        "- **Planted-mistake examples** for Use Cases 1, 2 and 3: fictional analyses with known",
+        "  mistakes. Tests assert that every rule fires and that each planted mistake is caught",
+        "  by the rule listed in the example's README, and nothing else.",
         "- **Clean examples:** the same analyses with every mistake corrected. Tests assert zero",
         "  findings and that no check was skipped.",
         "- **Golden reports:** the expected output of every example is stored in the repository,",
@@ -166,6 +173,10 @@ def page() -> str:
         "",
         "| Example | Analysis | Expected reports | What it shows |",
         "| --- | --- | --- | --- |",
+        f"| Use Case 1, planted mistakes | "
+        f"{_link(f'{EX}/uc1/analysis-uc1.docx', 'analysis-uc1.docx')} | "
+        f"{_link(f'{EX}/uc1/expected/report.md', 'uc1/expected/')} | Each mistake and the rule "
+        f"that catches it: {_link(f'{EX}/uc1/README.md', 'README')} |",
         f"| Use Case 2, planted mistakes | {_link(f'{EX}/analysis-uc2.xlsx', 'analysis-uc2.xlsx')}"
         f" | {_link(f'{EX}/expected/report.md', 'expected/')} | Each mistake and the rule that "
         f"catches it: {_link(f'{EX}/README.md', 'README')} |",
@@ -173,6 +184,11 @@ def page() -> str:
         f"{_link(f'{EX}/uc3/analysis-uc3.xlsx', 'analysis-uc3.xlsx')} | "
         f"{_link(f'{EX}/uc3/expected/report.md', 'uc3/expected/')} | Each mistake and the rule "
         f"that catches it: {_link(f'{EX}/uc3/README.md', 'README')} |",
+        f"| Use Case 1, clean | "
+        f"{_link(f'{EX}/clean/analysis-uc1-clean.docx', 'analysis-uc1-clean.docx')} and "
+        f"{_link(f'{EX}/clean/analysis-uc1-clean.md', 'the same in Markdown')} | "
+        f"{_link(f'{EX}/clean/expected-uc1/report.md', 'clean/expected-uc1/')} | Zero findings, "
+        "every check run, in Word and in Markdown |",
         f"| Use Case 2, clean | "
         f"{_link(f'{EX}/clean/analysis-uc2-clean.xlsx', 'analysis-uc2-clean.xlsx')} | "
         f"{_link(f'{EX}/clean/expected-uc2/report.md', 'clean/expected-uc2/')} | Zero findings, "
@@ -186,8 +202,8 @@ def page() -> str:
         "",
         "Each rule links to its entry in the [rule reference](rules/index.md). “Where it fires”",
         "names the planted mistake (outcome and cell) that triggers it; rules about a missing part",
-        "of the response fire on NIST's blank template. The clean examples pass every rule of",
-        "their use case.",
+        "of the response fire on NIST's blank template (Use Cases 2 and 3) or an empty report",
+        "(Use Case 1). The clean examples pass every rule of their use case.",
     ]
     for p in profiles:
         out += ["", f"### {p.title}", "", f"Profile `{p.id}` {p.version}.", ""]

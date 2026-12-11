@@ -11,10 +11,10 @@ from csf_verify.report.json import from_json
 from csf_verify.report.sarif import to_sarif
 from tests.conftest import EXAMPLE
 
-FOLDERS = [EXAMPLE / "expected", EXAMPLE / "uc3" / "expected"]
+FOLDERS = [EXAMPLE / "expected", EXAMPLE / "uc3" / "expected", EXAMPLE / "uc1" / "expected"]
 
 
-@pytest.mark.parametrize("folder", FOLDERS, ids=["uc2", "uc3"])
+@pytest.mark.parametrize("folder", FOLDERS, ids=["uc2", "uc3", "uc1"])
 def test_sarif_matches_findings_json(folder) -> None:  # type: ignore[no-untyped-def]
     report = from_json((folder / "findings.json").read_text(encoding="utf-8"))
     sarif = json.loads((folder / "findings.sarif").read_text(encoding="utf-8"))
@@ -38,8 +38,10 @@ def test_sarif_matches_findings_json(folder) -> None:  # type: ignore[no-untyped
         assert r["message"]["text"] == f.message
         phys = r["locations"][0]["physicalLocation"]
         assert phys["artifactLocation"]["uri"] == run["artifacts"][0]["location"]["uri"]
-        if f.location.row:
+        if f.location.row and report.run.analysis.format != "docx":
             assert phys["region"]["startLine"] == f.location.row
+        elif report.run.analysis.format == "docx":  # paragraph numbers are not lines
+            assert "region" not in phys
     assert run["artifacts"][0]["roles"] == ["analysisTarget"]
     assert {a["hashes"]["sha-256"] for a in run["artifacts"]} == {
         i.sha256 for i in report.run.inputs
