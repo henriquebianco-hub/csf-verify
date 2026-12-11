@@ -8,10 +8,11 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+import yaml
 
 from csf_verify import __version__
 from csf_verify.core import load_core
-from csf_verify.engine import RunInputs, run
+from csf_verify.engine import RunInputs, RunResult, run
 from csf_verify.loaders import InputFile
 from csf_verify.models import SEVERITY_RANK, FindingsReport
 from csf_verify.profiles import available_profiles, load_profile
@@ -33,6 +34,22 @@ app.add_typer(profiles_app, name="profiles")
 app.add_typer(rules_app, name="rules")
 
 FORMATS = ("html", "md", "json", "sarif", "xlsx")
+USE_CASES = ("uc2", "uc3")
+PROMPT_VARIANTS = ("full", "abbreviated")
+TROUBLESHOOTING = "docs/guide/troubleshooting.md"
+
+
+def _run_or_explain(inputs: RunInputs) -> RunResult:
+    """Run the checks; turn a problem with the inputs into one clear line and exit status 2."""
+    try:
+        return run(inputs)
+    except (ValueError, yaml.YAMLError) as exc:
+        lines = [line.rstrip() for line in str(exc).strip().splitlines()] or [type(exc).__name__]
+        typer.echo(f"csf-verify could not check {inputs.analysis.name}: {lines[0]}", err=True)
+        for line in lines[1:8]:  # YAML and config errors explain themselves over a few lines
+            typer.echo(f"  {line}", err=True)
+        typer.echo(f"See {TROUBLESHOOTING} for common causes and fixes.", err=True)
+        raise typer.Exit(2) from None
 
 
 def _source_date_epoch() -> int | None:
@@ -194,6 +211,12 @@ def check(
     """Check an analysis and write the reports."""
     if fail_on not in ("error", "warning", "info", "none"):
         raise typer.BadParameter("use error, warning, info or none", param_hint="--fail-on")
+    if use_case not in USE_CASES:
+        raise typer.BadParameter(f"use {' or '.join(USE_CASES)}", param_hint="--use-case")
+    if prompt_variant not in PROMPT_VARIANTS:
+        raise typer.BadParameter(
+            f"use {' or '.join(PROMPT_VARIANTS)}", param_hint="--prompt-variant"
+        )
     inputs = RunInputs(
         analysis=InputFile.from_path(analysis),
         use_case=use_case,
@@ -208,7 +231,7 @@ def check(
         assumptions=InputFile.from_path(assumptions) if assumptions else None,
         source_date_epoch=_source_date_epoch(),
     )
-    result = run(inputs)
+    result = _run_or_explain(inputs)
     written = write_reports(result.report, out, _parse_formats(formats), inputs.analysis)
     _summary(result.report, written)
     raise typer.Exit(_exit_code(result.report, fail_on))

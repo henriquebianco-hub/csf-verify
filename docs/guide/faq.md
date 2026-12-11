@@ -1,0 +1,48 @@
+# Frequently asked questions
+
+**Is csf-verify an official NIST tool?**
+No. It is an independent open-source project, not affiliated with or endorsed by NIST. It follows
+NIST's published SP 1353 prompts and quotes them in every rule.
+
+**Does it send my documents anywhere?**
+No. It runs on your computer, makes no network connections and has no telemetry. See the
+[privacy page](../../PRIVACY.md).
+
+**Which AI tool must I use?**
+Any. csf-verify checks the output, not the tool that made it, as long as the analysis follows an
+SP 1353 prompt and NIST's Organizational Profile template.
+
+**Does a clean report mean we're compliant?**
+No. It means the analysis follows its prompt's rules and agrees with the files you gave it. The
+substance still needs a qualified reviewer, and csf-verify never makes compliance statements.
+
+**Does it need AI or an internet connection?**
+No. Every check is deterministic and works offline. Optional AI-assisted checks are planned for
+v0.6; they will be off by default and can use a local model.
+
+**Will the same files always give the same report?**
+Yes. Same inputs and csf-verify version give byte-identical reports, so a report can be
+reproduced and verified later.
+
+**Why is a finding a "warning" and not an "error"?**
+Each rule's severity is set in its profile. Errors are rules the prompt states outright or
+contradictions with your records; warnings are things like word limits and wording that deserve a
+look but may be acceptable. The [rule reference](../rules/index.md) shows each rule's severity.
+
+**Can I add my organization's own rules?**
+The engine supports extension profiles, whose findings are always labeled "Extension, not NIST
+guidance". There's no guide for writing one yet; see the
+[technical design](../technical-design.md#profiles-and-check-types).
+
+**What happens when NIST finalizes SP 1353?**
+A new profile for the final version will be added and become the default. The draft profile stays,
+so analyses made under the draft can still be checked against the rules they followed.
+
+**Is there a version without the command line?**
+A web version that runs in your browser, with no installation and no upload, is planned for v0.5.
+
+**Where can I see that the checks work?**
+Each example has a list of planted mistakes and the rule that catches each one, and the test suite
+asserts that every one is found:
+[Use Case 2](../../examples/device-lifecycle/README.md),
+[Use Case 3](../../examples/device-lifecycle/uc3/README.md).
