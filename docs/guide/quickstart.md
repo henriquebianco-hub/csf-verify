@@ -1,0 +1,77 @@
+# Quick start
+
+This page assumes you have [installed csf-verify](install.md) and are in the `csf-verify` folder.
+
+## 1. Run the demo
+
+The demo checks a fictional AI-generated analysis that has mistakes planted on purpose, so you can
+see what a report looks like before using your own files.
+
+```bash
+uv run csf-verify demo --out demo-report
+```
+
+Open `demo-report/report.html` in any browser. You'll see a summary, charts, and a table of
+findings. Click a finding's number to see the cell, the rule it breaks and the NIST text the rule
+comes from. [Reading the report](reading-the-report.md) explains each part.
+
+There is a Use Case 3 demo too:
+
+```bash
+uv run csf-verify demo --use-case uc3 --out demo-uc3
+```
+
+The examples, and a list of every planted mistake with the rule that catches it, are in
+[examples/device-lifecycle](../../examples/device-lifecycle/README.md) and
+[its uc3 folder](../../examples/device-lifecycle/uc3/README.md).
+
+## 2. Check your own Use Case 2 analysis
+
+You need the analysis as an Excel workbook (or CSV) on NIST's Organizational Profile template.
+The more of your own material you add, the more csf-verify can check:
+
+```bash
+uv run csf-verify check my-analysis.xlsx --use-case uc2 \
+  --sources my-sources/ \
+  --register my-register.csv \
+  --risk-register my-risk-register.xlsx \
+  --records my-inventory.csv \
+  --out my-report
+```
+
+Only the analysis is required. [Preparing your inputs](inputs.md) explains each file and which
+checks it enables.
+
+## 3. Check a Use Case 3 analysis
+
+Use Case 3 analyses cite your own document keys, so tell csf-verify what they look like in an
+organization config file, and pass your requirements list:
+
+```bash
+uv run csf-verify check my-target-profile.xlsx --use-case uc3 \
+  --org-config csf-verify.org.yaml \
+  --records requirements.csv \
+  --out my-report
+```
+
+Copy [the example config](../../examples/device-lifecycle/uc3/csf-verify.org.yaml) as a starting
+point.
+
+## 4. Made with NIST's short slide prompt?
+
+If the analysis was produced with the abbreviated slide prompt from the SP 1353 PDF rather than
+the full prompt, add `--prompt-variant abbreviated`. csf-verify then applies only the rules that
+prompt states.
+
+## What you get
+
+| File | What it's for |
+| --- | --- |
+| `report.html` | The reviewer's report: open in any browser, works offline, can be printed or filed as evidence |
+| `report.md` | The same findings as plain text, for tickets or email |
+| `<analysis>.annotated.xlsx` | A copy of your spreadsheet with problem cells highlighted and each finding written beside its row; your original is not changed |
+| `findings.json` | Every finding in a machine-readable form |
+| `findings.sarif` | The findings for code-review and CI tools such as GitHub code scanning |
+
+The command exits with status 0 when there are no errors, 1 when there are, and 2 when it could
+not run (for example, the file isn't an analysis). See [exit codes](reading-the-report.md#exit-codes).

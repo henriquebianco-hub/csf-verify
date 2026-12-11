@@ -11,9 +11,15 @@ versioning. Profiles carry their own versions, recorded in every report.
   code outside the planned AI adapters, and no user name, computer name, folder path or time in any
   output.
 - Security policy, contributing guide and code of conduct.
+- User guide (`docs/guide/`): purpose and benefits, installation, quick start, preparing inputs,
+  reading the report, troubleshooting and FAQ. A test checks every relative link and heading
+  anchor in the user-facing docs.
 
 ### Changed
 
+- `csf-verify check` explains a problem with the input files in one message (with a pointer to the
+  troubleshooting guide) and exits with status 2, instead of printing a Python traceback. Unknown
+  `--use-case` and `--prompt-variant` values are rejected up front.
 - Roadmap: v0.3 is documentation and trust, Use Case 1 moves to v0.4, a browser web interface
   moves from after v1.0 to v0.5, and the AI-assisted checks move to v0.6.
 

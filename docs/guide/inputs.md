@@ -1,0 +1,117 @@
+# Preparing your inputs
+
+Only the analysis itself is required. Each extra file you supply turns on more checks. If you
+leave a file out, the checks that need it simply don't run: the report won't warn you that they
+were skipped, so give csf-verify everything you have.
+
+| File | Option | Turns on |
+| --- | --- | --- |
+| The AI-generated analysis | (first argument) | Row set and order, CSF Core IDs and text, allowed values, blank cells, word limits, citation format, wording |
+| Your source documents | `--sources <folder>` | Whether the analysis's source register matches the documents you actually supplied |
+| Your source register | `--register <file>` | Whether every citation points to a real source |
+| Your risk register | `--risk-register <file>` | Whether an open risk is being used as evidence of a working control |
+| System of record (inventory, requirements) | `--records <file>` (repeatable) | Whether claims agree with your records; in Use Case 3, the Mandatory priority floor |
+| Organization config | `--org-config <file>` | Your own citation keys (needed for Use Case 3), the assessment date, record comparisons |
+
+## The analysis
+
+The analysis is what the AI produced by following an SP 1353 prompt.
+
+- **Format:** Excel (`.xlsx`) or CSV.
+- **Layout:** NIST's
+  [CSF 2.0 Organizational Profile template](https://www.nist.gov/cyberframework/csf-20-profiles),
+  which the SP 1353 prompts ask for. csf-verify looks for the sheet named
+  "Current and Target Profile"; if there isn't one, it uses the first sheet with CSF outcome IDs in
+  column A.
+- **Columns:** the template's columns A to S. Column A holds the outcome ID (such as `GV.OC-01`)
+  and column B its description. A CSV export works if it keeps the template's column headers.
+- **Other parts of the response:** the SP 1353 prompts also ask for a source register, an
+  assumptions table and, in Use Case 2, a verification section. Keep them as sheets in the same
+  workbook named "Source register", "Assumptions & evidence gaps" (Use Case 3:
+  "Assumptions & Evidence Gaps") and "Verification", and csf-verify finds them. If they are separate
+  files, pass them with `--ai-register` and `--assumptions`.
+
+NIST's own fictional example files, including a blank template, are in
+[examples/nist-sp1353-halverston](../../examples/nist-sp1353-halverston/NOTICE.md).
+
+## Source documents (`--sources`)
+
+A folder with the documents the AI was given: policies, standards, procedures, interview notes.
+csf-verify reads `.md`, `.txt`, `.docx` and `.pdf` files. It compares this folder with the source
+register in the analysis, so it can spot a document the AI listed but was never given.
+
+## Source register (`--register`)
+
+Your own list of sources, as a CSV with the columns `id,title,path,type`:
+
+```csv
+id,title,path,type
+POL-ISP,Information Security Policy v3.2,information-security-policy.md,policy
+INT-OPS,Operations interview notes,interview-notes.md,interview
+```
+
+`id` is the key the analysis cites. `path` is the file name inside the `--sources` folder.
+
+## Risk register (`--risk-register`)
+
+CSV or Excel. csf-verify needs an ID column and a status column; by default it looks for columns
+named `id` (or `ID`, `Risk ID`) and `status` (or `Status`). An entry whose status is Open,
+In Progress, Planned or Not Started is treated as open. If your columns have other names, set them
+in the organization config:
+
+```yaml
+risk_register:
+  id_columns: ["Risk Ref"]
+  status_columns: ["Current Status"]
+```
+
+## System of record (`--records`)
+
+Any table of facts the analysis makes claims about: a device inventory, a requirements list, a
+supplier list. Pass each file with its own `--records`. csf-verify names each set after its file,
+so `inventory.csv` becomes the record set `inventory`.
+
+- **Use Case 3 requirements:** name the file `requirements.csv` with at least the columns `id` and
+  `priority`. csf-verify then checks that any outcome citing a Mandatory requirement is targeted at
+  Mandatory.
+- **Comparing claims with records:** declare which claim to look for and what the records must
+  show in the organization config (below).
+
+## Organization config (`--org-config`)
+
+A small YAML file, usually named `csf-verify.org.yaml`, for everything specific to your
+organization. Nothing in it changes NIST's rules.
+
+```yaml
+organization: Example Corp
+assessment_date: 2026-11-16
+
+# Use Case 3 cites your own document keys. Describe each kind with a pattern whose
+# "id" group is the key. Kinds: requirement, handbook, risk.
+citations:
+  patterns:
+    requirement: '(?P<id>\bREQ-[0-9]{3})\b'
+    handbook: '(?P<id>\bISP [0-9]+\.[0-9]+)'
+    risk: '(?P<id>\bR-[0-9]{2})\b'
+
+# Compare a claim in the analysis with your records.
+record_checks:
+  - id: supported-firmware
+    description: "all devices run vendor-supported firmware"
+    record_set: inventory          # from --records inventory.csv
+    columns: [G, H]                # analysis columns to search for the claim
+    claim_pattern: '\ball devices\b[^.]*\bsupported\b'
+    field: support_end             # column in inventory.csv
+    op: date_on_or_after           # also: date_after, equals, not_equals, in, not_in
+    value: "{assessment_date}"
+```
+
+Working examples: [Use Case 2](../../examples/device-lifecycle/csf-verify.org.yaml) and
+[Use Case 3](../../examples/device-lifecycle/uc3/csf-verify.org.yaml).
+
+## Full or abbreviated prompt
+
+By default csf-verify applies the rules of NIST's full prompts (the "Use Case N - Full
+Prompt.txt" files). If the analysis was made with the shorter slide prompt printed in the SP 1353
+PDF, add `--prompt-variant abbreviated`; otherwise you'll get findings for rules that prompt
+never asked for.
