@@ -5,6 +5,21 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Added (v0.2 scope)
+
+- Profile `sp1353-ipd.uc3` 0.1.0 (24 rules), following NIST's SP 1353 IPD Use Case 3 full prompt:
+  all 134 rows, the columns to fill and leave untouched, Target Priority values and the Mandatory
+  floor, Target CSF Tier on Function and Category rows only, the epistemic state and
+  "Best practice applied:" label in column N, citations only in column Q and in order, word
+  limits, role titles, tone, and the Assumptions & Evidence Gaps sheet with sections (a) to (e).
+  Every quote is tested against the reference file.
+- Seven generic check types: `text_pattern`, `citation_absent`, `citation_order`,
+  `citation_kinds_declared`, `cited_record_value`, `list_items`, `section_mentions`. Rows can be
+  selected at the new `rollup` level (Function and Category rows); `cross_reference` can find
+  outcome IDs anywhere in a section (`match: text`).
+- Use Case 3 example (`examples/device-lifecycle/uc3/`) with 24 planted mistakes, a requirements
+  file and golden reports; `csf-verify demo --use-case uc3` runs it.
+
 ### Added (v0.1 scope)
 
 - Python package and CLI: `check`, `demo`, `report`, `profiles list`, `rules explain`.

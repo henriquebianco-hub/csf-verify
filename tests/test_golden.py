@@ -146,3 +146,92 @@ def test_planted_mistakes_from_the_spec_are_caught(planted: tuple[str, str]) -> 
     outcome, rule = planted
     found = {(f.location.outcome_id, f.rule_id) for f in run(demo_inputs()).report.findings}
     assert (outcome, rule) in found
+
+
+# --- Use Case 3 (Target State Profile) example ---------------------------------------------
+
+UC3_EXPECTED = EXAMPLE / "uc3" / "expected"
+
+
+def test_uc3_demo_reproduces_expected_reports(tmp_path: Path) -> None:
+    result = CliRunner().invoke(app, ["demo", "--use-case", "uc3", "--out", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    for name in ("findings.json", "report.md", "report.html"):
+        assert (tmp_path / name).read_bytes() == (UC3_EXPECTED / name).read_bytes(), (
+            f"{name} differs from examples/device-lifecycle/uc3/expected; if the change is "
+            "deliberate, run scripts/update_golden.py and explain it in the commit message"
+        )
+
+
+def test_uc3_reruns_are_byte_identical(tmp_path: Path) -> None:
+    a, b = tmp_path / "a", tmp_path / "b"
+    for out in (a, b):
+        write_reports(run(demo_inputs(use_case="uc3")).report, out, list(FORMATS))
+    for name in ("findings.json", "report.md", "report.html"):
+        assert (a / name).read_bytes() == (b / name).read_bytes()
+
+
+def test_uc3_report_names_the_run_and_avoids_verdicts() -> None:
+    data = json.loads((UC3_EXPECTED / "findings.json").read_text())
+    html = (UC3_EXPECTED / "report.html").read_text()
+    assert data["run"]["use_case"] == "uc3"
+    assert data["run"]["analysis"]["rows_checked"] == 133  # one Category row is planted missing
+    for p in data["run"]["profiles"]:
+        assert p["id"] in html and p["version"] in html
+    for i in data["run"]["inputs"]:
+        assert i["name"] in html and i["sha256"] in html
+    for name in ("report.html", "report.md", "findings.json"):
+        assert not COMPLIANT.search((UC3_EXPECTED / name).read_text()), name
+
+
+def test_uc3_demo_rejects_unknown_use_case(tmp_path: Path) -> None:
+    result = CliRunner().invoke(app, ["demo", "--use-case", "uc9", "--out", str(tmp_path)])
+    assert result.exit_code == 2
+
+
+def test_every_uc3_rule_fires_on_the_examples() -> None:
+    """Each UC3 rule has at least one fixture that triggers it."""
+    fired = {f.rule_id for f in run(demo_inputs(use_case="uc3")).report.findings}
+    blank = run(RunInputs(analysis=InputFile.from_path(NIST_TEMPLATE), use_case="uc3"))
+    fired |= {f.rule_id for f in blank.report.findings}
+    rules = {
+        r.spec.id for r in resolve(["csf-2.0", "sp1353-ipd.uc3"]).rules if ".uc3." in r.spec.id
+    }
+    assert rules - fired == set()
+
+
+UC3_PLANTED = [
+    ("ID.IM", "row-set"),
+    ("PR.AT-02", "no-blank"),
+    ("GV.OC-01", "untouched-columns"),
+    ("GV.OC-04", "c-values"),
+    ("PR.IR-02", "d-when-excluded"),
+    ("DE.CM-09", "l-values"),
+    ("PR.PS-02", "mandatory-floor"),
+    ("PR.AA-01", "m-subcategory-blank"),
+    ("RS.MA", "m-rollup-filled"),
+    ("DE", "m-values"),
+    ("ID.AM-02", "n-state"),
+    ("DE.CM-02", "not-addressed-best-practice"),
+    ("RS.MI-02", "best-practice-names-standard"),
+    ("PR.DS-02", "n-no-citations"),
+    ("GV.OC-02", "n-imperative"),
+    ("GV.PO-01", "n-word-limit"),
+    ("PR.PS-04", "o-word-limit"),
+    ("ID.RA-01", "p-role-titles"),
+    ("RS.MA-01", "tone-terms"),
+    ("GV.RR-02", "q-citation-required"),
+    ("PR.AA-03", "q-citation-order"),
+    (None, "assumptions-sections"),
+    ("RC.CO-04", "assumptions-cover-not-addressed"),
+    ("PR.PS-02", "records-agree"),
+]
+
+
+def test_uc3_planted_mistakes_are_caught_and_nothing_else() -> None:
+    """Every planted mistake is caught, and the example raises no finding beyond them."""
+    found = {
+        (f.location.outcome_id, f.rule_id.removeprefix("sp1353-ipd.uc3."))
+        for f in run(demo_inputs(use_case="uc3")).report.findings
+    }
+    assert found == set(UC3_PLANTED)

@@ -1,0 +1,12 @@
+id,title,priority,source
+FSR-GV-01,Send a security report to each transit authority every quarter,Mandatory,Customer Security Requirements §2
+FSR-GV-02,Flow security requirements down to every subcontractor,High,Customer Security Requirements §5
+FSR-AC-01,Require multi-factor authentication for remote and administrative access,Mandatory,Customer Security Requirements (2026 amendment)
+FSR-AC-02,Review administrator access every quarter,High,Customer Security Requirements (2026 amendment)
+FSR-DT-01,Use TLS 1.2 or higher for all device-to-cloud traffic,Mandatory,Customer Security Requirements §3.1
+FSR-VM-01,Apply critical patches to field devices within 14 days,Mandatory,Customer Security Requirements (2026 amendment)
+FSR-VM-02,Scan all field devices for vulnerabilities every month,High,Vendor Patch Management Procedure §2.1
+FSR-LG-01,Keep security logs for at least 12 months,Medium,Customer Security Requirements (2026 amendment)
+FSR-IR-01,Notify the affected transit authority within 24 hours of an incident affecting its service,Mandatory,Customer Security Requirements (2026 amendment)
+FSR-EOL-01,Replace end-of-support devices within 90 days,High,Vendor Patch Management Procedure §4.2
+FSR-BK-01,Test restores of device services every quarter,Medium,Information Security Policy §7.2

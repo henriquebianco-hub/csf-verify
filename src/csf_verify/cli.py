@@ -102,7 +102,7 @@ def check(
             exists=True, dir_okay=False, help="The AI-generated analysis (.xlsx or .csv)."
         ),
     ],
-    use_case: Annotated[str, typer.Option(help="SP 1353 use case. v0.1 supports uc2.")] = "uc2",
+    use_case: Annotated[str, typer.Option(help="SP 1353 use case: uc2 or uc3.")] = "uc2",
     prompt_variant: Annotated[
         str, typer.Option(help="full (NIST's full prompt) or abbreviated.")
     ] = "full",
@@ -202,8 +202,23 @@ def example_dir(name: str = "device-lifecycle") -> Path:
     return Path(__file__).resolve().parents[2] / "examples" / name
 
 
-def demo_inputs(source_date_epoch: int | None = None) -> RunInputs:
+DEMO_USE_CASES = ("uc2", "uc3")
+
+
+def demo_inputs(source_date_epoch: int | None = None, use_case: str = "uc2") -> RunInputs:
     d = example_dir()
+    if use_case == "uc3":
+        u = d / "uc3"
+        return RunInputs(
+            analysis=InputFile.from_path(u / "analysis-uc3.xlsx"),
+            use_case="uc3",
+            records=[
+                InputFile.from_path(u / "requirements.csv"),
+                InputFile.from_path(d / "inventory.csv"),
+            ],
+            org_config=InputFile.from_path(u / "csf-verify.org.yaml"),
+            source_date_epoch=source_date_epoch,
+        )
     return RunInputs(
         analysis=InputFile.from_path(d / "analysis-uc2.xlsx"),
         register=InputFile.from_path(d / "register.csv"),
@@ -218,9 +233,14 @@ def demo_inputs(source_date_epoch: int | None = None) -> RunInputs:
 @app.command()
 def demo(
     out: Annotated[Path, typer.Option(help="Output folder.")] = Path("csf-verify-demo"),
+    use_case: Annotated[
+        str, typer.Option(help="Which example analysis: uc2 (Current State) or uc3 (Target State).")
+    ] = "uc2",
 ) -> None:
     """Run on the built-in device lifecycle example (fictional data with planted mistakes)."""
-    result = run(demo_inputs(_source_date_epoch()))
+    if use_case not in DEMO_USE_CASES:
+        raise typer.BadParameter(f"use {' or '.join(DEMO_USE_CASES)}", param_hint="--use-case")
+    result = run(demo_inputs(_source_date_epoch(), use_case))
     written = write_reports(result.report, out, list(FORMATS))
     _summary(result.report, written)
     typer.echo("This is a demo on fictional data; the findings are expected.")

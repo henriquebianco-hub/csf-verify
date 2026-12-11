@@ -43,13 +43,14 @@ def test_bad_params_fail_schema() -> None:
 
 
 def test_findings_and_org_config_validate() -> None:
-    findings = json.loads((EXAMPLE / "expected" / "findings.json").read_text())
-    jsonschema.validate(findings, json.loads((SCHEMAS / "findings.schema.json").read_text()))
-    org = yaml.safe_load((EXAMPLE / "csf-verify.org.yaml").read_text())
-    jsonschema.validate(
-        json.loads(json.dumps(org, default=str)),
-        json.loads((SCHEMAS / "org-config.schema.json").read_text()),
-    )
+    for folder in (EXAMPLE, EXAMPLE / "uc3"):
+        findings = json.loads((folder / "expected" / "findings.json").read_text())
+        jsonschema.validate(findings, json.loads((SCHEMAS / "findings.schema.json").read_text()))
+        org = yaml.safe_load((folder / "csf-verify.org.yaml").read_text())
+        jsonschema.validate(
+            json.loads(json.dumps(org, default=str)),
+            json.loads((SCHEMAS / "org-config.schema.json").read_text()),
+        )
 
 
 def test_rule_docs_are_current() -> None:

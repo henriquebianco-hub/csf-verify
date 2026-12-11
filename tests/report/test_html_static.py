@@ -20,6 +20,8 @@ from tests.conftest import EXAMPLE
 from tests.helpers import LAYOUT
 
 EXPECTED_HTML = (EXAMPLE / "expected" / "report.html").read_text(encoding="utf-8")
+UC3_HTML = (EXAMPLE / "uc3" / "expected" / "report.html").read_text(encoding="utf-8")
+BOTH = pytest.mark.parametrize("html", [EXPECTED_HTML, UC3_HTML], ids=["uc2", "uc3"])
 PAYLOAD = '<script>alert(1)</script><img src=x onerror=alert(2)><a href="javascript:alert(3)">x</a>'
 
 
@@ -54,9 +56,10 @@ def parse(html: str) -> Collector:
 REMOTE = re.compile(r"^(https?:)?//", re.IGNORECASE)
 
 
-def test_single_file_with_no_external_references() -> None:
+@BOTH
+def test_single_file_with_no_external_references(html: str) -> None:
     """R2."""
-    doc = parse(EXPECTED_HTML)
+    doc = parse(html)
     for tag, attrs in doc.tags:
         assert not (
             tag in ("script", "img", "iframe", "audio", "video", "source", "embed", "object")
@@ -70,12 +73,13 @@ def test_single_file_with_no_external_references() -> None:
             href = attrs["href"] or ""
             # Plain links open only when clicked; nothing loads on open.
             assert href.startswith("#") or REMOTE.match(href), href
-    assert "@import" not in EXPECTED_HTML
-    assert not re.search(r"url\(\s*['\"]?(https?:)?//", EXPECTED_HTML)
+    assert "@import" not in html
+    assert not re.search(r"url\(\s*['\"]?(https?:)?//", html)
 
 
-def test_csp_allows_only_the_inlined_script() -> None:
-    doc = parse(EXPECTED_HTML)
+@BOTH
+def test_csp_allows_only_the_inlined_script(html: str) -> None:
+    doc = parse(html)
     csp = next(
         a["content"]
         for t, a in doc.tags
@@ -87,8 +91,9 @@ def test_csp_allows_only_the_inlined_script() -> None:
     assert f"script-src '{script_hash(doc.scripts[0])}'" in csp
 
 
-def test_size_budget() -> None:
-    assert len(EXPECTED_HTML.encode("utf-8")) < 500_000
+@BOTH
+def test_size_budget(html: str) -> None:
+    assert len(html.encode("utf-8")) < 500_000
 
 
 def _hostile_inputs(tmp_path: Path) -> RunInputs:
