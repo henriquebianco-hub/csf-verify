@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -81,7 +82,8 @@ def test_limit_and_no_cache(tmp_path: Path) -> None:
 
 def test_ai_needs_sources_and_a_model(tmp_path: Path) -> None:
     no_sources = CliRunner().invoke(app, ["check", str(CLEAN), "--ai", "--ai-model", "m"])
-    assert no_sources.exit_code == 2 and "--sources" in no_sources.output
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", no_sources.output)  # Rich colours the usage error
+    assert no_sources.exit_code == 2 and "--sources" in plain
     no_model = CliRunner().invoke(
         app, ["check", str(CLEAN), "--sources", str(EXAMPLE / "sources"), "--ai"]
     )
