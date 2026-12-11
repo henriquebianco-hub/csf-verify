@@ -23,8 +23,9 @@ def main() -> None:
         ("uc2", "examples/device-lifecycle/expected"),
         ("uc3", "examples/device-lifecycle/uc3/expected"),
     ):
-        result = run(demo_inputs(use_case=use_case))
-        for path in write_reports(result.report, ROOT / folder, list(FORMATS)):
+        inputs = demo_inputs(use_case=use_case)
+        result = run(inputs)
+        for path in write_reports(result.report, ROOT / folder, list(FORMATS), inputs.analysis):
             print(f"wrote {path.relative_to(ROOT)}")
 
 
