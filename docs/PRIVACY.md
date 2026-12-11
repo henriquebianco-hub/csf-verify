@@ -61,4 +61,4 @@ Questions or concerns about privacy: open an issue on the
 [GitHub repository](https://github.com/henriquebianco-hub/csf-verify/issues). For anything
 sensitive, see [SECURITY.md](SECURITY.md) for how to reach the maintainer privately.
 
-*Last updated: December 11, 2026 (csf-verify 0.2.0).*
+*Last updated: December 11, 2026 (csf-verify 0.3.0).*
