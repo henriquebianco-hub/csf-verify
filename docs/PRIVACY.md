@@ -71,7 +71,7 @@ This table will be updated before any other feature like these ships.
 
 ## Installing and updating
 
-Downloading csf-verify from GitHub (and, from v1.0, from PyPI) is subject to those services'
+Downloading csf-verify from GitHub (and from PyPI, if it is published there) is subject to those services'
 privacy policies, like downloading any software. csf-verify itself does not check for updates or
 contact anyone when it runs.
 
