@@ -7,6 +7,14 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Changed
 
+- The CSF 2.0 Core is now built from NIST's official CSF 2.0 Reference Tool (CPRT) export, pinned
+  in `reference/nist-csf-2.0/`, instead of the Organizational Profile Template. All 134 outcome
+  texts are unchanged; the CSF Core SHA256 in reports changes.
+- An outdated identifier now says where it went: a withdrawn CSF 1.1 element gives NIST's reason
+  ("PR.IP-12 is a CSF 1.1 identifier that CSF 2.0 withdrew: incorporated into ID.RA-01,
+  PR.PS-02"), and CSF 1.1 numbering names the CSF 2.0 outcome ("ID.AM-1 ... is ID.AM-01").
+- Wording: csf-verify runs checks derived from SP 1353's three use cases and the CSF 2.0 Core. It
+  no longer calls them "SP 1353 rules": SP 1353 is a draft guide with example prompts.
 - `csf-verify demo` is now an ordinary `csf-verify check`: it copies the example files to
   `OUT/example-files/`, prints the exact command and runs it, so you can open the files and rerun
   or change the command. `--clean` uses the corrected analysis. The output is unchanged.
@@ -18,10 +26,13 @@ versioning. Profiles carry their own versions, recorded in every report.
 - `csf-verify examples --out FOLDER` copies the example files, with the commands to check them.
 - `csf-verify --version`.
 - User guide page on the 16 NIST CSF 2.0 Community Profiles: which ones csf-verify checks as they
-  are, and which add outcomes from other catalogs.
+  are, and which add outcomes from other catalogs, with a dated, reproducible record
+  (`scripts/review_community_profiles.py`).
 
 ### Fixed
 
+- A CSF 1.1 Subcategory ID such as `ID.AM-1` was read as its Category (`ID.AM`) and passed the ID
+  check; it is now read whole and reported.
 - GV.OC-04 outcome text now follows the CSF 2.0 (NIST CSWP 29): "external stakeholders". NIST's
   Organizational Profile Template v1.0 drops "external"; analyses using that wording still pass.
   The CSF Core SHA256 in reports changes accordingly.

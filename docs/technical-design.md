@@ -181,13 +181,12 @@ function plus tests.
 
 ## Loaders
 
-- **CSF 2.0 Core:** a JSON snapshot exported from NIST's
-  [CPRT](https://csrc.nist.gov/projects/cprt/data-formats), stored in the package with its SHA256 and
-  export date, and parsed against the published
-  [CPRT schema](https://csrc.nist.gov/csrc/media/Projects/cprt/documents/schema/cprt_schema.json)
-  (documents, elements, relationships, relationship types). `csf-verify core update --from <file>`
-  swaps in a new export after a schema check. Offline by default; the exact CPRT export URL still has
-  to be confirmed from the catalog UI.
+- **CSF 2.0 Core:** a JSON snapshot built by `scripts/build_core.py` from NIST's
+  [CPRT](https://csrc.nist.gov/projects/cprt/data-formats) export of the CSF 2.0 dataset, pinned in
+  `reference/nist-csf-2.0/` (its README gives the URL, date and SHA256) and stored in the package.
+  It keeps the CSF 1.1 elements that CSF 2.0 withdrew, with NIST's reason, so the ID check can say
+  where an outdated identifier went. Category order follows CSWP 29 Appendix A. Offline: nothing
+  is downloaded at run time.
 - **Analysis tables:** openpyxl for XLSX, the stdlib csv module for CSV. Sheet, header row and column
   letters come from the profile layout and can be overridden on the command line for non-template
   layouts. Merged cells and line breaks inside cells are handled explicitly, since AI tools produce
@@ -474,9 +473,6 @@ package, not a rewrite, so the CLI's tests and golden files cover it too.
   page also makes no third-party requests. Measured in v0.5: the page needs about 17 MB of
   Pyodide (core plus nine packages, `scripts/fetch_pyodide.py`), and with a warm cache it is ready
   in about 4 seconds. Decide at v1.0.
-- [ ] Confirm the CPRT JSON export URL and whether a CSF 2.0 OSCAL catalog exists to load instead.
-  The NIST template's columns A and B are a fallback source for IDs and outcome text. Where the
-  template's wording differs from CSWP 29, CSWP 29 wins (`CORRECTIONS` in
-  `scripts/build_core_from_template.py`; so far only GV.OC-04).
+- [x] Confirm the CPRT JSON export URL (done 2026-12-11; `reference/nist-csf-2.0/README.md`).
 - [x] Decide how UC1's .docx output is parsed into sections and per-category statuses: by
   headings, with one subsection per Category ID and a `Status:` line (v0.4, `loaders/document.py`).

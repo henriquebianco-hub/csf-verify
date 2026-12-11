@@ -9,7 +9,10 @@ from dataclasses import dataclass
 from functools import cache
 from importlib import resources
 
-OUTCOME_ID_RE = re.compile(r"^\s*([A-Z]{2}(?:\.[A-Z]{2}(?:-\d{2})?)?)\b")
+# Two-digit Subcategory numbers are CSF 2.0's; one digit ("ID.AM-1") is CSF 1.1's. Both are read
+# whole, so a CSF 1.1 Subcategory is not mistaken for its Category.
+OUTCOME_ID_RE = re.compile(r"^\s*([A-Z]{2}(?:\.[A-Z]{2}(?:-\d{1,2})?)?)\b")
+CSF11_SUBCATEGORY_RE = re.compile(r"([A-Z]{2}\.[A-Z]{2})-(\d)")
 
 
 @dataclass(frozen=True)
@@ -17,7 +20,7 @@ class Element:
     id: str
     level: str  # function | category | subcategory
     text: str
-    name: str = ""  # Functions only: "Govern", "Identify", ...
+    name: str = ""  # Functions and Categories: "Govern", "Organizational Context", ...
 
     @property
     def function(self) -> str:
@@ -29,11 +32,34 @@ class Element:
 
 
 @dataclass(frozen=True)
+class Withdrawn:
+    """A CSF 1.1 element that CSF 2.0 withdrew, with NIST's reason and where it went."""
+
+    id: str
+    level: str
+    text: str
+    reason: str  # NIST's wording: "Incorporated into GV.OC-01", "Moved to PR.AA", ...
+    incorporated_into: tuple[str, ...] = ()
+    moved_to: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Outdated:
+    """An identifier that is not in the CSF 2.0 Core but that CSF 1.1 used."""
+
+    given: str  # as written: "ID.AM-1", "ID.AM-06", "PR.AC"
+    csf20_id: str  # in CSF 2.0 form: "ID.AM-01", "ID.AM-06", "PR.AC"
+    current: Element | None  # the CSF 2.0 outcome that kept the number, if any
+    withdrawn: Withdrawn | None  # NIST's withdrawal record, if it was withdrawn
+
+
+@dataclass(frozen=True)
 class Core:
     version: str
     sha256: str
     source: str
     elements: tuple[Element, ...]
+    withdrawn: tuple[Withdrawn, ...] = ()
 
     @property
     def by_id(self) -> dict[str, Element]:
@@ -46,6 +72,21 @@ class Core:
 
     def get(self, outcome_id: str) -> Element | None:
         return self.by_id.get(outcome_id)
+
+    def outdated(self, outcome_id: str) -> Outdated | None:
+        """Where a CSF 1.1 identifier went in CSF 2.0, from NIST's withdrawal records.
+
+        ``ID.AM-1`` (CSF 1.1 numbering) continues as ``ID.AM-01``; ``ID.AM-06`` and ``PR.AC`` were
+        withdrawn, and NIST records where their outcomes went. Returns None for anything else,
+        including identifiers that are in the CSF 2.0 Core.
+        """
+        m = CSF11_SUBCATEGORY_RE.fullmatch(outcome_id)
+        csf20 = f"{m.group(1)}-{int(m.group(2)):02d}" if m else outcome_id
+        withdrawn = {w.id: w for w in self.withdrawn}.get(csf20)
+        current = self.get(csf20) if m else None
+        if withdrawn is None and current is None:
+            return None
+        return Outdated(outcome_id, csf20, current, withdrawn)
 
 
 def parse_outcome_id(value: str) -> str:
@@ -69,11 +110,23 @@ def load_core_bytes(data: bytes) -> Core:
     elements = tuple(
         Element(e["id"], e["level"], e["text"], e.get("name", "")) for e in raw["elements"]
     )
+    withdrawn = tuple(
+        Withdrawn(
+            w["id"],
+            w["level"],
+            w["text"],
+            w["reason"],
+            tuple(w.get("incorporated_into", ())),
+            tuple(w.get("moved_to", ())),
+        )
+        for w in raw.get("withdrawn", ())
+    )
     return Core(
         version=str(raw["version"]),
         sha256=hashlib.sha256(data).hexdigest(),
         source=str(raw["source"]["document"]),
         elements=elements,
+        withdrawn=withdrawn,
     )
 
 

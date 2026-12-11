@@ -1,7 +1,7 @@
 [project]
 name = "csf-verify"
 version = "0.6.0"
-description = "Check AI-generated NIST CSF 2.0 analyses against NIST SP 1353 use-case rules, the CSF 2.0 Core and your own records."
+description = "Check AI-generated NIST CSF 2.0 analyses with checks derived from NIST SP 1353's use cases, the CSF 2.0 Core and your own records."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

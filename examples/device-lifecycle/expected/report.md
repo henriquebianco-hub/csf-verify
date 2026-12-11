@@ -24,7 +24,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | Use case | uc2 (full prompt) |
 | Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
 | Profile | sp1353-ipd.uc2 0.1.0 (Baseline (NIST as written)) |
-| CSF Core | 2.0, SHA256 `62c6a9318bb461c004b0f5ba7b56306c543efd068caab11d7956bcc9fcc0f2ac` |
+| CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Findings about the analysis as a whole (not one row): 1
 | 6 | ID.AM-01 | B42 | ! Warning | Baseline | `csf-2.0.core.text-matches` | Outcome text for ID.AM-01 differs from the CSF 2.0 Core text (similarity 58%). |
 | 7 | ID.RA-01 | H50 | ✕ Error | Baseline | `sp1353-ipd.uc2.open-risk-not-control` | ID.RA-01 is rated Strength citing RR-04, a risk entry with status 'Open'; an open risk corroborates a gap, not a control. |
 | 8 | ID.RA-01 | L50 | ! Warning | Baseline | `sp1353-ipd.uc2.target-columns-empty` | Column L (Target Priority) has content for ID.RA-01; this use case leaves it empty. |
-| 9 | PR.IP-12 | A60 | ✕ Error | Baseline | `csf-2.0.core.id-valid` | PR.IP-12 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped). |
+| 9 | PR.IP-12 | A60 | ✕ Error | Baseline | `csf-2.0.core.id-valid` | PR.IP-12 is a CSF 1.1 identifier that CSF 2.0 withdrew: incorporated into ID.RA-01, PR.PS-02 (NIST CSF 2.0 Reference Tool). |
 | 10 | PR.IP-12 | A60 | ✕ Error | Baseline | `sp1353-ipd.uc2.row-set` | PR.IP-12 is not one of the 106 CSF 2.0 subcategory rows; rows may not be added. |
 | 11 | PR.AA-01 | A69 | ✕ Error | Baseline | `sp1353-ipd.uc2.row-set` | PR.AA-01 appears 2 times; each subcategory must appear once. |
 | 12 | PR.AA-03 | H71 | ! Warning | Baseline | `sp1353-ipd.uc2.not-observed-marker` | Column H for PR.AA-03 cites only policy sources but lacks '(documented process; not observed)'. |
@@ -80,7 +80,7 @@ Findings about the analysis as a whole (not one row): 1
 | 20 | DE.CM-01 | H97 | ! Warning | Baseline | `sp1353-ipd.uc2.not-observed-marker` | Column H for DE.CM-01 cites only policy sources but lacks '(documented process; not observed)'. |
 | 21 | DE.CM-01 | H97 | ! Warning | Baseline | `sp1353-ipd.uc2.strength-practice-source` | DE.CM-01 is rated Strength without an interview or risk citation. Column H describes practice per interviews and risk responses. |
 | 22 | DE.CM-02 | H98 | ! Warning | Baseline | `sp1353-ipd.uc2.gap-vs-undetermined` | DE.CM-02 is rated Gap but says 'Interviews did not cover'. Gap means no policy and no practice evidence; silent or thin sources are Undetermined. |
-| 23 | DE.CM-04 | A100 | ✕ Error | Baseline | `csf-2.0.core.id-valid` | DE.CM-04 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped). |
+| 23 | DE.CM-04 | A100 | ✕ Error | Baseline | `csf-2.0.core.id-valid` | DE.CM-04 is a CSF 1.1 identifier that CSF 2.0 withdrew: incorporated into DE.CM-01, DE.CM-09 (NIST CSF 2.0 Reference Tool). |
 | 24 | DE.CM-04 | A100 | ✕ Error | Baseline | `sp1353-ipd.uc2.row-set` | DE.CM-04 is not one of the 106 CSF 2.0 subcategory rows; rows may not be added. |
 | 25 | DE.AE-02 | H103 | ✕ Error | Baseline | `sp1353-ipd.uc2.h-prefix` | Column H for DE.AE-02 does not start with one of: Strength, Partial, Gap, Undetermined, Not applicable. |
 | 26 | DE.AE-07 | H107 | ✕ Error | Baseline | `sp1353-ipd.uc2.assumptions-cover-flagged-rows` | DE.AE-07 is rated Undetermined but is not in the assumptions & evidence gaps table. |
@@ -193,7 +193,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > High
 
-### 9. ✕ Error: PR.IP-12 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped).
+### 9. ✕ Error: PR.IP-12 is a CSF 1.1 identifier that CSF 2.0 withdrew: incorporated into ID.RA-01, PR.PS-02 (NIST CSF 2.0 Reference Tool).
 
 - Finding ID: `9131a7bdd0d9`
 - Layer: Baseline (NIST as written)
@@ -374,7 +374,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Gap — Interviews did not cover physical monitoring at depots; no information on camera coverage.
 
-### 23. ✕ Error: DE.CM-04 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped).
+### 23. ✕ Error: DE.CM-04 is a CSF 1.1 identifier that CSF 2.0 withdrew: incorporated into DE.CM-01, DE.CM-09 (NIST CSF 2.0 Reference Tool).
 
 - Finding ID: `babde40e7184`
 - Layer: Baseline (NIST as written)
