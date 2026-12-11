@@ -5,6 +5,28 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Added
+
+- Optional AI-assisted checks (`--ai`), off by default. For each citation that points to a
+  specific passage, csf-verify finds the passage in your sources and asks a model whether it
+  supports the claim. *Does not support* is a warning and *supports only part* is info, in the new
+  `ai-advisory` layer (profiles `ai-advisory.uc1/uc2/uc3`). Each finding quotes the passage sent
+  and the model's reason. AI findings never change a deterministic finding and never decide the
+  exit status.
+- Providers: Ollama or any OpenAI-compatible server (local by default, `localhost:11434`), and
+  Anthropic. Hosted providers use your own API key, read only from the environment and never
+  written anywhere. `--ai-provider`, `--ai-model`, `--ai-endpoint`, `--ai-limit`,
+  `--ai-cache/--no-ai-cache`; `CSFV_AI_*` environment variables.
+- Answers are cached in `.csf-verify-cache/ai.sqlite`, so a rerun asks nothing again.
+- `csf-verify ai eval`: agreement of a model with 33 labelled cases on the example's sources.
+- Reports record the model, prompt version and number of questions in the run table, and the JSON
+  report in `run.ai` (only when `--ai` is used, so other reports are unchanged).
+- User guide page "Optional AI-assisted checks"; the privacy page lists exactly what is sent.
+
+### Changed
+
+- The AI layer uses the standard library (`urllib`, `sqlite3`): no new dependency.
+
 ## [0.5.0] - 2026-12-11
 
 ### Added

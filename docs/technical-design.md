@@ -224,17 +224,32 @@ class Judgment:
     prompt_version: str
 ```
 
-- **Adapters in v1:** `openai_compat` (any OpenAI-compatible endpoint, including local Ollama, vLLM
-  or LM Studio) and `anthropic`. Both use plain HTTPS via httpx, so no provider SDK is a hard
-  dependency.
-- **Config:** `csf-verify.toml` or environment variables (`CSFV_AI_ENDPOINT`, `CSFV_AI_MODEL`, API
-  key from the provider's usual variable). No key is ever written to reports or the cache.
-- **Prompt:** versioned text file in the package; the model sees only the claim and the cited
-  passage, never the whole corpus.
-- **Cache:** SQLite keyed by hash of (prompt version, model, claim, passage), so reruns are
-  repeatable and cheap.
-- **Evaluation:** `csf-verify ai eval` runs the labeled cases in the example pack and prints
-  agreement per model.
+- **Adapters:** `openai_compat` (any OpenAI-compatible endpoint: Ollama, the default, at
+  `localhost:11434`, LM Studio, llama.cpp, vLLM or a hosted service) and `anthropic` (Messages API,
+  `claude-haiku-5-5` by default, structured JSON output, low effort). Both use the standard
+  library's `urllib` (`ai/adapters/_http.py`, with retries on 429 and 5xx), so there is no new
+  dependency and no provider SDK. Only `ai/adapters/` contains networking code; a test enforces it.
+- **Config (`ai/config.py`):** command-line options, then environment variables (`CSFV_AI_PROVIDER`,
+  `CSFV_AI_MODEL`, `CSFV_AI_ENDPOINT`, `CSFV_AI_OPTIONS`). The API key comes only from the
+  environment (`CSFV_AI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) and is never written to a
+  report, the cache or the terminal. The CLI prints which host receives claims before it starts.
+- **Passages (`passages.py`):** a citation resolves to a document through the source registers (by
+  path, then title words), or by name for UC1's document citations; the locator then selects a
+  section (to the next heading of the same level) or a numbered paragraph (with its
+  subparagraphs). Citations without a locator are looked up by ID (an interview heading, a CSV
+  row). Whole-document citations are not sent. Passages are cut at 2,500 characters.
+- **Check type `citation_support`:** in the `ai-advisory.uc1/2/3` profiles, added to the run only
+  with `--ai`. *Does not support* is a warning, *supports only part* is info. Findings quote the
+  passage and the model's reason. They never affect the exit status.
+- **Prompt:** `ai/prompts/support-v1.txt`, versioned; the model sees only the claim, the citation
+  and the cited passage, marked as data to resist instructions inside them. Answers are parsed
+  strictly (`<think>` blocks dropped, JSON extracted); anything else is *unclear*.
+- **Cache:** SQLite (`.csf-verify-cache/ai.sqlite`) keyed by a hash of (prompt version, model,
+  claim, passage), so reruns are repeatable and free. `--ai-limit` caps new questions.
+- **Evaluation:** `csf-verify ai eval` runs 33 labeled cases on the example's sources
+  (`examples/device-lifecycle/ai-eval/cases.yaml`) and prints agreement, catches and false alarms.
+- **Not in the browser page** in v0.6: Pyodide cannot reach a local Ollama without extra browser
+  permissions, and a hosted key in a web page needs more care than v0.6 gives it.
 
 ## Reports and outputs
 
@@ -406,8 +421,8 @@ package, not a rewrite, so the CLI's tests and golden files cover it too.
 ## Stack, testing, CI
 
 - **Language and packaging:** Python 3.11+, `uv` for environments and builds, published to PyPI.
-  Runtime deps: pydantic v2, typer, openpyxl, pyyaml, jinja2, markupsafe, python-docx, pypdf (and
-  httpx for the AI layer from v0.6). RapidFuzz was replaced in v0.5 by `fuzzy.py`, which gives the
+  Runtime deps: pydantic v2, typer, openpyxl, pyyaml, jinja2, markupsafe, python-docx, pypdf. The
+  AI layer (v0.6) adds none: it uses the standard library's `urllib` and `sqlite3`. RapidFuzz was replaced in v0.5 by `fuzzy.py`, which gives the
   same scores in pure Python (a test compares them), because Pyodide has no RapidFuzz build. Dev deps add pytest, ruff, mypy, Playwright and axe-playwright-python for the report
   tests (see [Open-source components for the report](#open-source-components-for-the-report)).
   All must stay usable under Pyodide for the browser build.
@@ -417,7 +432,7 @@ package, not a rewrite, so the CLI's tests and golden files cover it too.
   fixture that triggers it; golden tests compare the example pack's `findings.json` with
   `expected/`; a schema test validates every profile and report.
 - **CI:** GitHub Actions on Linux, macOS and Windows for Python 3.11 to 3.13; the AI layer is tested
-  with a fake `Judge`, never a live model.
+  with a fake `Judge` and a stand-in HTTP server on 127.0.0.1, never a live model.
 - **Releases:** semantic versions, CHANGELOG, signed tags; profiles carry their own versions,
   recorded in every report.
 

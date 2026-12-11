@@ -339,6 +339,22 @@
           "if": {
             "properties": {
               "check": {
+                "const": "citation_support"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_citation_support"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
                 "const": "cited_record_value"
               }
             }
@@ -620,6 +636,7 @@
             "citation_order",
             "citation_required",
             "citation_resolves",
+            "citation_support",
             "cited_record_value",
             "core_id_valid",
             "core_text_matches",
@@ -1016,6 +1033,57 @@
       },
       "required": [
         "columns"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_citation_support": {
+      "additionalProperties": false,
+      "description": "``columns``: cells whose citations are checked. ``claim_columns``: cells holding the claim those citations back (default: the citing cell itself, for a layout with a separate references column). ``verdicts``: the model answers that raise a finding. ``document_kinds``: citation kinds whose ID names a document.",
+      "properties": {
+        "claim_columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Columns",
+          "type": "array"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "document_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Document Kinds",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "verdicts": {
+          "items": {
+            "enum": [
+              "supports",
+              "partially_supports",
+              "does_not_support",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "title": "Verdicts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "verdicts"
       ],
       "title": "P",
       "type": "object"

@@ -1,0 +1,39 @@
+# AI-assisted, advisory checks for Use Case 3. Applied only with `csf-verify check --ai` and a
+# model you configure; never part of a run without it. Findings carry layer ai-advisory, are
+# labeled "AI-assisted, advisory" in every report, and never change a baseline finding. The
+# model sees one claim and the one passage its citation points to, never a whole document.
+id: ai-advisory.uc3
+version: 0.1.0
+title: "AI-assisted checks, Use Case 3: cited passages support the claims"
+layer: ai-advisory
+source:
+  document: "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt"
+  file: "Use Case 3 - Full Prompt.txt"
+  date: 2026-08-19
+  url: "https://csrc.nist.gov/pubs/sp/1353/ipd"
+  sha256: 4010bceaee38d11414db7413a0404bda92b9095ece7ba7f6cdd2bd04e4ac1179  # UseCase3 ZIP
+  file_sha256: 4a43e0721fd88ce8db8847b1197cedbe375461c95dc4c25802f706cf97eadfab
+
+rules:
+  - id: ai-advisory.uc3.passage-does-not-support
+    title: The cited passage does not support the claim (AI-assisted)
+    check: citation_support
+    params: {columns: [Q], claim_columns: [N], verdicts: [does_not_support], level: all}
+    severity: warning
+    source:
+      locator: "Style"
+      quote: "Source-grounded and traceable. No fabrication."
+    notes: >-
+      A model reads the claim and the passage its citation points to and judges whether the
+      passage supports it. Advisory: check the passage yourself before acting on it.
+  - id: ai-advisory.uc3.passage-supports-part
+    title: The cited passage supports only part of the claim (AI-assisted)
+    check: citation_support
+    params: {columns: [Q], claim_columns: [N], verdicts: [partially_supports], level: all}
+    severity: info
+    source:
+      locator: "Style"
+      quote: "Source-grounded and traceable. No fabrication."
+    notes: >-
+      Often a claim that is stronger than its source: a wider scope, a higher frequency, or
+      "implemented" where the source only plans. Advisory.

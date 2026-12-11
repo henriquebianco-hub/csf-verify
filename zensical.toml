@@ -18,6 +18,7 @@ nav = [
     "guide/web.md",
     "guide/inputs.md",
     "guide/reading-the-report.md",
+    "guide/ai.md",
     "guide/troubleshooting.md",
     "guide/faq.md",
   ] },
@@ -31,6 +32,9 @@ nav = [
     "rules/sp1353-ipd-abbreviated.uc1.md",
     "rules/sp1353-ipd-abbreviated.uc2.md",
     "rules/sp1353-ipd-abbreviated.uc3.md",
+    "rules/ai-advisory.uc1.md",
+    "rules/ai-advisory.uc2.md",
+    "rules/ai-advisory.uc3.md",
   ] },
   { "Trust" = [
     { "Privacy" = "PRIVACY.md" },

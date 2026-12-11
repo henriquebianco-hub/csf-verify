@@ -44,7 +44,7 @@ It verifies analyses. It never generates CSF analyses and never declares an orga
   (`src/csf_verify/ai/`) is optional, off by default, produces `layer: ai-advisory` findings only,
   and never changes or removes a deterministic finding.
 - **No provider lock-in.** Only `src/csf_verify/ai/adapters/` may talk to a model provider, over
-  plain HTTPS (httpx). No provider SDK as a required dependency. Tests use a fake `Judge`; never
+  plain HTTP(S) with the standard library (urllib). No provider SDK as a dependency. Tests use a fake `Judge`; never
   call a live model in tests or CI.
 - **Deterministic output.** Same inputs and profile versions must give byte-identical JSON
   (sorted keys, stable ordering of findings, no timestamps inside findings; run metadata lives in

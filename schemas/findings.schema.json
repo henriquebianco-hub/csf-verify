@@ -1,5 +1,45 @@
 {
   "$defs": {
+    "AIRunInfo": {
+      "additionalProperties": false,
+      "description": "The model behind the run's AI-assisted findings (``--ai``). No endpoint or key.",
+      "properties": {
+        "cached": {
+          "title": "Cached",
+          "type": "integer"
+        },
+        "calls": {
+          "title": "Calls",
+          "type": "integer"
+        },
+        "limit_reached": {
+          "default": false,
+          "title": "Limit Reached",
+          "type": "boolean"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "prompt_version",
+        "calls",
+        "cached"
+      ],
+      "title": "AIRunInfo",
+      "type": "object"
+    },
     "AnalysisSummary": {
       "additionalProperties": false,
       "properties": {
@@ -375,6 +415,17 @@
     "RunInfo": {
       "additionalProperties": false,
       "properties": {
+        "ai": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AIRunInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "analysis": {
           "$ref": "#/$defs/AnalysisSummary"
         },

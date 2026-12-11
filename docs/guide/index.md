@@ -32,6 +32,9 @@ and which rule it breaks, so their time goes on judgment rather than proofreadin
 2. **The official CSF 2.0 Core:** every identifier and outcome description.
 3. **Your own sources and records:** that citations point to documents you supplied, and that
    claims agree with your inventory, requirements list or risk register.
+4. **Optionally, with AI:** whether each cited passage really supports the claim, using a small
+   local model or your own API key. Off by default and always labelled advisory; see
+   [AI-assisted checks](ai.md).
 
 Every rule quotes the NIST text it comes from. The [rule reference](../rules/index.md) lists them
 all.
@@ -56,7 +59,8 @@ all.
 ## Your data stays with you
 
 csf-verify runs on your computer and sends nothing anywhere: no accounts, no telemetry, no
-uploads. The browser page runs the checks inside your browser tab and does not upload your files
+uploads. The one exception is the optional AI-assisted checks with a hosted model you choose,
+which send only each claim and the passage it cites. The browser page runs the checks inside your browser tab and does not upload your files
 either. See the [privacy page](../PRIVACY.md).
 
 ## Where to go next

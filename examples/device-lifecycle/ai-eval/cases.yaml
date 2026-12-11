@@ -1,0 +1,203 @@
+# Labeled cases for `csf-verify ai eval`: claims about the fictional Larkspur sources in
+# ../sources/, each with the verdict a careful reviewer would give. The passage sent to
+# the model is looked up in that file: the section at `locator`, or (with no locator) the
+# part that mentions `find`. Synthetic data only.
+cases:
+  - id: isp-policy-review
+    claim: "The CISO reviews and updates all security policies at least once a year (POL-ISP §1.4)."
+    citation: "POL-ISP §1.4"
+    document: information-security-policy.md
+    locator: "1.4"
+    expected: supports
+  - id: isp-policy-review-wrong
+    claim: "The CISO reviews the security policies every two years (POL-ISP §1.4)."
+    citation: "POL-ISP §1.4"
+    document: information-security-policy.md
+    locator: "1.4"
+    expected: does_not_support
+  - id: isp-appetite
+    claim: "Risk appetite is defined: no customer-facing service outage longer than four hours (POL-ISP §3.2)."
+    citation: "POL-ISP §3.2"
+    document: information-security-policy.md
+    locator: "3.2"
+    expected: supports
+  - id: isp-appetite-wider
+    claim: "Risk appetite is defined for service outages and for customer data loss (POL-ISP §3.2)."
+    citation: "POL-ISP §3.2"
+    document: information-security-policy.md
+    locator: "3.2"
+    expected: partially_supports
+  - id: isp-treatment
+    claim: "Every risk rated above the appetite has a documented treatment with an owner and a due date (POL-ISP §3.4)."
+    citation: "POL-ISP §3.4"
+    document: information-security-policy.md
+    locator: "3.4"
+    expected: supports
+  - id: isp-treatment-all
+    claim: "Every risk in the register, whatever its rating, has a documented treatment with an owner and a due date (POL-ISP §3.4)."
+    citation: "POL-ISP §3.4"
+    document: information-security-policy.md
+    locator: "3.4"
+    expected: partially_supports
+  - id: isp-mfa
+    claim: "Remote access and administrative access require multi-factor authentication (POL-ISP §5.3)."
+    citation: "POL-ISP §5.3"
+    document: information-security-policy.md
+    locator: "5.3"
+    expected: supports
+  - id: isp-mfa-all
+    claim: "Multi-factor authentication is required for all access to every system (POL-ISP §5.3)."
+    citation: "POL-ISP §5.3"
+    document: information-security-policy.md
+    locator: "5.3"
+    expected: partially_supports
+  - id: isp-access-review-wrong
+    claim: "Access rights are reviewed every quarter (POL-ISP §5.4)."
+    citation: "POL-ISP §5.4"
+    document: information-security-policy.md
+    locator: "5.4"
+    expected: does_not_support
+  - id: isp-training
+    claim: "All staff complete security awareness training every year (POL-ISP §6.1)."
+    citation: "POL-ISP §6.1"
+    document: information-security-policy.md
+    locator: "6.1"
+    expected: supports
+  - id: isp-encryption
+    claim: "Data at rest on devices and servers must be encrypted (POL-ISP §7.1)."
+    citation: "POL-ISP §7.1"
+    document: information-security-policy.md
+    locator: "7.1"
+    expected: supports
+  - id: isp-restore-monthly
+    claim: "Backups run nightly and restores are tested every month (POL-ISP §7.2)."
+    citation: "POL-ISP §7.2"
+    document: information-security-policy.md
+    locator: "7.2"
+    expected: partially_supports
+  - id: isp-log-retention
+    claim: "Platform and gateway events are logged centrally and kept for 13 months (POL-ISP §8.2)."
+    citation: "POL-ISP §8.2"
+    document: information-security-policy.md
+    locator: "8.2"
+    expected: supports
+  - id: isp-log-retention-wrong
+    claim: "Platform and gateway logs are kept for 90 days (POL-ISP §8.2)."
+    citation: "POL-ISP §8.2"
+    document: information-security-policy.md
+    locator: "8.2"
+    expected: does_not_support
+  - id: dlc-eos-notice
+    claim: "Suppliers must give 12 months' notice before a device model reaches end of support (POL-DLC §6.1)."
+    citation: "POL-DLC §6.1"
+    document: device-lifecycle-standard.md
+    locator: "6.1"
+    expected: supports
+  - id: dlc-eos-notice-wrong
+    claim: "Suppliers must give six months' notice before a device model reaches end of support (POL-DLC §6.1)."
+    citation: "POL-DLC §6.1"
+    document: device-lifecycle-standard.md
+    locator: "6.1"
+    expected: does_not_support
+  - id: dlc-inventory
+    claim: "All fleet hardware is recorded in the device inventory, and changes are recorded within five working days (POL-DLC §3.1)."
+    citation: "POL-DLC §3.1"
+    document: device-lifecycle-standard.md
+    locator: "3.1"
+    expected: supports
+  - id: dlc-inventory-daily
+    claim: "All fleet hardware is recorded in the device inventory, which is reconciled every day against the platform (POL-DLC §3.1)."
+    citation: "POL-DLC §3.1"
+    document: device-lifecycle-standard.md
+    locator: "3.1"
+    expected: partially_supports
+  - id: dlc-procurement
+    claim: "New device models need a security review before purchase (POL-DLC §4.1)."
+    citation: "POL-DLC §4.1"
+    document: device-lifecycle-standard.md
+    locator: "4.1"
+    expected: supports
+  - id: dlc-disposal-wrong
+    claim: "Decommissioned devices are physically destroyed by a certified contractor (POL-DLC §7.1)."
+    citation: "POL-DLC §7.1"
+    document: device-lifecycle-standard.md
+    locator: "7.1"
+    expected: does_not_support
+  - id: vpm-patch-30
+    claim: "Vendor security patches are applied within 30 days of release (POL-VPM §3.1)."
+    citation: "POL-VPM §3.1"
+    document: vendor-patch-management-procedure.md
+    locator: "3.1"
+    expected: supports
+  - id: vpm-patch-7-wrong
+    claim: "Vendor security patches are applied within seven days of release (POL-VPM §3.1)."
+    citation: "POL-VPM §3.1"
+    document: vendor-patch-management-procedure.md
+    locator: "3.1"
+    expected: does_not_support
+  - id: vpm-scan-servers
+    claim: "All field devices are scanned for vulnerabilities every month, and servers every week (POL-VPM §2.1)."
+    citation: "POL-VPM §2.1"
+    document: vendor-patch-management-procedure.md
+    locator: "2.1"
+    expected: partially_supports
+  - id: vpm-eos-replace
+    claim: "Devices at end of support are replaced within 90 days of the support end date (POL-VPM §4.2)."
+    citation: "POL-VPM §4.2"
+    document: vendor-patch-management-procedure.md
+    locator: "4.2"
+    expected: supports
+  - id: vpm-eos-keep-wrong
+    claim: "Devices past end of support may stay in service indefinitely with compensating controls (POL-VPM §4.2)."
+    citation: "POL-VPM §4.2"
+    document: vendor-patch-management-procedure.md
+    locator: "4.2"
+    expected: does_not_support
+  - id: cus-tls
+    claim: "All device-to-cloud traffic uses TLS 1.2 or higher (POL-CUS §3.1)."
+    citation: "POL-CUS §3.1"
+    document: customer-security-requirements.md
+    locator: "3.1"
+    expected: supports
+  - id: int-reports-wrong
+    claim: "Every transit authority receives a quarterly security report (INT-CISO)."
+    citation: "INT-CISO"
+    document: interview-notes.md
+    find: "INT-CISO"
+    expected: does_not_support
+  - id: int-obligations-partial
+    claim: "The obligations register exists, and legal review of the new state privacy laws is complete (INT-CISO)."
+    citation: "INT-CISO"
+    document: interview-notes.md
+    find: "INT-CISO"
+    expected: partially_supports
+  - id: rr-01
+    claim: "Risk R-01, unsupported firmware on LX-200 gateways, is open and its replacement is not yet funded (RR-01)."
+    citation: "R-01"
+    document: risk-register.csv
+    find: "R-01"
+    expected: supports
+  - id: rr-03-wrong
+    claim: "Risk R-03, credential phishing against staff, is still open (RR-03)."
+    citation: "R-03"
+    document: risk-register.csv
+    find: "R-03"
+    expected: does_not_support
+  - id: irp-triage
+    claim: "The Security Operations team analyzes alerts within one hour (POL-IRP §3.1)."
+    citation: "POL-IRP §3.1"
+    document: incident-response-plan.md
+    locator: "3.1"
+    expected: supports
+  - id: irp-categories-wrong
+    claim: "Incidents are categorized in three levels, P1 to P3 (POL-IRP §3.3)."
+    citation: "POL-IRP §3.3"
+    document: incident-response-plan.md
+    locator: "3.3"
+    expected: does_not_support
+  - id: irp-recovery-partial
+    claim: "Fleet Operations owns recovery of device services and tests the restore steps every quarter (POL-IRP §5)."
+    citation: "POL-IRP §5"
+    document: incident-response-plan.md
+    locator: "5"
+    expected: partially_supports

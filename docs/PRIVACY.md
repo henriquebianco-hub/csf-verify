@@ -62,12 +62,12 @@ listed because it downloads Pyodide when you open it.
 
 | Feature | Status | What leaves your computer |
 | --- | --- | --- |
-| AI-assisted checks (`--ai`) | Planned | Only the claim being checked and the passage it cites, sent to the AI provider **you** configure. With a local model (for example through Ollama), nothing leaves your computer. Your API key is read from your environment and never written to a report or cache. |
+| AI-assisted checks (`--ai`) | Available, off by default | For each citation checked: the claim, the citation and the cited passage (at most 2,500 characters), sent to the model **you** configure. With a local model (for example through Ollama), nothing leaves your computer. csf-verify prints which host receives them before it starts. Your API key is read from your environment and never written to a report, the cache or the terminal. See [AI-assisted checks](guide/ai.md). |
 | Documentation website | From v1.0 | Opening the site on GitHub Pages sends GitHub the usual web request details (such as your IP address), under GitHub's privacy statement. The site loads no web fonts, analytics or trackers. |
 | Browser page (`csf-verify ui`) | Available | Your files are not uploaded. The page downloads Pyodide from cdn.jsdelivr.net, sending the usual web request details but nothing about your files (see [The browser page](#the-browser-page)). |
 | Browser page on the website | From v1.0 | The same page, hosted with the documentation site. Your files are still not uploaded; GitHub receives the usual web request details when you open the page. |
 
-This table will be updated before any of these ships.
+This table will be updated before any other feature like these ships.
 
 ## Installing and updating
 

@@ -32,6 +32,12 @@ the rest from Pyodide's download site; nothing from Pyodide is copied into this 
 | Pyodide 314.0.8 | MPL-2.0 | Python in the browser (loaded from cdn.jsdelivr.net, or from a folder you give with `--pyodide-dir`) | https://github.com/pyodide/pyodide |
 | Pyodide's builds of pydantic, pydantic-core, PyYAML, Jinja2, MarkupSafe, lxml, typing-extensions, annotated-types, typing-inspection | As listed above; lxml BSD-3-Clause; annotated-types and typing-inspection MIT; typing-extensions PSF-2.0 | The same libraries as the command line, compiled for the browser | https://pyodide.org |
 
+## AI models (not distributed)
+
+csf-verify ships no AI model and no provider SDK. If you use the optional AI-assisted checks, the
+model you choose (for example one you download with Ollama, or a hosted service) is used under its
+own license and terms, which you accept with its provider.
+
 ## Development and test tools (not distributed)
 
 | Component | License | Project |

@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from importlib import resources
 
 from csf_verify import __version__
+from csf_verify.ai.judge import PROMPT_VERSION, Judge
 from csf_verify.checks import registry
 from csf_verify.checks.context import CheckContext
 from csf_verify.config import OrgConfig, load_org_config_bytes
@@ -25,6 +26,7 @@ from csf_verify.loaders.sources import load_sources
 from csf_verify.models import (
     FUNCTION_ORDER,
     SEVERITY_RANK,
+    AIRunInfo,
     Analysis,
     AnalysisSummary,
     CoreRef,
@@ -58,6 +60,9 @@ class RunInputs:
     ai_register: InputFile | None = None
     assumptions: InputFile | None = None
     source_date_epoch: int | None = None
+    # A model for the AI-assisted checks (``--ai``); None runs only the deterministic checks.
+    judge: Judge | None = None
+    ai_provider: str = ""
 
 
 @dataclass(frozen=True)
@@ -108,6 +113,20 @@ def _unique(findings: list[Finding]) -> list[Finding]:
     return out
 
 
+def _ai_info(inputs: RunInputs) -> AIRunInfo | None:
+    judge = inputs.judge
+    if judge is None:
+        return None
+    return AIRunInfo(
+        provider=inputs.ai_provider or "custom",
+        model=judge.model,
+        prompt_version=PROMPT_VERSION,
+        calls=int(getattr(judge, "calls", 0)),
+        cached=int(getattr(judge, "hits", 0)),
+        limit_reached=bool(getattr(judge, "limited", False)),
+    )
+
+
 def run(inputs: RunInputs) -> RunResult:
     core = load_core()
     org = load_org_config_bytes(inputs.org_config.data) if inputs.org_config else OrgConfig()
@@ -115,6 +134,7 @@ def run(inputs: RunInputs) -> RunResult:
         "csf-2.0",
         baseline_profile_id(inputs.use_case, inputs.prompt_variant),
         *inputs.extra_profiles,
+        *([f"ai-advisory.{inputs.use_case}"] if inputs.judge is not None else []),
     ]
     profile = resolve(profile_ids)
     if org.citations is not None:
@@ -147,6 +167,7 @@ def run(inputs: RunInputs) -> RunResult:
             if inputs.risk_register
             else None
         ),
+        judge=inputs.judge,
     )
 
     findings: list[Finding] = []
@@ -204,6 +225,7 @@ def run(inputs: RunInputs) -> RunResult:
             notices=notices,
             not_run=sorted(not_run, key=lambda r: r.rule_id),
             source_date_epoch=inputs.source_date_epoch,
+            ai=_ai_info(inputs),
         ),
         summary=Counts(
             by_severity={s: by_sev.get(s, 0) for s in ("error", "warning", "info")},
