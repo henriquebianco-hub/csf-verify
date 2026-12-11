@@ -5,6 +5,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-11
+
 ### Added
 
 - Privacy page (`docs/PRIVACY.md`) in plain language, with tests that back its promises: no networking

@@ -13,7 +13,7 @@ qualified personnel." csf-verify helps that reviewer. It checks an AI-generated 
 
 and produces a report that lists every finding, the rule it breaks, and where that rule comes from.
 
-> **Status: v0.2.0.** Use Case 2 (Current State Profile) and Use Case 3 (Target State Profile)
+> **Status: v0.3.0.** Use Case 2 (Current State Profile) and Use Case 3 (Target State Profile)
 > work end to end. Not yet on PyPI. See the [product spec](docs/product-spec.md) and
 > [technical design](docs/technical-design.md).
 

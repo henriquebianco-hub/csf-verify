@@ -581,7 +581,7 @@
     "prompt_variant": "full",
     "source_date_epoch": null,
     "tool": "csf-verify",
-    "tool_version": "0.2.0",
+    "tool_version": "0.3.0",
     "use_case": "uc3"
   },
   "schema_version": "0.1",
