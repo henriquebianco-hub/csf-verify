@@ -181,8 +181,8 @@
       ],
       "properties": {
         "core": {
-          "sha256": "62c6a9318bb461c004b0f5ba7b56306c543efd068caab11d7956bcc9fcc0f2ac",
-          "source": "NIST CSF 2.0 Organizational Profile Template v1.0, columns A-B",
+          "sha256": "ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f",
+          "source": "NIST CSF 2.0 Reference Tool (CPRT) export of CSF_2_0_0",
           "version": "2.0"
         },
         "notices": [],
@@ -562,7 +562,7 @@
             }
           ],
           "message": {
-            "text": "PR.IP-12 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped)."
+            "text": "PR.IP-12 is a CSF 1.1 identifier that CSF 2.0 withdrew: incorporated into ID.RA-01, PR.PS-02 (NIST CSF 2.0 Reference Tool)."
           },
           "partialFingerprints": {
             "csfVerifyFindingId/v1": "9131a7bdd0d9"
@@ -1150,7 +1150,7 @@
             }
           ],
           "message": {
-            "text": "DE.CM-04 is not in the CSF 2.0 Core (outdated, withdrawn or mistyped)."
+            "text": "DE.CM-04 is a CSF 1.1 identifier that CSF 2.0 withdrew: incorporated into DE.CM-01, DE.CM-09 (NIST CSF 2.0 Reference Tool)."
           },
           "partialFingerprints": {
             "csfVerifyFindingId/v1": "babde40e7184"

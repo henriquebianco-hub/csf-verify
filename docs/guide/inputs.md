@@ -115,7 +115,7 @@ so `inventory.csv` becomes the record set `inventory`.
 Option: `--org-config`.
 
 A small YAML file, usually named `csf-verify.org.yaml`, for everything specific to your
-organization. Nothing in it changes NIST's rules.
+organization. Nothing in it changes the checks derived from NIST's documents.
 
 ```yaml
 organization: Example Corp

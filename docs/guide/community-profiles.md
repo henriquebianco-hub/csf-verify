@@ -10,37 +10,47 @@ So an analysis built from one of them is checked like any other: csf-verify's Co
 IDs, matching outcome text) apply unchanged. csf-verify does not yet check that a Target Profile
 covers the outcomes a community profile selects; that is planned for v1.1 (see the roadmap below).
 
-Reviewed on 2026-12-11.
+## Record of the review (2026-12-11)
 
-## Which profiles work as they are
+Each profile's own file was downloaded on 2026-12-11 and every CSF identifier in it was compared
+with csf-verify's Core, using
+[`scripts/review_community_profiles.py`](https://github.com/henriquebianco-hub/csf-verify/blob/main/scripts/review_community_profiles.py).
+To reproduce it, download the same files (the SHA256 shows whether NIST has since changed one) and
+run the script. "Subcategories" counts the distinct CSF 2.0 Subcategory IDs the file uses; all 106
+means the profile covers the whole Core.
 
-| Profile | Publisher | CSF version | Works with csf-verify |
+| Profile | Version checked | File and SHA256 (first 12) | Subcategories | Identifiers not in the Core | Works with csf-verify |
+| --- | --- | --- | --- | --- | --- |
+| [Energy Sector Cloud Cybersecurity Profile](https://www.energy.gov/ceser/energy-sector-cloud-cybersecurity-profile) (DOE CESER) | December 2026 | [spreadsheet](https://www.energy.gov/documents/energy-sector-cloud-cybersecurity-profile-spreadsheet-december-2026), `e482aa280706` | 106 | 7 CSF 1.1 Category IDs (PR.AC, PR.IP, ...), only in its informative references to SP 800-82r3 | Yes. Outcome text compared row by row: 106 of 106 match |
+| [O-RAN for federal agencies](https://csrc.nist.gov/pubs/ir/8623/ipd) (NIST IR 8623) | Initial public draft, Sep 2026 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8623.ipd.pdf), `d5ead173d71c` | 96 | None | Yes |
+| [Cyber AI Profile](https://csrc.nist.gov/pubs/ir/8596/iprd) (NIST IR 8596) | Initial preliminary draft, Dec 2025 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8596.iprd.pdf), `4744b04dd75a` | 106 | None | Yes |
+| [Transit](https://csrc.nist.gov/pubs/ir/8576/final) (NIST IR 8576) | Final, Aug 2026 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8576.pdf), `8fe18ed14684` | 106 | None | Yes |
+| [Manufacturing](https://csrc.nist.gov/pubs/ir/8183/r2/ipd) (NIST IR 8183 Rev. 2) | Initial public draft, Sep 2025 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8183r2.ipd.pdf), `b55e4aa170a5` | 106 | None | Yes |
+| [PNT](https://csrc.nist.gov/pubs/ir/8323/r2/ipd) (NIST IR 8323 Rev. 2) | Initial public draft, May 2026 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8323r2.ipd.pdf), `55ab9afe6085` | 69 | 6 withdrawn IDs (ID.AM-06, PR.AC-01, PR.AC-04, PR.DS-05, PR.IP-09, PR.PT-04) and "RS.RA", in the appendix's quick-reference pages (pp. 120 to 123) | Yes for its profile tables. csf-verify flags the 7 outdated IDs, with where NIST moved the withdrawn ones. Rev. 1 (2023) is CSF 1.1-based |
+| [Incident Response](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (NIST SP 800-61 Rev. 3) | Final, Apr 2025 | [PDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf), `e5593d6bb85d` | 106 | None | Yes |
+| [Semiconductor Manufacturing](https://csrc.nist.gov/pubs/ir/8546/2pd) (NIST IR 8546) | Second public draft, Dec 2026 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8546.2pd.pdf), `3bc77d21b1f3` | 106 | None | Yes |
+| [Ransomware](https://csrc.nist.gov/pubs/ir/8374/r1/final) (NIST IR 8374 Rev. 1) | Final, Jun 2026 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8374r1.pdf), `f32db66cfa00` | 43 | None | Yes |
+| [Genomic Data](https://csrc.nist.gov/pubs/ir/8467/2pd) (NIST IR 8467) | Second public draft, Dec 2024 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8467.2pd.pdf), `573191dee67b` | 106 | 100 Privacy Framework 1.0 IDs | The CSF outcomes, yes. Privacy Framework outcomes are not checked |
+
+Reviewed from the publisher's page only, without the profile file:
+
+| Profile | Publisher | Status | Works with csf-verify |
 | --- | --- | --- | --- |
-| [Energy Sector Cloud Cybersecurity Profile](https://www.energy.gov/ceser/energy-sector-cloud-cybersecurity-profile) | DOE CESER | 2.0 | Yes. Its spreadsheet was compared row by row with the bundled Core: all 106 subcategory IDs match |
-| [O-RAN for federal agencies (IR 8623, draft)](https://csrc.nist.gov/pubs/ir/8623/ipd) | NIST | 2.0 | Yes |
-| [Cyber AI Profile (IR 8596, draft)](https://csrc.nist.gov/pubs/ir/8596/iprd) | NIST | 2.0 | Yes |
-| [Transit (IR 8576)](https://csrc.nist.gov/pubs/ir/8576/final) | NIST | Listed under CSF 2.0 profiles | Yes, if it uses CSF 2.0 IDs as expected (not yet confirmed) |
-| [Manufacturing (IR 8183 Rev. 2, draft)](https://csrc.nist.gov/pubs/ir/8183/r2/ipd) | NIST | 2.0 | Yes |
-| [PNT (IR 8323)](https://csrc.nist.gov/pubs/ir/8323/r2/ipd) | NIST | Rev. 1: 1.1. Rev. 2 draft: 2.0 | Rev. 2: yes. Rev. 1 IDs are reported as not in the CSF 2.0 Core, which is correct |
-| [Incident Response (SP 800-61 Rev. 3)](https://csrc.nist.gov/pubs/sp/800/61/r3/final) | NIST | 2.0 | Yes |
-| [Semiconductor Manufacturing (IR 8546, draft)](https://csrc.nist.gov/pubs/ir/8546/2pd) | NIST | 2.0 | Yes |
-| [Ransomware (IR 8374 Rev. 1)](https://csrc.nist.gov/pubs/ir/8374/r1/final) | NIST | 2.0 | Yes |
-| [Genomic Data (IR 8467, draft)](https://csrc.nist.gov/pubs/ir/8467/2pd) | NIST | 2.0 and Privacy Framework 1.0 | The CSF outcomes, yes. The Privacy Framework outcomes are not checked |
-| [CSA Cloud Community Profile (CCM v4)](https://cloudsecurityalliance.org/artifacts/nist-csf-v2-cloud-community-profile-based-on-ccm-v4) | Cloud Security Alliance | 2.0 | The CSF outcomes, yes. The CCM addendum requirements are not checked |
-| [CRI Profile v2.2](https://cyberriskinstitute.org/cri-profile-overview/) | Cyber Risk Institute | Aligned to 2.0 | No: built on CRI's 318 diagnostic statements |
-| [CRI Cloud Profile v2.0](https://cyberriskinstitute.org/cloud-profile/) | Cyber Risk Institute | Aligned to 2.0 | No: built on CRI diagnostic statements |
-| Internet Routing Security Profile (CableLabs) | CableLabs | Not assessed | The document could not be read |
-| Telecom Profile v1.0 and v2.0 | Commercial | Not assessed | Paid documents; not reviewed |
+| [CSA Cloud Community Profile (CCM v4)](https://cloudsecurityalliance.org/artifacts/nist-csf-v2-cloud-community-profile-based-on-ccm-v4) | Cloud Security Alliance | Released Oct 2024; CSF 2.0 | The CSF outcomes, by its description; the CCM addendum requirements are not checked |
+| [CRI Profile v2.2](https://cyberriskinstitute.org/cri-profile-overview/) | Cyber Risk Institute | Aligned to CSF 2.0; free behind a registration form | No: built on CRI's 318 diagnostic statements |
+| [CRI Cloud Profile v2.0](https://cyberriskinstitute.org/cloud-profile/) | Cyber Risk Institute | Aligned to CSF 2.0; free behind a registration form | No: built on CRI diagnostic statements |
+| Internet Routing Security Profile | CableLabs | The specification page loaded no document | Not assessed |
+| Telecom Profile v1.0 and v2.0 | Commercial | Paid; the shop pages did not load | Not assessed |
 
 ## What the review changed
 
-**GV.OC-04 wording.** csf-verify's Core snapshot is built from NIST's Organizational Profile
-Template v1.0. For GV.OC-04 the template reads "services that stakeholders depend on", while the
-CSF 2.0 itself ([NIST CSWP 29](https://doi.org/10.6028/NIST.CSWP.29), Appendix A) and the DOE
-profile read "services that **external** stakeholders depend on". The Core now uses the CSWP 29
-wording and records the template's text beside it. Analyses that copy the template's wording still
-pass the outcome text check. The other 105 subcategories match CSWP 29 apart from dash and
-apostrophe styles, which the check ignores.
+**GV.OC-04 wording.** csf-verify's Core snapshot used to be built from NIST's Organizational
+Profile Template v1.0. For GV.OC-04 the template reads "services that stakeholders depend on",
+while the CSF 2.0 itself ([NIST CSWP 29](https://doi.org/10.6028/NIST.CSWP.29), Appendix A), NIST's
+CSF 2.0 Reference Tool and the DOE profile read "services that **external** stakeholders depend
+on". The Core is now built from the Reference Tool's official export, which has the CSWP 29
+wording. Analyses that copy the template's wording still pass the outcome text check. The other
+133 outcome texts are the same in both sources.
 
 ## Outcomes from other catalogs
 
@@ -74,7 +84,7 @@ cover more of the community profiles, so they are on the roadmap:
 
 | Version | Planned | Profiles it helps |
 | --- | --- | --- |
-| v1.0 | GV.OC-04 follows CSWP 29; this page | The 9 profiles that use only the CSF Core work as they are |
+| v1.0 | Core built from NIST's CSF 2.0 Reference Tool export; CSF 1.1 identifiers reported with where NIST moved them; this page and its dated record | The 9 profiles that use only the CSF Core work as they are |
 | v1.1 | A check that a Target Profile covers every outcome a community profile selects, from a list of outcome IDs (with an optional priority) that the user supplies | All 16, for their CSF outcomes |
 | v1.2 | NIST Privacy Framework outcomes, bundled and checked like the CSF Core | Genomic Data (when IR 8467 is final) |
 | Later | CSA Cloud Controls Matrix v4 and CRI diagnostic statements, if their terms of use allow redistribution; otherwise ID checks against a list the user supplies | CSA Cloud, CRI Profile, CRI Cloud Profile |

@@ -80,3 +80,12 @@ def test_source_text_extraction() -> None:
         )
     )
     assert len(docx) > 1000
+
+
+def test_csf_11_subcategory_is_not_read_as_its_category() -> None:
+    from csf_verify.core import parse_outcome_id
+
+    assert parse_outcome_id("ID.AM-1: Physical devices are inventoried") == "ID.AM-1"
+    assert parse_outcome_id("PR.IP-12") == "PR.IP-12"
+    assert parse_outcome_id("GV.OC-01") == "GV.OC-01"
+    assert parse_outcome_id("GV.OC") == "GV.OC"

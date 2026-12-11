@@ -43,13 +43,13 @@ Each rule's severity is set in its profile and shown in the [rule reference](../
 
 | Layer | Meaning |
 | --- | --- |
-| Baseline | NIST's rules as written. Every baseline finding quotes NIST. |
+| Baseline | Checks derived from the SP 1353 prompts and the CSF 2.0 Core. Every baseline finding quotes the NIST passage its check comes from. |
 | Extension | Rules beyond NIST, from an extension profile you chose to apply. Labeled "Extension, not NIST guidance". None ships with csf-verify. |
-| AI-assisted (advisory) | Planned for v0.6. Always labeled as advisory, and never replaces a baseline finding. |
+| AI-assisted (advisory) | From the optional `--ai` checks. Always labeled as advisory, and never replaces a baseline finding. |
 
 ## What a clean report means
 
-No findings means the analysis follows the rules of its SP 1353 prompt and agrees with the files
+No findings means the analysis passes the checks derived from its SP 1353 prompt and agrees with the files
 you supplied. It doesn't mean the analysis is correct in substance, and it says nothing about
 whether your organization is compliant. If the summary has a **Checks not run** box, those checks
 were not applied at all (see [Preparing your inputs](inputs.md)).

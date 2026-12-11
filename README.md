@@ -5,13 +5,16 @@
 Organizations increasingly use AI to map their policies and evidence to the NIST Cybersecurity
 Framework 2.0. NIST's draft [SP 1353](https://csrc.nist.gov/pubs/sp/1353/ipd) shows how, with three
 use cases and example prompts, and says that AI-generated content "should always be reviewed by
-qualified personnel." csf-verify helps that reviewer. It checks an AI-generated analysis against:
+qualified personnel." csf-verify helps that reviewer. It runs checks derived from SP 1353's three
+use cases and the CSF 2.0 Core on an AI-generated analysis:
 
-1. the rules of the SP 1353 use case it follows,
+1. what the SP 1353 prompt for its use case asks for (rows, columns, statuses, citations),
 2. the official CSF 2.0 Core, and
 3. the organization's own sources and system of record,
 
-and produces a report that lists every finding, the rule it breaks, and where that rule comes from.
+and produces a report that lists every finding, the check behind it, and the NIST text that check
+is derived from. SP 1353 is a draft guide with example prompts, not a set of rules; csf-verify's
+checks are its own reading of those prompts, and each one quotes the passage it comes from.
 
 > **Status: v0.6.0.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
 > Use Case 3 (Target State Profile) work end to end, from the command line or a browser page, with
@@ -88,8 +91,8 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 ## Features
 
 - Reads the AI output as Excel or CSV on NIST's CSF 2.0 Organizational Profile template.
-- Baseline rules follow SP 1353 exactly as NIST wrote them, kept in versioned YAML profiles, each
-  rule citing its NIST source.
+- Baseline checks are derived from the SP 1353 prompts and the CSF 2.0 Core, kept in versioned
+  YAML profiles, each quoting the NIST passage it comes from.
 - Optional extension profiles for rules beyond NIST (none ships), off by default and always
   labeled "Extension, not NIST guidance".
 - An interactive report for reviewers in a single HTML file: summary charts by CSF Function,

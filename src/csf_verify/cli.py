@@ -30,8 +30,8 @@ from csf_verify.profiles import available_profiles, load_profile
 from csf_verify.report.json import from_json
 
 app = typer.Typer(
-    help="Check AI-generated NIST CSF 2.0 analyses against NIST SP 1353 rules, the CSF 2.0 Core "
-    "and your own records.",
+    help="Check AI-generated NIST CSF 2.0 analyses with checks derived from NIST SP 1353's use "
+    "cases, the CSF 2.0 Core and your own records.",
     no_args_is_help=True,
     add_completion=False,
 )
@@ -59,8 +59,8 @@ def _main(
         ),
     ] = False,
 ) -> None:
-    """Check AI-generated NIST CSF 2.0 analyses against NIST SP 1353 rules, the CSF 2.0 Core and
-    your own records."""
+    """Check AI-generated NIST CSF 2.0 analyses with checks derived from NIST SP 1353's use
+    cases, the CSF 2.0 Core and your own records."""
 
 
 USE_CASES = ("uc1", "uc2", "uc3")

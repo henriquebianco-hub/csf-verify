@@ -4,9 +4,9 @@
 
 NIST's draft [SP 1353](https://csrc.nist.gov/pubs/sp/1353/ipd) shows how to use AI to build
 Cybersecurity Framework 2.0 analyses, and says the results "should always be reviewed by qualified
-personnel." csf-verify helps that reviewer. It checks an AI-generated analysis against the SP 1353
-rules, the official CSF 2.0 Core and your own records, and produces a report that shows every
-problem, the rule it breaks and the NIST text the rule comes from.
+personnel." csf-verify helps that reviewer. It runs checks derived from SP 1353's three use cases
+and the CSF 2.0 Core, plus checks against your own records, and produces a report that shows every
+problem, the check behind it and the NIST text that check is derived from.
 
 It runs on your computer, needs no AI or internet connection, and never uploads your documents.
 

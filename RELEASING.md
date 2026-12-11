@@ -82,17 +82,20 @@ Draft:
 > csf-verify is a free, open-source (Apache-2.0) tool that helps the "qualified personnel" whom
 > the initial public draft of SP 1353 asks to review AI output. It checks an AI-generated CSF 2.0
 > analysis, made with any AI tool following SP 1353's three use cases (Governance Review, Current
-> State Profile, Target State Profile), against:
+> State Profile, Target State Profile). Its checks are derived from SP 1353's three use cases and
+> the CSF 2.0 Core, and compare the analysis with:
 >
-> - the rules in SP 1353's prompts for that use case (required rows and columns, citation and
+> - what SP 1353's prompt for that use case asks for (required rows and columns, citation and
 >   status formats, observed versus documented evidence),
-> - the official CSF 2.0 Core (identifiers and outcome text, no CSF 1.1 carry-overs), and
+> - the official CSF 2.0 Core, loaded from the CSF 2.0 Reference Tool export (identifiers and
+>   outcome text; a CSF 1.1 identifier is reported with where NIST moved it), and
 > - the organization's own sources and records (citations that resolve, claims that agree with an
 >   inventory or risk register).
 >
 > It was built for SP 1353, but it also works for Target Profiles that start from a CSF 2.0
-> Community Profile. We reviewed all 16 listed on your CSF 2.0 Profiles page: the 9 that use only
-> CSF 2.0 Core outcomes work as they are, and the roadmap covers the rest. Next is a check that a
+> Community Profile. We reviewed all 16 listed on your CSF 2.0 Profiles page, checking every CSF
+> identifier in each available profile file against the Core: the 9 that use only CSF 2.0 Core
+> outcomes work as they are, and the roadmap covers the rest. Next is a check that a
 > Target Profile includes every outcome its community profile selects; after that, the Privacy
 > Framework outcomes in the Genomic Data profile, and the CSA and CRI catalogs if their terms
 > allow. The review is published here:

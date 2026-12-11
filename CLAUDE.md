@@ -7,7 +7,8 @@ Guidance for Claude Code when working in this repository.
 `csf-verify` checks AI-generated NIST CSF 2.0 analyses (made by any AI tool, following one of the
 three use cases in NIST SP 1353) against:
 
-1. the rules of that use case, as written by NIST,
+1. checks derived from that use case's NIST prompts (SP 1353 is a draft guide with prompts, not
+   rules: never call the checks "NIST's rules" in user-facing text),
 2. the official CSF 2.0 Core, and
 3. the organization's own sources and system of record.
 
@@ -93,7 +94,7 @@ src/csf_verify/
   report/           json, sarif, markdown, html, xlsx_annotate
     html/           report.html.j2, report.css, report.js, charts.py (SVG); inlined at render
 profiles/           csf-2.0/, sp1353-ipd/, sp1353-ipd-abbreviated/
-reference/          pinned copies of source documents (NIST prompts, template) with SHA256
+reference/          pinned copies of source documents (NIST prompts, template, CSF 2.0 export) with SHA256
 schemas/            profile.schema.json, findings.schema.json
 examples/device-lifecycle/   synthetic org, sources, register, inventory, AI analysis, expected/
   uc1/                       UC1 report (.docx), org config (citation keys), expected/
@@ -125,6 +126,7 @@ uv run csf-verify ui                      # open the browser page (served on 127
 uv run python scripts/fetch_pyodide.py    # download Pyodide for `csf-verify ui --pyodide-dir pyodide`
                                           # (CSFV_CHROMIUM=/path/to/chrome uses a local Chromium)
 uv run python scripts/update_golden.py    # rewrite every example's expected/ (deliberate changes only)
+uv run python scripts/build_core.py       # rebuild the Core snapshot from reference/nist-csf-2.0/
 uv run python scripts/make_device_lifecycle_uc3.py   # regenerate the UC3 example workbook
 uv run python scripts/make_device_lifecycle_uc1.py   # regenerate the UC1 example report (--clean too)
 uv run python scripts/gen_schemas.py      # regenerate schemas/ from the models
@@ -194,8 +196,7 @@ Short reference; the profiles are authoritative.
 
 ## Open items (check before building on them)
 
-- Confirm the CPRT JSON export URL for CSF 2.0. Until then the Core snapshot is built from the NIST
-  Organizational Profile Template v1.0 (columns A-B) by `scripts/build_core_from_template.py`.
+- None open. (Dec 11: the CPRT JSON export URL is confirmed; see `reference/nist-csf-2.0/`.)
 
 ## Decided
 

@@ -27,8 +27,9 @@ and which rule it breaks, so their time goes on judgment rather than proofreadin
 
 ## What it checks
 
-1. **The SP 1353 rules** for the use case the analysis follows, exactly as NIST wrote them in its
-   full prompts (or the shorter slide prompts, if that's what was used).
+1. **What the SP 1353 prompt asks for** in the use case the analysis follows: checks derived from
+   NIST's full prompts (or the shorter slide prompts, if that's what was used), each quoting the
+   passage it comes from. SP 1353 is a draft guide with example prompts, not a standard.
 2. **The official CSF 2.0 Core:** every identifier and outcome description.
 3. **Your own sources and records:** that citations point to documents you supplied, and that
    claims agree with your inventory, requirements list or risk register.
