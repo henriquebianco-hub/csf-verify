@@ -8,8 +8,9 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from csf_verify.cli import app, demo_inputs
+from csf_verify.cli import app
 from csf_verify.engine import RunInputs, run
+from csf_verify.examples import demo_inputs
 from csf_verify.loaders import InputFile
 from csf_verify.profiles import resolve
 from tests.conftest import EXAMPLE, NIST_TEMPLATE

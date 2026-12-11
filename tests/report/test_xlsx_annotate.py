@@ -11,8 +11,9 @@ import pytest
 from openpyxl.utils import get_column_letter
 from typer.testing import CliRunner
 
-from csf_verify.cli import app, demo_inputs
+from csf_verify.cli import app
 from csf_verify.engine import RunInputs, run
+from csf_verify.examples import demo_inputs
 from csf_verify.loaders import InputFile
 from csf_verify.report.xlsx_annotate import FILL, annotate, annotated_name
 from tests.conftest import EXAMPLE

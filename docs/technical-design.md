@@ -370,11 +370,45 @@ JavaScript on and off (R4), exercise filters, sorting, search and fragment links
 print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 adds the
 5,000-finding timing test (R14) and the scan in the dark theme (R15).
 
+## Browser page
+
+Added in v0.5 so that people who don't use a command line can run the checks. It runs the same
+package, not a rewrite, so the CLI's tests and golden files cover it too.
+
+- **Runtime.** Pyodide 314.0.8 (CPython 3.14 compiled to WebAssembly) runs in a module Web Worker,
+  so the page stays responsive. The worker loads Pyodide's own builds of pydantic, pydantic-core,
+  PyYAML, Jinja2, MarkupSafe and lxml (`web.PYODIDE_PACKAGES`), then unpacks
+  `csf-verify-bundle.zip`: csf-verify with its profiles and examples, plus the pure-Python
+  openpyxl, et_xmlfile, python-docx and pypdf, zipped from the local installation. No micropip and
+  no PyPI at run time.
+- **Flow.** `app.js` reads the chosen files as bytes and transfers them to the worker, which
+  writes them into Pyodide's in-memory file system and calls `csf_verify.browser.check(request)`.
+  That builds `RunInputs`, calls `engine.run`, and renders every output with
+  `outputs.render_outputs`, the same function `csf-verify check` writes files with. Outputs come
+  back as bytes; the page offers each as a Blob download and shows `report.html` in a sandboxed
+  frame (`sandbox="allow-scripts"`, no same-origin access).
+- **Same results.** Unit tests run `browser.check` in CPython and the end-to-end test runs it in
+  Chromium under Pyodide; both reproduce the examples' `expected/` files byte for byte.
+- **Privacy and policy.** The page's Content Security Policy allows only its own origin
+  (`connect-src 'self'`), plus the report's script by hash because the report frame inherits the
+  page's policy. The worker's policy (sent by `csf-verify ui` as a header) allows scripts and
+  fetches only from the page and Pyodide's location, and `'wasm-unsafe-eval'`. The end-to-end test
+  checks that every request goes to those two hosts and is a GET.
+- **Serving.** `csf-verify ui` builds the site into a temporary folder (`web.build_site`) and
+  serves it with the standard library on 127.0.0.1, port 8765 or the next free one, and opens the
+  browser. `--pyodide-dir` serves a local Pyodide (see `scripts/fetch_pyodide.py`) so nothing comes
+  from the internet; `--out` writes the static site for hosting. `csf-verify-ui.sh` and `.cmd`
+  at the repository root find uv or Python 3.11+, install into `.venv-ui` if needed, and otherwise
+  print links to python.org and uv.
+- **Hosting.** GitHub Pages hosting waits for the public repository (v1.0). The same `--out`
+  folder is what Pages will serve.
+
 ## Stack, testing, CI
 
 - **Language and packaging:** Python 3.11+, `uv` for environments and builds, published to PyPI.
-  Runtime deps: pydantic v2, typer, openpyxl, pyyaml, jinja2, markupsafe, python-docx, pypdf, httpx,
-  rapidfuzz. Dev deps add pytest, ruff, mypy, Playwright and axe-playwright-python for the report
+  Runtime deps: pydantic v2, typer, openpyxl, pyyaml, jinja2, markupsafe, python-docx, pypdf (and
+  httpx for the AI layer from v0.6). RapidFuzz was replaced in v0.5 by `fuzzy.py`, which gives the
+  same scores in pure Python (a test compares them), because Pyodide has no RapidFuzz build. Dev deps add pytest, ruff, mypy, Playwright and axe-playwright-python for the report
   tests (see [Open-source components for the report](#open-source-components-for-the-report)).
   All must stay usable under Pyodide for the browser build.
 - **Quality:** ruff (lint and format), mypy in strict mode on `src/`, pytest with coverage of at
@@ -418,7 +452,9 @@ print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 a
   inline SVG, no AI-generated UI. No third-party JS or CSS in the report after comparing Vega-Lite,
   Altair, ECharts, Plotly, Chart.js, uPlot, matplotlib and five table libraries.
 - [ ] Browser build: host Pyodide's files on the same GitHub Pages site rather than a CDN, so the
-  page also makes no third-party requests. Confirm size and load time before v1.x.
+  page also makes no third-party requests. Measured in v0.5: the page needs about 17 MB of
+  Pyodide (core plus nine packages, `scripts/fetch_pyodide.py`), and with a warm cache it is ready
+  in about 4 seconds. Decide at v1.0.
 - [ ] Confirm the CPRT JSON export URL and whether a CSF 2.0 OSCAL catalog exists to load instead.
   The NIST template's columns A and B are a fallback source for IDs and outcome text.
 - [x] Decide how UC1's .docx output is parsed into sections and per-category statuses: by

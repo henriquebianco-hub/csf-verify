@@ -39,7 +39,9 @@ A new profile for the final version will be added and become the default. The dr
 so analyses made under the draft can still be checked against the rules they followed.
 
 **Is there a version without the command line?**
-A web version that runs in your browser, with no installation and no upload, is planned for v0.5.
+Yes. The [browser page](web.md) runs the same checks inside your browser, with no upload. Until
+v1.0 you open it from the csf-verify folder (a double-click on Windows); from v1.0 it will also be
+on the project website with nothing to install.
 
 **Where can I see that the checks work?**
 [How csf-verify is validated](../validation.md) lists every rule with its NIST quote, where it

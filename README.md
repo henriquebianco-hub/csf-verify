@@ -13,8 +13,9 @@ qualified personnel." csf-verify helps that reviewer. It checks an AI-generated 
 
 and produces a report that lists every finding, the rule it breaks, and where that rule comes from.
 
-> **Status: v0.4.0.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
-> Use Case 3 (Target State Profile) work end to end. Not yet on PyPI. See the [product spec](docs/product-spec.md) and
+> **Status: v0.5.0.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
+> Use Case 3 (Target State Profile) work end to end, from the command line or a browser page.
+> Not yet on PyPI. See the [product spec](docs/product-spec.md) and
 > [technical design](docs/technical-design.md).
 
 New here? The [user guide](docs/guide/index.md) explains what csf-verify is for, how to install
@@ -35,6 +36,16 @@ uv run csf-verify demo --out demo-report
 
 Open `demo-report/report.html` in any browser. The demo checks a fictional AI-generated analysis
 with [20 planted mistakes](examples/device-lifecycle/README.md).
+
+### Prefer a page to the command line?
+
+Double-click `csf-verify-ui.cmd` (Windows) or run `./csf-verify-ui.sh` (macOS, Linux), or
+`uv run csf-verify ui`. A page opens in your browser: pick your files, select **Run the checks**,
+and read or download the same reports. The checks run inside the browser tab, so your files are
+not uploaded anywhere. If Python is missing, the launcher links to the download page. See
+[Use the browser page](docs/guide/web.md).
+
+### Command line
 
 To check your own Use Case 2 analysis (an XLSX on NIST's Organizational Profile template, with
 "Source register" and "Assumptions & evidence gaps" sheets):

@@ -5,6 +5,27 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Added
+
+- Browser page (`csf-verify ui`). Pick the analysis and your files, select **Run the checks**, and
+  read the report in the page or download every output (HTML, Markdown, JSON, SARIF, annotated
+  workbook). It runs csf-verify's own Python code in the browser through Pyodide 314.0.8, so the
+  findings and files are byte-for-byte those of `csf-verify check`, and the files you pick are not
+  uploaded anywhere. The page is served from your computer only (127.0.0.1); it downloads Pyodide
+  from cdn.jsdelivr.net, or from a local folder with `--pyodide-dir` (see
+  `scripts/fetch_pyodide.py`) for use without internet. `--out` writes it as a static site.
+- Launchers `csf-verify-ui.cmd` (Windows) and `csf-verify-ui.sh` (macOS, Linux): they find uv or
+  Python 3.11+, install csf-verify on first run, and open the page; without Python they link to
+  python.org and uv.
+- User guide page "Use the browser page"; privacy page section on the browser page.
+
+### Changed
+
+- RapidFuzz is no longer a dependency. `csf_verify.fuzzy` computes the same similarity scores in
+  pure Python (tests compare it with RapidFuzz), so every finding is unchanged.
+- `write_reports` now uses `outputs.render_outputs`, which returns each output as bytes; the
+  example inputs moved to `csf_verify.examples`.
+
 ## [0.4.0] - 2026-12-11
 
 ### Added

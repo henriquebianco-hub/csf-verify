@@ -5,8 +5,7 @@ from __future__ import annotations
 from pathlib import PurePath
 from typing import Any
 
-from rapidfuzz import fuzz
-
+from csf_verify import fuzzy
 from csf_verify.checks.context import CheckContext, Missing, Params
 from csf_verify.models import Finding, Location, RegisterEntry
 
@@ -26,7 +25,7 @@ def _matches(entry: RegisterEntry, org: list[RegisterEntry], threshold: int) -> 
             return True
         names = [o.title, PurePath(o.path).stem.replace("_", " ").replace("-", " ")]
         if entry.title and any(
-            n and fuzz.token_set_ratio(entry.title.lower(), n.lower()) >= threshold for n in names
+            n and fuzzy.token_set_ratio(entry.title.lower(), n.lower()) >= threshold for n in names
         ):
             return True
     return False

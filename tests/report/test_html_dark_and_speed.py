@@ -10,9 +10,9 @@ from typing import Any
 
 import pytest
 
-from csf_verify.cli import demo_inputs
 from csf_verify.core import load_core
 from csf_verify.engine import RunInputs, run
+from csf_verify.examples import demo_inputs
 from csf_verify.models import Counts, Location
 from csf_verify.report.html import render_html
 from csf_verify.report.html.charts import FILL

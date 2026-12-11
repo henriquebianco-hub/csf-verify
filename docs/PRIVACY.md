@@ -10,7 +10,7 @@ features that do talk to other services. If anything here is unclear, please
 
 ## What csf-verify does with your files
 
-When you run `csf-verify check`, the tool:
+When you run `csf-verify check`, or select **Run the checks** on the browser page, the tool:
 
 - **reads** the analysis, source documents, registers and records you name on the command line;
 - **never changes** those files. The annotated workbook is a new copy written next to the reports;
@@ -18,6 +18,24 @@ When you run `csf-verify check`, the tool:
   annotated workbook) only to the output folder you choose;
 - **makes no network connections.** The core checks contain no networking code at all, and they
   work with your network unplugged.
+
+### The browser page
+
+The [browser page](guide/web.md) (`csf-verify ui`) runs the same checks inside your browser tab:
+
+- **Your files are not uploaded.** The page reads the files you pick into the tab's memory, runs
+  the checks there, and creates the reports there. They are gone when you close the tab, unless
+  you download them.
+- **It is served from your own computer.** `csf-verify ui` starts a small web server that only
+  your computer can reach (127.0.0.1). It serves the page and nothing else, and keeps no logs.
+- **One download from the internet: Pyodide.** To run Python in the browser, the page downloads
+  Pyodide 314.0.8 (Python compiled for web browsers, about 17 MB) from its official download site,
+  cdn.jsdelivr.net. That request carries the usual web request details (such as your IP address,
+  under jsDelivr's privacy policy) but nothing about you or your files. The page's Content
+  Security Policy allows the code that handles your files to contact only that site and your own
+  computer, and the automated tests check that every request it makes is a download (a GET).
+- **Fully offline is possible.** With `csf-verify ui --pyodide-dir` pointing at a downloaded
+  Pyodide release, the page makes no internet connections at all.
 
 The HTML report is a single self-contained file. It loads no fonts, scripts or images from the
 internet, and its Content Security Policy blocks it from contacting any server, so opening it does
@@ -39,13 +57,15 @@ keeps the document properties (such as author) of the spreadsheet you gave it, a
 
 ## Optional features that use other services
 
-None of these are on by default, and the core checks never need them.
+None of these are on by default, and the core checks never need them. The browser page is
+listed because it downloads Pyodide when you open it.
 
 | Feature | Status | What leaves your computer |
 | --- | --- | --- |
 | AI-assisted checks (`--ai`) | Planned | Only the claim being checked and the passage it cites, sent to the AI provider **you** configure. With a local model (for example through Ollama), nothing leaves your computer. Your API key is read from your environment and never written to a report or cache. |
 | Documentation website | From v1.0 | Opening the site on GitHub Pages sends GitHub the usual web request details (such as your IP address), under GitHub's privacy statement. The site loads no web fonts, analytics or trackers. |
-| Browser version | Planned | Your files are read inside your browser and are not uploaded. The website host receives the usual web request details (such as your IP address) when you open the page, under its own privacy policy. |
+| Browser page (`csf-verify ui`) | Available | Your files are not uploaded. The page downloads Pyodide from cdn.jsdelivr.net, sending the usual web request details but nothing about your files (see [The browser page](#the-browser-page)). |
+| Browser page on the website | From v1.0 | The same page, hosted with the documentation site. Your files are still not uploaded; GitHub receives the usual web request details when you open the page. |
 
 This table will be updated before any of these ships.
 
@@ -61,4 +81,4 @@ Questions or concerns about privacy: open an issue on the
 [GitHub repository](https://github.com/henriquebianco-hub/csf-verify/issues). For anything
 sensitive, see [SECURITY.md](SECURITY.md) for how to reach the maintainer privately.
 
-*Last updated: December 11, 2026 (csf-verify 0.4.0).*
+*Last updated: December 11, 2026 (csf-verify 0.5.0).*

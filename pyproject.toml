@@ -26,7 +26,6 @@ dependencies = [
   "markupsafe>=3.0.2,<4",
   "python-docx>=1.1",
   "pypdf>=5.0",
-  "rapidfuzz>=3.9",
 ]
 
 [project.scripts]
@@ -47,6 +46,7 @@ dev = [
   "pytest-playwright==0.10.0",
   "axe-playwright-python==0.1.10",
   "zensical>=0.1.6",
+  "rapidfuzz>=3.9",
 ]
 
 [build-system]
@@ -62,11 +62,13 @@ packages = ["src/csf_verify"]
 "examples/device-lifecycle" = "csf_verify/_data/examples/device-lifecycle"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "profiles", "schemas", "examples", "reference", "tests", "scripts", "docs", "LICENSE", "NOTICE", "README.md", "THIRD_PARTY.md", "CHANGELOG.md"]
+include = ["src", "profiles", "csf-verify-ui.sh", "csf-verify-ui.cmd", "schemas", "examples", "reference", "tests", "scripts", "docs", "LICENSE", "NOTICE", "README.md", "THIRD_PARTY.md", "CHANGELOG.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["browser: HTML report tests in a real browser (Playwright, network blocked)"]
+markers = [
+  "browser: tests in a real browser (Playwright); the report tests block the network, the web page tests load Pyodide from its site",
+]
 addopts = "-m 'not browser'"
 
 [tool.ruff]
@@ -83,5 +85,5 @@ python_version = "3.11"
 files = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["openpyxl.*", "docx.*", "rapidfuzz.*"]
+module = ["openpyxl.*", "docx.*"]
 ignore_missing_imports = true

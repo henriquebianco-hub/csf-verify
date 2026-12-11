@@ -61,6 +61,13 @@ It verifies analyses. It never generates CSF analyses and never declares an orga
   No third-party JS, CSS or fonts in the report (see "Open-source components for the report" in
   `docs/technical-design.md`); anything ever inlined must be MIT/BSD/Apache-2.0, pinned with SHA256,
   with its license text embedded in the report.
+- **The browser page runs the same code.** `src/csf_verify/web/` is a static page that runs the
+  package under Pyodide (Python compiled to WebAssembly) in a Web Worker; `csf_verify/browser.py`
+  is its entry point. Code the checks and reports import must stay pure Python or ship with
+  Pyodide (`web.PYODIDE_PACKAGES`), so no Typer, RapidFuzz or other compiled dependency outside
+  `cli.py` (a test enforces this). Files the user picks never leave the tab; the page itself loads
+  nothing from the internet, and only the worker may fetch Pyodide (pinned version, from
+  cdn.jsdelivr.net or `--pyodide-dir`). Same plain-JS, `textContent`-only rules as the report.
 - **Data hygiene.** Only public information and synthetic data. No employer code, data, documents
   or confidential information, ever. Example content is fictional. From endoflife.date use dates
   only, not its product descriptions (those are CC BY-SA from Wikipedia).
@@ -69,7 +76,13 @@ It verifies analyses. It never generates CSF analyses and never declares an orga
 
 ```
 src/csf_verify/
-  cli.py            Typer CLI
+  cli.py            Typer CLI (the only module that imports Typer)
+  examples.py       built-in example inputs (demo, tests, browser page)
+  outputs.py        render a report into its output files as bytes (CLI and browser)
+  browser.py        entry point the browser page calls under Pyodide
+  fuzzy.py          pure-Python similarity scores (same as RapidFuzz's ratio/token_set_ratio)
+  web/              browser page: static/ (index.html, app.js, worker.js, app.css), build_site,
+                    bundle zip, server.py for `csf-verify ui` (127.0.0.1 only)
   models.py         Pydantic models: Analysis, Row, Citation, Source, Record, Finding
   core/             CSF 2.0 Core loader + vendored CPRT JSON snapshot (with SHA256 + export date)
   loaders/          xlsx/csv tables, UC1 reports (document.py: docx/md into sections and Category
@@ -106,7 +119,10 @@ uv run csf-verify check examples/device-lifecycle/analysis-uc2.xlsx --use-case u
   --sources examples/device-lifecycle/sources --register examples/device-lifecycle/register.csv \
   --records examples/device-lifecycle/inventory.csv --out /tmp/report
 uv run csf-verify report /tmp/report/findings.json --out /tmp/report   # re-render reports
-uv run pytest tests/report -m browser     # HTML report browser tests (Playwright, network blocked)
+uv run pytest tests/report tests/web -m browser   # browser tests (Playwright; the report tests
+                                          # block the network, the web page tests fetch Pyodide)
+uv run csf-verify ui                      # open the browser page (served on 127.0.0.1)
+uv run python scripts/fetch_pyodide.py    # download Pyodide for `csf-verify ui --pyodide-dir pyodide`
                                           # (CSFV_CHROMIUM=/path/to/chrome uses a local Chromium)
 uv run python scripts/update_golden.py    # rewrite every example's expected/ (deliberate changes only)
 uv run python scripts/make_device_lifecycle_uc3.py   # regenerate the UC3 example workbook
@@ -121,8 +137,8 @@ uv run python scripts/make_device_lifecycle_analysis.py --clean   # regenerate t
 
 Before declaring work done: tests, ruff, and mypy pass, and if profiles changed, the rule docs and
 `docs/validation.md` are regenerated and golden files updated deliberately (never just to make a
-test pass; explain the change in the commit message). If the report changed, the HTML browser
-tests pass too.
+test pass; explain the change in the commit message). If the report or the web page changed, the
+browser tests pass too.
 
 ## How to add things
 

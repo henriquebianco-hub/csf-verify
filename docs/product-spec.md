@@ -75,7 +75,7 @@ and that AI-assisted mappings should "retain identifiers, source context, proven
 
 A Python library with a CLI on top (`pip install`, one command), reading the spreadsheets
 practitioners already have and writing results back into a spreadsheet they can open. From v0.5, a
-browser version runs the same engine locally in the page (no install, no upload to any server),
+browser page runs the same engine locally in the page (no upload to any server),
 opened with `csf-verify ui` and, from v1.0, hosted free on GitHub Pages.
 
 | Area | v1 | Later |
@@ -143,8 +143,8 @@ Every later release keeps R1 to R13. v0.2 adds these two:
 | R14 | Opens within 2 seconds and stays responsive with 5,000 findings | Browser test with a generated fixture |
 | R15 | A dark theme follows the system setting and still meets R10 | Accessibility scan in both themes |
 
-The browser version planned for v0.5 shows this same report, produced by the same code, for the
-files the user picks in the page.
+The browser page (v0.5) shows this same report, produced by the same code, for the files the user
+picks in the page.
 
 **Why not AI-generated UI.** We looked at frameworks where a language model writes the interface at
 view time, such as OpenUI. They would add a model call to every report, a running cost, and pages
