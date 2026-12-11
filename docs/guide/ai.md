@@ -48,7 +48,9 @@ csf-verify check analysis.xlsx --sources sources/ --ai --ai-provider openai-comp
   --ai-endpoint http://localhost:8080/v1 --ai-model qwen3.5-4b
 ```
 
-LM Studio (`http://localhost:1234/v1`) and vLLM work the same way. With these servers, turn off
+LM Studio (`http://localhost:1234/v1`), vLLM and [Strata](https://github.com/Niko1221/Strata)
+(a local AI app aimed at running larger models on consumer graphics cards) work the same way:
+start their local server and give its address with `--ai-endpoint`. With these servers, turn off
 the model's "thinking" in the server's own settings for faster answers (see below).
 
 Small models are slower on a CPU: expect a few seconds per question. A full UC2 analysis asks
