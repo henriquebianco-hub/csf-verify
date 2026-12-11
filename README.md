@@ -13,8 +13,8 @@ qualified personnel." csf-verify helps that reviewer. It checks an AI-generated 
 
 and produces a report that lists every finding, the rule it breaks, and where that rule comes from.
 
-> **Status: v0.1 in development.** Use Case 2 (Current State Profile) works end to end. Not yet
-> on PyPI. See the [product spec](docs/product-spec.md) and
+> **Status: v0.2 in development.** Use Case 2 (Current State Profile) and Use Case 3 (Target
+> State Profile) work end to end. Not yet on PyPI. See the [product spec](docs/product-spec.md) and
 > [technical design](docs/technical-design.md).
 
 ## Quick start
@@ -37,6 +37,15 @@ To check your own Use Case 2 analysis (an XLSX on NIST's Organizational Profile 
 uv run csf-verify check my-analysis.xlsx --use-case uc2 \
   --sources my-sources/ --register my-register.csv \
   --risk-register my-risk-register.xlsx --out my-report
+```
+
+A Use Case 3 analysis cites your own document keys, so declare them under `citations` in a
+`csf-verify.org.yaml` and pass your requirements list with their priorities as
+`--records requirements.csv` (see the [Use Case 3 example](examples/device-lifecycle/uc3/README.md)):
+
+```bash
+uv run csf-verify check my-target-profile.xlsx --use-case uc3 \
+  --org-config csf-verify.org.yaml --records requirements.csv --out my-report
 ```
 
 The command writes `report.html`, `report.md` and `findings.json`, and exits with status 1 when

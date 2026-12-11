@@ -81,6 +81,7 @@ profiles/           csf-2.0/, sp1353-ipd/, sp1353-ipd-abbreviated/, sp1353-comme
 reference/          pinned copies of source documents (NIST prompts, template) with SHA256
 schemas/            profile.schema.json, findings.schema.json
 examples/device-lifecycle/   synthetic org, sources, register, inventory, AI analysis, expected/
+  uc3/                       UC3 analysis, requirements, org config (citation keys), expected/
 tests/              unit tests per check type, profile tests, golden tests on examples
 docs/               MkDocs site; docs/rules/ is generated from profiles, do not hand-edit
 ```
@@ -93,14 +94,16 @@ uv run pytest                             # all tests
 uv run pytest tests/checks/test_citation_required.py   # one file
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
-uv run csf-verify demo                    # run on the example pack
+uv run csf-verify demo                    # run on the example pack (UC2)
+uv run csf-verify demo --use-case uc3     # run on the UC3 example (examples/device-lifecycle/uc3)
 uv run csf-verify check examples/device-lifecycle/analysis-uc2.xlsx --use-case uc2 \
   --sources examples/device-lifecycle/sources --register examples/device-lifecycle/register.csv \
   --records examples/device-lifecycle/inventory.csv --out /tmp/report
 uv run csf-verify report /tmp/report/findings.json --out /tmp/report   # re-render reports
 uv run pytest tests/report -m browser     # HTML report browser tests (Playwright, network blocked)
                                           # (CSFV_CHROMIUM=/path/to/chrome uses a local Chromium)
-uv run python scripts/update_golden.py    # rewrite examples/device-lifecycle/expected/ (deliberate changes only)
+uv run python scripts/update_golden.py    # rewrite both examples' expected/ (deliberate changes only)
+uv run python scripts/make_device_lifecycle_uc3.py   # regenerate the UC3 example workbook
 uv run python scripts/gen_schemas.py      # regenerate schemas/ from the models
 uv run python scripts/gen_rule_docs.py    # regenerate docs/rules/ from profiles
 ```

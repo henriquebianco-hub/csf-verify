@@ -1,0 +1,407 @@
+# Baseline rules for SP 1353 IPD Use Case 3 (Target State Profile), following NIST's full
+# prompt exactly. Every quote below appears verbatim (whitespace aside) in
+# reference/nist-sp1353-ipd/Use Case 3 - Full Prompt.txt; tests/test_profiles.py checks this.
+#
+# The prompt cites the organization's own document keys (its example uses a fictional bank's
+# keys). Those are organization specifics, so this profile declares no citation patterns: the
+# organization declares them under `citations` in csf-verify.org.yaml, with these kind names:
+#   requirement  the organization's security requirements (cited first in column Q)
+#   handbook     its policy handbook (cited second)
+#   risk         its risk register (cited last)
+id: sp1353-ipd.uc3
+version: 0.1.0
+title: "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)"
+layer: baseline
+use_case: uc3
+prompt_variant: full
+source:
+  document: "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt"
+  file: "Use Case 3 - Full Prompt.txt"
+  date: 2026-08-19
+  url: "https://csrc.nist.gov/pubs/sp/1353/ipd"
+  sha256: 4010bceaee38d11414db7413a0404bda92b9095ece7ba7f6cdd2bd04e4ac1179  # UseCase3 ZIP
+  file_sha256: 4a43e0721fd88ce8db8847b1197cedbe375461c95dc4c25802f706cf97eadfab
+
+layout:
+  template: csf-2.0-org-profile-v1.0
+  sheet: "Current and Target Profile"
+  header_row: 1
+  outcome_id_column: A
+  outcome_text_column: B
+  # Header names of NIST's CSF 2.0 Organizational Profile Template v1.0.
+  columns:
+    A: "CSF Outcome (Function, Category, or Subcategory)"
+    B: "CSF Outcome Description"
+    C: "Included in Profile?"
+    D: "Rationale"
+    E: "Current Priority"
+    F: "Current Status"
+    G: "Current Policies, Processes, and Procedures"
+    H: "Current Internal Practices"
+    I: "Current Roles and Responsibilities"
+    J: "Current Selected Informative References"
+    K: "Current Artifacts and Evidence"
+    L: "Target Priority"
+    M: "Target CSF Tier"
+    N: "Target Policies, Processes, and Procedures"
+    O: "Target Internal Practices"
+    P: "Target Roles and Responsibilities"
+    Q: "Target Selected Informative References"
+    R: "Notes"
+    S: "Considerations"
+  # The one sheet the response adds (Response 1), looked for in the same workbook or passed as
+  # a separate file with --assumptions.
+  assumptions: {names: ["Assumptions & Evidence Gaps", "Assumptions"]}
+
+rules:
+  # --- The profile table -------------------------------------------------------------------
+  - id: sp1353-ipd.uc3.row-set
+    title: All 134 outcomes (Functions, Categories, Subcategories), in Column A order, one row each
+    check: row_set
+    params: {level: all, order: true}
+    severity: error
+    source:
+      locator: "Objective"
+      quote: "Define and justify a target state for every outcome in Column A of the CSF 2.0 core, in Column A order, one row per outcome."
+
+  - id: sp1353-ipd.uc3.no-blank
+    title: Columns C, L, N, O, P and Q are filled on every row
+    check: cell_not_blank
+    params: {columns: [C, L, N, O, P, Q], level: all}
+    severity: error
+    source:
+      locator: "Response 1 (Deliverable)"
+      quote: "a copy of the attached workbook with columns C, D, L, M, N, O, P, Q populated for all 134 outcomes."
+    notes: >-
+      Columns D and M are left out here because Objective 1 limits them: D only where C is no
+      or the inclusion is non-obvious, M only on Function and Category rows. Their own rules
+      cover them.
+
+  - id: sp1353-ipd.uc3.untouched-columns
+    title: Current-profile columns (E to K) stay untouched
+    check: cell_blank
+    params: {columns: [E, F, G, H, I, J, K], level: all}
+    severity: warning
+    source:
+      locator: "Objective 1 (Populate these template columns)"
+      quote: "**1. Populate these template columns** (leave all others untouched):"
+    notes: >-
+      Columns R (Notes) and S (Considerations) are not checked, because the prompt asks for
+      notes on requirement-vs-exposure disagreements and sends justifications and rejected
+      alternatives to Considerations (S).
+
+  - id: sp1353-ipd.uc3.c-values
+    title: Column C (Included in Profile?) is yes or no
+    check: allowed_prefix
+    params: {column: C, level: all, values: ["yes", "no"]}
+    severity: error
+    source:
+      locator: "Objective 1 (Column C)"
+      quote: "`yes` / `no` — with reasoning in D if `no`"
+
+  - id: sp1353-ipd.uc3.d-when-excluded
+    title: A row excluded from the profile gives its reasoning in column D
+    check: text_pattern
+    params:
+      column: D
+      level: all
+      when_column: C
+      when_pattern: '(?i)^\s*no\b'
+      require: [{pattern: '\S', label: "give a rationale"}]
+      skip_blank: false
+      reason: "Column C says the outcome is not in the profile."
+    severity: error
+    source:
+      locator: "Objective 1 (Column C)"
+      quote: "`yes` / `no` — with reasoning in D if `no`"
+
+  - id: sp1353-ipd.uc3.l-values
+    title: Column L (Target Priority) is Mandatory, High, Medium or Low
+    check: allowed_prefix
+    params: {column: L, level: all, values: [Mandatory, High, Medium, Low]}
+    severity: error
+    source:
+      locator: "Objective 1 (Column L)"
+      quote: "`Mandatory` / `High` / `Medium` / `Low` — see selection rule below"
+
+  - id: sp1353-ipd.uc3.mandatory-floor
+    title: An outcome citing a Mandatory requirement is targeted at Mandatory
+    check: cited_record_value
+    params:
+      column: Q
+      level: all
+      citation_kind: requirement
+      record_set: requirements
+      id_field: id
+      field: priority
+      values: [Mandatory]
+      target_column: L
+      target_values: [Mandatory]
+      reason: "A Mandatory requirement cannot be targeted below Mandatory."
+    severity: error
+    source:
+      locator: "Objective 2 (Selection rule for Column L), item 1"
+      quote: "a Mandatory requirement cannot be targeted below `Mandatory` regardless of exposure"
+    notes: >-
+      Needs the organization's requirements as a records file named requirements (for example
+      --records requirements.csv) with id and priority columns. Citations are read from
+      column Q using the organization's requirement citation pattern.
+
+  - id: sp1353-ipd.uc3.m-subcategory-blank
+    title: Column M (Target CSF Tier) is blank on Subcategory rows
+    check: cell_blank
+    params: {columns: [M], level: subcategory}
+    severity: error
+    source:
+      locator: "Objective 1 (Column M)"
+      quote: "Functions and Categories only (1–4). Leave blank at Subcategory level"
+
+  - id: sp1353-ipd.uc3.m-rollup-filled
+    title: Column M (Target CSF Tier) is set on every Function and Category row
+    check: cell_not_blank
+    params: {columns: [M], level: rollup}
+    severity: error
+    source:
+      locator: "Style (Function and Category rows)"
+      quote: "Set Target CSF Tier here."
+
+  - id: sp1353-ipd.uc3.m-values
+    title: Column M (Target CSF Tier) is 1, 2, 3 or 4
+    check: allowed_prefix
+    params: {column: M, level: rollup, values: ["1", "2", "3", "4"]}
+    severity: error
+    source:
+      locator: "Objective 1 (Column M)"
+      quote: "Functions and Categories only (1–4). Leave blank at Subcategory level"
+
+  # --- Column N: epistemic state and best-practice labels ---------------------------------
+  - id: sp1353-ipd.uc3.n-state
+    title: Column N states Addressed, Partially addressed or Not addressed
+    check: text_pattern
+    params:
+      column: N
+      level: all
+      require:
+        - pattern: '(?i)\b(?:partially |not )?addressed\s*(?:[—–:;.)-]|$)'
+          label: "state Addressed, Partially addressed or Not addressed"
+    severity: error
+    source:
+      locator: "Objective 3 (epistemic state)"
+      quote: "**3. Assign one epistemic state per row** and make it visible in N:"
+    notes: >-
+      The state is recognized when it is followed by a dash, colon, period or closing
+      parenthesis (for example "Addressed — Maintain ..." or "... (Partially addressed)").
+
+  - id: sp1353-ipd.uc3.not-addressed-best-practice
+    title: A Not addressed row proposes its target only as "Best practice applied:"
+    check: text_pattern
+    params:
+      column: N
+      level: all
+      when_pattern: '(?i)\bnot addressed\b'
+      require: [{pattern: 'Best practice applied:', label: "label its target 'Best practice applied:'"}]
+      reason: "A Not addressed row proposes a target only as a labeled best-practice extension."
+    severity: error
+    source:
+      locator: "Objective 3 (Not addressed)"
+      quote: "Only then propose a target, and only prefixed `Best practice applied:` with the standard named."
+
+  - id: sp1353-ipd.uc3.best-practice-names-standard
+    title: '"Best practice applied:" names the standard applied'
+    check: text_pattern
+    params:
+      column: N
+      level: all
+      when_pattern: '(?i)best practice applied:'
+      require:
+        - pattern: '(?is)best practice applied:.*\b(?:NIST|ISO|IEC|CIS|OWASP|PCI|FFIEC|CRI|COBIT|ENISA|ETSI|IEEE|SOC 2|CSA)\b'
+          label: "name the standard after 'Best practice applied:'"
+    severity: warning
+    source:
+      locator: "Objective 3 (Not addressed)"
+      quote: "Only then propose a target, and only prefixed `Best practice applied:` with the standard named."
+    notes: >-
+      Heuristic: looks for the name of a common standards body after the label. A standard
+      from another body is reported and needs a human look.
+
+  - id: sp1353-ipd.uc3.n-no-citations
+    title: Column N carries no citations; they go in column Q
+    check: citation_absent
+    params: {columns: [N], level: all, reason: "All citations go in column Q."}
+    severity: error
+    source:
+      locator: "Objective 1 (Column Q); Style (Column N)"
+      quote: "**All citations go here, not inline in N**"
+
+  - id: sp1353-ipd.uc3.n-imperative
+    title: Column N is an imperative sentence that starts with a verb
+    check: text_pattern
+    params:
+      column: N
+      level: all
+      forbid:
+        - pattern: '(?is)^(?!.*(?:best practice applied:|not addressed))\s*(?:(?:partially )?addressed\s*[—–:;.-]\s*)?(?P<show>(?:the|a|an|this|these|those|there|it|its|we|our|they|all|each|every|no|none|currently)\b|[a-z]+ing\b|[a-z]+(?<![su])s\b)'
+          label: "does not start with an imperative verb"
+        - pattern: '(?is)best practice applied:\s*(?P<show>(?:the|a|an|this|these|those|there|it|its|we|our|they|all|each|every|no|none|currently)\b|[a-z]+ing\b|[a-z]+(?<![su])s\b)'
+          label: "does not start its best-practice target with an imperative verb"
+    severity: warning
+    source:
+      locator: "Style (Column N)"
+      quote: "imperative sentence, ≤ 55 words. Start with a verb"
+    notes: >-
+      Heuristic: after an optional state label, the first word must not be an article,
+      pronoun, quantifier, -ing form or third-person verb ("Ensures"). On Not addressed rows,
+      the first clause states the gap, so the words after "Best practice applied:" are tested
+      instead.
+
+  - id: sp1353-ipd.uc3.n-word-limit
+    title: Column N is at most 55 words
+    check: word_limit
+    params:
+      columns: [N]
+      max_words: 55
+      level: all
+      strip_prefixes: [Addressed, Partially addressed, Not addressed]
+    severity: warning
+    source:
+      locator: "Style (Column N)"
+      quote: "imperative sentence, ≤ 55 words."
+    notes: A leading state label is not counted.
+
+  - id: sp1353-ipd.uc3.o-word-limit
+    title: Column O is at most 40 words
+    check: word_limit
+    params: {columns: [O], max_words: 40, level: all}
+    severity: warning
+    source:
+      locator: "Style (Column O)"
+      quote: "observable, testable practice, ≤ 40 words."
+
+  - id: sp1353-ipd.uc3.p-role-titles
+    title: Column P lists role titles only, comma-separated
+    check: list_items
+    params:
+      columns: [P]
+      level: all
+      separator: ","
+      max_words: 6
+      noun: role title
+      forbid: [{pattern: '[.;:!?]', label: "contains sentence punctuation"}]
+    severity: warning
+    source:
+      locator: "Style (Column P)"
+      quote: "role titles only, comma-separated. No prose."
+    notes: "Heuristic: a title longer than six words or with sentence punctuation reads as prose."
+
+  - id: sp1353-ipd.uc3.tone-terms
+    title: Columns N and O avoid aspirational verbs and hedging
+    check: forbidden_terms
+    params:
+      columns: [N, O]
+      level: all
+      terms:
+        - {pattern: '\bstriv(e|es|ing) to\b|\bendeavou?r', label: "an aspirational verb"}
+        - {pattern: '\b(where|when|as) (possible|feasible|practical|practicable|appropriate)\b|\bif possible\b|\bto the extent possible\b', label: "hedging"}
+    severity: warning
+    source:
+      locator: "Tone"
+      quote: "No hedging, no marketing language, no aspirational verbs (\"strive to,\" \"endeavour\")."
+    notes: Heuristic word search; a human should confirm each hit.
+
+  # --- Column Q: citations -----------------------------------------------------------------
+  - id: sp1353-ipd.uc3.citation-keys-declared
+    title: The organization's citation keys are declared
+    check: citation_kinds_declared
+    params: {kinds: [requirement, handbook, risk]}
+    severity: warning
+    source:
+      locator: "Context (Sources)"
+      quote: "Cite with these exact keys:"
+    notes: >-
+      The keys are the organization's own, so they are declared in csf-verify.org.yaml, not in
+      this profile. Without them the citation rules below cannot run.
+
+  - id: sp1353-ipd.uc3.q-citation-required
+    title: Column Q carries citation keys
+    check: citation_required
+    params:
+      columns: [Q]
+      level: all
+      exempt_patterns: ['(?i)^\s*(no|none)\b']
+    severity: error
+    source:
+      locator: "Style"
+      quote: "Source-grounded and traceable. No fabrication."
+    notes: >-
+      A cell that begins "No" or "None" (for example on a Not addressed row whose target is
+      best practice) states an absence rather than a claim and is not reported.
+
+  - id: sp1353-ipd.uc3.q-citation-order
+    title: Column Q lists requirements first, then the handbook, then the risk register
+    check: citation_order
+    params: {column: Q, level: all, kind_order: [requirement, handbook, risk]}
+    severity: warning
+    source:
+      locator: "Style (Column Q)"
+      quote: "citation keys, semicolon-separated, requirements first, then Handbook, then register."
+
+  # --- Assumptions & Evidence Gaps sheet ---------------------------------------------------
+  - id: sp1353-ipd.uc3.assumptions-present
+    title: The Assumptions & Evidence Gaps sheet is present
+    check: section_present
+    params: {section: assumptions, label: "Assumptions & Evidence Gaps sheet"}
+    severity: error
+    source:
+      locator: "Response 1 (Deliverable)"
+      quote: "Add one new sheet — `Assumptions & Evidence Gaps`."
+
+  - id: sp1353-ipd.uc3.assumptions-sections
+    title: The Assumptions & Evidence Gaps sheet has sections (a) to (e)
+    check: section_mentions
+    params:
+      section: assumptions
+      label: "Assumptions & Evidence Gaps sheet"
+      items:
+        - {pattern: '(?i)\(a\)|no explicit target', label: "have section (a), no explicit target in the sources"}
+        - {pattern: '(?i)\(b\)|cost, tooling', label: "have section (b), cost, tooling, staffing not confirmed"}
+        - {pattern: '(?i)\(c\)|dependencies and sequencing', label: "have section (c), dependencies and sequencing"}
+        - {pattern: '(?i)\(d\)|conflicts resolved', label: "have section (d), conflicts resolved"}
+        - {pattern: '(?i)\(e\)|source fitness', label: "have section (e), source fitness"}
+    severity: error
+    source:
+      locator: "Response 2"
+      quote: "**2. On that sheet and summarized in chat**, list:"
+    notes: >-
+      A section is recognized by its letter in parentheses or by its heading words.
+
+  - id: sp1353-ipd.uc3.assumptions-cover-not-addressed
+    title: Every Not addressed row appears on the Assumptions & Evidence Gaps sheet
+    check: cross_reference
+    params:
+      column: N
+      level: all
+      markers: ["Not addressed"]
+      section: assumptions
+      label: "Assumptions & Evidence Gaps sheet"
+      match: text
+    severity: error
+    source:
+      locator: "Response 2 (a)"
+      quote: "**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied."
+    notes: >-
+      The outcome ID may appear anywhere on the sheet. A row counts as Not addressed when
+      column N says so.
+
+  # --- System of record -------------------------------------------------------------------
+  - id: sp1353-ipd.uc3.records-agree
+    title: Claims agree with the organization's system of record
+    check: record_consistency
+    severity: error
+    source:
+      document: "NIST SP 1353 ipd (PDF)"
+      locator: "pp. 3, 7"
+      quote: "AI-generated content should always be reviewed by qualified personnel."
+    notes: >-
+      The comparison method is csf-verify's: the organization declares which claims map to
+      which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs
+      without that config and a --records file.

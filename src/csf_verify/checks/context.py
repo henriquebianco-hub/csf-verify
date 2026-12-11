@@ -33,7 +33,10 @@ class Params(BaseModel):
 
 
 class LevelParams(Params):
-    level: str = "subcategory"  # function | category | subcategory | all
+    level: str = "subcategory"  # function | category | subcategory | rollup | all
+
+
+ROLLUP_LEVELS = ("function", "category")
 
 
 @dataclass(frozen=True)
@@ -74,9 +77,12 @@ class CheckContext:
         return Location(sheet=row.sheet, row=row.row, column=column, outcome_id=row.outcome_id)
 
     def rows(self, level: str = "subcategory") -> list[Row]:
+        """Rows at ``level``: function, category, subcategory, ``rollup`` (Function and
+        Category rows together) or ``all``."""
         if level == "all":
             return list(self.analysis.rows)
-        return [r for r in self.analysis.rows if level_of(r.outcome_id) == level]
+        wanted = ROLLUP_LEVELS if level == "rollup" else (level,)
+        return [r for r in self.analysis.rows if level_of(r.outcome_id) in wanted]
 
     def column_name(self, column: str) -> str:
         return self.layout.columns.get(column, "")

@@ -1,4 +1,4 @@
-"""Rewrite examples/device-lifecycle/expected/ from `csf-verify demo`.
+"""Rewrite examples/device-lifecycle/expected/ and uc3/expected/ from `csf-verify demo`.
 
 Run only after a deliberate change to rules, messages or report layout, and explain the change in
 the commit message. Never run it just to make a failing test pass.
@@ -19,11 +19,13 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main() -> None:
     os.environ.pop("SOURCE_DATE_EPOCH", None)
-    result = run(demo_inputs())
-    for path in write_reports(
-        result.report, ROOT / "examples/device-lifecycle/expected", list(FORMATS)
+    for use_case, folder in (
+        ("uc2", "examples/device-lifecycle/expected"),
+        ("uc3", "examples/device-lifecycle/uc3/expected"),
     ):
-        print(f"wrote {path.relative_to(ROOT)}")
+        result = run(demo_inputs(use_case=use_case))
+        for path in write_reports(result.report, ROOT / folder, list(FORMATS)):
+            print(f"wrote {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

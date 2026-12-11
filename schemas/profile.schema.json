@@ -88,6 +88,26 @@
       "title": "LayoutSpec",
       "type": "object"
     },
+    "Pattern": {
+      "additionalProperties": false,
+      "description": "``pattern``: a regular expression (use ``(?i)`` to ignore case). A named group ``show``,\nif present, is the part a forbidden match quotes. ``label``: completes the message, as in\n\"Column N for ID.AM-01 does not <label>\" (required) or \"Column N for ID.AM-01 <label>\"\n(forbidden).",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "pattern": {
+          "title": "Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern",
+        "label"
+      ],
+      "title": "Pattern",
+      "type": "object"
+    },
     "ProfileSource": {
       "additionalProperties": false,
       "properties": {
@@ -190,6 +210,54 @@
           "if": {
             "properties": {
               "check": {
+                "const": "citation_absent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_citation_absent"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "citation_kinds_declared"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_citation_kinds_declared"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "citation_order"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_citation_order"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
                 "const": "citation_required"
               }
             }
@@ -214,6 +282,22 @@
             "properties": {
               "params": {
                 "$ref": "#/$defs/params_citation_resolves"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "cited_record_value"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_cited_record_value"
               }
             }
           }
@@ -278,6 +362,22 @@
             "properties": {
               "params": {
                 "$ref": "#/$defs/params_forbidden_terms"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "list_items"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_list_items"
               }
             }
           }
@@ -382,6 +482,22 @@
           "if": {
             "properties": {
               "check": {
+                "const": "section_mentions"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_section_mentions"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
                 "const": "section_present"
               }
             }
@@ -390,6 +506,22 @@
             "properties": {
               "params": {
                 "$ref": "#/$defs/params_section_present"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "text_pattern"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_text_pattern"
               }
             }
           }
@@ -417,19 +549,26 @@
             "allowed_prefix",
             "cell_blank",
             "cell_not_blank",
+            "citation_absent",
+            "citation_kinds_declared",
+            "citation_order",
             "citation_required",
             "citation_resolves",
+            "cited_record_value",
             "core_id_valid",
             "core_text_matches",
             "cross_reference",
             "forbidden_terms",
+            "list_items",
             "marker_required",
             "prefix_constraint",
             "record_consistency",
             "register_matches_sources",
             "risk_entry_as_evidence",
             "row_set",
+            "section_mentions",
             "section_present",
+            "text_pattern",
             "word_limit"
           ],
           "title": "Check",
@@ -625,6 +764,87 @@
       "title": "P",
       "type": "object"
     },
+    "params_citation_absent": {
+      "additionalProperties": false,
+      "description": "``columns``: cells that must not cite. ``kinds``: citation kinds to look for (default: every kind the run declares). ``reason``: a short clause appended to the message, naming where citations belong.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kinds",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_citation_kinds_declared": {
+      "additionalProperties": false,
+      "description": "``kinds``: citation kinds that must have a pattern.",
+      "properties": {
+        "kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kinds",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kinds"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_citation_order": {
+      "additionalProperties": false,
+      "description": "``column``: the cell to read. ``kind_order``: citation kinds in the order they must appear. Kinds not listed are ignored.",
+      "properties": {
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "kind_order": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kind Order",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column",
+        "kind_order"
+      ],
+      "title": "P",
+      "type": "object"
+    },
     "params_citation_required": {
       "additionalProperties": false,
       "description": "``columns``: cells that must cite. ``exempt_prefixes``: cells starting with these make no claim to cite (for example a rating meaning \"sources silent\"). ``exempt_patterns``: regular expressions marking a cell that states an absence rather than a claim.",
@@ -685,6 +905,72 @@
       "title": "P",
       "type": "object"
     },
+    "params_cited_record_value": {
+      "additionalProperties": false,
+      "description": "``column``: the cell whose citations are read. ``citation_kind``: which citations. ``record_set``: the records file, by name without extension. ``id_field``: the record field a citation ID must equal. ``field`` and ``values``: records whose field holds one of these values trigger the rule. ``target_column`` and ``target_values``: the cell that must then hold one of these values (ignoring case). ``reason``: appended to the message.",
+      "properties": {
+        "citation_kind": {
+          "title": "Citation Kind",
+          "type": "string"
+        },
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "id_field": {
+          "default": "id",
+          "title": "Id Field",
+          "type": "string"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "record_set": {
+          "title": "Record Set",
+          "type": "string"
+        },
+        "target_column": {
+          "title": "Target Column",
+          "type": "string"
+        },
+        "target_values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Target Values",
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "column",
+        "citation_kind",
+        "record_set",
+        "field",
+        "values",
+        "target_column",
+        "target_values"
+      ],
+      "title": "P",
+      "type": "object"
+    },
     "params_core_id_valid": {
       "additionalProperties": false,
       "description": "No parameters.",
@@ -712,7 +998,7 @@
     },
     "params_cross_reference": {
       "additionalProperties": false,
-      "description": "``column``: the cell to read. ``prefixes``: rows whose cell starts with one of these must be listed. ``markers``: rows whose cell contains one of these must be listed. ``all_prefixes``: every prefix the column may use. ``section``: the companion list (assumptions). ``label``: how the message names it.",
+      "description": "``column``: the cell to read. ``prefixes``: rows whose cell starts with one of these must be listed. ``markers``: rows whose cell contains one of these must be listed. ``all_prefixes``: every prefix the column may use. ``section``: the companion list (assumptions). ``label``: how the message names it. ``match``: ``entries`` looks for the outcome among the section's parsed rows (one outcome ID per row); ``text`` accepts the outcome ID anywhere in the section, for lists grouped under headings.",
       "properties": {
         "all_prefixes": {
           "items": {
@@ -741,6 +1027,15 @@
           },
           "title": "Markers",
           "type": "array"
+        },
+        "match": {
+          "default": "entries",
+          "enum": [
+            "entries",
+            "text"
+          ],
+          "title": "Match",
+          "type": "string"
         },
         "prefixes": {
           "items": {
@@ -788,6 +1083,51 @@
       "required": [
         "columns",
         "terms"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_list_items": {
+      "additionalProperties": false,
+      "description": "``columns``: cells to read. ``separator``: what separates items (default a comma). ``max_words``: the most words one item may have. ``forbid``: patterns no item may match, each with a label completing \"... has an item that <label>\". ``noun``: what an item is, for messages.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "forbid": {
+          "items": {
+            "$ref": "#/$defs/Pattern"
+          },
+          "title": "Forbid",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "max_words": {
+          "default": 6,
+          "title": "Max Words",
+          "type": "integer"
+        },
+        "noun": {
+          "default": "item",
+          "title": "Noun",
+          "type": "string"
+        },
+        "separator": {
+          "default": ",",
+          "title": "Separator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "columns"
       ],
       "title": "P",
       "type": "object"
@@ -990,6 +1330,34 @@
       "title": "P",
       "type": "object"
     },
+    "params_section_mentions": {
+      "additionalProperties": false,
+      "description": "``section``: one of the sections the profile layout declares. ``label``: how the message names it. ``items``: patterns the section's text must match, each with a label completing \"The <label> does not <item label>\".",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Pattern"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "label",
+        "items"
+      ],
+      "title": "P",
+      "type": "object"
+    },
     "params_section_present": {
       "additionalProperties": false,
       "description": "``section``: one of the sections the profile layout declares (register, assumptions, verification). ``label``: how the message names it. ``min_entries``: entries the section must hold, for sections that are parsed into entries.",
@@ -1011,6 +1379,74 @@
       "required": [
         "section",
         "label"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_text_pattern": {
+      "additionalProperties": false,
+      "description": "``column``: the cell to test. ``when_column`` (default ``column``) and ``when_pattern``: test only rows where that cell matches. ``require``: patterns the cell must match. ``forbid``: patterns it must not match. ``skip_blank``: leave blank cells to another rule (default true). ``reason``: a short clause appended to every message.",
+      "properties": {
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "forbid": {
+          "items": {
+            "$ref": "#/$defs/Pattern"
+          },
+          "title": "Forbid",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "require": {
+          "items": {
+            "$ref": "#/$defs/Pattern"
+          },
+          "title": "Require",
+          "type": "array"
+        },
+        "skip_blank": {
+          "default": true,
+          "title": "Skip Blank",
+          "type": "boolean"
+        },
+        "when_column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When Column"
+        },
+        "when_pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When Pattern"
+        }
+      },
+      "required": [
+        "column"
       ],
       "title": "P",
       "type": "object"

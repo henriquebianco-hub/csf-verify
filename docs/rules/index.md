@@ -9,3 +9,4 @@ where possible, the exact words it comes from.
 | --- | --- | --- | --- |
 | [CSF 2.0 Core identifiers and outcome text](csf-2.0.md) | 0.1.0 | Baseline: NIST as written | 2 |
 | [SP 1353 IPD, Use Case 2: Current State Profile (full prompt)](sp1353-ipd.uc2.md) | 0.1.0 | Baseline: NIST as written | 20 |
+| [SP 1353 IPD, Use Case 3: Target State Profile (full prompt)](sp1353-ipd.uc3.md) | 0.1.0 | Baseline: NIST as written | 26 |

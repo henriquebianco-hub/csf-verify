@@ -1,0 +1,22 @@
+# Organization config for the fictional Larkspur Fleet Services, Use Case 3 (Target State
+# Profile) example. Use Case 3 cites the organization's own document keys, so they are declared
+# here, never in the baseline profile. Kind names follow profiles/sp1353-ipd/uc3.yaml.
+organization: Larkspur Fleet Services (fictional)
+assessment_date: 2026-11-16
+
+citations:
+  patterns:
+    requirement: '(?P<id>\bFSR-[A-Z]{2,3}-[0-9]{2})\b'   # Fleet Security Requirements (requirements.csv)
+    handbook: '(?P<id>\bISP [0-9]+\.[0-9]+)'             # Information Security Policy section
+    risk: '(?P<id>\bR-[0-9]{2})\b'                        # risk register entry
+
+record_checks:
+  - id: supported-firmware
+    description: "all fleet devices run vendor-supported firmware"
+    record_set: inventory
+    columns: [N, O, S]
+    claim_pattern: '\ball (fleet )?(devices|gateways)\b[^.]*\bsupported\b'
+    field: support_end
+    op: date_on_or_after
+    value: "{assessment_date}"
+    record_id_field: id
