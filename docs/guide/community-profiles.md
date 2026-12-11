@@ -8,7 +8,7 @@ the same outcome text, and add sector guidance next to each one.
 
 So an analysis built from one of them is checked like any other: csf-verify's Core checks (valid
 IDs, matching outcome text) apply unchanged. csf-verify does not yet check that a Target Profile
-covers the outcomes a community profile selects; that is planned for a later version.
+covers the outcomes a community profile selects; that is planned for v1.1 (see the roadmap below).
 
 Reviewed on 2026-12-11.
 
@@ -66,3 +66,17 @@ its IDs, its text and its version, with a pinned source. The trade-off:
 
 The NIST Privacy Framework is the natural first candidate if this is taken on: it is free, it comes
 from NIST, and it uses the same Function, Category and Subcategory structure as the CSF.
+
+## Roadmap
+
+csf-verify was built to check analyses made with the SP 1353 prompts. The review above shows it can
+cover more of the community profiles, so they are on the roadmap:
+
+| Version | Planned | Profiles it helps |
+| --- | --- | --- |
+| v1.0 | GV.OC-04 follows CSWP 29; this page | The 9 profiles that use only the CSF Core work as they are |
+| v1.1 | A check that a Target Profile covers every outcome a community profile selects, from a list of outcome IDs (with an optional priority) that the user supplies | All 16, for their CSF outcomes |
+| v1.2 | NIST Privacy Framework outcomes, bundled and checked like the CSF Core | Genomic Data (when IR 8467 is final) |
+| Later | CSA Cloud Controls Matrix v4 and CRI diagnostic statements, if their terms of use allow redistribution; otherwise ID checks against a list the user supplies | CSA Cloud, CRI Profile, CRI Cloud Profile |
+
+The Telecom and Internet Routing profiles will be reviewed if a readable copy becomes available.

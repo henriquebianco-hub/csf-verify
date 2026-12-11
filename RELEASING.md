@@ -90,6 +90,14 @@ Draft:
 > - the organization's own sources and records (citations that resolve, claims that agree with an
 >   inventory or risk register).
 >
+> It was built for SP 1353, but it also works for Target Profiles that start from a CSF 2.0
+> Community Profile. We reviewed all 16 listed on your CSF 2.0 Profiles page: the 9 that use only
+> CSF 2.0 Core outcomes work as they are, and the roadmap covers the rest. Next is a check that a
+> Target Profile includes every outcome its community profile selects; after that, the Privacy
+> Framework outcomes in the Genomic Data profile, and the CSA and CRI catalogs if their terms
+> allow. The review is published here:
+> https://henriquebianco-hub.github.io/csf-verify/guide/community-profiles/
+>
 > Each finding names the rule, quotes the NIST text it comes from, and points to the exact cell or
 > paragraph. Reports are HTML, Markdown, JSON, SARIF and an annotated copy of the spreadsheet. It
 > runs locally from the command line or in a browser page, and the organization's documents are
