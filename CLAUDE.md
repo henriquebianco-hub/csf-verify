@@ -177,8 +177,9 @@ Short reference; the profiles are authoritative.
   always-visible `<article>` elements (not `<details>`) so print and JavaScript-off show them all.
 
 - Name `csf-verify`; license Apache-2.0.
-- Delivery: Python CLI and library through v1.0; after that a browser build runs the same package
-  via Pyodide on GitHub Pages, fully client-side. No hosted service. So: keep the engine pure Python
+- Delivery: Python CLI and library first; from v0.5 a browser build runs the same package via
+  Pyodide, fully client-side, served locally by `csf-verify ui` and on GitHub Pages once the repo
+  is public (v1.0). The repo stays private until v1.0. No hosted service. So: keep the engine pure Python
   (no native extensions Pyodide lacks), keep file and network I/O out of `checks/`, and make every
   loader accept bytes as well as a path.
 - Baseline = NIST full prompts; abbreviated slide prompts = `sp1353-ipd-abbreviated`.

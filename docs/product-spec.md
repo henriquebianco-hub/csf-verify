@@ -74,9 +74,9 @@ and that AI-assisted mappings should "retain identifiers, source context, proven
 ## Interface, inputs, outputs
 
 A Python library with a CLI on top (`pip install`, one command), reading the spreadsheets
-practitioners already have and writing results back into a spreadsheet they can open. No web UI in
-v1. After v1.0, a browser version runs the same engine locally in the page (no install, no upload to
-any server), hosted free on GitHub Pages.
+practitioners already have and writing results back into a spreadsheet they can open. From v0.5, a
+browser version runs the same engine locally in the page (no install, no upload to any server),
+opened with `csf-verify ui` and, from v1.0, hosted free on GitHub Pages.
 
 | Area | v1 | Later |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ Every later release keeps R1 to R13. v0.2 adds these two:
 | R14 | Opens within 2 seconds and stays responsive with 5,000 findings | Browser test with a generated fixture |
 | R15 | A dark theme follows the system setting and still meets R10 | Accessibility scan in both themes |
 
-The browser version planned after v1.0 shows this same report, produced by the same code, for the
+The browser version planned for v0.5 shows this same report, produced by the same code, for the
 files the user picks in the page.
 
 **Why not AI-generated UI.** We looked at frameworks where a language model writes the interface at
@@ -223,8 +223,12 @@ and gap analysis tool on NIST's resources page is a roadmap item after v0.2.
 
 - Name `csf-verify`; license Apache-2.0.
 - Baseline: NIST's full prompts; abbreviated slide prompts as a second profile.
-- Delivery: Python CLI and library through v1.0, then a client-side browser build (Pyodide on
-  GitHub Pages). No hosted service; infrastructure cost is $0.
+- Delivery: Python CLI and library first, then a client-side browser build (Pyodide). No hosted
+  service; infrastructure cost is $0.
+- Dec 11: the browser build moves to v0.5, before v1.0, so people who don't use a command line can
+  run checks. It is served locally (`csf-verify ui`) while the repo is private and on GitHub Pages
+  from v1.0. v0.3 is documentation and trust (user guide, privacy and security pages, validation
+  showcase); UC1 moves to v0.4 and the AI layer to v0.6.
 - Dec 3: the interactive, self-contained HTML report is a v0.1 requirement with acceptance
   criteria R1 to R13; the speed test (R14) and dark theme (R15) follow in v0.2. The outcome map is
   the main chart, with the per-Function bars above it as the quick summary. No AI-generated UI
