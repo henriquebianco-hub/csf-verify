@@ -37,8 +37,21 @@ csf-verify check analysis.xlsx --sources sources/ --register register.csv \
 ```
 
 Ollama listens on `http://localhost:11434`, which is csf-verify's default. Any other
-OpenAI-compatible local server (LM Studio, llama.cpp's `llama-server`, vLLM) works with
-`--ai-endpoint`, for example `--ai-endpoint http://localhost:1234/v1`.
+OpenAI-compatible local server works with `--ai-provider openai-compatible` and `--ai-endpoint`.
+
+**llama.cpp.** Ollama runs llama.cpp underneath and adds model downloads and management. If you
+prefer llama.cpp directly, start its server with a GGUF model file and point csf-verify at it:
+
+```bash
+llama-server -m qwen3.5-4b.gguf --port 8080
+csf-verify check analysis.xlsx --sources sources/ --ai --ai-provider openai-compatible \
+  --ai-endpoint http://localhost:8080/v1 --ai-model qwen3.5-4b
+```
+
+LM Studio (`http://localhost:1234/v1`), vLLM and [Strata](https://github.com/Niko1221/Strata)
+(a local AI app aimed at running larger models on consumer graphics cards) work the same way:
+start their local server and give its address with `--ai-endpoint`. With these servers, turn off
+the model's "thinking" in the server's own settings for faster answers (see below).
 
 Small models are slower on a CPU: expect a few seconds per question. A full UC2 analysis asks
 about 90 questions the first time; answers are cached, so a rerun of the same analysis asks none.
@@ -92,8 +105,11 @@ row) are never sent. See the [privacy page](../PRIVACY.md#optional-features-that
 | Cache | `--ai-cache` / `--no-ai-cache` | | on, in `.csf-verify-cache/ai.sqlite` |
 | Extra request fields | | `CSFV_AI_OPTIONS` (a JSON object) | none |
 
-`CSFV_AI_OPTIONS` is added to every request, for servers that need something extra; for example
-`{"reasoning_effort": "none"}` turns off a local model's slow "thinking" on servers that support it.
+`CSFV_AI_OPTIONS` is added to every request, for servers that need something extra. With the
+`ollama` provider it defaults to `{"reasoning_effort": "none"}`, which turns off the model's
+"thinking": on a computer without a GPU, a thinking model took about 40 seconds per question and
+often used up its whole answer on reasoning. Set `CSFV_AI_OPTIONS='{"reasoning_effort": "low"}'`
+to turn it back on. For other servers, check their documentation for the equivalent setting.
 
 The cache is a small SQLite file holding each answer, keyed by a hash of the model, prompt version,
 claim and passage. Delete the folder to clear it.
@@ -110,6 +126,27 @@ This asks the model about 33 labelled claims on the fictional example's sources 
 overstated, 10 unsupported) and prints how often it agrees, how many unsupported and overstated
 claims it caught, and how many supported claims it wrongly flagged. Use `--cases` and `--sources`
 for your own labelled cases, and `--out results.json` to keep every answer.
+
+### Measured results
+
+Run on 2026-12-11 with csf-verify 0.6.0 and Ollama 0.40.22 on a laptop with no usable GPU (AMD
+Ryzen, 16 threads, 30 GB of memory). The models ran with thinking turned off, which is the default.
+
+| Model | Download | Agreement | Unsupported caught | Overstated caught | False alarms | Median time per question |
+| --- | --- | --- | --- | --- | --- | --- |
+| `qwen3.5:4b` | 3.3 GB | 91% (30 of 33) | 10 of 10 | 5 of 8 | 0 of 15 | 7.2 s |
+| `gemma4:e4b` | 6.6 GB | 91% (30 of 33) | 7 of 10 | 8 of 8 | 0 of 15 | 4.3 s |
+
+Both models flagged all 18 problem claims and none of the 15 supported ones. They disagreed with
+the labels only on how serious a problem was. Qwen called three overstated claims unsupported, and
+Gemma called three plainly wrong claims overstated. In a report, that is the difference between a
+warning and an info finding.
+
+With thinking turned on, `qwen3.5:4b` took about 40 seconds per question and answered none of the
+cases within its token limit.
+
+These are 33 short, synthetic cases, so treat them as a sanity check, not a guarantee. Real
+analyses are messier. Read the passage quoted in each AI finding before acting on it.
 
 ## Not in the browser page
 

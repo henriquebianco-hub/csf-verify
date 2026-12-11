@@ -73,6 +73,11 @@ def test_unreachable_endpoint(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_settings_defaults_to_local_ollama() -> None:
     s = settings_from(model="gemma4:e4b", env={})
     assert (s.provider, s.endpoint, s.is_local) == ("ollama", "http://localhost:11434/v1", True)
+    assert s.options == {"reasoning_effort": "none"}  # thinking off: fast on a CPU
+    think = settings_from(model="m", env={"CSFV_AI_OPTIONS": '{"reasoning_effort": "low"}'})
+    assert think.options == {"reasoning_effort": "low"}
+    other = settings_from(provider="openai-compatible", model="m", env={})
+    assert other.options == {}
     assert "Nothing leaves your computer" in destination(s)
     assert isinstance(make_judge(s), OpenAICompatJudge)
 
@@ -115,3 +120,11 @@ def test_bad_settings_are_explained(
 ) -> None:
     with pytest.raises(AIConfigError, match=words):
         settings_from(env=env, **kwargs)
+
+
+def test_a_reply_cut_off_while_thinking_says_why() -> None:
+    with stub_server() as s:
+        s.reply = ""
+        s.finish = "length"
+        j = OpenAICompatJudge(model="m", endpoint=s.url).support("c", "p", CTX)
+    assert j.verdict == "unclear" and "ran out of room" in j.rationale

@@ -82,7 +82,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                     continue
                 message = (
                     f"AI-assisted: the passage {c.raw} points to ({passage.document}) "
-                    f"{LABEL[judgment.verdict]} what {ctx.where(claim_cols[0]).lower()} for "
+                    f"{LABEL[judgment.verdict]} what {_lower_first(ctx.where(claim_cols[0]))} for "
                     f"{row.outcome_id} says. {judgment.rationale}"
                 ).strip()
                 evidence = (
@@ -94,3 +94,8 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                     ctx.finding(ctx.at(row, col), message, evidence=evidence, discriminator=c.raw)
                 )
     return out
+
+
+def _lower_first(where: str) -> str:
+    """ "Column G" -> "column G", "The evidence" -> "the evidence" (keeps the column letter)."""
+    return where[:1].lower() + where[1:]

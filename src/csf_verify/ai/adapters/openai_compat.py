@@ -42,8 +42,20 @@ class OpenAICompatJudge:
             what="the OpenAI-compatible endpoint",
         )
         try:
-            text = str(data["choices"][0]["message"]["content"] or "")
-        except (KeyError, IndexError, TypeError):
-            text = ""
+            choice = data["choices"][0]
+            text = str(choice["message"]["content"] or "")
+            finish = str(choice.get("finish_reason") or "")
+        except (KeyError, IndexError, TypeError, AttributeError):
+            text, finish = "", ""
+        if not text.strip() and finish == "length":
+            # A "thinking" model can spend the whole answer on reasoning and return nothing.
+            return Judgment(
+                "unclear",
+                "The model ran out of room before answering (it may be spending it on "
+                'reasoning; for Ollama, CSFV_AI_OPTIONS=\'{"reasoning_effort": "none"}\' turns '
+                "that off, which is the default).",
+                self.model,
+                PROMPT_VERSION,
+            )
         verdict, rationale = parse_answer(text)
         return Judgment(verdict, rationale, self.model, PROMPT_VERSION)

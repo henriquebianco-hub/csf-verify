@@ -31,6 +31,7 @@ class Stub:
     headers: list[dict[str, str]] = field(default_factory=list)
     status: list[int] = field(default_factory=list)  # statuses to answer with first
     reply: str | None = None  # raw text to answer with instead of the JSON verdict
+    finish: str = "stop"
 
 
 @contextmanager
@@ -55,7 +56,11 @@ def stub_server() -> Iterator[Stub]:
                 else json.dumps({"verdict": stub_verdict(user), "rationale": "Stub answer."})
             )
             if self.path.endswith("/chat/completions"):
-                out = {"choices": [{"message": {"role": "assistant", "content": text}}]}
+                choice = {
+                    "message": {"role": "assistant", "content": text},
+                    "finish_reason": state.finish,
+                }
+                out = {"choices": [choice]}
             else:
                 out = {"content": [{"type": "text", "text": text}], "stop_reason": "end_turn"}
             data = json.dumps(out).encode()

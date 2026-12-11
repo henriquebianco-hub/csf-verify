@@ -5,6 +5,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-11
+
 ### Added
 
 - Optional AI-assisted checks (`--ai`), off by default. For each citation that points to a
@@ -19,6 +21,11 @@ versioning. Profiles carry their own versions, recorded in every report.
   `--ai-cache/--no-ai-cache`; `CSFV_AI_*` environment variables.
 - Answers are cached in `.csf-verify-cache/ai.sqlite`, so a rerun asks nothing again.
 - `csf-verify ai eval`: agreement of a model with 33 labelled cases on the example's sources.
+  Measured on a CPU-only laptop: `qwen3.5:4b` and `gemma4:e4b` each agree on 91%, with no false
+  alarms (see the guide page).
+- With the `ollama` provider, the model's "thinking" is off by default
+  (`{"reasoning_effort": "none"}`). With thinking on, a small model on a CPU took about 40 seconds
+  per question and often ran out of tokens before answering. A reply that is cut off now says so.
 - Reports record the model, prompt version and number of questions in the run table, and the JSON
   report in `run.ai` (only when `--ai` is used, so other reports are unchanged).
 - User guide page "Optional AI-assisted checks"; the privacy page lists exactly what is sent.
