@@ -15,6 +15,7 @@ from csf_verify.examples import clean_example_inputs, demo_inputs
 from csf_verify.loaders import InputFile
 from csf_verify.profiles import resolve
 from tests.conftest import EXAMPLE, HALVERSTON, NIST_TEMPLATE
+from tests.helpers import same_output
 
 EXPECTED = EXAMPLE / "expected"
 OUTPUTS = ("findings.json", "findings.sarif", "report.md", "report.html")
@@ -29,7 +30,7 @@ def _demo(tmp_path: Path) -> Path:
 def test_demo_reproduces_expected_reports(tmp_path: Path) -> None:
     out = _demo(tmp_path)
     for name in (*OUTPUTS, "analysis-uc2.annotated.xlsx"):
-        assert (out / name).read_bytes() == (EXPECTED / name).read_bytes(), (
+        assert same_output(out / name, EXPECTED / name), (
             f"{name} differs from examples/device-lifecycle/expected; if the change is deliberate, "
             "run scripts/update_golden.py and explain it in the commit message"
         )
@@ -159,7 +160,7 @@ def test_uc3_demo_reproduces_expected_reports(tmp_path: Path) -> None:
     result = CliRunner().invoke(app, ["demo", "--use-case", "uc3", "--out", str(tmp_path)])
     assert result.exit_code == 0, result.output
     for name in (*OUTPUTS, "analysis-uc3.annotated.xlsx"):
-        assert (tmp_path / name).read_bytes() == (UC3_EXPECTED / name).read_bytes(), (
+        assert same_output(tmp_path / name, UC3_EXPECTED / name), (
             f"{name} differs from examples/device-lifecycle/uc3/expected; if the change is "
             "deliberate, run scripts/update_golden.py and explain it in the commit message"
         )
@@ -255,4 +256,4 @@ def test_clean_examples_have_zero_findings_and_match_expected(
     written = write_reports(report, tmp_path, list(FORMATS), inputs.analysis)
     expected = CLEAN / f"expected-{use_case}"
     for path in written:
-        assert path.read_bytes() == (expected / path.name).read_bytes(), path.name
+        assert same_output(path, expected / path.name), path.name
