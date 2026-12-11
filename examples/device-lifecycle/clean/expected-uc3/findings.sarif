@@ -1,0 +1,1030 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "artifacts": [
+        {
+          "hashes": {
+            "sha-256": "1567a03386915eeebb7c48c8d580f3080b76bf14cd53daebf76c3898ff2efa05"
+          },
+          "location": {
+            "uri": "analysis-uc3-clean.xlsx"
+          },
+          "properties": {
+            "role": "analysis"
+          },
+          "roles": [
+            "analysisTarget"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f"
+          },
+          "location": {
+            "uri": "csf-verify.org.yaml"
+          },
+          "properties": {
+            "role": "org-config"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822"
+          },
+          "location": {
+            "uri": "inventory.csv"
+          },
+          "properties": {
+            "role": "records"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "fb7737dab40cc5a73860d26704ed6feddf61bfd59ebb5605cafae914e1930818"
+          },
+          "location": {
+            "uri": "requirements.csv"
+          },
+          "properties": {
+            "role": "records"
+          },
+          "roles": [
+            "referencedOnCommandLine"
+          ]
+        }
+      ],
+      "columnKind": "unicodeCodePoints",
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolConfigurationNotifications": []
+        }
+      ],
+      "properties": {
+        "core": {
+          "sha256": "f9ade2f19a253e2c07ff181c3c7a63c8001226e272ee44002556aa690d94fa2e",
+          "source": "NIST CSF 2.0 Organizational Profile Template v1.0, columns A-B",
+          "version": "2.0"
+        },
+        "notices": [],
+        "profiles": [
+          {
+            "id": "csf-2.0",
+            "layer": "baseline",
+            "title": "CSF 2.0 Core identifiers and outcome text",
+            "version": "0.1.0"
+          },
+          {
+            "id": "sp1353-ipd.uc3",
+            "layer": "baseline",
+            "title": "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)",
+            "version": "0.1.0"
+          }
+        ],
+        "promptVariant": "full",
+        "useCase": "uc3"
+      },
+      "results": [],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/henriquebianco-hub/csf-verify",
+          "name": "csf-verify",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Outcome ID exists in the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories."
+              },
+              "help": {
+                "text": "Outcome ID exists in the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coreid-valid",
+              "id": "csf-2.0.core.id-valid",
+              "name": "csf-2.0.core.id-valid",
+              "properties": {
+                "check": "core_id_valid",
+                "layer": "baseline",
+                "profile": "csf-2.0",
+                "source": {
+                  "document": "NIST Cybersecurity Framework (CSF) 2.0 Core",
+                  "locator": "CSF 2.0 Core: Functions, Categories and Subcategories",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.29"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome ID exists in the CSF 2.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Outcome text matches the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements."
+              },
+              "help": {
+                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot comes from columns A-B of NIST's Organizational Profile Template v1.0 until the CPRT export is confirmed."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coretext-matches",
+              "id": "csf-2.0.core.text-matches",
+              "name": "csf-2.0.core.text-matches",
+              "properties": {
+                "check": "core_text_matches",
+                "layer": "baseline",
+                "profile": "csf-2.0",
+                "source": {
+                  "document": "NIST Cybersecurity Framework (CSF) 2.0 Core",
+                  "locator": "CSF 2.0 Core: outcome statements",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.29"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome text matches the CSF 2.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Every Not addressed row appears on the Assumptions & Evidence Gaps sheet. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2 (a)."
+              },
+              "help": {
+                "text": "Every Not addressed row appears on the Assumptions & Evidence Gaps sheet.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2 (a).\nQuote: \"**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied.\"\nHow it is applied: The outcome ID may appear anywhere on the sheet. A row counts as Not addressed when column N says so."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3assumptions-cover-not-addressed",
+              "id": "sp1353-ipd.uc3.assumptions-cover-not-addressed",
+              "name": "sp1353-ipd.uc3.assumptions-cover-not-addressed",
+              "properties": {
+                "check": "cross_reference",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Response 2 (a)",
+                  "quote": "**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Every Not addressed row appears on the Assumptions & Evidence Gaps sheet"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "The Assumptions & Evidence Gaps sheet is present. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 1 (Deliverable)."
+              },
+              "help": {
+                "text": "The Assumptions & Evidence Gaps sheet is present.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 1 (Deliverable).\nQuote: \"Add one new sheet — `Assumptions & Evidence Gaps`.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3assumptions-present",
+              "id": "sp1353-ipd.uc3.assumptions-present",
+              "name": "sp1353-ipd.uc3.assumptions-present",
+              "properties": {
+                "check": "section_present",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Response 1 (Deliverable)",
+                  "quote": "Add one new sheet — `Assumptions & Evidence Gaps`.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "The Assumptions & Evidence Gaps sheet is present"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "The Assumptions & Evidence Gaps sheet has sections (a) to (e). Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2."
+              },
+              "help": {
+                "text": "The Assumptions & Evidence Gaps sheet has sections (a) to (e).\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2.\nQuote: \"**2. On that sheet and summarized in chat**, list:\"\nHow it is applied: A section is recognized by its letter in parentheses or by its heading words."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3assumptions-sections",
+              "id": "sp1353-ipd.uc3.assumptions-sections",
+              "name": "sp1353-ipd.uc3.assumptions-sections",
+              "properties": {
+                "check": "section_mentions",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Response 2",
+                  "quote": "**2. On that sheet and summarized in chat**, list:",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "The Assumptions & Evidence Gaps sheet has sections (a) to (e)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "\"Best practice applied:\" names the standard applied. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (Not addressed)."
+              },
+              "help": {
+                "text": "\"Best practice applied:\" names the standard applied.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (Not addressed).\nQuote: \"Only then propose a target, and only prefixed `Best practice applied:` with the standard named.\"\nHow it is applied: Heuristic: looks for the name of a common standards body after the label. A standard from another body is reported and needs a human look."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3best-practice-names-standard",
+              "id": "sp1353-ipd.uc3.best-practice-names-standard",
+              "name": "sp1353-ipd.uc3.best-practice-names-standard",
+              "properties": {
+                "check": "text_pattern",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 3 (Not addressed)",
+                  "quote": "Only then propose a target, and only prefixed `Best practice applied:` with the standard named.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "\"Best practice applied:\" names the standard applied"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Column C (Included in Profile?) is yes or no. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column C)."
+              },
+              "help": {
+                "text": "Column C (Included in Profile?) is yes or no.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column C).\nQuote: \"`yes` / `no` — with reasoning in D if `no`\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3c-values",
+              "id": "sp1353-ipd.uc3.c-values",
+              "name": "sp1353-ipd.uc3.c-values",
+              "properties": {
+                "check": "allowed_prefix",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 1 (Column C)",
+                  "quote": "`yes` / `no` — with reasoning in D if `no`",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column C (Included in Profile?) is yes or no"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "The organization's citation keys are declared. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Context (Sources)."
+              },
+              "help": {
+                "text": "The organization's citation keys are declared.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Context (Sources).\nQuote: \"Cite with these exact keys:\"\nHow it is applied: The keys are the organization's own, so they are declared in csf-verify.org.yaml, not in this profile. Without them the citation rules below cannot run."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3citation-keys-declared",
+              "id": "sp1353-ipd.uc3.citation-keys-declared",
+              "name": "sp1353-ipd.uc3.citation-keys-declared",
+              "properties": {
+                "check": "citation_kinds_declared",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Context (Sources)",
+                  "quote": "Cite with these exact keys:",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "The organization's citation keys are declared"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A row excluded from the profile gives its reasoning in column D. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column C)."
+              },
+              "help": {
+                "text": "A row excluded from the profile gives its reasoning in column D.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column C).\nQuote: \"`yes` / `no` — with reasoning in D if `no`\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3d-when-excluded",
+              "id": "sp1353-ipd.uc3.d-when-excluded",
+              "name": "sp1353-ipd.uc3.d-when-excluded",
+              "properties": {
+                "check": "text_pattern",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 1 (Column C)",
+                  "quote": "`yes` / `no` — with reasoning in D if `no`",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "A row excluded from the profile gives its reasoning in column D"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Column L (Target Priority) is Mandatory, High, Medium or Low. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column L)."
+              },
+              "help": {
+                "text": "Column L (Target Priority) is Mandatory, High, Medium or Low.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column L).\nQuote: \"`Mandatory` / `High` / `Medium` / `Low` — see selection rule below\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3l-values",
+              "id": "sp1353-ipd.uc3.l-values",
+              "name": "sp1353-ipd.uc3.l-values",
+              "properties": {
+                "check": "allowed_prefix",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 1 (Column L)",
+                  "quote": "`Mandatory` / `High` / `Medium` / `Low` — see selection rule below",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column L (Target Priority) is Mandatory, High, Medium or Low"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Column M (Target CSF Tier) is set on every Function and Category row. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Function and Category rows)."
+              },
+              "help": {
+                "text": "Column M (Target CSF Tier) is set on every Function and Category row.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Function and Category rows).\nQuote: \"Set Target CSF Tier here.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3m-rollup-filled",
+              "id": "sp1353-ipd.uc3.m-rollup-filled",
+              "name": "sp1353-ipd.uc3.m-rollup-filled",
+              "properties": {
+                "check": "cell_not_blank",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Style (Function and Category rows)",
+                  "quote": "Set Target CSF Tier here.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column M (Target CSF Tier) is set on every Function and Category row"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Column M (Target CSF Tier) is blank on Subcategory rows. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column M)."
+              },
+              "help": {
+                "text": "Column M (Target CSF Tier) is blank on Subcategory rows.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column M).\nQuote: \"Functions and Categories only (1–4). Leave blank at Subcategory level\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3m-subcategory-blank",
+              "id": "sp1353-ipd.uc3.m-subcategory-blank",
+              "name": "sp1353-ipd.uc3.m-subcategory-blank",
+              "properties": {
+                "check": "cell_blank",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 1 (Column M)",
+                  "quote": "Functions and Categories only (1–4). Leave blank at Subcategory level",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column M (Target CSF Tier) is blank on Subcategory rows"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Column M (Target CSF Tier) is 1, 2, 3 or 4. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column M)."
+              },
+              "help": {
+                "text": "Column M (Target CSF Tier) is 1, 2, 3 or 4.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column M).\nQuote: \"Functions and Categories only (1–4). Leave blank at Subcategory level\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3m-values",
+              "id": "sp1353-ipd.uc3.m-values",
+              "name": "sp1353-ipd.uc3.m-values",
+              "properties": {
+                "check": "allowed_prefix",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 1 (Column M)",
+                  "quote": "Functions and Categories only (1–4). Leave blank at Subcategory level",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column M (Target CSF Tier) is 1, 2, 3 or 4"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "An outcome citing a Mandatory requirement is targeted at Mandatory. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 2 (Selection rule for Column L), item 1."
+              },
+              "help": {
+                "text": "An outcome citing a Mandatory requirement is targeted at Mandatory.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 2 (Selection rule for Column L), item 1.\nQuote: \"a Mandatory requirement cannot be targeted below `Mandatory` regardless of exposure\"\nHow it is applied: Needs the organization's requirements as a records file named requirements (for example --records requirements.csv) with id and priority columns. Citations are read from column Q using the organization's requirement citation pattern."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3mandatory-floor",
+              "id": "sp1353-ipd.uc3.mandatory-floor",
+              "name": "sp1353-ipd.uc3.mandatory-floor",
+              "properties": {
+                "check": "cited_record_value",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 2 (Selection rule for Column L), item 1",
+                  "quote": "a Mandatory requirement cannot be targeted below `Mandatory` regardless of exposure",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "An outcome citing a Mandatory requirement is targeted at Mandatory"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Column N is an imperative sentence that starts with a verb. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column N)."
+              },
+              "help": {
+                "text": "Column N is an imperative sentence that starts with a verb.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column N).\nQuote: \"imperative sentence, ≤ 55 words. Start with a verb\"\nHow it is applied: Heuristic: after an optional state label, the first word must not be an article, pronoun, quantifier, -ing form or third-person verb (\"Ensures\"). On Not addressed rows, the first clause states the gap, so the words after \"Best practice applied:\" are tested instead."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3n-imperative",
+              "id": "sp1353-ipd.uc3.n-imperative",
+              "name": "sp1353-ipd.uc3.n-imperative",
+              "properties": {
+                "check": "text_pattern",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Style (Column N)",
+                  "quote": "imperative sentence, ≤ 55 words. Start with a verb",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column N is an imperative sentence that starts with a verb"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Column N carries no citations; they go in column Q. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column Q); Style (Column N)."
+              },
+              "help": {
+                "text": "Column N carries no citations; they go in column Q.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column Q); Style (Column N).\nQuote: \"**All citations go here, not inline in N**\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3n-no-citations",
+              "id": "sp1353-ipd.uc3.n-no-citations",
+              "name": "sp1353-ipd.uc3.n-no-citations",
+              "properties": {
+                "check": "citation_absent",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 1 (Column Q); Style (Column N)",
+                  "quote": "**All citations go here, not inline in N**",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column N carries no citations; they go in column Q"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Column N states Addressed, Partially addressed or Not addressed. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (epistemic state)."
+              },
+              "help": {
+                "text": "Column N states Addressed, Partially addressed or Not addressed.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (epistemic state).\nQuote: \"**3. Assign one epistemic state per row** and make it visible in N:\"\nHow it is applied: The state is recognized when it is followed by a dash, colon, period or closing parenthesis (for example \"Addressed — Maintain ...\" or \"... (Partially addressed)\")."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3n-state",
+              "id": "sp1353-ipd.uc3.n-state",
+              "name": "sp1353-ipd.uc3.n-state",
+              "properties": {
+                "check": "text_pattern",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 3 (epistemic state)",
+                  "quote": "**3. Assign one epistemic state per row** and make it visible in N:",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column N states Addressed, Partially addressed or Not addressed"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Column N is at most 55 words. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column N)."
+              },
+              "help": {
+                "text": "Column N is at most 55 words.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column N).\nQuote: \"imperative sentence, ≤ 55 words.\"\nHow it is applied: A leading state label is not counted."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3n-word-limit",
+              "id": "sp1353-ipd.uc3.n-word-limit",
+              "name": "sp1353-ipd.uc3.n-word-limit",
+              "properties": {
+                "check": "word_limit",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Style (Column N)",
+                  "quote": "imperative sentence, ≤ 55 words.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column N is at most 55 words"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Columns C, L, N, O, P and Q are filled on every row. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 1 (Deliverable)."
+              },
+              "help": {
+                "text": "Columns C, L, N, O, P and Q are filled on every row.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 1 (Deliverable).\nQuote: \"a copy of the attached workbook with columns C, D, L, M, N, O, P, Q populated for all 134 outcomes.\"\nHow it is applied: Columns D and M are left out here because Objective 1 limits them: D only where C is no or the inclusion is non-obvious, M only on Function and Category rows. Their own rules cover them."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3no-blank",
+              "id": "sp1353-ipd.uc3.no-blank",
+              "name": "sp1353-ipd.uc3.no-blank",
+              "properties": {
+                "check": "cell_not_blank",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Response 1 (Deliverable)",
+                  "quote": "a copy of the attached workbook with columns C, D, L, M, N, O, P, Q populated for all 134 outcomes.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Columns C, L, N, O, P and Q are filled on every row"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A Not addressed row proposes its target only as \"Best practice applied:\". Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (Not addressed)."
+              },
+              "help": {
+                "text": "A Not addressed row proposes its target only as \"Best practice applied:\".\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (Not addressed).\nQuote: \"Only then propose a target, and only prefixed `Best practice applied:` with the standard named.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3not-addressed-best-practice",
+              "id": "sp1353-ipd.uc3.not-addressed-best-practice",
+              "name": "sp1353-ipd.uc3.not-addressed-best-practice",
+              "properties": {
+                "check": "text_pattern",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 3 (Not addressed)",
+                  "quote": "Only then propose a target, and only prefixed `Best practice applied:` with the standard named.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "A Not addressed row proposes its target only as \"Best practice applied:\""
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Column O is at most 40 words. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column O)."
+              },
+              "help": {
+                "text": "Column O is at most 40 words.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column O).\nQuote: \"observable, testable practice, ≤ 40 words.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3o-word-limit",
+              "id": "sp1353-ipd.uc3.o-word-limit",
+              "name": "sp1353-ipd.uc3.o-word-limit",
+              "properties": {
+                "check": "word_limit",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Style (Column O)",
+                  "quote": "observable, testable practice, ≤ 40 words.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column O is at most 40 words"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Column P lists role titles only, comma-separated. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column P)."
+              },
+              "help": {
+                "text": "Column P lists role titles only, comma-separated.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column P).\nQuote: \"role titles only, comma-separated. No prose.\"\nHow it is applied: Heuristic: a title longer than six words or with sentence punctuation reads as prose."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3p-role-titles",
+              "id": "sp1353-ipd.uc3.p-role-titles",
+              "name": "sp1353-ipd.uc3.p-role-titles",
+              "properties": {
+                "check": "list_items",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Style (Column P)",
+                  "quote": "role titles only, comma-separated. No prose.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column P lists role titles only, comma-separated"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Column Q lists requirements first, then the handbook, then the risk register. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column Q)."
+              },
+              "help": {
+                "text": "Column Q lists requirements first, then the handbook, then the risk register.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column Q).\nQuote: \"citation keys, semicolon-separated, requirements first, then Handbook, then register.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3q-citation-order",
+              "id": "sp1353-ipd.uc3.q-citation-order",
+              "name": "sp1353-ipd.uc3.q-citation-order",
+              "properties": {
+                "check": "citation_order",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Style (Column Q)",
+                  "quote": "citation keys, semicolon-separated, requirements first, then Handbook, then register.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column Q lists requirements first, then the handbook, then the risk register"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Column Q carries citation keys. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style."
+              },
+              "help": {
+                "text": "Column Q carries citation keys.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style.\nQuote: \"Source-grounded and traceable. No fabrication.\"\nHow it is applied: A cell that begins \"No\" or \"None\" (for example on a Not addressed row whose target is best practice) states an absence rather than a claim and is not reported."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3q-citation-required",
+              "id": "sp1353-ipd.uc3.q-citation-required",
+              "name": "sp1353-ipd.uc3.q-citation-required",
+              "properties": {
+                "check": "citation_required",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Style",
+                  "quote": "Source-grounded and traceable. No fabrication.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column Q carries citation keys"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Claims agree with the organization's system of record. Source: NIST SP 1353 ipd (PDF), pp. 3, 7."
+              },
+              "help": {
+                "text": "Claims agree with the organization's system of record.\nSource: NIST SP 1353 ipd (PDF), pp. 3, 7.\nQuote: \"AI-generated content should always be reviewed by qualified personnel.\"\nHow it is applied: The comparison method is csf-verify's: the organization declares which claims map to which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs without that config and a --records file."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3records-agree",
+              "id": "sp1353-ipd.uc3.records-agree",
+              "name": "sp1353-ipd.uc3.records-agree",
+              "properties": {
+                "check": "record_consistency",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd (PDF)",
+                  "locator": "pp. 3, 7",
+                  "quote": "AI-generated content should always be reviewed by qualified personnel.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Claims agree with the organization's system of record"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "All 134 outcomes (Functions, Categories, Subcategories), in Column A order, one row each. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective."
+              },
+              "help": {
+                "text": "All 134 outcomes (Functions, Categories, Subcategories), in Column A order, one row each.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective.\nQuote: \"Define and justify a target state for every outcome in Column A of the CSF 2.0 core, in Column A order, one row per outcome.\""
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3row-set",
+              "id": "sp1353-ipd.uc3.row-set",
+              "name": "sp1353-ipd.uc3.row-set",
+              "properties": {
+                "check": "row_set",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective",
+                  "quote": "Define and justify a target state for every outcome in Column A of the CSF 2.0 core, in Column A order, one row per outcome.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "All 134 outcomes (Functions, Categories, Subcategories), in Column A order, one row each"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Columns N and O avoid aspirational verbs and hedging. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Tone."
+              },
+              "help": {
+                "text": "Columns N and O avoid aspirational verbs and hedging.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Tone.\nQuote: \"No hedging, no marketing language, no aspirational verbs (\"strive to,\" \"endeavour\").\"\nHow it is applied: Heuristic word search; a human should confirm each hit."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3tone-terms",
+              "id": "sp1353-ipd.uc3.tone-terms",
+              "name": "sp1353-ipd.uc3.tone-terms",
+              "properties": {
+                "check": "forbidden_terms",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Tone",
+                  "quote": "No hedging, no marketing language, no aspirational verbs (\"strive to,\" \"endeavour\").",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Columns N and O avoid aspirational verbs and hedging"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Current-profile columns (E to K) stay untouched. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Populate these template columns)."
+              },
+              "help": {
+                "text": "Current-profile columns (E to K) stay untouched.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Populate these template columns).\nQuote: \"**1. Populate these template columns** (leave all others untouched):\"\nHow it is applied: Columns R (Notes) and S (Considerations) are not checked, because the prompt asks for notes on requirement-vs-exposure disagreements and sends justifications and rejected alternatives to Considerations (S)."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3untouched-columns",
+              "id": "sp1353-ipd.uc3.untouched-columns",
+              "name": "sp1353-ipd.uc3.untouched-columns",
+              "properties": {
+                "check": "cell_blank",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 1 (Populate these template columns)",
+                  "quote": "**1. Populate these template columns** (leave all others untouched):",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Current-profile columns (E to K) stay untouched"
+              }
+            }
+          ],
+          "semanticVersion": "0.2.0",
+          "version": "0.2.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

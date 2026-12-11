@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import os
 from importlib import resources
 from pathlib import Path
@@ -269,6 +270,14 @@ def demo_inputs(source_date_epoch: int | None = None, use_case: str = "uc2") -> 
         risk_register=InputFile.from_path(d / "sources" / "risk-register.csv"),
         org_config=InputFile.from_path(d / "csf-verify.org.yaml"),
         source_date_epoch=source_date_epoch,
+    )
+
+
+def clean_example_inputs(use_case: str = "uc2") -> RunInputs:
+    """The demo's inputs with the clean analysis (every planted mistake corrected)."""
+    analysis = example_dir() / "clean" / f"analysis-{use_case}-clean.xlsx"
+    return dataclasses.replace(
+        demo_inputs(use_case=use_case), analysis=InputFile.from_path(analysis)
     )
 
 

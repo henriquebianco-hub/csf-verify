@@ -5,13 +5,17 @@ Fleet Services, laid out like NIST's CSF 2.0 Organizational Profile Template v1.
 Assumptions & Evidence Gaps sheet and planted mistakes that csf-verify should catch. Each
 planted mistake is listed in PLANTED and in the example's README.
 
-Usage: uv run python scripts/make_device_lifecycle_uc3.py
+With --clean it writes examples/device-lifecycle/clean/analysis-uc3-clean.xlsx instead: the same
+analysis with every planted mistake corrected, which must give zero findings.
+
+Usage: uv run python scripts/make_device_lifecycle_uc3.py [--clean]
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import re
+import sys
 from pathlib import Path
 
 import openpyxl
@@ -23,6 +27,7 @@ from csf_verify.profiles import load_profile
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "examples" / "device-lifecycle" / "uc3" / "analysis-uc3.xlsx"
+CLEAN_OUT = ROOT / "examples" / "device-lifecycle" / "clean" / "analysis-uc3-clean.xlsx"
 MANDATORY = {"FSR-GV-01", "FSR-AC-01", "FSR-DT-01", "FSR-VM-01", "FSR-IR-01"}
 PRIORITY_ORDER = ["Mandatory", "High", "Medium", "Low"]
 KEY = re.compile(r"\bFSR-[A-Z]{2,3}-\d{2}\b|\bISP \d+\.\d+|\bR-\d{2}\b")
@@ -332,6 +337,56 @@ PLANTED = {
 }
 
 
+# The clean variant: each planted mistake corrected (cells that replace those in ROWS; an empty
+# string clears a cell the planted version filled).
+CLEAN_ROWS: dict[str, dict[str, str]] = {
+    "GV.OC-01": {"H": ""},
+    "GV.OC-02": {
+        "N": "Partially addressed — Send the security report to each transit authority every "
+        "quarter, including the smaller agencies."
+    },
+    "GV.OC-04": {"C": "yes"},
+    "GV.RR-02": {"Q": "ISP 4.1"},
+    "GV.PO-01": {
+        "N": "Addressed — Have the Chief Executive Officer approve the Information Security "
+        "Policy, publish it on the intranet, and record every employee's and contractor's "
+        "acknowledgement at onboarding and every year after that."
+    },
+    "ID.AM-02": {
+        "N": "Partially addressed — Record firmware and software versions for every device "
+        "model, including roadside sensors."
+    },
+    "ID.RA-01": {"P": "Security Operations Lead, CISO"},
+    "PR.AA-01": {"M": ""},
+    "PR.AA-03": {"Q": "FSR-AC-01; ISP 5.3; R-03"},
+    "PR.AT-02": {"P": "CISO, HR Manager"},
+    "PR.DS-02": {"N": "Addressed — Enforce TLS 1.2 or higher on all device-to-cloud traffic."},
+    "PR.IR-02": {"D": "The cloud provider operates the hosting facilities under contract."},
+    "PR.PS-02": {
+        "L": "Mandatory",
+        "S": "FSR-VM-01 (14 days) is stricter than the patch procedure (30 days); the stricter "
+        "figure governs. Five LX-200 gateways past end of support are tracked as R-01.",
+    },
+    "PR.PS-04": {
+        "O": "The central log platform holds platform and gateway security events going back "
+        "thirteen months."
+    },
+    "DE.CM-02": {
+        "N": "Not addressed — the sources set no target. Best practice applied: Install camera "
+        "coverage at every depot (NIST SP 800-53 Rev. 5)."
+    },
+    "DE.CM-09": {"L": "Medium"},
+    "RS.MA-01": {
+        "N": "Addressed — Activate the incident response plan for every P1 or P2 incident and "
+        "name an incident commander within 30 minutes."
+    },
+    "RS.MI-02": {
+        "N": "Not addressed — the sources set no eradication target. Best practice applied: "
+        "Reimage affected gateways from a known-good firmware image (NIST SP 800-61 Rev. 3)."
+    },
+}
+
+
 def _kind(key: str) -> int:
     return 0 if key.startswith("FSR-") else 1 if key.startswith("ISP ") else 2
 
@@ -342,13 +397,17 @@ def _rollup_q(keys: list[str]) -> str:
     return "; ".join(ordered) if ordered else "None — no outcome below cites a source"
 
 
-def subcategory_cells(oid: str) -> dict[str, str]:
+def subcategory_cells(oid: str, clean: bool = False) -> dict[str, str]:
     cells = {"C": "yes", **DEFAULT}
     cells.update(ROWS.get(oid, {}))
+    if clean:
+        cells.update(CLEAN_ROWS.get(oid, {}))
     return cells
 
 
-def rollup_cells(oid: str, level: str, children: list[dict[str, str]]) -> dict[str, str]:
+def rollup_cells(
+    oid: str, level: str, children: list[dict[str, str]], clean: bool = False
+) -> dict[str, str]:
     keys = [k for c in children for k in KEY.findall(c["Q"])]
     not_addressed = all(c["N"].startswith("Not addressed") for c in children)
     if not_addressed:
@@ -363,10 +422,11 @@ def rollup_cells(oid: str, level: str, children: list[dict[str, str]]) -> dict[s
         priority = "Mandatory"
     else:
         priority = min(priorities, key=PRIORITY_ORDER.index) if priorities else "Low"
+    tier = "3" if level == "function" else "2"
     return {
         "C": "yes",
         "L": priority,
-        "M": ROLLUP_TIER.get(oid, "3" if level == "function" else "2"),
+        "M": tier if clean else ROLLUP_TIER.get(oid, tier),
         "N": n,
         "O": "The rows below carry the evidence for this outcome.",
         "P": "CISO",
@@ -374,8 +434,10 @@ def rollup_cells(oid: str, level: str, children: list[dict[str, str]]) -> dict[s
     }
 
 
-def build() -> openpyxl.Workbook:
+def build(clean: bool = False) -> openpyxl.Workbook:
     core = load_core()
+    dropped = set() if clean else DROPPED
+    left_out = set() if clean else LEFT_OUT_OF_ASSUMPTIONS
     layout = load_profile("sp1353-ipd.uc3").layout
     assert layout is not None
     letters = list(layout.columns)
@@ -383,12 +445,12 @@ def build() -> openpyxl.Workbook:
     cells_by_id: dict[str, dict[str, str]] = {}
     for e in core.elements:
         if e.level == "subcategory":
-            cells_by_id[e.id] = subcategory_cells(e.id)
+            cells_by_id[e.id] = subcategory_cells(e.id, clean)
     for e in core.elements:
         if e.level != "subcategory":
             stem = e.id + ("." if e.level == "function" else "-")
             children = [c for oid, c in cells_by_id.items() if oid.startswith(stem)]
-            cells_by_id[e.id] = rollup_cells(e.id, e.level, children)
+            cells_by_id[e.id] = rollup_cells(e.id, e.level, children, clean)
 
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -397,7 +459,7 @@ def build() -> openpyxl.Workbook:
     for cell in ws[1]:
         cell.font = Font(bold=True)
     for e in core.elements:
-        if e.id in DROPPED:
+        if e.id in dropped:
             continue
         cells = {"A": e.id, "B": e.text, **cells_by_id[e.id]}
         ws.append([cells.get(c, "") for c in letters])
@@ -412,7 +474,7 @@ def build() -> openpyxl.Workbook:
     asm.append(["(a) No explicit target in the sources", "", ""])
     for e in core.elements:
         n = cells_by_id[e.id]["N"]
-        if e.id in DROPPED or e.id in LEFT_OUT_OF_ASSUMPTIONS or "Not addressed" not in n:
+        if e.id in dropped or e.id in left_out or "Not addressed" not in n:
             continue
         standard = "NIST CSF 2.0" if e.level != "subcategory" else "named in column N"
         asm.append(["(a)", e.id, f"Best practice applied; standard {standard}."])
@@ -433,6 +495,9 @@ def build() -> openpyxl.Workbook:
     asm.append(["(d)", "PR.AA-05", "Quarterly review (FSR-AC-02) over six months (ISP 5.4)."])
     asm.append(["(d)", "PR.PS-02", "14-day critical patching (FSR-VM-01) over 30 days."])
     asm.append(["(d)", "PR.PS-04", "13-month retention (ISP 8.2) over 12 months (FSR-LG-01)."])
+    if clean:
+        asm.append(["(e) Source fitness", "", ""])
+        asm.append(["(e)", "", "Interview notes are from November 2026 and match the policies."])
 
     fixed = dt.datetime(2026, 11, 16, 9, 0, 0)
     wb.properties.creator = "csf-verify example generator (synthetic AI output)"
@@ -442,8 +507,11 @@ def build() -> openpyxl.Workbook:
 
 
 def main() -> None:
-    OUT.write_bytes(deterministic_bytes(build()))
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    clean = "--clean" in sys.argv[1:]
+    out = CLEAN_OUT if clean else OUT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(deterministic_bytes(build(clean)))
+    print(f"wrote {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

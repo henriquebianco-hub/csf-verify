@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from csf_verify.cli import FORMATS, app, demo_inputs, write_reports
+from csf_verify.cli import FORMATS, app, clean_example_inputs, demo_inputs, write_reports
 from csf_verify.engine import RunInputs, run
 from csf_verify.loaders import InputFile
 from csf_verify.profiles import resolve
@@ -236,3 +236,22 @@ def test_uc3_planted_mistakes_are_caught_and_nothing_else() -> None:
         for f in run(demo_inputs(use_case="uc3")).report.findings
     }
     assert found == set(UC3_PLANTED)
+
+
+CLEAN = EXAMPLE / "clean"
+
+
+@pytest.mark.parametrize("use_case", ["uc2", "uc3"])
+def test_clean_examples_have_zero_findings_and_match_expected(
+    tmp_path: Path, use_case: str
+) -> None:
+    """Every planted mistake corrected gives a clean report, with every check run."""
+    inputs = clean_example_inputs(use_case)
+    report = run(inputs).report
+    assert report.findings == []
+    assert report.run.not_run == []
+    assert report.run.analysis.rows_checked == 134
+    written = write_reports(report, tmp_path, list(FORMATS), inputs.analysis)
+    expected = CLEAN / f"expected-{use_case}"
+    for path in written:
+        assert path.read_bytes() == (expected / path.name).read_bytes(), path.name
