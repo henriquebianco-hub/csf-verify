@@ -7,7 +7,14 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
 from csf_verify.core import Core, level_of
-from csf_verify.models import FUNCTION_ORDER, SEVERITY_RANK, Finding, FindingsReport, RuleInfo
+from csf_verify.models import (
+    FUNCTION_ORDER,
+    SEVERITY_RANK,
+    Finding,
+    FindingsReport,
+    RuleInfo,
+    RuleNotRun,
+)
 
 SEVERITIES = ("error", "warning", "info")
 SEVERITY_SYMBOL = {"error": "✕", "warning": "!", "info": "i"}
@@ -125,6 +132,18 @@ class ReportView:
     rules: list[tuple[str, str]]
     analysis_level: int
     layer_counts: dict[str, int] = field(default_factory=dict)
+
+
+NOT_RUN_INTRO = (
+    "These rules needed an input that was not given, so they did not run, or ran only in part. "
+    "No finding from them does not mean they passed."
+)
+
+
+def not_run_text(item: RuleNotRun) -> str:
+    """One line saying what a rule needed: 'Did not run: needs --risk-register.'"""
+    state = "Ran in part" if item.partial else "Did not run"
+    return f"{state}: needs {' and '.join(item.missing)}."
 
 
 def _worst(severities: list[str]) -> str | None:

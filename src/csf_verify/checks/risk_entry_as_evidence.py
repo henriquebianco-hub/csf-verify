@@ -7,7 +7,7 @@ from typing import Any
 
 from pydantic import Field
 
-from csf_verify.checks.context import CheckContext, LevelParams, split_prefix
+from csf_verify.checks.context import CheckContext, LevelParams, Missing, split_prefix
 from csf_verify.loaders.records import field
 from csf_verify.models import Finding, Record
 
@@ -70,3 +70,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                     )
                 )
     return out
+
+
+def needs(ctx: CheckContext, params: dict[str, Any]) -> list[Missing]:
+    return [] if ctx.risk_register else [Missing(input="--risk-register")]

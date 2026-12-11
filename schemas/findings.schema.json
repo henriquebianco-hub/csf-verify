@@ -305,6 +305,34 @@
       "title": "RuleInfo",
       "type": "object"
     },
+    "RuleNotRun": {
+      "additionalProperties": false,
+      "description": "A rule that did not run, or ran only in part, because an input it needs was not given.",
+      "properties": {
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "partial": {
+          "default": false,
+          "title": "Partial",
+          "type": "boolean"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "missing"
+      ],
+      "title": "RuleNotRun",
+      "type": "object"
+    },
     "RuleSource": {
       "additionalProperties": false,
       "properties": {
@@ -348,6 +376,13 @@
             "$ref": "#/$defs/InputRef"
           },
           "title": "Inputs",
+          "type": "array"
+        },
+        "not_run": {
+          "items": {
+            "$ref": "#/$defs/RuleNotRun"
+          },
+          "title": "Not Run",
           "type": "array"
         },
         "notices": {

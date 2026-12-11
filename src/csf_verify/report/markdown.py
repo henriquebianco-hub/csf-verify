@@ -8,12 +8,14 @@ from csf_verify.report.view import (
     DISCLAIMER,
     LAYER_LABEL,
     LAYERS,
+    NOT_RUN_INTRO,
     QUALIFIED_REVIEW_QUOTE,
     QUALIFIED_REVIEW_SOURCE,
     SEVERITIES,
     SEVERITY_LABEL,
     SEVERITY_SYMBOL,
     build_view,
+    not_run_text,
 )
 
 
@@ -55,6 +57,11 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
     out.append("- By layer:")
     for layer in LAYERS:
         out.append(f"  - {LAYER_LABEL[layer]}: {report.summary.by_layer[layer]}")
+    if run.not_run:
+        out += ["", "## Checks not run", "", NOT_RUN_INTRO, ""]
+        for item in run.not_run:
+            title = report.rules[item.rule_id].title if item.rule_id in report.rules else ""
+            out.append(f"- `{item.rule_id}` {_cell(title)}: {not_run_text(item)}")
     out += ["", "## Run", "", "| Item | Value |", "| --- | --- |"]
     out.append(f"| Tool | {run.tool} {run.tool_version} |")
     out.append(f"| Use case | {run.use_case} ({run.prompt_variant} prompt) |")

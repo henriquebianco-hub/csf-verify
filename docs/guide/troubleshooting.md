@@ -75,8 +75,8 @@ Use Case 3 cites your organization's own keys. Declare them under `citations` in
 
 **A mistake I know is there isn't reported.**
 The check that catches it may need an input you didn't supply (for example `--records` or
-`--risk-register`): checks without their input are skipped without a warning. See the table in
-[Preparing your inputs](inputs.md). If you supplied everything, please report it with a small
+`--risk-register`). Look for **Checks not run** in the report's summary: it lists each skipped
+check and the option that turns it on. See also [Preparing your inputs](inputs.md). If you supplied everything, please report it with a small
 synthetic example (see [CONTRIBUTING](../../CONTRIBUTING.md)).
 
 **The report shows everything but the filters and search do nothing.**

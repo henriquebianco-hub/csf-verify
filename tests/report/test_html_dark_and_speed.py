@@ -12,7 +12,7 @@ import pytest
 
 from csf_verify.cli import demo_inputs
 from csf_verify.core import load_core
-from csf_verify.engine import run
+from csf_verify.engine import RunInputs, run
 from csf_verify.models import Counts, Location
 from csf_verify.report.html import render_html
 from csf_verify.report.html.charts import FILL
@@ -174,12 +174,25 @@ def test_5000_findings_open_within_two_seconds_and_stay_responsive(
         assert sort_ms < 1000, f"sort took {sort_ms:.0f} ms"
 
 
+def _not_run_report(folder: Path) -> Path:
+    """The UC2 example checked with the analysis alone, so the 'Checks not run' box shows."""
+    inputs = RunInputs(analysis=demo_inputs().analysis)
+    report = run(inputs).report
+    assert report.run.not_run
+    path = folder / "report.html"
+    path.write_text(render_html(report, load_core()), encoding="utf-8")
+    return path
+
+
 @pytest.mark.browser
-@pytest.mark.parametrize("path", REPORTS, ids=["uc2", "uc3"])
-def test_dark_theme_follows_the_system_and_passes_the_scan(browser: Any, path: Path) -> None:
+@pytest.mark.parametrize("which", [*REPORTS, None], ids=["uc2", "uc3", "not-run"])
+def test_dark_theme_follows_the_system_and_passes_the_scan(
+    browser: Any, which: Path | None, tmp_path: Path
+) -> None:
     """R15: dark when the system is dark, light otherwise, and axe finds no AA violations."""
     from axe_playwright_python.sync_playwright import Axe
 
+    path = which if which is not None else _not_run_report(tmp_path)
     url = path.resolve().as_uri()
     options = {"runOnly": {"type": "tag", "values": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]}}
     for scheme, expected in (("dark", "rgb(22, 22, 22)"), ("light", "rgb(255, 255, 255)")):

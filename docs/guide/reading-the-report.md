@@ -7,7 +7,9 @@ contacts the internet, and can be printed, saved as PDF or attached to an audit 
 
 1. **Run summary.** How many rows were checked and how many findings there are, by severity and by
    layer. It also names every input file with a SHA-256 fingerprint, and the profile and Core
-   versions used, so anyone can confirm later exactly what was checked.
+   versions used, so anyone can confirm later exactly what was checked. If any check could not
+   run because an input was missing, a **Checks not run** box lists each one and what it needs.
+   No finding from a check that didn't run is not a pass.
 2. **Charts.**
    - *Rows by Function:* for GV, ID, PR, DE, RS and RC, how many rows have findings.
    - *Outcome map:* one square per row of the analysis, shaded by its most serious finding. It
@@ -49,8 +51,8 @@ Each rule's severity is set in its profile and shown in the [rule reference](../
 
 No findings means the analysis follows the rules of its SP 1353 prompt and agrees with the files
 you supplied. It doesn't mean the analysis is correct in substance, and it says nothing about
-whether your organization is compliant. Checks whose input you didn't supply did not run (see
-[Preparing your inputs](inputs.md)).
+whether your organization is compliant. If the summary has a **Checks not run** box, those checks
+were not applied at all (see [Preparing your inputs](inputs.md)).
 
 ## The other outputs
 

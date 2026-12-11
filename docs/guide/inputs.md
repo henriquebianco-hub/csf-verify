@@ -1,14 +1,15 @@
 # Preparing your inputs
 
 Only the analysis itself is required. Each extra file you supply turns on more checks. If you
-leave a file out, the checks that need it simply don't run: the report won't warn you that they
-were skipped, so give csf-verify everything you have.
+leave a file out, the checks that need it don't run, and the report lists them under
+**Checks not run** with the option that would turn each one on. Give csf-verify everything you
+have.
 
 | File | Option | Turns on |
 | --- | --- | --- |
 | The AI-generated analysis | (first argument) | Row set and order, CSF Core IDs and text, allowed values, blank cells, word limits, citation format, wording |
-| Your source documents | `--sources <folder>` | Whether the analysis's source register matches the documents you actually supplied |
-| Your source register | `--register <file>` | Whether every citation points to a real source |
+| Your source register | `--register <file>` | Whether every source the analysis lists is one of your documents |
+| Your source documents | `--sources <folder>` | With `--register`: whether every document in your register was actually supplied |
 | Your risk register | `--risk-register <file>` | Whether an open risk is being used as evidence of a working control |
 | System of record (inventory, requirements) | `--records <file>` (repeatable) | Whether claims agree with your records; in Use Case 3, the Mandatory priority floor |
 | Organization config | `--org-config <file>` | Your own citation keys (needed for Use Case 3), the assessment date, record comparisons |
@@ -37,8 +38,8 @@ NIST's own fictional example files, including a blank template, are in
 ## Source documents (`--sources`)
 
 A folder with the documents the AI was given: policies, standards, procedures, interview notes.
-csf-verify reads `.md`, `.txt`, `.docx` and `.pdf` files. It compares this folder with the source
-register in the analysis, so it can spot a document the AI listed but was never given.
+csf-verify reads `.md`, `.txt`, `.docx` and `.pdf` files. Together with `--register`, it checks
+that every document in your register is really in the folder.
 
 ## Source register (`--register`)
 
@@ -51,6 +52,9 @@ INT-OPS,Operations interview notes,interview-notes.md,interview
 ```
 
 `id` is the key the analysis cites. `path` is the file name inside the `--sources` folder.
+csf-verify compares the source register the AI wrote with this one, by ID or by a close title
+match, so it can spot a source the AI listed that you never supplied. (Whether each citation
+appears in the AI's own register is checked from the analysis alone.)
 
 ## Risk register (`--risk-register`)
 
