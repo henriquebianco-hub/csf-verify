@@ -13,8 +13,8 @@ qualified personnel." csf-verify helps that reviewer. It checks an AI-generated 
 
 and produces a report that lists every finding, the rule it breaks, and where that rule comes from.
 
-> **Status: v0.2 in development.** Use Case 2 (Current State Profile) and Use Case 3 (Target
-> State Profile) work end to end. Not yet on PyPI. See the [product spec](docs/product-spec.md) and
+> **Status: v0.2.0.** Use Case 2 (Current State Profile) and Use Case 3 (Target State Profile)
+> work end to end. Not yet on PyPI. See the [product spec](docs/product-spec.md) and
 > [technical design](docs/technical-design.md).
 
 ## Quick start
@@ -80,9 +80,17 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 | --- | --- |
 | v0.1 | Use Case 2 (Current State Profile), CSF Core checks, interactive HTML report, JSON and Markdown reports, demo example |
 | v0.2 | Use Case 3 (Target State Profile), abbreviated-prompt profiles, annotated workbook, SARIF, dark theme |
-| v0.3 | Use Case 1 (Governance Review), optional AI-assisted checks |
-| v1.0 | Documentation site, PyPI release |
-| v1.x | No-install browser version, running fully on your machine |
+| v0.3 | User guide, privacy and security pages, validation showcase (every rule with examples and tests) |
+| v0.4 | Use Case 1 (Governance Review) |
+| v0.5 | Web interface: the same checks in a page that runs in your browser, with no install and no upload; also `csf-verify ui` to open it locally |
+| v0.6 | Optional AI-assisted checks, with any provider or a local model |
+| v1.0 | Public repository, documentation site, PyPI release, submission to NIST's community resources page |
+
+## Privacy, security and contributing
+
+- [Privacy](PRIVACY.md): csf-verify runs on your computer and sends nothing anywhere.
+- [Security policy](SECURITY.md): how to report a vulnerability privately.
+- [Contributing](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

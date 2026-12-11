@@ -1,7 +1,7 @@
 # csf-verify: technical design
 
 *Draft, December 2, 2026. Implements [product-spec.md](product-spec.md) as decided: Python library
-and CLI first (browser build after v1.0), UC2 first, NIST's full prompts as the baseline, rules in
+and CLI first (browser build in v0.5), UC2 first, NIST's full prompts as the baseline, rules in
 versioned YAML profiles, deterministic checks with an optional AI layer, and an interactive,
 self-contained HTML report from v0.1 (updated December 3, 2026).*
 
@@ -391,9 +391,11 @@ print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 a
 | --- | --- | --- |
 | v0.1 | Core loader, UC2 baseline profile, universal checks, interactive HTML report, JSON and Markdown reports, example pack with expected reports | `csf-verify demo` reproduces the expected reports, and the HTML report meets acceptance criteria R1 to R13 |
 | v0.2 (released 2026-12-11) | UC3 profile, annotated XLSX, SARIF, abbreviated-prompt profile. The planned public-comment extension profile was dropped: NIST has not ruled on those comments | HTML report still meets R1 to R13 with UC3 rows and adds R14 (5,000-finding speed) and R15 (dark theme) |
-| v0.3 | UC1 narrative input (Markdown, DOCX), AI-assisted layer with eval | Documented agreement rate on labeled cases for at least one local and one hosted model |
-| v1.0 | Docs site, rule reference, contributor guide, PyPI release | Ready for submission to NIST's community resources page |
-| v1.x | Browser build: same package via Pyodide in a static page on GitHub Pages; files read in the browser, nothing uploaded; the page shows the same `report.html` in a sandboxed frame and offers it as a download | `csf-verify demo` output, including a byte-identical `report.html`, reproduced in the browser |
+| v0.3 | User guide, privacy, security and contributing pages, validation showcase (each rule with its source quote, passing and failing examples and the covering test), a clean example with zero findings | Every page builds into the docs site; tests back each privacy promise; the validation page is generated and checked in CI |
+| v0.4 | UC1 narrative input (Markdown, DOCX) and UC1 profile, with a synthetic example | Planted-mistake example caught rule for rule, as in UC2 and UC3 |
+| v0.5 | Web interface: the same package via Pyodide (Python compiled to WebAssembly) in a static page; files read in the browser, nothing uploaded; the page shows the same `report.html` in a sandboxed frame and offers it as a download. `csf-verify ui` serves the page on localhost; a launcher checks for uv/Python and links to the download page if missing. GitHub Pages hosting waits for the public repo (v1.0) | `csf-verify demo` output, including a byte-identical `report.html`, reproduced in the browser |
+| v0.6 | AI-assisted layer with eval | Documented agreement rate on labeled cases for at least one local and one hosted model |
+| v1.0 | Public repository, docs site on GitHub Pages, PyPI release, hosted browser page | Ready for submission to NIST's community resources page |
 
 ## Open technical questions
 
@@ -401,6 +403,9 @@ print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 a
 - [x] Halverston example approved Dec 2: ships unmodified under `examples/nist-sp1353-halverston/`
   with NIST's README, checksums and a NOTICE crediting it as NIST's official SP 1353 IPD example.
 - [x] Delivery decided Dec 2: Python CLI and library first, browser build after v1.0.
+- [x] Dec 11: browser build moved to v0.5, before v1.0 (web access for non-developers). Pyodide
+  rather than a JavaScript rewrite, so the browser runs the same tested checks. The repo stays
+  private until v1.0, so the page is served locally (`csf-verify ui`) until then.
 - [x] axe-playwright-python 0.1.10 license checked Dec 3: MIT; it bundles axe-core 4.14.1
   (MPL-2.0). Dev-only.
 - [x] v0.1 build choices (Dec 3): no timestamp in any output unless `SOURCE_DATE_EPOCH` is set;

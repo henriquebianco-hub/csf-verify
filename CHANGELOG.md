@@ -5,6 +5,18 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Added
+
+- Privacy page (`PRIVACY.md`) in plain language, with tests that back its promises: no networking
+  code outside the planned AI adapters, and no user name, computer name, folder path or time in any
+  output.
+- Security policy, contributing guide and code of conduct.
+
+### Changed
+
+- Roadmap: v0.3 is documentation and trust, Use Case 1 moves to v0.4, a browser web interface
+  moves from after v1.0 to v0.5, and the AI-assisted checks move to v0.6.
+
 ## [0.2.0] - 2026-12-11
 
 ### Added
