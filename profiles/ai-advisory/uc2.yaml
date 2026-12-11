@@ -1,0 +1,39 @@
+# AI-assisted, advisory checks for Use Case 2. Applied only with `csf-verify check --ai` and a
+# model you configure; never part of a run without it. Findings carry layer ai-advisory, are
+# labeled "AI-assisted, advisory" in every report, and never change a baseline finding. The
+# model sees one claim and the one passage its citation points to, never a whole document.
+id: ai-advisory.uc2
+version: 0.1.0
+title: "AI-assisted checks, Use Case 2: cited passages support the claims"
+layer: ai-advisory
+source:
+  document: "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt"
+  file: "Use Case 2 - Full Prompt.txt"
+  date: 2026-08-19
+  url: "https://csrc.nist.gov/pubs/sp/1353/ipd"
+  sha256: 56e12115f9020d9a81f57c13d1d4a0712ba697919c6bd42ff371e35851d51844  # UseCase2 ZIP
+  file_sha256: 5d8ee5cce77248dc1d341e791aae783d62422f9713efac529d641f08539a120c
+
+rules:
+  - id: ai-advisory.uc2.passage-does-not-support
+    title: The cited passage does not support the claim (AI-assisted)
+    check: citation_support
+    params: {columns: [G, H], verdicts: [does_not_support], level: all}
+    severity: warning
+    source:
+      locator: "Tone"
+      quote: "no assurance language the evidence doesn't support."
+    notes: >-
+      A model reads the claim and the passage its citation points to and judges whether the
+      passage supports it. Advisory: check the passage yourself before acting on it.
+  - id: ai-advisory.uc2.passage-supports-part
+    title: The cited passage supports only part of the claim (AI-assisted)
+    check: citation_support
+    params: {columns: [G, H], verdicts: [partially_supports], level: all}
+    severity: info
+    source:
+      locator: "Tone"
+      quote: "no assurance language the evidence doesn't support."
+    notes: >-
+      Often a claim that is stronger than its source: a wider scope, a higher frequency, or
+      "implemented" where the source only plans. Advisory.

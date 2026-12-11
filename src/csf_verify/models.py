@@ -182,6 +182,17 @@ class RuleNotRun(_Frozen):
     partial: bool = False
 
 
+class AIRunInfo(_Frozen):
+    """The model behind the run's AI-assisted findings (``--ai``). No endpoint or key."""
+
+    provider: str
+    model: str
+    prompt_version: str
+    calls: int  # questions sent to the model in this run
+    cached: int  # answers taken from the cache
+    limit_reached: bool = False
+
+
 class RunInfo(_Frozen):
     tool: str = "csf-verify"
     tool_version: str
@@ -194,6 +205,7 @@ class RunInfo(_Frozen):
     notices: list[str] = Field(default_factory=list)
     not_run: list[RuleNotRun] = Field(default_factory=list)
     source_date_epoch: int | None = None
+    ai: AIRunInfo | None = None
 
 
 class Counts(_Frozen):

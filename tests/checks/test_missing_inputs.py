@@ -28,6 +28,7 @@ def _rc(record_set: str) -> RecordCheck:
 def test_analysis_only_check_types_never_miss_anything() -> None:
     needing = {
         "citation_in_sources",
+        "citation_support",
         "cited_record_value",
         "record_consistency",
         "register_matches_sources",

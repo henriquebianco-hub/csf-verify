@@ -93,6 +93,7 @@ def ctx(
     risk_register: list[Record] | None = None,
     layout: LayoutSpec | None = None,
     citations: CitationsSpec | None = None,
+    judge: Any = None,
 ) -> CheckContext:
     return CheckContext(
         core=load_core(),
@@ -104,6 +105,7 @@ def ctx(
         sources=sources,
         records=records or {},
         risk_register=risk_register,
+        judge=judge,
     )
 
 

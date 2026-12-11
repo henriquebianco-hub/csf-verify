@@ -67,6 +67,13 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
     out.append(f"| Use case | {run.use_case} ({run.prompt_variant} prompt) |")
     for p in run.profiles:
         out.append(f"| Profile | {p.id} {p.version} ({LAYER_LABEL[p.layer]}) |")
+    if run.ai is not None:
+        limit = "; question limit reached" if run.ai.limit_reached else ""
+        out.append(
+            f"| AI model | {_cell(run.ai.model)} ({run.ai.provider}), prompt "
+            f"{run.ai.prompt_version}: {run.ai.calls} asked, {run.ai.cached} cached{limit}; "
+            "advisory |"
+        )
     out.append(f"| CSF Core | {run.core.version}, SHA256 `{run.core.sha256}` |")
     out += ["", "| Input | File | SHA256 |", "| --- | --- | --- |"]
     for i in run.inputs:

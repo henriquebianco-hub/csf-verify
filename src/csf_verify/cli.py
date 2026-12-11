@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import os
 from pathlib import Path
 from typing import Annotated
@@ -10,6 +11,10 @@ import typer
 import yaml
 
 from csf_verify import __version__
+from csf_verify.ai.cache import DEFAULT_PATH as AI_CACHE
+from csf_verify.ai.cache import CachedJudge
+from csf_verify.ai.config import AIConfigError, destination, make_judge, settings_from
+from csf_verify.ai.judge import JudgeError
 from csf_verify.engine import RunInputs, RunResult, run
 from csf_verify.examples import (
     DEMO_USE_CASES,
@@ -38,10 +43,42 @@ PROMPT_VARIANTS = ("full", "abbreviated")
 TROUBLESHOOTING = "docs/guide/troubleshooting.md"
 
 
+def _ai_judge(
+    provider: str | None,
+    model: str | None,
+    endpoint: str | None,
+    limit: int | None,
+    use_cache: bool,
+) -> tuple[CachedJudge, str]:
+    try:
+        settings = settings_from(provider, model, endpoint)
+    except AIConfigError as exc:
+        typer.echo(f"csf-verify: {exc}", err=True)
+        raise typer.Exit(2) from None
+    typer.echo(destination(settings), err=True)
+
+    def progress(n: int) -> None:
+        typer.echo(
+            f"\r  asked the model {n} question{'s' if n != 1 else ''}...", err=True, nl=False
+        )
+
+    judge = CachedJudge(
+        make_judge(settings),
+        path=AI_CACHE if use_cache else None,
+        limit=limit,
+        on_call=progress,
+    )
+    return judge, settings.provider
+
+
 def _run_or_explain(inputs: RunInputs) -> RunResult:
     """Run the checks; turn a problem with the inputs into one clear line and exit status 2."""
     try:
         return run(inputs)
+    except JudgeError as exc:
+        typer.echo(f"\ncsf-verify: the AI-assisted checks stopped: {exc}", err=True)
+        typer.echo("Run without --ai for the deterministic checks only.", err=True)
+        raise typer.Exit(2) from None
     except (ValueError, yaml.YAMLError) as exc:
         lines = [line.rstrip() for line in str(exc).strip().splitlines()] or [type(exc).__name__]
         typer.echo(f"csf-verify could not check {inputs.analysis.name}: {lines[0]}", err=True)
@@ -80,7 +117,14 @@ def _exit_code(report: FindingsReport, fail_on: str) -> int:
     if fail_on == "none":
         return 0
     limit = SEVERITY_RANK[fail_on]
-    return 1 if any(SEVERITY_RANK[f.severity] <= limit for f in report.findings) else 0
+    # AI-assisted findings are advisory: they never decide the exit status.
+    return (
+        1
+        if any(
+            SEVERITY_RANK[f.severity] <= limit for f in report.findings if f.layer != "ai-advisory"
+        )
+        else 0
+    )
 
 
 def _summary(report: FindingsReport, written: list[Path]) -> None:
@@ -90,6 +134,14 @@ def _summary(report: FindingsReport, written: list[Path]) -> None:
         f"({s.by_severity['error']} errors, {s.by_severity['warning']} warnings, "
         f"{s.by_severity['info']} info)."
     )
+    ai = report.run.ai
+    if ai is not None:
+        typer.echo(
+            f"Of these, {s.by_layer['ai-advisory']} are AI-assisted (advisory), from "
+            f"{ai.model}: {ai.calls} questions asked, {ai.cached} answers from the cache."
+        )
+        if ai.limit_reached:
+            typer.echo("Note: the --ai-limit was reached, so some citations were not checked.")
     for notice in report.run.notices:
         typer.echo(f"Note: {notice}")
     for path in written:
@@ -184,6 +236,37 @@ def check(
             help="Exit 1 when a finding has this severity or worse: error, warning, info, none."
         ),
     ] = "error",
+    ai: Annotated[
+        bool,
+        typer.Option(
+            "--ai",
+            help="Also run the optional AI-assisted checks (advisory): does each cited passage "
+            "support its claim? Needs --sources and a model (see --ai-model).",
+        ),
+    ] = False,
+    ai_provider: Annotated[
+        str | None,
+        typer.Option(help="ollama (default), openai-compatible or anthropic."),
+    ] = None,
+    ai_model: Annotated[
+        str | None,
+        typer.Option(help="Model name, for example qwen3.5:4b (Ollama) or claude-haiku-5-5."),
+    ] = None,
+    ai_endpoint: Annotated[
+        str | None,
+        typer.Option(help="API address, if not the provider's default (Ollama: localhost)."),
+    ] = None,
+    ai_limit: Annotated[
+        int | None,
+        typer.Option(min=1, help="Ask the model at most this many questions (cost control)."),
+    ] = None,
+    ai_cache: Annotated[
+        bool,
+        typer.Option(
+            "--ai-cache/--no-ai-cache",
+            help="Reuse earlier answers from .csf-verify-cache/ai.sqlite in this folder.",
+        ),
+    ] = True,
 ) -> None:
     """Check an analysis and write the reports."""
     if fail_on not in ("error", "warning", "info", "none"):
@@ -208,7 +291,21 @@ def check(
         assumptions=InputFile.from_path(assumptions) if assumptions else None,
         source_date_epoch=_source_date_epoch(),
     )
-    result = _run_or_explain(inputs)
+    judge = None
+    if ai:
+        if not sources:
+            raise typer.BadParameter(
+                "the AI-assisted checks read the cited passages: add --sources", param_hint="--ai"
+            )
+        judge, provider = _ai_judge(ai_provider, ai_model, ai_endpoint, ai_limit, ai_cache)
+        inputs = dataclasses.replace(inputs, judge=judge, ai_provider=provider)
+    try:
+        result = _run_or_explain(inputs)
+    finally:
+        if judge is not None:
+            judge.close()
+    if judge is not None:
+        typer.echo("", err=True)  # end the progress line
     written = write_reports(result.report, out, _parse_formats(formats), inputs.analysis)
     _summary(result.report, written)
     raise typer.Exit(_exit_code(result.report, fail_on))
@@ -317,6 +414,77 @@ def ui(
             typer.echo("Stopped.")
         finally:
             server.server_close()
+
+
+ai_app = typer.Typer(help="Optional AI-assisted checks.", no_args_is_help=True)
+app.add_typer(ai_app, name="ai")
+
+
+@ai_app.command("eval")
+def ai_eval(
+    ai_provider: Annotated[
+        str | None, typer.Option(help="ollama (default), openai-compatible or anthropic.")
+    ] = None,
+    ai_model: Annotated[str | None, typer.Option(help="Model name.")] = None,
+    ai_endpoint: Annotated[
+        str | None, typer.Option(help="API address, if not the default.")
+    ] = None,
+    cases: Annotated[
+        Path | None,
+        typer.Option(exists=True, dir_okay=False, help="Labeled cases (YAML); default: built-in."),
+    ] = None,
+    sources: Annotated[
+        Path | None,
+        typer.Option(exists=True, file_okay=False, help="Folder of the cases' source files."),
+    ] = None,
+    out: Annotated[
+        Path | None, typer.Option(dir_okay=False, help="Also write every answer to this JSON file.")
+    ] = None,
+) -> None:
+    """Measure how often a model agrees with labeled cases (33 built-in, fictional)."""
+    import json as _json
+
+    from csf_verify.ai.evaluate import default_cases_path, load_cases, run_eval, summary_lines
+
+    try:
+        settings = settings_from(ai_provider, ai_model, ai_endpoint)
+    except AIConfigError as exc:
+        typer.echo(f"csf-verify: {exc}", err=True)
+        raise typer.Exit(2) from None
+    typer.echo(destination(settings), err=True)
+    cases_path = cases or default_cases_path()
+    loaded = load_cases(cases_path)
+    sources_dir = sources or cases_path.parent.parent / "sources"
+
+    def progress(i: int, n: int, r: object) -> None:
+        typer.echo(f"\r  case {i} of {n}...", err=True, nl=False)
+
+    try:
+        result = run_eval(make_judge(settings), loaded, sources_dir, progress)
+    except JudgeError as exc:
+        typer.echo(f"\ncsf-verify: {exc}", err=True)
+        raise typer.Exit(2) from None
+    typer.echo("", err=True)
+    for line in summary_lines(result):
+        typer.echo(line)
+    if out is not None:
+        data = {
+            "model": result.model,
+            "provider": settings.provider,
+            "agreement": round(result.agreement, 4),
+            "cases": [
+                {
+                    "id": r.case.id,
+                    "expected": r.case.expected,
+                    "verdict": r.verdict,
+                    "rationale": r.rationale,
+                    "seconds": round(r.seconds, 2),
+                }
+                for r in result.results
+            ],
+        }
+        out.write_text(_json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        typer.echo(f"Wrote {out}")
 
 
 @app.command()

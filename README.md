@@ -96,8 +96,9 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 - Also Markdown, machine-readable JSON, and SARIF 2.1.0 (`findings.sarif`) so findings show in
   GitHub code scanning and other CI tools, and an annotated copy of your spreadsheet with each
   finding written next to the cell it concerns (your original file is never changed).
-- Optional AI-assisted checks (v0.3) that will work with any provider or a local model. Every core
-  check works without AI.
+- Optional AI-assisted checks (`--ai`): does each cited passage really support its claim? Works
+  with a small local model through Ollama (nothing leaves your computer) or your own API key for a
+  hosted provider. Off by default; every core check works without AI.
 - Runs on your own machine. Your documents are never uploaded anywhere.
 
 ## Roadmap

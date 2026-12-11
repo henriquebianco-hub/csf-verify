@@ -9,7 +9,7 @@ report.
 
 ## At a glance
 
-- **100 rules** in 7 profiles. Each quotes the NIST text it comes
+- **106 rules** in 10 profiles. Each quotes the NIST text it comes
   from, and a test checks every quote word for word against pinned copies of NIST's files
   (`test_every_quote_appears_in_the_reference_file` in
   [test_profiles.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_profiles.py)), whose SHA-256 values are also
@@ -50,6 +50,33 @@ Each rule links to its entry in the [rule reference](rules/index.md). “Where i
 names the planted mistake (outcome and cell) that triggers it; rules about a missing part
 of the response fire on NIST's blank template (Use Cases 2 and 3) or an empty report
 (Use Case 1). The clean examples pass every rule of their use case.
+
+### AI-assisted checks, Use Case 1: cited passages support the claims
+
+Profile `ai-advisory.uc1` 0.1.0.
+
+| Rule | Severity | Source and quote | Where it fires | Tests |
+| --- | --- | --- | --- | --- |
+| [`ai-advisory.uc1.passage-does-not-support`](rules/ai-advisory.uc1.md#ai-advisoryuc1passage-does-not-support)<br>The cited passage does not support the claim (AI-assisted) | warning | Style: “Every evidentiary claim must cite its source by document and locator” | Fixture in [test_uc1.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_uc1.py) | [citation_support unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_support.py) |
+| [`ai-advisory.uc1.passage-supports-part`](rules/ai-advisory.uc1.md#ai-advisoryuc1passage-supports-part)<br>The cited passage supports only part of the claim (AI-assisted) | info | Style: “Every evidentiary claim must cite its source by document and locator” | Fixture in [test_uc1.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_uc1.py) | [citation_support unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_support.py) |
+
+### AI-assisted checks, Use Case 2: cited passages support the claims
+
+Profile `ai-advisory.uc2` 0.1.0.
+
+| Rule | Severity | Source and quote | Where it fires | Tests |
+| --- | --- | --- | --- | --- |
+| [`ai-advisory.uc2.passage-does-not-support`](rules/ai-advisory.uc2.md#ai-advisoryuc2passage-does-not-support)<br>The cited passage does not support the claim (AI-assisted) | warning | Tone: “no assurance language the evidence doesn't support.” | Fixture in [test_uc1.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_uc1.py) | [citation_support unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_support.py) |
+| [`ai-advisory.uc2.passage-supports-part`](rules/ai-advisory.uc2.md#ai-advisoryuc2passage-supports-part)<br>The cited passage supports only part of the claim (AI-assisted) | info | Tone: “no assurance language the evidence doesn't support.” | Fixture in [test_uc1.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_uc1.py) | [citation_support unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_support.py) |
+
+### AI-assisted checks, Use Case 3: cited passages support the claims
+
+Profile `ai-advisory.uc3` 0.1.0.
+
+| Rule | Severity | Source and quote | Where it fires | Tests |
+| --- | --- | --- | --- | --- |
+| [`ai-advisory.uc3.passage-does-not-support`](rules/ai-advisory.uc3.md#ai-advisoryuc3passage-does-not-support)<br>The cited passage does not support the claim (AI-assisted) | warning | Style: “Source-grounded and traceable. No fabrication.” | Fixture in [test_uc1.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_uc1.py) | [citation_support unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_support.py) |
+| [`ai-advisory.uc3.passage-supports-part`](rules/ai-advisory.uc3.md#ai-advisoryuc3passage-supports-part)<br>The cited passage supports only part of the claim (AI-assisted) | info | Style: “Source-grounded and traceable. No fabrication.” | Fixture in [test_uc1.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_uc1.py) | [citation_support unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_support.py) |
 
 ### CSF 2.0 Core identifiers and outcome text
 
