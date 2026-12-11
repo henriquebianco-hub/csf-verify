@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import re
 from functools import cache
 from importlib import resources
 
@@ -36,7 +37,22 @@ def _asset(name: str) -> str:
 def _env() -> Environment:
     env = Environment(autoescape=True, undefined=StrictUndefined, keep_trailing_newline=True)
     env.globals.clear()
+    env.filters["tight"] = _tight
     return env
+
+
+_BETWEEN_TAGS = re.compile(r">\s*\n\s*<")
+
+
+def _tight(markup: str) -> Markup:
+    """Drop whitespace-only text between tags when it spans a line break.
+
+    Used on the findings rows and details, where every line break in the template becomes a
+    text node; with thousands of findings those nodes cost load time (R14). Only line breaks
+    between block elements are in those parts of the template, so the visible text is the
+    same.
+    """
+    return Markup(_BETWEEN_TAGS.sub("><", str(markup)))
 
 
 def script_hash(script: str) -> str:
