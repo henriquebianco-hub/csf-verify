@@ -5,6 +5,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-11
+
 ### Added
 
 - Use Case 1 (Governance Review). csf-verify now reads a written report in Word (`.docx`) or
