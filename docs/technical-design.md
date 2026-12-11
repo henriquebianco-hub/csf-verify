@@ -450,6 +450,7 @@ package, not a rewrite, so the CLI's tests and golden files cover it too.
 | v1.0 | Public repository, docs site on GitHub Pages, PyPI release, hosted browser page | Ready for submission to NIST's community resources page |
 | v1.1 | Community profile coverage check: a Target Profile covers every outcome a community profile selects (user-supplied list of outcome IDs, optional priority) | Tested on a synthetic selection list; documented in `guide/community-profiles.md` |
 | v1.2 | NIST Privacy Framework catalog beside the CSF Core, for the Genomic Data profile | Privacy Framework IDs and text checked like CSF outcomes |
+| v1.3 | Informative references check: every control an analysis cites for an outcome (for example "SP 800-53 AC-2" for PR.AA-01) exists and maps to that outcome in NIST's published OLIR mappings (SP 800-53 Rev. 5 first). Deterministic against the pinned mapping files; an optional AI judgement on top (does the cited control's text support the claim?) stays advisory, like the other AI checks | Planted made-up and mismatched references in a synthetic example are all caught with no false findings on the clean example; any AI layer has a measured agreement rate on a labelled case set before release |
 
 ## Open technical questions
 
