@@ -53,6 +53,7 @@ class Section(_Frozen):
     name: str
     sheet: str
     present: bool
+    text: str = ""  # the sheet's cells, one line per row, cells joined by " | "
 
 
 class Analysis(_Frozen):

@@ -120,6 +120,12 @@ def parse_assumptions(grid: Grid) -> list[AssumptionEntry]:
     return entries
 
 
+def grid_text(grid: Grid) -> str:
+    """A sheet as plain text: one line per non-empty row, cells joined by " | "."""
+    lines = [" | ".join(v for v in row if v) for row in grid]
+    return "\n".join(line for line in lines if line)
+
+
 def load_analysis(
     file: InputFile,
     layout: LayoutSpec,
@@ -134,34 +140,42 @@ def load_analysis(
     sections: dict[str, Section] = {}
     register: list[RegisterEntry] | None = None
     register_sheet: str | None = None
+    register_grid: Grid = []
     if register_file is not None:
         register_sheet = register_file.name
-        register = parse_register(next(iter(read_grids(register_file).values())), citations)
+        register_grid = next(iter(read_grids(register_file).values()))
     elif layout.source_register is not None:
         register_sheet = find_sheet(grids, layout.source_register.names)
         if register_sheet:
-            register = parse_register(grids[register_sheet], citations)
+            register_grid = grids[register_sheet]
+    if register_sheet is not None:
+        register = parse_register(register_grid, citations)
     if layout.source_register is not None:
         sections["register"] = Section(
             name="register",
             sheet=register_sheet or layout.source_register.names[0],
             present=register_sheet is not None,
+            text=grid_text(register_grid),
         )
 
     assumptions: list[AssumptionEntry] | None = None
     assumptions_sheet: str | None = None
+    assumptions_grid: Grid = []
     if assumptions_file is not None:
         assumptions_sheet = assumptions_file.name
-        assumptions = parse_assumptions(next(iter(read_grids(assumptions_file).values())))
+        assumptions_grid = next(iter(read_grids(assumptions_file).values()))
     elif layout.assumptions is not None:
         assumptions_sheet = find_sheet(grids, layout.assumptions.names)
         if assumptions_sheet:
-            assumptions = parse_assumptions(grids[assumptions_sheet])
+            assumptions_grid = grids[assumptions_sheet]
+    if assumptions_sheet is not None:
+        assumptions = parse_assumptions(assumptions_grid)
     if layout.assumptions is not None:
         sections["assumptions"] = Section(
             name="assumptions",
             sheet=assumptions_sheet or layout.assumptions.names[0],
             present=assumptions_sheet is not None,
+            text=grid_text(assumptions_grid),
         )
 
     if layout.verification is not None:
@@ -170,6 +184,7 @@ def load_analysis(
             name="verification",
             sheet=ver or layout.verification.names[0],
             present=ver is not None,
+            text=grid_text(grids[ver]) if ver else "",
         )
 
     return Analysis(

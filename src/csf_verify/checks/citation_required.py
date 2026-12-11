@@ -23,6 +23,8 @@ class P(LevelParams):
 
 def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
     p = P.model_validate(params)
+    if not ctx.citations.patterns:
+        return []  # no citation keys declared: reported by citation_kinds_declared
     exempt = [re.compile(x) for x in p.exempt_patterns]
     out: list[Finding] = []
     for row in ctx.rows(p.level):
