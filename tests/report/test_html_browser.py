@@ -222,7 +222,9 @@ def test_severity_never_by_color_alone(report: Page) -> None:
     """R10: every severity badge carries a symbol and a word."""
     badges = report.locator("#findings-table .badge")
     for i in range(badges.count()):
-        assert re.fullmatch(r"[✕!i] (Error|Warning|Info)", badges.nth(i).inner_text().strip())
+        # Off-screen parts render only once scrolled to (R14); expect() waits for that frame.
+        badges.nth(i).scroll_into_view_if_needed()
+        expect(badges.nth(i)).to_have_text(re.compile(r"^\s*[✕!i] (Error|Warning|Info)\s*$"))
 
 
 def test_print_shows_everything_without_controls(report: Page, tmp_path: Any) -> None:

@@ -17,8 +17,28 @@ versioning. Profiles carry their own versions, recorded in every report.
   `citation_kinds_declared`, `cited_record_value`, `list_items`, `section_mentions`. Rows can be
   selected at the new `rollup` level (Function and Category rows); `cross_reference` can find
   outcome IDs anywhere in a section (`match: text`).
+- Profiles `sp1353-ipd-abbreviated.uc2` (9 rules) and `sp1353-ipd-abbreviated.uc3` (8 rules) for
+  analyses made with NIST's abbreviated slide prompts, selected with
+  `--prompt-variant abbreviated`. They are separate rule sets that quote only the abbreviated
+  prompt files: no Undetermined prefix in UC2, citations inline in column N and notes (a) to (c)
+  in UC3.
+- `findings.sarif` (SARIF 2.1.0), written by default by `check` and `demo` and by `report` from a
+  saved findings.json. Rules carry their source and help text; results keep the finding ID as a
+  fingerprint, the spreadsheet row as the line, and the sheet, cell and outcome as logical
+  locations. Extension and AI findings are labeled.
+- Annotated workbook (`<analysis>.annotated.xlsx`), written by default by `check` and `demo`, and
+  by `report --analysis`: a new copy of the analysis with cells filled by their most severe
+  finding, a "csf-verify findings" column on the table and a "csf-verify findings" sheet listing
+  every finding. The input file is never modified; cell text is always stored as text, never as
+  a formula; output bytes are deterministic.
 - Use Case 3 example (`examples/device-lifecycle/uc3/`) with 24 planted mistakes, a requirements
   file and golden reports; `csf-verify demo --use-case uc3` runs it.
+- HTML report dark theme that follows the system setting (R15), with the charts, tints and focus
+  ring checked for WCAG AA contrast in both themes and an axe scan in each. Print stays light.
+- HTML report speed with 5,000 findings (R14): off-screen table and details are not laid out
+  until scrolled to, the findings markup has no whitespace between rows and cells, and the
+  filters touch only rows whose state changes (search is debounced on large reports). A
+  generated 5,000-finding report opens in about 1.2 s in the browser test (limit 2 s).
 
 ### Added (v0.1 scope)
 
