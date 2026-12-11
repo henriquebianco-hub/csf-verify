@@ -66,66 +66,63 @@ for a given dimension of the Framework, free of charge, and not an advertisement
 service. Submissions go to csf@nist.gov with a brief description and a link, and NIST staff review
 them. Its Tools section already lists open-source GitHub tools.
 
-- [ ] The repository, PyPI package and documentation site are live.
+- [ ] The repository and documentation site are live (and the PyPI package, if published), and
+  every link in the email works.
 - [ ] Send the email below from the maintainer's own address.
 
-Draft:
+Draft (agreed 2026-12-11; send about a week after the repository is public, once every link
+works):
 
-> **Subject:** CSF 2.0 community resource submission: csf-verify, an open-source checker for
-> AI-generated CSF 2.0 analyses (SP 1353)
+> **To:** csf@nist.gov
+>
+> **Subject:** Resource submission (Tools): csf-verify, a free checker for AI-generated CSF 2.0 analyses
 >
 > Dear CSF team,
 >
-> I would like to submit csf-verify for the Community-Submitted CSF 2.0 Resources page, under
-> Tools.
+> I would like to submit csf-verify for the Tools section of the Community-Submitted CSF 2.0
+> Resources page.
 >
-> csf-verify is a free, open-source (Apache-2.0) tool that helps the "qualified personnel" whom
-> the initial public draft of SP 1353 asks to review AI output. It checks an AI-generated CSF 2.0
-> analysis, made with any AI tool following SP 1353's three use cases (Governance Review, Current
-> State Profile, Target State Profile). Its checks are derived from SP 1353's three use cases and
-> the CSF 2.0 Core, and compare the analysis with:
+> **What it is.** SP 1353 (initial public draft) says AI-generated CSF analyses should always be
+> reviewed by qualified personnel. csf-verify is a free, open-source (Apache-2.0) tool for that
+> reviewer. It checks an analysis made with any AI tool against:
 >
-> - what SP 1353's prompt for that use case asks for (required rows and columns, citation and
->   status formats, observed versus documented evidence),
-> - the official CSF 2.0 Core, loaded from the CSF 2.0 Reference Tool export (identifiers and
->   outcome text; a CSF 1.1 identifier is reported with where NIST moved it), and
-> - the organization's own sources and records (citations that resolve, claims that agree with an
+> - what the SP 1353 prompt for its use case asks for (rows, columns, statuses, citation formats),
+> - the CSF 2.0 Core, loaded from the CSF 2.0 Reference Tool export (an outdated CSF 1.1
+>   identifier is reported with where NIST moved it), and
+> - the organization's own documents and records (citations that exist, claims that agree with an
 >   inventory or risk register).
 >
-> It was built for SP 1353, but it also works for Target Profiles that start from a CSF 2.0
-> Community Profile. We reviewed all 16 listed on your CSF 2.0 Profiles page, checking every CSF
-> identifier in each available profile file against the Core: the 9 that use only CSF 2.0 Core
-> outcomes work as they are, and the roadmap covers the rest. Next is a check that a
-> Target Profile includes every outcome its community profile selects; after that, the Privacy
-> Framework outcomes in the Genomic Data profile, and the CSA and CRI catalogs if their terms
-> allow. The review is published here:
-> https://henriquebianco-hub.github.io/csf-verify/guide/community-profiles/
+> Each finding points to the exact cell or paragraph and quotes the NIST text the check is derived
+> from. The checks are deterministic and run on the user's computer, from the command line or a
+> browser page they run locally, and never upload documents. Optional AI-assisted checks are off by
+> default and labelled advisory.
 >
-> While running that review, we noticed something we would like to pass on, in case it is useful
-> before the final version: in the initial public draft of NIST IR 8323 Rev. 2 (PNT Profile), the
-> quick-reference pages of the appendix (PDF pages 120 to 123) cite six identifiers that CSF 2.0
-> withdrew (ID.AM-06, PR.AC-01, PR.AC-04, PR.DS-05, PR.IP-09, PR.PT-04) and one, "RS.RA", that is
-> not in the Core. The profile's main tables use CSF 2.0 identifiers throughout. The CSF 2.0
-> Reference Tool records where each withdrawn outcome went (for example, PR.AC-01 was incorporated
-> into PR.AA-01 and PR.AA-05), which may make the update quick. We would be glad to share the
-> full list or rerun the check on later drafts.
+> **How it meets your criteria.**
 >
-> Each finding names the rule, quotes the NIST text it comes from, and points to the exact cell or
-> paragraph. Reports are HTML, Markdown, JSON, SARIF and an annotated copy of the spreadsheet. It
-> runs locally from the command line or in a browser page, and the organization's documents are
-> never uploaded. Optional AI-assisted checks can test whether cited passages support each claim,
-> with a local model or the user's own provider. They are off by default and always labelled
-> advisory.
+> - Publicly available and free: source and documentation at the links below.
+> - Accurate: every check is listed with its NIST source, passing and failing examples, and the
+>   tests that cover it (https://henriquebianco-hub.github.io/csf-verify/validation/).
+> - Comprehensive for one dimension of the Framework: all three SP 1353 use cases and the full
+>   CSF 2.0 Core. It also works with 9 of the 16 CSF 2.0 Community Profiles as they are, which I
+>   verified against each profile's own file
+>   (https://henriquebianco-hub.github.io/csf-verify/guide/community-profiles/).
+> - Not an advertisement: there is no paid version, account or tracking.
 >
-> Every rule is documented with its source text, passing and failing examples, and the tests that
-> cover it: https://henriquebianco-hub.github.io/csf-verify/validation/
+> **Something I noticed, shared in case it helps.** While checking the community profiles, I saw
+> that the quick-reference pages in the appendix of the IR 8323 Rev. 2 initial public draft (PNT
+> Profile, PDF pages 120 to 123) cite six identifiers that CSF 2.0 withdrew (ID.AM-06, PR.AC-01,
+> PR.AC-04, PR.DS-05, PR.IP-09, PR.PT-04) and "RS.RA", which is not a CSF identifier. The main
+> profile tables use CSF 2.0 identifiers throughout, and the Reference Tool records where each
+> withdrawn outcome went. I would be glad to send the full list or rerun the check on later drafts.
 >
 > - Repository: https://github.com/henriquebianco-hub/csf-verify
 > - Documentation: https://henriquebianco-hub.github.io/csf-verify/
-> - PyPI: https://pypi.org/project/csf-verify/
 >
-> The tool is independent and not affiliated with or endorsed by NIST. It follows the initial
-> public draft of SP 1353 and will be updated when NIST publishes the final version.
+> csf-verify is an independent project, not affiliated with or endorsed by NIST. It follows the
+> SP 1353 initial public draft and will be updated when the final version is published.
+>
+> Thank you for considering it.
 >
 > Kind regards,
 > Henrique Bernardino Bianco
+> https://www.linkedin.com/in/henriquebianco/
