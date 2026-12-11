@@ -38,7 +38,7 @@ def test_ai_findings_are_advisory_and_recorded(tmp_path: Path) -> None:
     # The clean example has no baseline findings; AI findings never decide the exit status.
     assert result.exit_code == 0, result.output
     assert "Nothing leaves your computer" in result.output
-    report = json.loads((tmp_path / "out" / "findings.json").read_text())
+    report = json.loads((tmp_path / "out" / "findings.json").read_text("utf-8"))
     layers = {f["layer"] for f in report["findings"]}
     assert layers == {"ai-advisory"}
     assert report["summary"]["by_layer"]["ai-advisory"] == len(report["findings"]) > 0
@@ -46,9 +46,9 @@ def test_ai_findings_are_advisory_and_recorded(tmp_path: Path) -> None:
     assert ai["model"] == "stub-model" and ai["provider"] == "ollama"
     assert ai["calls"] == len(s.requests) and ai["cached"] == 0
     assert any(p["id"] == "ai-advisory.uc2" for p in report["run"]["profiles"])
-    md = (tmp_path / "out" / "report.md").read_text()
+    md = (tmp_path / "out" / "report.md").read_text("utf-8")
     assert "| AI model | stub-model (ollama)" in md
-    html = (tmp_path / "out" / "report.html").read_text()
+    html = (tmp_path / "out" / "report.html").read_text("utf-8")
     assert "AI-assisted, advisory" in html
     for path in [*(tmp_path / "out").iterdir(), tmp_path / ".csf-verify-cache" / "ai.sqlite"]:
         assert b"sk-never-written" not in path.read_bytes()
@@ -62,8 +62,8 @@ def test_rerun_answers_from_the_cache(tmp_path: Path) -> None:
         result = CliRunner().invoke(app, _args(CLEAN, tmp_path / "b", s.url))
         assert len(s.requests) == asked  # nothing asked again
     assert f"0 questions asked, {asked} answers from the cache" in result.output
-    a = json.loads((tmp_path / "a" / "findings.json").read_text())["findings"]
-    b = json.loads((tmp_path / "b" / "findings.json").read_text())["findings"]
+    a = json.loads((tmp_path / "a" / "findings.json").read_text("utf-8"))["findings"]
+    b = json.loads((tmp_path / "b" / "findings.json").read_text("utf-8"))["findings"]
     assert a == b
 
 
@@ -75,7 +75,7 @@ def test_limit_and_no_cache(tmp_path: Path) -> None:
     assert len(s.requests) == 3
     assert "the --ai-limit was reached" in result.output
     assert not (tmp_path / ".csf-verify-cache").exists()
-    assert json.loads((tmp_path / "out" / "findings.json").read_text())["run"]["ai"][
+    assert json.loads((tmp_path / "out" / "findings.json").read_text("utf-8"))["run"]["ai"][
         "limit_reached"
     ]
 
@@ -102,7 +102,7 @@ def test_unreachable_model_stops_with_advice(
 
 def test_without_ai_nothing_changes(tmp_path: Path) -> None:
     result = CliRunner().invoke(app, ["check", str(CLEAN), "--out", str(tmp_path / "out")])
-    report = json.loads((tmp_path / "out" / "findings.json").read_text())
+    report = json.loads((tmp_path / "out" / "findings.json").read_text("utf-8"))
     assert result.exit_code == 0 and "ai" not in report["run"]
     assert not any(p["id"].startswith("ai-advisory") for p in report["run"]["profiles"])
 
@@ -118,7 +118,7 @@ def test_eval_reports_agreement(tmp_path: Path) -> None:
     assert len(s.requests) == 33
     assert "Model stub-model: agrees with" in result.output
     assert "Unsupported claims caught:" in result.output
-    data = json.loads(out.read_text())
+    data = json.loads(out.read_text("utf-8"))
     assert data["model"] == "stub-model" and len(data["cases"]) == 33
     assert {c["expected"] for c in data["cases"]} == {
         "supports", "partially_supports", "does_not_support"

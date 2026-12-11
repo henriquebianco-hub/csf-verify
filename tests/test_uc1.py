@@ -377,8 +377,8 @@ def test_clean_uc1_in_word_and_markdown_has_zero_findings() -> None:
 def test_document_locations_in_reports(tmp_path: Path) -> None:
     report = run(demo_inputs(use_case="uc1")).report
     write_reports(report, tmp_path, list(FORMATS))
-    md = (tmp_path / "report.md").read_text()
-    html = (tmp_path / "report.html").read_text()
+    md = (tmp_path / "report.md").read_text("utf-8")
+    html = (tmp_path / "report.html").read_text("utf-8")
     assert "| # | Outcome | Where |" in md
     assert '- Location: Section "3. GV evaluation", Status' in md
     assert "Section “3. GV evaluation”, Evidence" in html

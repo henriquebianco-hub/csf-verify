@@ -43,13 +43,13 @@ def test_site_has_the_page_bundle_config_and_licenses(tmp_path: Path) -> None:
     site = build_site(tmp_path / "site")
     for name in ("index.html", "app.js", "app.css", "worker.js", "csf-verify-bundle.zip"):
         assert (site / name).is_file(), name
-    config = json.loads((site / "config.json").read_text())
+    config = json.loads((site / "config.json").read_text("utf-8"))
     assert config == {
         "pyodideIndexURL": PYODIDE_CDN,
         "packages": list(PYODIDE_PACKAGES),
         "version": __version__,
     }
-    page = (site / "index.html").read_text()
+    page = (site / "index.html").read_text("utf-8")
     js = (ROOT / "src/csf_verify/report/html/report.js").read_text("utf-8")
     assert script_hash(js) in page and "__REPORT_SCRIPT_HASH__" not in page
     licenses = sorted(p.name for p in (site / "licenses").iterdir())
@@ -60,7 +60,7 @@ def test_site_has_the_page_bundle_config_and_licenses(tmp_path: Path) -> None:
         "pypdf.txt",
         "python-docx.txt",
     ]
-    assert all("Copyright" in (site / "licenses" / n).read_text() for n in licenses[:1])
+    assert all("Copyright" in (site / "licenses" / n).read_text("utf-8") for n in licenses[:1])
 
 
 def test_page_makes_no_third_party_requests_of_its_own() -> None:
@@ -68,8 +68,8 @@ def test_page_makes_no_third_party_requests_of_its_own() -> None:
     its own origin); only its worker downloads Pyodide."""
     static = ROOT / "src/csf_verify/web/static"
     for name in ("index.html", "app.js", "app.css"):
-        assert "https://" not in (static / name).read_text(), name
-    page = (static / "index.html").read_text()
+        assert "https://" not in (static / name).read_text("utf-8"), name
+    page = (static / "index.html").read_text("utf-8")
     assert "default-src 'self'" in page and "connect-src 'self'" in page
 
 
@@ -86,8 +86,8 @@ def server(tmp_path: Path) -> Iterator[str]:
     site = build_site(tmp_path / "site", "pyodide/")
     local = tmp_path / "pyodide"
     local.mkdir()
-    (local / "pyodide.mjs").write_text("export {};\n")
-    (tmp_path / "secret.txt").write_text("not served")
+    (local / "pyodide.mjs").write_text("export {};\n", "utf-8")
+    (tmp_path / "secret.txt").write_text("not served", "utf-8")
     httpd = serve(site, 8800, local, worker_csp("pyodide/"))
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
@@ -159,7 +159,7 @@ def test_launcher_without_python_links_to_the_downloads(tmp_path: Path) -> None:
 
 
 def test_windows_launcher_has_the_same_links() -> None:
-    text = (ROOT / "csf-verify-ui.cmd").read_text()
+    text = (ROOT / "csf-verify-ui.cmd").read_text("utf-8")
     assert "https://www.python.org/downloads/" in text
     assert "https://docs.astral.sh/uv/getting-started/installation/" in text
     assert "csf-verify ui" in text
@@ -177,5 +177,5 @@ def test_ui_command_writes_the_site(tmp_path: Path) -> None:
         app, ["ui", "--out", str(tmp_path / "local"), "--pyodide-dir", str(tmp_path)]
     )
     assert local.exit_code == 0, local.output
-    config = json.loads((tmp_path / "local" / "config.json").read_text())
+    config = json.loads((tmp_path / "local" / "config.json").read_text("utf-8"))
     assert config["pyodideIndexURL"] == "pyodide/"

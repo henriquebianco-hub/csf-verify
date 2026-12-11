@@ -18,7 +18,9 @@ from csf_verify.report.html import render_html
 from csf_verify.report.html.charts import FILL
 from tests.conftest import EXAMPLE
 
-CSS = (Path(__file__).resolve().parents[2] / "src/csf_verify/report/html/report.css").read_text()
+CSS = (Path(__file__).resolve().parents[2] / "src/csf_verify/report/html/report.css").read_text(
+    "utf-8"
+)
 REPORTS = [
     EXAMPLE / "expected" / "report.html",
     EXAMPLE / "uc3" / "expected" / "report.html",

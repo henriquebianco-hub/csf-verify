@@ -1,2 +1,8 @@
+# Check out text files with LF on every platform: goldens, templates and checksummed files
+# must be byte-identical. NIST's own files are kept exactly as published, and only the Windows
+# launcher needs CRLF.
+* text=auto eol=lf
+reference/** -text
+examples/nist-sp1353-halverston/** -text
 *.cmd text eol=crlf
 *.sh text eol=lf

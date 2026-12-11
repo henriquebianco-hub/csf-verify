@@ -22,7 +22,7 @@ def _check(request: dict[str, object], out: Path) -> dict[str, object]:
 
 
 def _findings(path: Path) -> list[object]:
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text("utf-8"))
     return [(f["rule_id"], f["location"], f["message"]) for f in data["findings"]]
 
 

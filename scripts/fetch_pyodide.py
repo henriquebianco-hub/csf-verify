@@ -51,7 +51,7 @@ def main(out: Path) -> None:
             extracted = tar.extractfile(member)
             assert extracted is not None
             target.write_bytes(extracted.read())
-    packages = json.loads((out / "pyodide-lock.json").read_text())["packages"]
+    packages = json.loads((out / "pyodide-lock.json").read_text("utf-8"))["packages"]
     by_name = {_norm(k): k for k in packages}
     needed: set[str] = set()
     todo = list(PYODIDE_PACKAGES)

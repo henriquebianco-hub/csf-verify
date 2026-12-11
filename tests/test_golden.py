@@ -47,8 +47,8 @@ def test_reruns_are_byte_identical(tmp_path: Path) -> None:
 def test_html_and_json_come_from_the_same_findings(tmp_path: Path) -> None:
     """R1: report.html is written by default and shows exactly the findings in findings.json."""
     out = _demo(tmp_path)
-    data = json.loads((out / "findings.json").read_text())
-    html = (out / "report.html").read_text()
+    data = json.loads((out / "findings.json").read_text("utf-8"))
+    html = (out / "report.html").read_text("utf-8")
     ids_html = re.findall(r'<article class="finding[^"]*" id="finding-([0-9a-f]{12})"', html)
     assert ids_html == [f["id"] for f in data["findings"]]
     rows_html = re.findall(r'<tr data-id="([0-9a-f]{12})"', html)
@@ -73,8 +73,8 @@ def test_check_command_writes_html_by_default(tmp_path: Path) -> None:
 
 def test_finding_ids_are_stable_links() -> None:
     """R7: IDs depend only on rule, sheet, cell and outcome."""
-    data = json.loads((EXPECTED / "findings.json").read_text())
-    html = (EXPECTED / "report.html").read_text()
+    data = json.loads((EXPECTED / "findings.json").read_text("utf-8"))
+    html = (EXPECTED / "report.html").read_text("utf-8")
     for f in data["findings"]:
         assert re.fullmatch(r"[0-9a-f]{12}", f["id"])
         assert f'id="finding-{f["id"]}"' in html
@@ -84,8 +84,8 @@ def test_finding_ids_are_stable_links() -> None:
 
 def test_report_names_the_run() -> None:
     """R9: tool, profile and Core versions, input names and SHA256 values."""
-    data = json.loads((EXPECTED / "findings.json").read_text())
-    html = (EXPECTED / "report.html").read_text()
+    data = json.loads((EXPECTED / "findings.json").read_text("utf-8"))
+    html = (EXPECTED / "report.html").read_text("utf-8")
     run_info = data["run"]
     assert f"csf-verify {run_info['tool_version']}" in html
     for p in run_info["profiles"]:
@@ -101,7 +101,7 @@ COMPLIANT = re.compile(r"\b(non-?)?compliant\b", re.IGNORECASE)
 def test_no_compliance_verdict_wording() -> None:
     """R13: no "compliant" or "non-compliant" wording anywhere in the reports."""
     for name in ("report.html", "report.md", "findings.json", "findings.sarif"):
-        assert not COMPLIANT.search((EXPECTED / name).read_text()), name
+        assert not COMPLIANT.search((EXPECTED / name).read_text("utf-8")), name
 
 
 def test_nist_input_is_labeled(tmp_path: Path) -> None:
@@ -117,7 +117,7 @@ def test_nist_input_is_labeled(tmp_path: Path) -> None:
     )
     write_reports(result.report, tmp_path, ["html", "md"])
     for name in ("report.html", "report.md"):
-        text = (tmp_path / name).read_text()
+        text = (tmp_path / name).read_text("utf-8")
         assert "NIST&#39;s official SP 1353 IPD example material" in text or (
             "NIST's official SP 1353 IPD example material" in text
         )
@@ -174,8 +174,8 @@ def test_uc3_reruns_are_byte_identical(tmp_path: Path) -> None:
 
 
 def test_uc3_report_names_the_run_and_avoids_verdicts() -> None:
-    data = json.loads((UC3_EXPECTED / "findings.json").read_text())
-    html = (UC3_EXPECTED / "report.html").read_text()
+    data = json.loads((UC3_EXPECTED / "findings.json").read_text("utf-8"))
+    html = (UC3_EXPECTED / "report.html").read_text("utf-8")
     assert data["run"]["use_case"] == "uc3"
     assert data["run"]["analysis"]["rows_checked"] == 133  # one Category row is planted missing
     for p in data["run"]["profiles"]:
@@ -183,7 +183,7 @@ def test_uc3_report_names_the_run_and_avoids_verdicts() -> None:
     for i in data["run"]["inputs"]:
         assert i["name"] in html and i["sha256"] in html
     for name in ("report.html", "report.md", "findings.json", "findings.sarif"):
-        assert not COMPLIANT.search((UC3_EXPECTED / name).read_text()), name
+        assert not COMPLIANT.search((UC3_EXPECTED / name).read_text("utf-8")), name
 
 
 def test_uc3_demo_rejects_unknown_use_case(tmp_path: Path) -> None:
