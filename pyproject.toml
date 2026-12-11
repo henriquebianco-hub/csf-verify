@@ -10,12 +10,16 @@ authors = [{ name = "Henrique Bernardino Bianco" }]
 keywords = ["nist", "csf", "cybersecurity-framework", "sp-1353", "grc", "ai"]
 classifiers = [
   "Development Status :: 3 - Alpha",
+  "Environment :: Console",
   "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Topic :: Security",
+  "Typing :: Typed",
 ]
 dependencies = [
   "pydantic>=2.7,<3",
@@ -33,6 +37,9 @@ csf-verify = "csf_verify.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/henriquebianco-hub/csf-verify"
+Documentation = "https://henriquebianco-hub.github.io/csf-verify/"
+Changelog = "https://github.com/henriquebianco-hub/csf-verify/blob/main/CHANGELOG.md"
+Issues = "https://github.com/henriquebianco-hub/csf-verify/issues"
 
 [dependency-groups]
 dev = [

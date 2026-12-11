@@ -13,14 +13,15 @@ qualified personnel." csf-verify helps that reviewer. It checks an AI-generated 
 
 and produces a report that lists every finding, the rule it breaks, and where that rule comes from.
 
-> **Status: v0.5.0.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
-> Use Case 3 (Target State Profile) work end to end, from the command line or a browser page.
-> Not yet on PyPI. See the [product spec](docs/product-spec.md) and
-> [technical design](docs/technical-design.md).
+> **Status: v0.6.0.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
+> Use Case 3 (Target State Profile) work end to end, from the command line or a browser page, with
+> optional AI-assisted checks.
+> Not yet on PyPI. See the [product spec](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/product-spec.md) and
+> [technical design](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/technical-design.md).
 
-New here? The [user guide](docs/guide/index.md) explains what csf-verify is for, how to install
+New here? The [user guide](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/index.md) explains what csf-verify is for, how to install
 it, how to prepare your files and read the report, and what to do when something goes wrong.
-[How csf-verify is validated](docs/validation.md) shows, for every rule, its NIST source, where it
+[How csf-verify is validated](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/validation.md) shows, for every rule, its NIST source, where it
 fires in the examples and the tests that cover it. To browse all of it as a website, run
 `uv run zensical serve` and open http://localhost:8000.
 
@@ -35,7 +36,7 @@ uv run csf-verify demo --out demo-report
 ```
 
 Open `demo-report/report.html` in any browser. The demo checks a fictional AI-generated analysis
-with [20 planted mistakes](examples/device-lifecycle/README.md).
+with [20 planted mistakes](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/README.md).
 
 ### Prefer a page to the command line?
 
@@ -43,7 +44,7 @@ Double-click `csf-verify-ui.cmd` (Windows) or run `./csf-verify-ui.sh` (macOS, L
 `uv run csf-verify ui`. A page opens in your browser: pick your files, select **Run the checks**,
 and read or download the same reports. The checks run inside the browser tab, so your files are
 not uploaded anywhere. If Python is missing, the launcher links to the download page. See
-[Use the browser page](docs/guide/web.md).
+[Use the browser page](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/web.md).
 
 ### Command line
 
@@ -58,7 +59,7 @@ uv run csf-verify check my-analysis.xlsx --use-case uc2 \
 
 A Use Case 3 analysis cites your own document keys, so declare them under `citations` in a
 `csf-verify.org.yaml` and pass your requirements list with their priorities as
-`--records requirements.csv` (see the [Use Case 3 example](examples/device-lifecycle/uc3/README.md)):
+`--records requirements.csv` (see the [Use Case 3 example](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/README.md)):
 
 ```bash
 uv run csf-verify check my-target-profile.xlsx --use-case uc3 \
@@ -67,7 +68,7 @@ uv run csf-verify check my-target-profile.xlsx --use-case uc3 \
 
 A Use Case 1 governance review is a written report: pass it as `.docx` or `.md`, with the
 documents it rests on and an org config that says how it cites them (see the
-[Use Case 1 example](examples/device-lifecycle/uc1/README.md)):
+[Use Case 1 example](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc1/README.md)):
 
 ```bash
 uv run csf-verify check my-governance-review.docx --use-case uc1 \
@@ -80,7 +81,7 @@ If the analysis was made with NIST's shorter slide prompt rather than the full p
 The command writes `report.html`, `report.md`, `findings.json`, `findings.sarif` and an
 annotated copy of the analysis (`<name>.annotated.xlsx`), and exits with status 1 when
 it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST source, in the
-[rule reference](docs/rules/index.md); `csf-verify rules explain <rule-id>` shows one.
+[rule reference](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/index.md); `csf-verify rules explain <rule-id>` shows one.
 
 ## Features
 
@@ -115,13 +116,13 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 
 ## Privacy, security and contributing
 
-- [Privacy](docs/PRIVACY.md): csf-verify runs on your computer and sends nothing anywhere.
-- [Security policy](docs/SECURITY.md): how to report a vulnerability privately.
-- [Contributing](docs/CONTRIBUTING.md) and [code of conduct](docs/CODE_OF_CONDUCT.md).
+- [Privacy](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/PRIVACY.md): csf-verify runs on your computer and sends nothing anywhere.
+- [Security policy](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/SECURITY.md): how to report a vulnerability privately.
+- [Contributing](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/CONTRIBUTING.md) and [code of conduct](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/CODE_OF_CONDUCT.md).
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). NIST material in `reference/` and
+Apache-2.0. See [LICENSE](https://github.com/henriquebianco-hub/csf-verify/blob/main/LICENSE) and [NOTICE](https://github.com/henriquebianco-hub/csf-verify/blob/main/NOTICE). NIST material in `reference/` and
 `examples/nist-sp1353-halverston/` is NIST's work, included unmodified with credit, and is not
 covered by this license.
 

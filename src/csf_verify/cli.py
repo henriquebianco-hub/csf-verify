@@ -38,9 +38,33 @@ rules_app = typer.Typer(help="Explain rules.", no_args_is_help=True)
 app.add_typer(profiles_app, name="profiles")
 app.add_typer(rules_app, name="rules")
 
+
+def _show_version(value: bool) -> None:
+    if value:
+        typer.echo(f"csf-verify {__version__}")
+        raise typer.Exit()
+
+
+@app.callback()
+def _main(
+    version: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            callback=_show_version,
+            is_eager=True,
+            help="Show the version and exit.",
+        ),
+    ] = False,
+) -> None:
+    """Check AI-generated NIST CSF 2.0 analyses against NIST SP 1353 rules, the CSF 2.0 Core and
+    your own records."""
+
+
 USE_CASES = ("uc1", "uc2", "uc3")
 PROMPT_VARIANTS = ("full", "abbreviated")
-TROUBLESHOOTING = "docs/guide/troubleshooting.md"
+DOCS = "https://henriquebianco-hub.github.io/csf-verify"
+TROUBLESHOOTING = f"{DOCS}/guide/troubleshooting/"
 
 
 def _ai_judge(
