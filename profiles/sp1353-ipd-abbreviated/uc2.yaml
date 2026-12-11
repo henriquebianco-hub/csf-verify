@@ -1,0 +1,174 @@
+# Rules for SP 1353 IPD Use Case 2 analyses made with NIST's ABBREVIATED slide prompt (PDF p. 5),
+# not the full prompt. This is a separate, smaller rule set, not an extension of
+# sp1353-ipd.uc2: every rule quotes reference/nist-sp1353-ipd/Use Case 2 - Abbreviated Slide
+# Prompt.txt, and rules found only in the full prompt are not applied. tests/test_profiles.py
+# checks every quote.
+#
+# The abbreviated prompt names no citation scheme, so this profile declares no citation
+# patterns. The organization declares its keys under `citations` in csf-verify.org.yaml, using
+# the kind names requirement and risk ("the specific requirement(s) and/or risk response(s)").
+id: sp1353-ipd-abbreviated.uc2
+version: 0.1.0
+title: "SP 1353 IPD, Use Case 2: Current State Profile (abbreviated slide prompt)"
+layer: baseline
+use_case: uc2
+prompt_variant: abbreviated
+source:
+  document: "NIST SP 1353 ipd, Use Case 2 - Abbreviated Slide Prompt.txt"
+  file: "Use Case 2 - Abbreviated Slide Prompt.txt"
+  date: 2026-08-19
+  url: "https://csrc.nist.gov/pubs/sp/1353/ipd"
+  sha256: 56e12115f9020d9a81f57c13d1d4a0712ba697919c6bd42ff371e35851d51844  # UseCase2 ZIP
+  file_sha256: cdbb74f9cfabc7aa22b0be4ce830cf8d37152de7548f264f237b669c0d098356
+
+layout:
+  template: csf-2.0-org-profile-v1.0
+  sheet: "Current and Target Profile"
+  header_row: 1
+  outcome_id_column: A
+  outcome_text_column: B
+  columns:
+    A: "CSF Outcome (Function, Category, or Subcategory)"
+    B: "CSF Outcome Description"
+    C: "Included in Profile?"
+    D: "Rationale"
+    E: "Current Priority"
+    F: "Current Status"
+    G: "Current Policies, Processes, and Procedures"
+    H: "Current Internal Practices"
+    I: "Current Roles and Responsibilities"
+    J: "Current Selected Informative References"
+    K: "Current Artifacts and Evidence"
+    L: "Target Priority"
+    M: "Target CSF Tier"
+    N: "Target Policies, Processes, and Procedures"
+    O: "Target Internal Practices"
+    P: "Target Roles and Responsibilities"
+    Q: "Target Selected Informative References"
+    R: "Notes"
+    S: "Considerations"
+  assumptions: {names: ["Assumptions & Evidence Gaps", "Assumptions"]}
+
+rules:
+  - id: sp1353-ipd-abbreviated.uc2.row-set
+    title: Every outcome in Column A, in Column A order, one row each
+    check: row_set
+    params: {level: all, order: true}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "one row per outcome in column A order."
+    notes: >-
+      The abbreviated prompt asks for "every outcome in column A", which on NIST's template is
+      all 134 Function, Category and Subcategory rows. The full prompt asks for the 106
+      Subcategories only.
+
+  - id: sp1353-ipd-abbreviated.uc2.no-blank
+    title: Columns G and H are filled for every outcome
+    check: cell_not_blank
+    params: {columns: [G, H], level: all}
+    severity: error
+    source:
+      locator: "Objective"
+      quote: "For every outcome in column A (the CSF 2.0 core) populate Column G with current policies and Column H with current practices."
+
+  - id: sp1353-ipd-abbreviated.uc2.h-prefix-set
+    title: A rating prefix in column H is Strength, Partial or Gap
+    check: text_pattern
+    params:
+      column: H
+      level: all
+      forbid:
+        - pattern: '^\s*(?!(?:Strength|Partial|Gap)\b)(?P<show>[A-Z][A-Za-z]+(?: [a-z]+){0,3})\s*[—–]\s'
+          label: "starts with a rating prefix other than Strength, Partial or Gap"
+    severity: warning
+    source:
+      locator: "Response"
+      quote: "Use the Strength / Partial / Gap prefix in column H wherever the interviews provided a read."
+    notes: >-
+      The prefix is optional ("wherever the interviews provided a read"), so only a label
+      followed by an em or en dash at the start of the cell is tested. The abbreviated prompt
+      has no Undetermined prefix, so "Undetermined —" is reported.
+
+  - id: sp1353-ipd-abbreviated.uc2.citation-keys-declared
+    title: The organization's citation keys are declared
+    check: citation_kinds_declared
+    params: {kinds: [requirement, risk]}
+    severity: warning
+    source:
+      locator: "Objective"
+      quote: "Map each CSF outcome to the specific requirement(s) and/or risk response(s) that drive it and cite them."
+    notes: >-
+      The abbreviated prompt names no citation format, so the organization declares its keys
+      in csf-verify.org.yaml. Without them the citation rule below cannot run.
+
+  - id: sp1353-ipd-abbreviated.uc2.citation-required
+    title: Columns G and H cite the requirements or risk responses they rely on
+    check: citation_required
+    params:
+      columns: [G, H]
+      level: all
+      exempt_patterns:
+        - '(?i)^\s*(no|none)\b'
+        - '(?i)\bnot addressed\b'
+        - '(?i)\bsources? (are|is|were|was) (silent|thin)\b'
+    severity: error
+    source:
+      locator: "Objective"
+      quote: "Map each CSF outcome to the specific requirement(s) and/or risk response(s) that drive it and cite them."
+    notes: >-
+      Cells that say the outcome is not addressed or that the sources are silent are exempt,
+      since the Style asks: If an outcome is not addressed in the sources, say so plainly.
+
+  - id: sp1353-ipd-abbreviated.uc2.assumptions-present
+    title: The Assumptions & Evidence Gaps note is present
+    check: section_present
+    params: {section: assumptions, label: "Assumptions & Evidence Gaps note"}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "After the table, add a short \"Assumptions & Evidence Gaps\" note listing:"
+
+  - id: sp1353-ipd-abbreviated.uc2.assumptions-sections
+    title: The Assumptions & Evidence Gaps note has parts (a) and (b)
+    check: section_mentions
+    params:
+      section: assumptions
+      label: "Assumptions & Evidence Gaps note"
+      items:
+        - {pattern: '(?i)\(a\)|silent or thin', label: "have part (a), outcomes where the sources were silent or thin"}
+        - {pattern: '(?i)\(b\)|documented process', label: "have part (b), where column H rests on documented process"}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "(a) any outcomes where the sources were silent or thin, and (b) any places where column H rests on documented process rather than observed practice."
+
+  - id: sp1353-ipd-abbreviated.uc2.assumptions-cover-silent-rows
+    title: Rows that say the sources are silent appear in the Assumptions & Evidence Gaps note
+    check: cross_reference
+    params:
+      column: H
+      level: subcategory
+      markers: ["silent", "not addressed in the sources"]
+      section: assumptions
+      label: "Assumptions & Evidence Gaps note"
+      match: text
+    severity: warning
+    source:
+      locator: "Response"
+      quote: "(a) any outcomes where the sources were silent or thin"
+    notes: >-
+      Heuristic: a column H that says "silent" or "not addressed in the sources" marks the row.
+      The outcome ID may appear anywhere in the note.
+
+  - id: sp1353-ipd-abbreviated.uc2.records-agree
+    title: Claims agree with the organization's system of record
+    check: record_consistency
+    severity: error
+    source:
+      document: "NIST SP 1353 ipd (PDF)"
+      locator: "pp. 3, 7"
+      quote: "AI-generated content should always be reviewed by qualified personnel."
+    notes: >-
+      The comparison method is csf-verify's: the organization declares which claims map to
+      which system-of-record fields (record_checks in csf-verify.org.yaml).

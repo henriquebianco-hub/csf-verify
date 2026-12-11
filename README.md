@@ -48,6 +48,9 @@ uv run csf-verify check my-target-profile.xlsx --use-case uc3 \
   --org-config csf-verify.org.yaml --records requirements.csv --out my-report
 ```
 
+If the analysis was made with NIST's shorter slide prompt rather than the full prompt, add
+`--prompt-variant abbreviated`: csf-verify then applies only the rules that prompt states.
+
 The command writes `report.html`, `report.md` and `findings.json`, and exits with status 1 when
 it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST source, in the
 [rule reference](docs/rules/index.md); `csf-verify rules explain <rule-id>` shows one.

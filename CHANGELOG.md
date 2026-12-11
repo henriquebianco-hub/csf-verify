@@ -17,6 +17,11 @@ versioning. Profiles carry their own versions, recorded in every report.
   `citation_kinds_declared`, `cited_record_value`, `list_items`, `section_mentions`. Rows can be
   selected at the new `rollup` level (Function and Category rows); `cross_reference` can find
   outcome IDs anywhere in a section (`match: text`).
+- Profiles `sp1353-ipd-abbreviated.uc2` (9 rules) and `sp1353-ipd-abbreviated.uc3` (8 rules) for
+  analyses made with NIST's abbreviated slide prompts, selected with
+  `--prompt-variant abbreviated`. They are separate rule sets that quote only the abbreviated
+  prompt files: no Undetermined prefix in UC2, citations inline in column N and notes (a) to (c)
+  in UC3.
 - Use Case 3 example (`examples/device-lifecycle/uc3/`) with 24 planted mistakes, a requirements
   file and golden reports; `csf-verify demo --use-case uc3` runs it.
 

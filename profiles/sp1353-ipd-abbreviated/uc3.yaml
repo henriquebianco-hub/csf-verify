@@ -1,0 +1,150 @@
+# Rules for SP 1353 IPD Use Case 3 analyses made with NIST's ABBREVIATED slide prompt (PDF p. 6),
+# not the full prompt. A separate, smaller rule set, not an extension of sp1353-ipd.uc3: every
+# rule quotes reference/nist-sp1353-ipd/Use Case 3 - Abbreviated Slide Prompt.txt.
+# tests/test_profiles.py checks every quote.
+#
+# The organization declares its citation keys under `citations` in csf-verify.org.yaml, using
+# the kind names requirement and risk ("requirement ID and/or risk ID").
+id: sp1353-ipd-abbreviated.uc3
+version: 0.1.0
+title: "SP 1353 IPD, Use Case 3: Target State Profile (abbreviated slide prompt)"
+layer: baseline
+use_case: uc3
+prompt_variant: abbreviated
+source:
+  document: "NIST SP 1353 ipd, Use Case 3 - Abbreviated Slide Prompt.txt"
+  file: "Use Case 3 - Abbreviated Slide Prompt.txt"
+  date: 2026-08-19
+  url: "https://csrc.nist.gov/pubs/sp/1353/ipd"
+  sha256: 4010bceaee38d11414db7413a0404bda92b9095ece7ba7f6cdd2bd04e4ac1179  # UseCase3 ZIP
+  file_sha256: e4c895a2c9d51f1d8966274ffe00a306f822ffd24beda9749520a569931f0248
+
+layout:
+  template: csf-2.0-org-profile-v1.0
+  sheet: "Current and Target Profile"
+  header_row: 1
+  outcome_id_column: A
+  outcome_text_column: B
+  columns:
+    A: "CSF Outcome (Function, Category, or Subcategory)"
+    B: "CSF Outcome Description"
+    C: "Included in Profile?"
+    D: "Rationale"
+    E: "Current Priority"
+    F: "Current Status"
+    G: "Current Policies, Processes, and Procedures"
+    H: "Current Internal Practices"
+    I: "Current Roles and Responsibilities"
+    J: "Current Selected Informative References"
+    K: "Current Artifacts and Evidence"
+    L: "Target Priority"
+    M: "Target CSF Tier"
+    N: "Target Policies, Processes, and Procedures"
+    O: "Target Internal Practices"
+    P: "Target Roles and Responsibilities"
+    Q: "Target Selected Informative References"
+    R: "Notes"
+    S: "Considerations"
+  assumptions: {names: ["Assumptions & Evidence Gaps", "Assumptions"]}
+
+rules:
+  - id: sp1353-ipd-abbreviated.uc3.row-set
+    title: Every outcome in Column A, in Column A order, one row each
+    check: row_set
+    params: {level: all, order: true}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "one row per outcome in column A order."
+
+  - id: sp1353-ipd-abbreviated.uc3.no-blank
+    title: Columns N and O are filled for every outcome
+    check: cell_not_blank
+    params: {columns: [N, O], level: all}
+    severity: error
+    source:
+      locator: "Objective"
+      quote: "For every outcome in column A (the CSF 2.0 core) populate Column N with necessary policies & procedures, and Column O with desired practices."
+
+  - id: sp1353-ipd-abbreviated.uc3.citation-keys-declared
+    title: The organization's citation keys are declared
+    check: citation_kinds_declared
+    params: {kinds: [requirement, risk]}
+    severity: warning
+    source:
+      locator: "Response"
+      quote: "Cite driver(s) inline in column N (e.g., requirement ID and/or risk ID; best-practice standard) where applicable)."
+    notes: >-
+      The abbreviated prompt names no citation format, so the organization declares its keys
+      in csf-verify.org.yaml. Without them the citation rule below cannot run.
+
+  - id: sp1353-ipd-abbreviated.uc3.n-cites-inline
+    title: Column N cites its drivers inline
+    check: citation_required
+    params:
+      columns: [N]
+      level: all
+      exempt_patterns:
+        - '(?i)\bnot addressed\b'
+        - '(?i)\bbest[- ]practice\b'
+    severity: error
+    source:
+      locator: "Response"
+      quote: "Cite driver(s) inline in column N (e.g., requirement ID and/or risk ID; best-practice standard) where applicable)."
+    notes: >-
+      This is where the abbreviated prompt differs from the full prompt, which puts every
+      citation in column Q. Rows that say the outcome is not addressed or that apply best
+      practice are exempt ("where applicable").
+
+  - id: sp1353-ipd-abbreviated.uc3.assumptions-present
+    title: The Assumptions & Evidence Gaps note is present
+    check: section_present
+    params: {section: assumptions, label: "Assumptions & Evidence Gaps note"}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "After the table, add an \"Assumptions & Evidence Gaps\" note listing:"
+
+  - id: sp1353-ipd-abbreviated.uc3.assumptions-sections
+    title: The Assumptions & Evidence Gaps note has parts (a) to (c)
+    check: section_mentions
+    params:
+      section: assumptions
+      label: "Assumptions & Evidence Gaps note"
+      items:
+        - {pattern: '(?i)\(a\)|no explicit target', label: "have part (a), outcomes with no explicit target where best practice was applied"}
+        - {pattern: '(?i)\(b\)|tooling, budget', label: "have part (b), targets implying tooling, budget or staffing not confirmed"}
+        - {pattern: '(?i)\(c\)|dependenc', label: "have part (c), dependencies or sequencing"}
+    severity: error
+    source:
+      locator: "Response"
+      quote: "(a) outcomes where the requirements/register defined no explicit target and you applied best practice, (b) targets that imply new tooling, budget, or staffing not confirmed in the sources, and (c) dependencies or sequencing the team should validate before roadmapping."
+    notes: The abbreviated prompt asks for three parts; the full prompt asks for five, (a) to (e).
+
+  - id: sp1353-ipd-abbreviated.uc3.assumptions-cover-best-practice
+    title: Rows that apply best practice appear in the Assumptions & Evidence Gaps note
+    check: cross_reference
+    params:
+      column: N
+      level: all
+      markers: ["best practice"]
+      section: assumptions
+      label: "Assumptions & Evidence Gaps note"
+      match: text
+    severity: warning
+    source:
+      locator: "Response"
+      quote: "(a) outcomes where the requirements/register defined no explicit target and you applied best practice"
+    notes: Heuristic; a column N that mentions "best practice" marks the row.
+
+  - id: sp1353-ipd-abbreviated.uc3.records-agree
+    title: Claims agree with the organization's system of record
+    check: record_consistency
+    severity: error
+    source:
+      document: "NIST SP 1353 ipd (PDF)"
+      locator: "pp. 3, 7"
+      quote: "AI-generated content should always be reviewed by qualified personnel."
+    notes: >-
+      The comparison method is csf-verify's: the organization declares which claims map to
+      which system-of-record fields (record_checks in csf-verify.org.yaml).
