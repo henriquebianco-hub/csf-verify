@@ -26,21 +26,34 @@
 
   function plural(n) { return n === 1 ? "finding" : "findings"; }
 
+  /* Large reports (R14): read each row's attributes and search text once, and touch the DOM
+     only for rows whose state changes. */
+  var items = rows.map(function (tr) {
+    var id = tr.getAttribute("data-id");
+    return { tr: tr, detail: details[id] || null, data: tr.dataset, text: null, hidden: false };
+  });
+  function searchText(item) {
+    if (item.text === null) {
+      item.text = (item.tr.textContent + " " +
+        (item.detail ? item.detail.textContent : "")).toLowerCase();
+    }
+    return item.text;
+  }
+
   function apply() {
     var query = search.value.trim().toLowerCase();
+    var wanted = selects.filter(function (s) { return s.value; }).map(function (s) {
+      return { key: s.getAttribute("data-key"), value: s.value };
+    });
     var shown = 0;
-    rows.forEach(function (tr) {
-      var ok = selects.every(function (s) {
-        return !s.value || tr.getAttribute("data-" + s.getAttribute("data-key")) === s.value;
-      });
-      if (ok && query) {
-        var detail = details[tr.getAttribute("data-id")];
-        var text = (tr.textContent + " " + (detail ? detail.textContent : "")).toLowerCase();
-        ok = text.indexOf(query) !== -1;
+    items.forEach(function (item) {
+      var ok = wanted.every(function (w) { return item.data[w.key] === w.value; });
+      if (ok && query) { ok = searchText(item).indexOf(query) !== -1; }
+      if (item.hidden === ok) {
+        item.hidden = !ok;
+        item.tr.classList.toggle("is-filtered", !ok);
+        if (item.detail) { item.detail.classList.toggle("is-filtered", !ok); }
       }
-      tr.classList.toggle("is-filtered", !ok);
-      var d = details[tr.getAttribute("data-id")];
-      if (d) { d.classList.toggle("is-filtered", !ok); }
       if (ok) { shown += 1; }
     });
     count.textContent = shown === total
@@ -49,7 +62,12 @@
   }
 
   selects.forEach(function (s) { s.addEventListener("change", apply); });
-  search.addEventListener("input", apply);
+  var pending = null;
+  search.addEventListener("input", function () {
+    if (total <= 1000) { apply(); return; }
+    clearTimeout(pending);  /* debounce typing in large reports */
+    pending = setTimeout(apply, 120);
+  });
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   form.addEventListener("reset", function () { setTimeout(apply, 0); });
 

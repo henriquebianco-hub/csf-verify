@@ -33,6 +33,12 @@ versioning. Profiles carry their own versions, recorded in every report.
   a formula; output bytes are deterministic.
 - Use Case 3 example (`examples/device-lifecycle/uc3/`) with 24 planted mistakes, a requirements
   file and golden reports; `csf-verify demo --use-case uc3` runs it.
+- HTML report dark theme that follows the system setting (R15), with the charts, tints and focus
+  ring checked for WCAG AA contrast in both themes and an axe scan in each. Print stays light.
+- HTML report speed with 5,000 findings (R14): off-screen table and details are not laid out
+  until scrolled to, the findings markup has no whitespace between rows and cells, and the
+  filters touch only rows whose state changes (search is debounced on large reports). A
+  generated 5,000-finding report opens in about 1.2 s in the browser test (limit 2 s).
 
 ### Added (v0.1 scope)
 
