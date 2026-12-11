@@ -51,7 +51,8 @@ uv run csf-verify check my-target-profile.xlsx --use-case uc3 \
 If the analysis was made with NIST's shorter slide prompt rather than the full prompt, add
 `--prompt-variant abbreviated`: csf-verify then applies only the rules that prompt states.
 
-The command writes `report.html`, `report.md`, `findings.json` and `findings.sarif`, and exits with status 1 when
+The command writes `report.html`, `report.md`, `findings.json`, `findings.sarif` and an
+annotated copy of the analysis (`<name>.annotated.xlsx`), and exits with status 1 when
 it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST source, in the
 [rule reference](docs/rules/index.md); `csf-verify rules explain <rule-id>` shows one.
 
@@ -67,7 +68,8 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
   source and the cell it refers to. It opens offline, makes no network requests, and can be filed
   as audit evidence.
 - Also Markdown, machine-readable JSON, and SARIF 2.1.0 (`findings.sarif`) so findings show in
-  GitHub code scanning and other CI tools; an annotated copy of the spreadsheet comes in v0.2.
+  GitHub code scanning and other CI tools, and an annotated copy of your spreadsheet with each
+  finding written next to the cell it concerns (your original file is never changed).
 - Optional AI-assisted checks (v0.3) that will work with any provider or a local model. Every core
   check works without AI.
 - Runs on your own machine. Your documents are never uploaded anywhere.

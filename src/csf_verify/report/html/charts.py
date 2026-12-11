@@ -32,13 +32,20 @@ def _t(value: object) -> str:
     return str(escape(str(value)))
 
 
+def _rect_class(key: str | None) -> str:
+    """Classes let the dark theme restyle the neutral fill and the outline; the severity fills
+    keep their colors (dark text on them meets AA in both themes)."""
+    return ' class="fill-none line"' if key is None else ' class="line"'
+
+
 def _legend(x: int, y: int, items: list[tuple[str | None, str]]) -> list[str]:
     out = []
     for key, label in items:
         out.append(
             f'<rect x="{x}" y="{y}" width="14" height="14" fill="{FILL[key]}" stroke="{MUTED}" '
-            f'stroke-width="1"/>'
-            f'<text x="{x + 20}" y="{y + 12}" font-size="12" fill="{INK}">{_t(label)}</text>'
+            f'stroke-width="1"{_rect_class(key)}/>'
+            f'<text x="{x + 20}" y="{y + 12}" font-size="12" fill="{INK}" class="ink">'
+            f"{_t(label)}</text>"
         )
         x += 24 + 7 * len(label) + 16
     return out
@@ -77,12 +84,12 @@ def function_bars(bars: list[FunctionBar]) -> Markup:
             w = round(width * n / total)
             parts.append(
                 f'<rect x="{x}" y="{y + 4}" width="{w}" height="20" fill="{FILL[key]}" '
-                f'stroke="{MUTED}" stroke-width="0.5"/>'
+                f'stroke="{MUTED}" stroke-width="0.5"{_rect_class(key)}/>'
             )
             x += w
         # One text element, so the visible text reads "GV Govern 4 of 31 rows have findings".
         parts.append(
-            f'<text y="{y + 18}" font-size="13" fill="{INK}"><tspan x="0">{_t(b.code)} '
+            f'<text y="{y + 18}" font-size="13" fill="{INK}" class="ink"><tspan x="0">{_t(b.code)} '
             f"{_t(b.name)}</tspan> "
             f'<tspan x="{left + width + 12}" font-size="12">{_t(summary)}</tspan></text></g>'
         )
@@ -115,7 +122,7 @@ def outcome_map(groups: list[MapGroup]) -> Markup:
     for gi, group in enumerate(groups):
         y = 10 + gi * (cell_h + gap)
         parts.append(
-            f'<text x="0" y="{y + 17}" font-size="12" font-weight="600" fill="{INK}">'
+            f'<text x="0" y="{y + 17}" font-size="12" font-weight="600" fill="{INK}" class="ink">'
             f"{_t(group.category)}</text>"
         )
         for ci, c in enumerate(group.cells):
@@ -131,6 +138,9 @@ def outcome_map(groups: list[MapGroup]) -> Markup:
             symbol = SEVERITY_SYMBOL[c.worst] if c.worst else ""
             dash = ' stroke-dasharray="4 3"' if c.missing else ""
             fill = "#FFFFFF" if c.missing else FILL[c.worst]
+            neutral = c.missing or not c.worst
+            rect_class = ' class="fill-missing line"' if c.missing else _rect_class(c.worst)
+            text_class = "ink" if neutral else "on-fill"
             text = f"{c.label} {symbol}".strip() if not c.missing else f"{c.label} ?"
             attrs = (
                 f' data-filter-key="outcome" data-filter-value="{_t(c.outcome_id)}"'
@@ -140,9 +150,9 @@ def outcome_map(groups: list[MapGroup]) -> Markup:
             parts.append(
                 f'<g class="cell"{attrs} aria-label="{_t(label)}"><title>{_t(label)}</title>'
                 f'<rect x="{x}" y="{y}" width="{cell_w}" height="{cell_h}" rx="3" fill="{fill}" '
-                f'stroke="{MUTED}" stroke-width="1"{dash}/>'
+                f'stroke="{MUTED}" stroke-width="1"{dash}{rect_class}/>'
                 f'<text x="{x + cell_w // 2}" y="{y + 17}" font-size="12" text-anchor="middle" '
-                f'fill="{INK}">{_t(text)}</text></g>'
+                f'fill="{INK}" class="{text_class}">{_t(text)}</text></g>'
             )
     parts += _legend(
         0,
@@ -156,7 +166,7 @@ def outcome_map(groups: list[MapGroup]) -> Markup:
     )
     parts.append(
         f'<text x="{width - 4}" y="{height - 14}" font-size="12" text-anchor="end" '
-        f'fill="{INK}">Dashed, ? = missing</text>'
+        f'fill="{INK}" class="ink">Dashed, ? = missing</text>'
     )
     parts.append("</svg>")
     return Markup("".join(parts))
@@ -173,7 +183,9 @@ def top_rules(bars: list[RuleBar]) -> Markup:
         '<title id="chart-rules-title">Rules with the most findings</title>',
     ]
     if not bars:
-        parts.append(f'<text x="0" y="24" font-size="13" fill="{INK}">No findings.</text>')
+        parts.append(
+            f'<text x="0" y="24" font-size="13" fill="{INK}" class="ink">No findings.</text>'
+        )
     for i, b in enumerate(bars):
         y = 10 + i * row_h
         title = b.title if len(b.title) <= 60 else b.title[:57] + "…"
@@ -182,10 +194,10 @@ def top_rules(bars: list[RuleBar]) -> Markup:
         parts.append(
             f'<g class="bar" data-filter-key="rule" data-filter-value="{_t(b.rule_id)}" '
             f'aria-label="{_t(title)} {b.count} {noun}, rule {_t(b.rule_id)}">'
-            f'<text x="0" y="{y + 17}" font-size="12" fill="{INK}">{_t(title)}</text>'
+            f'<text x="0" y="{y + 17}" font-size="12" fill="{INK}" class="ink">{_t(title)}</text>'
             f'<rect x="{left}" y="{y + 4}" width="{w}" height="18" fill="{FILL[b.severity]}" '
-            f'stroke="{MUTED}" stroke-width="0.5"/>'
-            f'<text x="{left + w + 8}" y="{y + 17}" font-size="12" fill="{INK}">'
+            f'stroke="{MUTED}" stroke-width="0.5" class="line"/>'
+            f'<text x="{left + w + 8}" y="{y + 17}" font-size="12" fill="{INK}" class="ink">'
             f"{SEVERITY_SYMBOL[b.severity]} {b.count}</text></g>"
         )
     parts.append("</svg>")

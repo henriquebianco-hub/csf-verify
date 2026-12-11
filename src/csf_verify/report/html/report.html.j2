@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src '{{ script_hash }}'; base-uri 'none'; form-action 'none'">
 <meta name="generator" content="{{ run.tool }} {{ run.tool_version }}">
 <meta name="referrer" content="no-referrer">
@@ -100,7 +101,7 @@
     <div class="ctl"><button type="reset" id="f-reset">Clear filters</button></div>
   </form>
   <p id="count" class="count" aria-live="polite">{{ summary.total }} finding{{ "s" if summary.total != 1 else "" }}</p>
-  <div class="table-wrap">
+  <div class="table-wrap" style="--rows: {{ summary.total }}">
   <table id="findings-table" class="findings">
     <caption class="visually-hidden">Findings, sorted by Function, outcome order, severity and rule</caption>
     <thead>
@@ -115,7 +116,9 @@
       </tr>
     </thead>
     <tbody>
-      {% for v in view.findings %}
+      {#- tight: no whitespace text nodes between rows and cells, which cost load time with
+          thousands of findings (R14). -#}
+      {% filter tight %}{% for v in view.findings %}
       <tr data-id="{{ v.f.id }}" data-function="{{ v.function }}" data-category="{{ v.category }}" data-outcome="{{ v.outcome }}" data-severity="{{ v.f.severity }}" data-layer="{{ v.f.layer }}" data-rule="{{ v.f.rule_id }}" data-sev="{{ v.sort_rank }}" data-order="{{ v.number }}">
         <td><a href="#{{ v.anchor }}" aria-label="Details of finding {{ v.number }}">{{ v.number }}</a></td>
         <td>{{ v.outcome }}</td>
@@ -125,16 +128,16 @@
         <td><code>{{ v.f.rule_id }}</code></td>
         <td>{{ v.f.message }}</td>
       </tr>
-      {% endfor %}
+      {% endfor %}{% endfilter %}
     </tbody>
   </table>
   </div>
   {% if not view.findings %}<p>No findings.</p>{% endif %}
 </section>
 
-<section id="details" aria-labelledby="h-details">
+<section id="details" aria-labelledby="h-details" style="--rows: {{ summary.total }}">
   <h2 id="h-details">Finding details</h2>
-  {% for v in view.findings %}
+  {% filter tight %}{% for v in view.findings %}
   {% set loc = v.f.location %}
   <article class="finding sev-{{ v.f.severity }}" id="{{ v.anchor }}" tabindex="-1" data-id="{{ v.f.id }}" aria-labelledby="{{ v.anchor }}-h">
     <h3 id="{{ v.anchor }}-h"><span class="badge sev-{{ v.f.severity }}"><span aria-hidden="true">{{ v.symbol }}</span> {{ v.severity_label }}</span> {{ v.number }}. {{ v.f.message }}</h3>
@@ -168,7 +171,7 @@
       <dd><code>{{ v.f.id }}</code> · <a href="#{{ v.anchor }}">link to this finding</a> · <a href="#findings">back to the table</a></dd>
     </dl>
   </article>
-  {% endfor %}
+  {% endfor %}{% endfilter %}
 </section>
 </main>
 

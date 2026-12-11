@@ -13,7 +13,35 @@
   --error-tint: #fbe3d3;
   --warning-tint: #fcefd0;
   --info-tint: #e1f1fb;
+  --fill-none: #f2f2f2;
+  --fill-missing: #ffffff;
+  color-scheme: light dark;
 }
+/* Dark theme follows the system setting (R15). Severity colors stay the same: their badges and
+   chart fills carry dark text, which meets AA on them in both themes. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ececec;
+    --muted: #b8b8b8;
+    --line: #5a5a5a;
+    --bg: #161616;
+    --panel: #242424;
+    --link: #8ab8ff;
+    --focus: #8ab8ff;
+    --error-tint: #3d2414;
+    --warning-tint: #3b2e10;
+    --info-tint: #14303f;
+    --fill-none: #2e2e2e;
+    --fill-missing: #161616;
+  }
+}
+/* Chart colors that follow the theme (CSS overrides the SVG presentation attributes, which
+   remain as the fallback). */
+.chart .ink { fill: var(--ink); }
+.chart .on-fill { fill: #1a1a1a; }
+.chart .line { stroke: var(--muted); }
+.chart .fill-none { fill: var(--fill-none); }
+.chart .fill-missing { fill: var(--fill-missing); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { font-size: 100%; }
@@ -101,9 +129,17 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
 .layer-label { display: inline-block; font-weight: 700; border: 2px solid var(--ink); padding: 0 0.4rem; }
 .cell-text { margin: 0; padding: 0.4rem 0.6rem; background: var(--panel); border-left: 3px solid var(--line); white-space: pre-wrap; }
 .page-footer { margin-top: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
-@media screen { .is-filtered { display: none; } }
+@media screen {
+  .is-filtered { display: none; }
+  /* Large reports (R14): skip layout and paint of whatever is off screen. The placeholder
+     sizes come from the finding count, which the template sets on each container. */
+  .table-wrap { content-visibility: auto; contain-intrinsic-size: auto calc(var(--rows, 50) * 2.6rem); }
+  #details { content-visibility: auto; contain-intrinsic-size: auto calc(var(--rows, 50) * 16rem); }
+  .finding { content-visibility: auto; contain-intrinsic-size: auto 14rem; }
+}
 @media (max-width: 40rem) { .finding dl { grid-template-columns: 1fr; } }
 @media print {
+  :root { color-scheme: light; }
   body { max-width: none; padding: 0; font-size: 10.5pt; }
   .controls, .skip, .js-only, .hint { display: none !important; }
   .is-filtered { display: revert !important; }
