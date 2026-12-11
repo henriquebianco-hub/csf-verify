@@ -61,8 +61,8 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 - Reads the AI output as Excel or CSV on NIST's CSF 2.0 Organizational Profile template.
 - Baseline rules follow SP 1353 exactly as NIST wrote them, kept in versioned YAML profiles, each
   rule citing its NIST source.
-- An optional extension profile with the maintainer's public-comment recommendations to NIST,
-  off by default and always labeled "Extension, not NIST guidance".
+- Optional extension profiles for rules beyond NIST (none ships), off by default and always
+  labeled "Extension, not NIST guidance".
 - An interactive report for reviewers in a single HTML file: summary charts by CSF Function,
   filterable and sortable findings, and a detail view for each finding with the rule, its NIST
   source and the cell it refers to. It opens offline, makes no network requests, and can be filed
@@ -79,7 +79,7 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 | Release | Scope |
 | --- | --- |
 | v0.1 | Use Case 2 (Current State Profile), CSF Core checks, interactive HTML report, JSON and Markdown reports, demo example |
-| v0.2 | Use Case 3 (Target State Profile), annotated workbook, SARIF, extension profile |
+| v0.2 | Use Case 3 (Target State Profile), abbreviated-prompt profiles, annotated workbook, SARIF, dark theme |
 | v0.3 | Use Case 1 (Governance Review), optional AI-assisted checks |
 | v1.0 | Documentation site, PyPI release |
 | v1.x | No-install browser version, running fully on your machine |

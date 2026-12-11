@@ -29,16 +29,17 @@ It verifies analyses. It never generates CSF analyses and never declares an orga
   (2026-08-19) exactly, using NIST's full prompts from the supplemental ZIPs ("Use Case N - Full
   Prompt.txt"), which the PDF calls "a more comprehensive prompt". `profiles/sp1353-ipd-abbreviated/`
   holds the shorter slide-prompt rules from the PDF (pp. 4-6). Do not add rules to either from memory,
-  from the extension, or from the project brief. Every rule's `source` names the file and section it
+  from an extension profile, or from the project brief. Every rule's `source` names the file and section it
   came from and quotes it. Copies of the NIST files and their SHA256 values live in
   `reference/nist-sp1353-ipd/` (see that folder's README); check rules against them, not against
   summaries.
 - **Organization specifics stay out of the baseline.** NIST's prompts mention the fictional bank's
   citation keys (`HCB-CBS-AC-04`, `HB AU-11`, `R-03`), source names and precedence rule. Those go in
   per-organization config (`csf-verify.org.yaml`), never in a baseline profile.
-- **Extension is labeled.** `profiles/sp1353-comments-2026/` holds the maintainer's public-comment
-  recommendations to NIST. It is off by default, its findings carry `layer: extension`, and all
-  user-facing text calls it "Extension, not NIST guidance".
+- **Extension is labeled.** The engine supports extension profiles (rules beyond NIST, such as an
+  organization's own). None ships with the project; the planned public-comment profile was dropped
+  in v0.2 because NIST has not ruled on those comments. Any extension finding carries
+  `layer: extension`, and all user-facing text calls it "Extension, not NIST guidance".
 - **Deterministic first.** All checks must work with no network and no AI. The AI layer
   (`src/csf_verify/ai/`) is optional, off by default, produces `layer: ai-advisory` findings only,
   and never changes or removes a deterministic finding.
@@ -77,7 +78,7 @@ src/csf_verify/
   ai/               Judge protocol, adapters/ (openai_compat, anthropic), cache, prompts/
   report/           json, sarif, markdown, html, xlsx_annotate
     html/           report.html.j2, report.css, report.js, charts.py (SVG); inlined at render
-profiles/           csf-2.0/, sp1353-ipd/, sp1353-ipd-abbreviated/, sp1353-comments-2026/
+profiles/           csf-2.0/, sp1353-ipd/, sp1353-ipd-abbreviated/
 reference/          pinned copies of source documents (NIST prompts, template) with SHA256
 schemas/            profile.schema.json, findings.schema.json
 examples/device-lifecycle/   synthetic org, sources, register, inventory, AI analysis, expected/

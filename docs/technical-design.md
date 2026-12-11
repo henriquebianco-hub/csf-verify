@@ -25,7 +25,7 @@ CLI sketch:
 
 ```bash
 csf-verify check analysis.xlsx --use-case uc2 --sources sources/ --register register.csv \
-  --records inventory.csv --out report/ [--profile sp1353-comments-2026] \
+  --records inventory.csv --out report/ [--profile <extension>] \
   [--prompt-variant abbreviated] [--ai]
 csf-verify demo
 csf-verify report findings.json --out report/   # re-render reports from saved findings
@@ -52,7 +52,6 @@ csf-verify/
     csf-2.0/profile.yaml
     sp1353-ipd/{uc1,uc2,uc3}.yaml              # full prompts (default)
     sp1353-ipd-abbreviated/{uc1,uc2,uc3}.yaml  # slide prompts
-    sp1353-comments-2026/profile.yaml          # extension, off by default
   reference/nist-sp1353-ipd/   # pinned NIST prompts and template, with SHA256
   schemas/              # JSON Schemas: profile, findings report
   examples/
@@ -166,7 +165,7 @@ Initial check types:
 | `citation_required`, `citation_resolves` | every claim cites; every key resolves to the AI's source register, the org's real source list, or the system of record | All |
 | `no_citations_in`, `citation_order` | no keys inline in N; Q ordered requirements, Handbook, register | UC3 |
 | `quote_in_source` | a quoted passage really appears in the cited source (fuzzy match) | All |
-| `risk_entry_as_evidence` | an open risk register entry cited as evidence of a practice or a Strength | UC2 baseline; UC1, UC3 via extension |
+| `risk_entry_as_evidence` | an open risk register entry cited as evidence of a practice or a Strength | UC2 baseline |
 | `priority_floor` | an outcome driven by a Mandatory requirement is not targeted below Mandatory | UC3 |
 | `label_required` | Partially addressed / Not addressed rows that propose a target carry "Best practice applied:" and a named standard | UC3 |
 | `section_present`, `cross_reference` | required sections exist (UC1 1–6, UC2 parts 1–4, UC3 notes a–e); every Undetermined or "not observed" row appears in the Assumptions table; best-practice rows appear in note (a) | All |
@@ -391,7 +390,7 @@ print-media snapshot (R11), and run an axe-core accessibility scan (R10). v0.2 a
 | Release | Contents | Exit criterion |
 | --- | --- | --- |
 | v0.1 | Core loader, UC2 baseline profile, universal checks, interactive HTML report, JSON and Markdown reports, example pack with expected reports | `csf-verify demo` reproduces the expected reports, and the HTML report meets acceptance criteria R1 to R13 |
-| v0.2 | UC3 profile, annotated XLSX, SARIF, extension profile, abbreviated-prompt profile | Extension catches the planted mistakes the baseline cannot; HTML report still meets R1 to R13 with UC3 rows and adds R14 (5,000-finding speed) and R15 (dark theme) |
+| v0.2 (released 2026-12-11) | UC3 profile, annotated XLSX, SARIF, abbreviated-prompt profile. The planned public-comment extension profile was dropped: NIST has not ruled on those comments | HTML report still meets R1 to R13 with UC3 rows and adds R14 (5,000-finding speed) and R15 (dark theme) |
 | v0.3 | UC1 narrative input (Markdown, DOCX), AI-assisted layer with eval | Documented agreement rate on labeled cases for at least one local and one hosted model |
 | v1.0 | Docs site, rule reference, contributor guide, PyPI release | Ready for submission to NIST's community resources page |
 | v1.x | Browser build: same package via Pyodide in a static page on GitHub Pages; files read in the browser, nothing uploaded; the page shows the same `report.html` in a sandboxed frame and offers it as a download | `csf-verify demo` output, including a byte-identical `report.html`, reproduced in the browser |
