@@ -5,7 +5,9 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
-### Added (v0.2 scope)
+## [0.2.0] - 2026-12-11
+
+### Added
 
 - Profile `sp1353-ipd.uc3` 0.1.0 (24 rules), following NIST's SP 1353 IPD Use Case 3 full prompt:
   all 134 rows, the columns to fill and leave untouched, Target Priority values and the Mandatory
@@ -40,7 +42,9 @@ versioning. Profiles carry their own versions, recorded in every report.
   filters touch only rows whose state changes (search is debounced on large reports). A
   generated 5,000-finding report opens in about 1.2 s in the browser test (limit 2 s).
 
-### Added (v0.1 scope)
+## [0.1.0] - 2026-12-03 (not tagged)
+
+### Added
 
 - Python package and CLI: `check`, `demo`, `report`, `profiles list`, `rules explain`.
 - CSF 2.0 Core snapshot (IDs and outcome text from columns A-B of NIST's Organizational Profile
