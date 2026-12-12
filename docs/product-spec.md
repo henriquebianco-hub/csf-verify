@@ -226,8 +226,7 @@ and gap analysis tool on NIST's resources page is a roadmap item after v0.2.
 - Delivery: Python CLI and library first, then a client-side browser build (Pyodide). No hosted
   service; infrastructure cost is $0.
 - Dec 11: the browser build moves to v0.5, before v1.0, so people who don't use a command line can
-  run checks. It is served locally (`csf-verify ui`) while the repo is private and on GitHub Pages
-  from v1.0. v0.3 is documentation and trust (user guide, privacy and security pages, validation
+  run checks. It is served locally (`csf-verify ui`) and, since v1.0, on GitHub Pages. v0.3 is documentation and trust (user guide, privacy and security pages, validation
   showcase); UC1 moves to v0.4 and the AI layer to v0.6.
 - Dec 3: the interactive, self-contained HTML report is a v0.1 requirement with acceptance
   criteria R1 to R13; the speed test (R14) and dark theme (R15) follow in v0.2. The outcome map is

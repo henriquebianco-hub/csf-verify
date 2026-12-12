@@ -459,8 +459,8 @@ package, not a rewrite, so the CLI's tests and golden files cover it too.
   with NIST's README, checksums and a NOTICE crediting it as NIST's official SP 1353 IPD example.
 - [x] Delivery decided Dec 2: Python CLI and library first, browser build after v1.0.
 - [x] Dec 11: browser build moved to v0.5, before v1.0 (web access for non-developers). Pyodide
-  rather than a JavaScript rewrite, so the browser runs the same tested checks. The repo stays
-  private until v1.0, so the page is served locally (`csf-verify ui`) until then.
+  rather than a JavaScript rewrite, so the browser runs the same tested checks. The repo was
+  private until v1.0; since then the page is also on GitHub Pages.
 - [x] axe-playwright-python 0.1.10 license checked Dec 3: MIT; it bundles axe-core 4.14.1
   (MPL-2.0). Dev-only.
 - [x] v0.1 build choices (Dec 3): no timestamp in any output unless `SOURCE_DATE_EPOCH` is set;

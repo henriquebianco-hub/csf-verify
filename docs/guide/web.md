@@ -10,8 +10,10 @@ are read by the tab and stay in its memory until you close it.
 
 ## Open the page
 
-You still need the csf-verify folder and Python on your computer for now. From v1.0 the page will
-also be on the project website, with nothing to install.
+**On the website, nothing to install:** [https://henriquebianco-hub.github.io/csf-verify/app/](https://henriquebianco-hub.github.io/csf-verify/app/). The page and Python run in your
+browser tab; your files still stay on your computer.
+
+**From your own copy of csf-verify:**
 
 - **Windows:** double-click `csf-verify-ui.cmd` in the csf-verify folder.
 - **macOS or Linux:** in a terminal, in the csf-verify folder, run `./csf-verify-ui.sh`.

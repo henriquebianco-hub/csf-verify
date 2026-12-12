@@ -1,5 +1,5 @@
 # Docs site for csf-verify. Build: uv run zensical build --strict (output in site/).
-# Preview: uv run zensical serve. Not published while the repository is private (until v1.0).
+# Preview: uv run zensical serve. Published to GitHub Pages by the Docs site workflow.
 
 [project]
 site_name = "csf-verify"

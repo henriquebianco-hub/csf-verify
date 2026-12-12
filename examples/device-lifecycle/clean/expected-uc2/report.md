@@ -20,7 +20,7 @@ This report lists findings against the rules named in each finding. It is an aid
 
 | Item | Value |
 | --- | --- |
-| Tool | csf-verify 0.6.0 |
+| Tool | csf-verify 1.0.0 |
 | Use case | uc2 (full prompt) |
 | Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
 | Profile | sp1353-ipd.uc2 0.1.0 (Baseline (NIST as written)) |
