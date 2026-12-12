@@ -26,6 +26,10 @@ versioning. Profiles carry their own versions, recorded in every report.
 - Adversarial workbook/CSV matrix (merged cells, hidden sheets, formulas, Unicode, error values,
   dates, duplicate IDs, long cells, blank headers, title rows), boundary tests for word limits,
   thresholds, row sets and record messages, encoding tests, and a CSV-vs-XLSX differential.
+- A Core snapshot test: the vendored data is pinned to the CPRT export's SHA-256 and every
+  Function, Category and Subcategory text matches the export; 134 current and 91 withdrawn elements.
+- A CI `release` job: builds the wheel and sdist, `twine check`, installs the wheel and smoke-tests
+  `--version`/`demo`, and runs the sdist's docs-link test.
 
 ## [1.0.1] - 2026-12-12
 
