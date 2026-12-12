@@ -745,7 +745,7 @@
     "sp1353-ipd.uc2.no-blank": {
       "check": "cell_not_blank",
       "layer": "baseline",
-      "notes": "",
+      "notes": "NIST's Organizational Profile template says a row whose \"Included in Profile?\" is no (or blank) leaves every other field blank. This prompt does not use that column: it asks for out-of-scope outcomes to be marked \"Not applicable — [reason]\", so csf-verify follows the prompt and reports a blank G or H on any row.",
       "profile": "sp1353-ipd.uc2",
       "severity": "error",
       "source": {

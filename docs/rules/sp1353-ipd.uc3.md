@@ -53,7 +53,7 @@ Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 1 (Deliverable)
 
 > a copy of the attached workbook with columns C, D, L, M, N, O, P, Q populated for all 134 outcomes.
 
-How it is applied: Columns D and M are left out here because Objective 1 limits them: D only where C is no or the inclusion is non-obvious, M only on Function and Category rows. Their own rules cover them.
+How it is applied: Columns D and M are left out here because Objective 1 limits them: D only where C is no or the inclusion is non-obvious, M only on Function and Category rows. Their own rules cover them. NIST's Organizational Profile template differs: its Column Descriptions say that when Included in Profile? is no, all other fields are left blank except Notes, and that a blank value means no. This rule follows the prompt, which asks for all 134 rows to be populated, so an analysis that followed the template's convention for excluded rows gets findings here.
 
 ## sp1353-ipd.uc3.untouched-columns
 

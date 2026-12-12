@@ -75,7 +75,11 @@ rules:
     notes: >-
       Columns D and M are left out here because Objective 1 limits them: D only where C is no
       or the inclusion is non-obvious, M only on Function and Category rows. Their own rules
-      cover them.
+      cover them. NIST's Organizational Profile template differs: its Column Descriptions say
+      that when Included in Profile? is no, all other fields are left blank except Notes, and
+      that a blank value means no. This rule follows the prompt, which asks for all 134 rows to
+      be populated, so an analysis that followed the template's convention for excluded rows
+      gets findings here.
 
   - id: sp1353-ipd.uc3.untouched-columns
     title: Current-profile columns (E to K) stay untouched

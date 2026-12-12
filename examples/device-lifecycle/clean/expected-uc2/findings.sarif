@@ -545,7 +545,7 @@
                 "text": "Columns G and H are never blank. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H)."
               },
               "help": {
-                "text": "Columns G and H are never blank.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H).\nQuote: \"No cell may be blank. Use Undetermined rather than guessing.\""
+                "text": "Columns G and H are never blank.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H).\nQuote: \"No cell may be blank. Use Undetermined rather than guessing.\"\nHow it is applied: NIST's Organizational Profile template says a row whose \"Included in Profile?\" is no (or blank) leaves every other field blank. This prompt does not use that column: it asks for out-of-scope outcomes to be marked \"Not applicable — [reason]\", so csf-verify follows the prompt and reports a blank G or H on any row."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2no-blank",
               "id": "sp1353-ipd.uc2.no-blank",

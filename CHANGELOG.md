@@ -37,6 +37,8 @@ Fixes from an independent review of v1.0.0. Profiles `sp1353-ipd.uc2`, `sp1353-i
   from the CPRT export since 1.0.0); the validation page says how many rule quotes are
   machine-checked, instead of claiming all; the inputs guide says Use Case 2 needs your citation
   keys when your documents are not cited as `POL-`, `RR-` and `INT-` IDs.
+- The FAQ and the blank-cell rules now say where the SP 1353 prompts and NIST's Organizational
+  Profile template differ (excluded outcomes, column Q) and that csf-verify follows the prompt.
 
 ## [1.0.0] - 2026-12-11
 

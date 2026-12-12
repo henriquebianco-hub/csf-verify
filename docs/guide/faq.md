@@ -64,3 +64,17 @@ subject to NIST's permission to redistribute the translations.
 **Does it work with CSF 2.0 Community Profiles?**
 Yes for most of them. See [CSF 2.0 Community Profiles](community-profiles.md).
 
+**What if the SP 1353 prompt and NIST's Organizational Profile template disagree?**
+csf-verify follows the prompt, because the prompt is what the AI was asked to do. Two places
+where they differ:
+
+- *Excluded outcomes.* The template's Column Descriptions say that when "Included in Profile?" is
+  no, all other fields are left blank except Notes, and that a blank value counts as no. The Use
+  Case 3 prompt asks for columns C, D, L, M, N, O, P and Q on all 134 rows, and the Use Case 2
+  prompt says no cell in G or H may be blank. An analysis that blanks excluded rows the template's
+  way gets "blank cell" findings. Review them as expected for those rows.
+- *Column Q.* The template calls it "Target Selected Informative References". The Use Case 3
+  prompt puts all source citations there (requirements, handbook, risk register). The template's
+  own description of the column includes "requirements, organizational policies", so this fits,
+  but if you also list NIST informative references (for example SP 800-53 controls), put them in
+  Notes: in Q they are read as citations and must match your declared citation keys.

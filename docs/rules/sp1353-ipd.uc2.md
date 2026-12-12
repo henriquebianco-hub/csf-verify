@@ -47,6 +47,8 @@ Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column
 
 > No cell may be blank. Use Undetermined rather than guessing.
 
+How it is applied: NIST's Organizational Profile template says a row whose "Included in Profile?" is no (or blank) leaves every other field blank. This prompt does not use that column: it asks for out-of-scope outcomes to be marked "Not applicable — [reason]", so csf-verify follows the prompt and reports a blank G or H on any row.
+
 ## sp1353-ipd.uc2.h-prefix
 
 **Column H starts with Strength, Partial, Gap or Undetermined.** Severity: error. Check type: `allowed_prefix`.
