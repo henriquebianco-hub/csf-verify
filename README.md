@@ -133,7 +133,8 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 | v1.0 | Core from NIST's CSF 2.0 Reference Tool export, CSF 1.1 identifier messages, community profiles review; public repository and documentation site |
 | v1.1 | Check that a Target Profile covers the outcomes its community profile selects (from NIST's Community Profile template) |
 | v1.2 | NIST Privacy Framework outcomes, for the Genomic Data community profile |
-| v1.3 | Informative references: each cited control (such as SP 800-53 AC-2) exists and maps to its outcome in NIST's published mappings |
+| v1.3 | Easier reports for reviewers: a cleaner results page with the summary first, findings grouped by CSF Function and filtered by severity; a printer-friendly report to file as PDF, dated and stamped with the csf-verify version; charts of findings by Function and of CSF Core coverage |
+| v1.4 | Informative references: each cited control (such as SP 800-53 AC-2) exists and maps to its outcome in NIST's published mappings |
 | Later | Official CSF 2.0 translations (with NIST's permission); CSA and CRI catalogs if their terms allow |
 
 ## Privacy, security and contributing
