@@ -23,6 +23,9 @@ versioning. Profiles carry their own versions, recorded in every report.
 - Regression tests for the audit findings and corner cases (`tests/regressions/`) and property-based
   tests for the ID, prefix, word-count, citation and fuzzy helpers (`tests/property/`).
   `hypothesis` is a development dependency.
+- Adversarial workbook/CSV matrix (merged cells, hidden sheets, formulas, Unicode, error values,
+  dates, duplicate IDs, long cells, blank headers, title rows), boundary tests for word limits,
+  thresholds, row sets and record messages, encoding tests, and a CSV-vs-XLSX differential.
 
 ## [1.0.1] - 2026-12-12
 
