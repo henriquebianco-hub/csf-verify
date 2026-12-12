@@ -40,7 +40,9 @@ It verifies analyses. It never generates CSF analyses and never declares an orga
 - **Extension is labeled.** The engine supports extension profiles (rules beyond NIST, such as an
   organization's own). None ships with the project; the planned public-comment profile was dropped
   in v0.2 because NIST has not ruled on those comments. Any extension finding carries
-  `layer: extension`, and all user-facing text calls it "Extension, not NIST guidance".
+  `layer: extension`, and all user-facing text calls it "Extension, not NIST guidance". A rule
+  whose method is csf-verify's own (the `records-agree` system-of-record comparisons) may sit
+  in a baseline profile but sets `layer: extension` on the rule itself (since v1.0.1).
 - **Deterministic first.** All checks must work with no network and no AI. The AI layer
   (`src/csf_verify/ai/`) is optional, off by default, produces `layer: ai-advisory` findings only,
   and never changes or removes a deterministic finding.

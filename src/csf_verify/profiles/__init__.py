@@ -40,6 +40,9 @@ class RuleSpec(_Strict):
     severity: Severity
     source: SourceSpec
     notes: str = ""
+    # A rule whose method is csf-verify's or the organization's, not the prompt's, may sit in
+    # a baseline profile but carries ``layer: extension`` so reports label it as such.
+    layer: Layer | None = None
 
     @field_validator("id")
     @classmethod
@@ -200,7 +203,7 @@ def merge(profiles: list[Profile]) -> RunProfile:
                 url=profile.source.url,
             )
             rules[spec.id] = ResolvedRule(
-                spec=spec, profile_id=profile.id, layer=profile.layer, source=source
+                spec=spec, profile_id=profile.id, layer=spec.layer or profile.layer, source=source
             )
     if layout is None:
         raise ProfileError("no profile in the run defines a table layout")

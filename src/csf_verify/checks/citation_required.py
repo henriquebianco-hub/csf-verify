@@ -7,7 +7,13 @@ from typing import Any
 
 from pydantic import Field
 
-from csf_verify.checks.context import CheckContext, LevelParams, split_prefix
+from csf_verify.checks.context import (
+    CheckContext,
+    LevelParams,
+    Missing,
+    citation_keys_missing,
+    split_prefix,
+)
 from csf_verify.models import Finding
 
 
@@ -25,10 +31,14 @@ class P(LevelParams):
     exempt_column_prefixes: list[str] = Field(default_factory=list)
 
 
+def needs(ctx: CheckContext, params: dict[str, Any]) -> list[Missing]:
+    return citation_keys_missing(ctx)
+
+
 def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
     p = P.model_validate(params)
     if not ctx.citations.patterns:
-        return []  # no citation keys declared: reported by citation_kinds_declared
+        return []  # no citation keys: listed under Checks not run (see needs)
     exempt = [re.compile(x) for x in p.exempt_patterns]
     out: list[Finding] = []
     for row in ctx.rows(p.level):

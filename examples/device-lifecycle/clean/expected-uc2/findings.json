@@ -18,7 +18,7 @@
     "csf-2.0.core.text-matches": {
       "check": "core_text_matches",
       "layer": "baseline",
-      "notes": "Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot comes from columns A-B of NIST's Organizational Profile Template v1.0 until the CPRT export is confirmed.",
+      "notes": "Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text.",
       "profile": "csf-2.0",
       "severity": "warning",
       "source": {
@@ -60,7 +60,7 @@
     "sp1353-ipd.uc2.citation-required": {
       "check": "citation_required",
       "layer": "baseline",
-      "notes": "Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells that begin \"No\" or \"None\" or say the sources are silent, since the Style asks: Where sources are silent, say so plainly rather than filling the cell.",
+      "notes": "Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells whose whole text is one absence statement (beginning \"No\" or \"None\", or saying the sources are silent), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that goes on to a second clause or sentence (after a semicolon, a full stop or \"but\") is not exempt, because that clause can carry an uncited claim.",
       "profile": "sp1353-ipd.uc2",
       "severity": "error",
       "source": {
@@ -116,7 +116,7 @@
     "sp1353-ipd.uc2.h-prefix": {
       "check": "allowed_prefix",
       "layer": "baseline",
-      "notes": "\"Not applicable\" is also accepted, followed by a reason, because the Context says: Out-of-scope outcomes: mark as \"Not applicable — [reason]\" rather than Gap. A dash, en dash, em dash or colon after the prefix is accepted.",
+      "notes": "\"Not applicable\" is also accepted, followed by a reason, because the Context says: Out-of-scope outcomes: mark as \"Not applicable — [reason]\" rather than Gap. Every prefix must be followed by text, since the format is a prefix and then 1-2 sentences; a bare \"Gap\" or \"Undetermined\" is reported. A dash, en dash, em dash or colon after the prefix is accepted.",
       "profile": "sp1353-ipd.uc2",
       "severity": "error",
       "source": {
@@ -185,8 +185,8 @@
     },
     "sp1353-ipd.uc2.records-agree": {
       "check": "record_consistency",
-      "layer": "baseline",
-      "notes": "The comparison method is csf-verify's: the organization declares which claims map to which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs without that config and a --records file.",
+      "layer": "extension",
+      "notes": "Extension, not NIST guidance: NIST's prompts ask for no comparison with a system of record, and the quote is NIST's general call for qualified review, which this check supports but does not come from. The comparison method is csf-verify's: the organization declares which claims map to which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs without that config and a --records file.",
       "profile": "sp1353-ipd.uc2",
       "severity": "error",
       "source": {
@@ -284,7 +284,7 @@
     "sp1353-ipd.uc2.target-columns-empty": {
       "check": "cell_blank",
       "layer": "baseline",
-      "notes": "",
+      "notes": "csf-verify sees only the output, not the template it started from. When more than 10 rows hold target-profile content, the workbook probably already held a Target Profile (NIST's template keeps both halves side by side), so one sheet-level finding is reported instead of one per cell.",
       "profile": "sp1353-ipd.uc2",
       "severity": "warning",
       "source": {
@@ -532,7 +532,7 @@
         "id": "sp1353-ipd.uc2",
         "layer": "baseline",
         "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-        "version": "0.1.0"
+        "version": "0.1.1"
       }
     ],
     "prompt_variant": "full",

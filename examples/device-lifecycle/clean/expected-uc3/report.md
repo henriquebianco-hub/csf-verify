@@ -23,7 +23,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | Tool | csf-verify 1.0.0 |
 | Use case | uc3 (full prompt) |
 | Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc3 0.1.0 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc3 0.1.1 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |

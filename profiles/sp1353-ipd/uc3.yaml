@@ -9,7 +9,7 @@
 #   handbook     its policy handbook (cited second)
 #   risk         its risk register (cited last)
 id: sp1353-ipd.uc3
-version: 0.1.0
+version: 0.1.1
 title: "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)"
 layer: baseline
 use_case: uc3
@@ -80,7 +80,7 @@ rules:
   - id: sp1353-ipd.uc3.untouched-columns
     title: Current-profile columns (E to K) stay untouched
     check: cell_blank
-    params: {columns: [E, F, G, H, I, J, K], level: all}
+    params: {columns: [E, F, G, H, I, J, K], level: all, summarize_above: 10}
     severity: warning
     source:
       locator: "Objective 1 (Populate these template columns)"
@@ -88,7 +88,11 @@ rules:
     notes: >-
       Columns R (Notes) and S (Considerations) are not checked, because the prompt asks for
       notes on requirement-vs-exposure disagreements and sends justifications and rejected
-      alternatives to Considerations (S).
+      alternatives to Considerations (S). "Untouched" means not changed, and the prompt's
+      Context expects a current-state assessment may already exist ("replace this whole
+      paragraph if a current-state assessment exists"). csf-verify sees only the output, so
+      when more than 10 rows hold current-profile content it reports one sheet-level finding
+      (the workbook probably already held a Current Profile) instead of one per cell.
 
   - id: sp1353-ipd.uc3.c-values
     title: Column C (Included in Profile?) is yes or no
@@ -327,14 +331,15 @@ rules:
     params:
       columns: [Q]
       level: all
-      exempt_patterns: ['(?i)^\s*(no|none)\b']
+      exempt_patterns: ['(?i)^\s*(?:no|none)\b(?!.*\bbut\b)[^;.!?]*[.!?]?\s*$']
     severity: error
     source:
       locator: "Style"
       quote: "Source-grounded and traceable. No fabrication."
     notes: >-
-      A cell that begins "No" or "None" (for example on a Not addressed row whose target is
-      best practice) states an absence rather than a claim and is not reported.
+      A cell whose whole text is one statement beginning "No" or "None" (for example on a Not
+      addressed row whose target is best practice) states an absence rather than a claim and
+      is not reported.
 
   - id: sp1353-ipd.uc3.q-citation-order
     title: Column Q lists requirements first, then the handbook, then the risk register
@@ -397,11 +402,14 @@ rules:
     title: Claims agree with the organization's system of record
     check: record_consistency
     severity: error
+    layer: extension
     source:
       document: "NIST SP 1353 ipd (PDF)"
       locator: "pp. 3, 7"
       quote: "AI-generated content should always be reviewed by qualified personnel."
     notes: >-
-      The comparison method is csf-verify's: the organization declares which claims map to
-      which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs
-      without that config and a --records file.
+      Extension, not NIST guidance: NIST's prompts ask for no comparison with a system of
+      record, and the quote is NIST's general call for qualified review, which this check
+      supports but does not come from. The comparison method is csf-verify's: the organization
+      declares which claims map to which system-of-record fields (record_checks in
+      csf-verify.org.yaml). Nothing runs without that config and a --records file.

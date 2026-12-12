@@ -12,8 +12,8 @@ This report lists findings against the rules named in each finding. It is an aid
   - ! Warning: 9
   - i Info: 0
 - By layer:
-  - Baseline (NIST as written): 25
-  - Extension, not NIST guidance: 0
+  - Baseline (NIST as written): 24
+  - Extension, not NIST guidance: 1
   - AI-assisted, advisory: 0
 
 ## Run
@@ -23,7 +23,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | Tool | csf-verify 1.0.0 |
 | Use case | uc3 (full prompt) |
 | Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc3 0.1.0 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc3 0.1.1 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |
@@ -65,7 +65,7 @@ Findings about the analysis as a whole (not one row): 1
 | 13 | PR.AT-02 | P74 | ✕ Error | Baseline | `sp1353-ipd.uc3.no-blank` | Column P (Target Roles and Responsibilities) is blank for PR.AT-02. |
 | 14 | PR.DS-02 | N77 | ✕ Error | Baseline | `sp1353-ipd.uc3.n-no-citations` | Column N for PR.DS-02 contains citations (FSR-DT-01). All citations go in column Q. |
 | 15 | PR.PS-02 | L82 | ✕ Error | Baseline | `sp1353-ipd.uc3.mandatory-floor` | PR.PS-02 cites FSR-VM-01 (priority Mandatory), but column L is 'High'. A Mandatory requirement cannot be targeted below Mandatory. |
-| 16 | PR.PS-02 | S82 | ✕ Error | Baseline | `sp1353-ipd.uc3.records-agree` | PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005). |
+| 16 | PR.PS-02 | S82 | ✕ Error | Extension | `sp1353-ipd.uc3.records-agree` | PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005). |
 | 17 | PR.PS-04 | O84 | ! Warning | Baseline | `sp1353-ipd.uc3.o-word-limit` | Column O for PR.PS-04 has 41 words; the limit is 40. |
 | 18 | PR.IR-02 | D89 | ✕ Error | Baseline | `sp1353-ipd.uc3.d-when-excluded` | Column D for PR.IR-02 does not give a rationale. Column C says the outcome is not in the profile. |
 | 19 | DE | M92 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-values` | Column M for DE does not start with one of: 1, 2, 3, 4. |
@@ -266,7 +266,7 @@ Findings about the analysis as a whole (not one row): 1
 ### 16. ✕ Error: PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005).
 
 - Finding ID: `b0bc9fae8abc`
-- Layer: Baseline (NIST as written)
+- Layer: Extension, not NIST guidance
 - Location: sheet "Current and Target Profile", column S, row 82
 - Outcome: PR.PS-02 — Software is maintained, replaced, and removed commensurate with risk
 - Rule: `sp1353-ipd.uc3.records-agree` — Claims agree with the organization's system of record

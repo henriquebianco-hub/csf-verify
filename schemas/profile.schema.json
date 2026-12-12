@@ -662,6 +662,23 @@
           "title": "Id",
           "type": "string"
         },
+        "layer": {
+          "anyOf": [
+            {
+              "enum": [
+                "baseline",
+                "extension",
+                "ai-advisory"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layer"
+        },
         "notes": {
           "default": "",
           "title": "Notes",
@@ -769,7 +786,7 @@
     },
     "params_allowed_prefix": {
       "additionalProperties": false,
-      "description": "``column``: the cell to check. ``values``: allowed prefixes, followed by a dash, colon or the end of the text. ``reason_required``: prefixes that need text after them (for example a reason).",
+      "description": "``column``: the cell to check. ``values``: allowed prefixes, followed by a dash, colon or the end of the text. ``reason_required``: prefixes that need text after them (for example a reason, or the sentences a rating introduces).",
       "properties": {
         "column": {
           "title": "Column",
@@ -804,7 +821,7 @@
     },
     "params_cell_blank": {
       "additionalProperties": false,
-      "description": "``columns``: columns that must stay empty on rows at ``level``.",
+      "description": "``columns``: columns that must stay empty on rows at ``level``. ``summarize_above``: when more than this many rows hold content in these columns, report one finding for the whole sheet instead of one per cell (0: always one per cell). A workbook that already held the other half of the template (for example a Current Profile under a Target Profile pass) fills these columns on most rows, and csf-verify cannot tell content that was already there from content the AI added.",
       "properties": {
         "columns": {
           "items": {
@@ -817,6 +834,11 @@
           "default": "subcategory",
           "title": "Level",
           "type": "string"
+        },
+        "summarize_above": {
+          "default": 0,
+          "title": "Summarize Above",
+          "type": "integer"
         }
       },
       "required": [

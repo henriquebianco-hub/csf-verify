@@ -279,7 +279,7 @@
     "csf-2.0.core.text-matches": {
       "check": "core_text_matches",
       "layer": "baseline",
-      "notes": "Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot comes from columns A-B of NIST's Organizational Profile Template v1.0 until the CPRT export is confirmed.",
+      "notes": "Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text.",
       "profile": "csf-2.0",
       "severity": "warning",
       "source": {

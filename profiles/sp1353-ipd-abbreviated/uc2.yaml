@@ -8,7 +8,7 @@
 # patterns. The organization declares its keys under `citations` in csf-verify.org.yaml, using
 # the kind names requirement and risk ("the specific requirement(s) and/or risk response(s)").
 id: sp1353-ipd-abbreviated.uc2
-version: 0.1.0
+version: 0.1.1
 title: "SP 1353 IPD, Use Case 2: Current State Profile (abbreviated slide prompt)"
 layer: baseline
 use_case: uc2
@@ -109,16 +109,18 @@ rules:
       columns: [G, H]
       level: all
       exempt_patterns:
-        - '(?i)^\s*(no|none)\b'
-        - '(?i)\bnot addressed\b'
-        - '(?i)\bsources? (are|is|were|was) (silent|thin)\b'
+        - '(?i)^\s*(?:no|none)\b(?!.*\bbut\b)[^;.!?]*[.!?]?\s*$'
+        - '(?i)^(?!.*\bbut\b)[^;.!?]*\bnot addressed\b[^;.!?]*[.!?]?\s*$'
+        - '(?i)^(?!.*\bbut\b)[^;.!?]*\bsources? (?:are|is|were|was) (?:silent|thin)\b[^;.!?]*[.!?]?\s*$'
     severity: error
     source:
       locator: "Objective"
       quote: "Map each CSF outcome to the specific requirement(s) and/or risk response(s) that drive it and cite them."
     notes: >-
-      Cells that say the outcome is not addressed or that the sources are silent are exempt,
-      since the Style asks: If an outcome is not addressed in the sources, say so plainly.
+      Cells whose whole text says the outcome is not addressed or that the sources are silent
+      are exempt, since the Style asks: If an outcome is not addressed in the sources, say so
+      plainly. A cell that goes on to a second clause or sentence (after a semicolon, a full
+      stop or "but") is not exempt.
 
   - id: sp1353-ipd-abbreviated.uc2.assumptions-present
     title: The Assumptions & Evidence Gaps note is present
@@ -165,10 +167,14 @@ rules:
     title: Claims agree with the organization's system of record
     check: record_consistency
     severity: error
+    layer: extension
     source:
       document: "NIST SP 1353 ipd (PDF)"
       locator: "pp. 3, 7"
       quote: "AI-generated content should always be reviewed by qualified personnel."
     notes: >-
-      The comparison method is csf-verify's: the organization declares which claims map to
-      which system-of-record fields (record_checks in csf-verify.org.yaml).
+      Extension, not NIST guidance: NIST's prompts ask for no comparison with a system of
+      record, and the quote is NIST's general call for qualified review, which this check
+      supports but does not come from. The comparison method is csf-verify's: the organization
+      declares which claims map to which system-of-record fields (record_checks in
+      csf-verify.org.yaml).

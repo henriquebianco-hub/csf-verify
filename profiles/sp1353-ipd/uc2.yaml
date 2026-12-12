@@ -4,7 +4,7 @@
 # Organization specifics (citation keys beyond the prompt's defaults, risk register columns,
 # record comparisons) belong in csf-verify.org.yaml, not here.
 id: sp1353-ipd.uc2
-version: 0.1.0
+version: 0.1.1
 title: "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)"
 layer: baseline
 use_case: uc2
@@ -86,15 +86,17 @@ rules:
       column: H
       level: subcategory
       values: [Strength, Partial, Gap, Undetermined]
-      reason_required: ["Not applicable"]
+      reason_required: [Strength, Partial, Gap, Undetermined, "Not applicable"]
     severity: error
     source:
       locator: "Response, part 2 (Column H, Prefixes); Context (Assessment scope)"
       quote: "Format: \"<Prefix> — <1–2 sentences, ≤40 words>\" with citations."
     notes: >-
       "Not applicable" is also accepted, followed by a reason, because the Context says:
-      Out-of-scope outcomes: mark as "Not applicable — [reason]" rather than Gap. A dash, en
-      dash, em dash or colon after the prefix is accepted.
+      Out-of-scope outcomes: mark as "Not applicable — [reason]" rather than Gap. Every prefix
+      must be followed by text, since the format is a prefix and then 1-2 sentences; a bare
+      "Gap" or "Undetermined" is reported. A dash, en dash, em dash or colon after the prefix
+      is accepted.
 
   - id: sp1353-ipd.uc2.g-word-limit
     title: Column G is at most 40 words
@@ -138,16 +140,19 @@ rules:
       level: subcategory
       exempt_prefixes: [Undetermined, Gap, "Not applicable"]
       exempt_patterns:
-        - '(?i)^\s*(no|none)\b'
-        - '(?i)\bsources? (are|is|were|was) silent\b'
+        - '(?i)^\s*(?:no|none)\b(?!.*\bbut\b)[^;.!?]*[.!?]?\s*$'
+        - '(?i)^(?!.*\bbut\b)[^;.!?]*\bsources? (?:are|is|were|was) silent\b[^;.!?]*[.!?]?\s*$'
     severity: error
     source:
       locator: "Context (Evidence rules); Style"
       quote: "An uncited assertion is a fabrication."
     notes: >-
       Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or
-      Not applicable, and cells that begin "No" or "None" or say the sources are silent, since
-      the Style asks: Where sources are silent, say so plainly rather than filling the cell.
+      Not applicable, and cells whose whole text is one absence statement (beginning "No" or
+      "None", or saying the sources are silent), since the Style asks: Where sources are
+      silent, say so plainly rather than filling the cell. A cell that goes on to a second
+      clause or sentence (after a semicolon, a full stop or "but") is not exempt, because that
+      clause can carry an uncited claim.
 
   - id: sp1353-ipd.uc2.citation-resolves
     title: Every citation ID resolves to the source register (part 1)
@@ -250,11 +255,16 @@ rules:
   - id: sp1353-ipd.uc2.target-columns-empty
     title: Target-state columns (L to Q) stay empty
     check: cell_blank
-    params: {columns: [L, M, N, O, P, Q], level: all}
+    params: {columns: [L, M, N, O, P, Q], level: all, summarize_above: 10}
     severity: warning
     source:
       locator: "Objective (Scope fence)"
       quote: "Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization."
+    notes: >-
+      csf-verify sees only the output, not the template it started from. When more than 10
+      rows hold target-profile content, the workbook probably already held a Target Profile
+      (NIST's template keeps both halves side by side), so one sheet-level finding is reported
+      instead of one per cell.
 
   - id: sp1353-ipd.uc2.scope-fence-terms
     title: G and H avoid tiers, maturity scores, remediation advice and prioritization
@@ -338,11 +348,14 @@ rules:
     title: Claims agree with the organization's system of record
     check: record_consistency
     severity: error
+    layer: extension
     source:
       document: "NIST SP 1353 ipd (PDF)"
       locator: "pp. 3, 7"
       quote: "AI-generated content should always be reviewed by qualified personnel."
     notes: >-
-      The comparison method is csf-verify's: the organization declares which claims map to
-      which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs
-      without that config and a --records file.
+      Extension, not NIST guidance: NIST's prompts ask for no comparison with a system of
+      record, and the quote is NIST's general call for qualified review, which this check
+      supports but does not come from. The comparison method is csf-verify's: the organization
+      declares which claims map to which system-of-record fields (record_checks in
+      csf-verify.org.yaml). Nothing runs without that config and a --records file.

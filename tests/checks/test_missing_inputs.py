@@ -6,6 +6,7 @@ from csf_verify.checks.context import Missing
 from csf_verify.checks.registry import REGISTRY, missing_inputs
 from csf_verify.config import OrgConfig, RecordCheck
 from csf_verify.models import RegisterEntry, Source
+from csf_verify.profiles import CitationsSpec
 from tests.helpers import analysis, ctx, records
 
 A = analysis([])
@@ -86,3 +87,18 @@ def test_record_consistency() -> None:
     assert missing_inputs("record_consistency", ctx(A, org=org, records=inv), {}) == [
         Missing(input="--records suppliers.csv", partial=True)
     ]
+
+
+def test_citation_checks_need_declared_keys() -> None:
+    """With no citation key declared, a citation check can find no citation and would pass
+    every row unchecked, so it is listed under Checks not run (audit F6)."""
+    none = CitationsSpec()
+    missing = [Missing(input="citations in --org-config")]
+    for name in ("citation_required", "citation_absent", "citation_resolves"):
+        assert missing_inputs(name, ctx(A, citations=none), {}) == missing, name
+        assert missing_inputs(name, ctx(A), {}) == [], name
+    order = {"column": "Q", "kind_order": ["requirement", "handbook"]}
+    assert missing_inputs("citation_order", ctx(A, citations=none), order) == missing
+    some = CitationsSpec(patterns={"requirement": r"(?P<id>FSR-\w+-\d+)"})
+    assert missing_inputs("citation_order", ctx(A, citations=some), order) == []
+    assert missing_inputs("citation_absent", ctx(A, citations=some), {"kinds": ["risk"]}) == missing

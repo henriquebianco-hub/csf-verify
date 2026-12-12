@@ -5,6 +5,39 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+Fixes from an independent review of v1.0.0. Profiles `sp1353-ipd.uc2`, `sp1353-ipd.uc3`,
+`sp1353-ipd-abbreviated.uc2` and `sp1353-ipd-abbreviated.uc3` move to version 0.1.1.
+
+### Fixed
+
+- **Combined Current and Target workbooks.** NIST's template keeps both halves on one sheet, and
+  the Use Case 3 prompt expects a current-state assessment may already be there. Checking such a
+  workbook gave one warning per cell of the other half (hundreds of findings). When more than 10
+  rows hold content in the columns a use case leaves untouched, csf-verify now reports one
+  sheet-level warning that says the content may predate the AI pass. A few stray cells are still
+  reported one by one.
+- **Column H needs text after its prefix (Use Case 2).** A cell reading only `Gap` or
+  `Undetermined` passed every check. The prompt's format is a prefix followed by 1-2 sentences, so
+  a bare prefix is now an error for every prefix, not only `Not applicable`.
+- **Uncited claims after "No" or "sources are silent".** Any cell that began with "No" or "None",
+  or mentioned that the sources are silent, was exempt from the citation check, even when it went
+  on to make a claim ("No documented requirement exists; staff patch monthly."). The exemption
+  now covers only a cell whose whole text is one absence statement.
+- **Citation checks without citation keys are listed under Checks not run.** Without declared
+  keys (Use Cases 1 and 3, or Use Case 2 with your own keys), citation checks found nothing and
+  passed silently. They are now listed under **Checks not run** with
+  `citations in --org-config`.
+
+### Changed
+
+- The `records-agree` rules (claims compared with your system of record) are now labeled
+  **Extension, not NIST guidance**: NIST's prompts do not ask for this comparison. Rule IDs and
+  severity are unchanged. A rule in a profile can now set its own `layer`.
+- Documentation: the CSF Core rule no longer says the Core comes from the template (it has come
+  from the CPRT export since 1.0.0); the validation page says how many rule quotes are
+  machine-checked, instead of claiming all; the inputs guide says Use Case 2 needs your citation
+  keys when your documents are not cited as `POL-`, `RR-` and `INT-` IDs.
+
 ## [1.0.0] - 2026-12-11
 
 First public release. The repository, documentation site and hosted browser page are public, and

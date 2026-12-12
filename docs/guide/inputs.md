@@ -12,7 +12,7 @@ have.
 | Your source documents | `--sources <folder or file>` (repeatable) | With `--register`: whether every document in your register was actually supplied. In Use Case 1: whether every cited section, control and risk exists |
 | Your risk register | `--risk-register <file>` | Whether an open risk is being used as evidence of a working control |
 | System of record (inventory, requirements) | `--records <file>` (repeatable) | Whether claims agree with your records; in Use Case 3, the Mandatory priority floor |
-| Organization config | `--org-config <file>` | Your own citation keys (needed for Use Cases 1 and 3), the assessment date, record comparisons |
+| Organization config | `--org-config <file>` | Your own citation keys (needed for Use Cases 1 and 3, and for Use Case 2 when your documents are not cited as `POL-`, `RR-` and `INT-` IDs), the assessment date, record comparisons. Without declared keys, the citation checks are listed under **Checks not run** |
 
 ## The analysis
 

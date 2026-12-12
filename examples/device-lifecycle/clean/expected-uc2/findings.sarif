@@ -197,7 +197,7 @@
             "id": "sp1353-ipd.uc2",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-            "version": "0.1.0"
+            "version": "0.1.1"
           }
         ],
         "promptVariant": "full",
@@ -249,7 +249,7 @@
                 "text": "Outcome text matches the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements."
               },
               "help": {
-                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot comes from columns A-B of NIST's Organizational Profile Template v1.0 until the CPRT export is confirmed."
+                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coretext-matches",
               "id": "csf-2.0.core.text-matches",
@@ -347,7 +347,7 @@
                 "text": "Every claim in G and H carries a citation ID. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style."
               },
               "help": {
-                "text": "Every claim in G and H carries a citation ID.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style.\nQuote: \"An uncited assertion is a fabrication.\"\nHow it is applied: Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells that begin \"No\" or \"None\" or say the sources are silent, since the Style asks: Where sources are silent, say so plainly rather than filling the cell."
+                "text": "Every claim in G and H carries a citation ID.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style.\nQuote: \"An uncited assertion is a fabrication.\"\nHow it is applied: Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells whose whole text is one absence statement (beginning \"No\" or \"None\", or saying the sources are silent), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that goes on to a second clause or sentence (after a semicolon, a full stop or \"but\") is not exempt, because that clause can carry an uncited claim."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2citation-required",
               "id": "sp1353-ipd.uc2.citation-required",
@@ -479,7 +479,7 @@
                 "text": "Column H starts with Strength, Partial, Gap or Undetermined. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes); Context (Assessment scope)."
               },
               "help": {
-                "text": "Column H starts with Strength, Partial, Gap or Undetermined.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes); Context (Assessment scope).\nQuote: \"Format: \"<Prefix> — <1–2 sentences, ≤40 words>\" with citations.\"\nHow it is applied: \"Not applicable\" is also accepted, followed by a reason, because the Context says: Out-of-scope outcomes: mark as \"Not applicable — [reason]\" rather than Gap. A dash, en dash, em dash or colon after the prefix is accepted."
+                "text": "Column H starts with Strength, Partial, Gap or Undetermined.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Column H, Prefixes); Context (Assessment scope).\nQuote: \"Format: \"<Prefix> — <1–2 sentences, ≤40 words>\" with citations.\"\nHow it is applied: \"Not applicable\" is also accepted, followed by a reason, because the Context says: Out-of-scope outcomes: mark as \"Not applicable — [reason]\" rather than Gap. Every prefix must be followed by text, since the format is a prefix and then 1-2 sentences; a bare \"Gap\" or \"Undetermined\" is reported. A dash, en dash, em dash or colon after the prefix is accepted."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2h-prefix",
               "id": "sp1353-ipd.uc2.h-prefix",
@@ -641,17 +641,17 @@
                 "level": "error"
               },
               "fullDescription": {
-                "text": "Claims agree with the organization's system of record. Source: NIST SP 1353 ipd (PDF), pp. 3, 7."
+                "text": "[Extension, not NIST guidance] Claims agree with the organization's system of record. Source: NIST SP 1353 ipd (PDF), pp. 3, 7."
               },
               "help": {
-                "text": "Claims agree with the organization's system of record.\nSource: NIST SP 1353 ipd (PDF), pp. 3, 7.\nQuote: \"AI-generated content should always be reviewed by qualified personnel.\"\nHow it is applied: The comparison method is csf-verify's: the organization declares which claims map to which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs without that config and a --records file."
+                "text": "Claims agree with the organization's system of record.\nSource: NIST SP 1353 ipd (PDF), pp. 3, 7.\nQuote: \"AI-generated content should always be reviewed by qualified personnel.\"\nHow it is applied: Extension, not NIST guidance: NIST's prompts ask for no comparison with a system of record, and the quote is NIST's general call for qualified review, which this check supports but does not come from. The comparison method is csf-verify's: the organization declares which claims map to which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs without that config and a --records file."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2records-agree",
               "id": "sp1353-ipd.uc2.records-agree",
               "name": "sp1353-ipd.uc2.records-agree",
               "properties": {
                 "check": "record_consistency",
-                "layer": "baseline",
+                "layer": "extension",
                 "profile": "sp1353-ipd.uc2",
                 "source": {
                   "document": "NIST SP 1353 ipd (PDF)",
@@ -660,13 +660,13 @@
                   "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
                 },
                 "tags": [
-                  "baseline",
                   "csf-2.0",
+                  "extension",
                   "sp1353-ipd.uc2"
                 ]
               },
               "shortDescription": {
-                "text": "Claims agree with the organization's system of record"
+                "text": "[Extension, not NIST guidance] Claims agree with the organization's system of record"
               }
             },
             {
@@ -875,7 +875,7 @@
                 "text": "Target-state columns (L to Q) stay empty. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence)."
               },
               "help": {
-                "text": "Target-state columns (L to Q) stay empty.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence).\nQuote: \"Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.\""
+                "text": "Target-state columns (L to Q) stay empty.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Objective (Scope fence).\nQuote: \"Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization.\"\nHow it is applied: csf-verify sees only the output, not the template it started from. When more than 10 rows hold target-profile content, the workbook probably already held a Target Profile (NIST's template keeps both halves side by side), so one sheet-level finding is reported instead of one per cell."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2target-columns-empty",
               "id": "sp1353-ipd.uc2.target-columns-empty",

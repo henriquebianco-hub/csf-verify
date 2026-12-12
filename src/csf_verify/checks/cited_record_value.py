@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from csf_verify.checks.context import CheckContext, LevelParams, Missing
+from csf_verify.checks.context import CheckContext, LevelParams, Missing, citation_keys_missing
 from csf_verify.loaders.records import field
 from csf_verify.models import Finding
 
@@ -66,4 +66,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
 
 def needs(ctx: CheckContext, params: dict[str, Any]) -> list[Missing]:
     p = P.model_validate(params)
-    return [] if p.record_set in ctx.records else [Missing(input=f"--records {p.record_set}.csv")]
+    missing = (
+        [] if p.record_set in ctx.records else [Missing(input=f"--records {p.record_set}.csv")]
+    )
+    return missing + citation_keys_missing(ctx, [p.citation_kind])
