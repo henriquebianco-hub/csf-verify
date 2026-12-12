@@ -21,6 +21,7 @@ nav = [
     "guide/reading-the-report.md",
     "guide/ai.md",
     "guide/troubleshooting.md",
+    "guide/known-limitations.md",
     "guide/faq.md",
   ] },
   { "Validation" = "validation.md" },

@@ -3,6 +3,22 @@
 All notable changes to csf-verify. The format follows Keep a Changelog; versions follow semantic
 versioning. Profiles carry their own versions, recorded in every report.
 
+## [Unreleased]
+
+### Fixed
+
+- **Outcome ID followed by a full stop and text.** Since 1.0.1, a cell such as
+  `GV.OC-01.The organizational mission` was read as one unknown ID and reported as not a CSF
+  outcome identifier. A full stop now ends the ID unless a digit follows it (`GV.OC-01.1` is still
+  not a CSF ID).
+- **The source package's own tests pass.** `docs/CONTRIBUTING.md` links to `CLAUDE.md`, which was
+  missing from the sdist, so one docs-link test failed when run from the sdist (since 1.0.0).
+
+### Added
+
+- **Known limitations page.** Every audit finding that is still open, what it does, what to do
+  about it when reviewing a report, and the plan for it.
+
 ## [1.0.1] - 2026-12-12
 
 Fixes from an independent review of v1.0.0. Profiles `sp1353-ipd.uc2`, `sp1353-ipd.uc3`,

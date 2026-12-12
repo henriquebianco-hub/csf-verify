@@ -120,6 +120,13 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
   API key for a hosted provider. Off by default; every core check works without AI.
 - Runs on your own machine. Your documents are never uploaded anywhere.
 
+## Known limitations
+
+Some audit findings are still open: how Use Case 3 reads the state in Column N, some uncited
+claims after "No ...", prompt requirements with no check, and places where the SP 1353 prompts
+and NIST's template disagree. [Known limitations](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/known-limitations.md)
+lists each one, what to do about it when you review a report, and the plan.
+
 ## Roadmap
 
 | Release | Scope |
