@@ -13,6 +13,8 @@ versioning. Profiles carry their own versions, recorded in every report.
   not a CSF ID).
 - **The source package's own tests pass.** `docs/CONTRIBUTING.md` links to `CLAUDE.md`, which was
   missing from the sdist, so one docs-link test failed when run from the sdist (since 1.0.0).
+  The bug-report test reads `.github/ISSUE_TEMPLATE/`, which is now in the sdist too, and CI runs
+  the sdist's whole test suite, not only the docs-link test.
 - A malformed regular expression in `csf-verify.org.yaml` (in `citations` or
   `record_checks.claim_pattern`) is now a one-line input error with exit status 2, not a traceback.
 - A user-supplied pattern that nests a quantifier inside a quantified group (for example

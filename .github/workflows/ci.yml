@@ -77,12 +77,14 @@ jobs:
           /tmp/wheel/bin/csf-verify --version
           /tmp/wheel/bin/csf-verify demo --out /tmp/demo
           test -s /tmp/demo/report.html
-      - name: The sdist's docs links resolve
+      - name: The sdist's own test suite passes
         run: |
           mkdir /tmp/sdist
           tar xzf dist/*.tar.gz -C /tmp/sdist
           cd /tmp/sdist/csf_verify-*
-          uv run --no-project --with pytest pytest tests/test_docs_links.py -q
+          uv venv /tmp/sdist-venv
+          uv pip install --python /tmp/sdist-venv/bin/python -e . --group dev
+          /tmp/sdist-venv/bin/python -m pytest -q
 
   browser:
     runs-on: ubuntu-latest
