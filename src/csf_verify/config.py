@@ -6,11 +6,12 @@ names, the assessment date and declared comparisons against the system of record
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from csf_verify.profiles import CitationsSpec
 
@@ -45,6 +46,17 @@ class RecordCheck(_Strict):
     op: Literal["date_on_or_after", "date_after", "equals", "not_equals", "in", "not_in"]
     value: str | list[str]
     record_id_field: str = "id"
+
+    @field_validator("claim_pattern")
+    @classmethod
+    def _claim_pattern_compiles(cls, v: str) -> str:
+        try:
+            re.compile(v)
+        except re.error as exc:
+            raise ValueError(
+                f"claim_pattern {v!r} is not a valid regular expression: {exc}"
+            ) from exc
+        return v
 
 
 class OrgConfig(_Strict):

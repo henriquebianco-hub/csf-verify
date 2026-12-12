@@ -54,6 +54,7 @@ dev = [
   "axe-playwright-python==0.1.10",
   "zensical>=0.1.6",
   "rapidfuzz>=3.9",
+  "hypothesis>=6.173.2",
 ]
 
 [build-system]

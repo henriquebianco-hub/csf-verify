@@ -91,7 +91,12 @@ class CitationsSpec(_Strict):
     @classmethod
     def _patterns_compile(cls, v: dict[str, str]) -> dict[str, str]:
         for kind, pattern in v.items():
-            rx = re.compile(pattern)
+            try:
+                rx = re.compile(pattern)
+            except re.error as exc:
+                raise ValueError(
+                    f"citation pattern {kind!r} is not a valid regular expression: {exc}"
+                ) from exc
             if "id" not in rx.groupindex:
                 raise ValueError(f"citation pattern {kind!r} needs a named group 'id'")
         return v

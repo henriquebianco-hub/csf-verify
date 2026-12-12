@@ -13,11 +13,16 @@ versioning. Profiles carry their own versions, recorded in every report.
   not a CSF ID).
 - **The source package's own tests pass.** `docs/CONTRIBUTING.md` links to `CLAUDE.md`, which was
   missing from the sdist, so one docs-link test failed when run from the sdist (since 1.0.0).
+- A malformed regular expression in `csf-verify.org.yaml` (in `citations` or
+  `record_checks.claim_pattern`) is now a one-line input error with exit status 2, not a traceback.
 
 ### Added
 
 - **Known limitations page.** Every audit finding that is still open, what it does, what to do
   about it when reviewing a report, and the plan for it.
+- Regression tests for the audit findings and corner cases (`tests/regressions/`) and property-based
+  tests for the ID, prefix, word-count, citation and fuzzy helpers (`tests/property/`).
+  `hypothesis` is a development dependency.
 
 ## [1.0.1] - 2026-12-12
 

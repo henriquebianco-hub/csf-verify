@@ -16,3 +16,4 @@ test-results/
 /report/
 site/
 .venv-ui/
+.hypothesis/
