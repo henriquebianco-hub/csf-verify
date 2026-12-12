@@ -389,7 +389,7 @@
     "prompt_variant": "full",
     "source_date_epoch": null,
     "tool": "csf-verify",
-    "tool_version": "1.0.1",
+    "tool_version": "1.0.2",
     "use_case": "uc1"
   },
   "schema_version": "0.1",

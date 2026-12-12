@@ -3,7 +3,7 @@
 All notable changes to csf-verify. The format follows Keep a Changelog; versions follow semantic
 versioning. Profiles carry their own versions, recorded in every report.
 
-## [Unreleased]
+## [1.0.2] - 2026-12-12
 
 ### Fixed
 
@@ -56,7 +56,7 @@ versioning. Profiles carry their own versions, recorded in every report.
 - A Core snapshot test: the vendored data is pinned to the CPRT export's SHA-256 and every
   Function, Category and Subcategory text matches the export; 134 current and 91 withdrawn elements.
 - A CI `release` job: builds the wheel and sdist, `twine check`, installs the wheel and smoke-tests
-  `--version`/`demo`, and runs the sdist's docs-link test.
+  `--version`/`demo`, and runs the sdist's whole non-browser test suite.
 - A locator-aware quote test: every rule's quote must appear in the prompt section its source
   locator names (Context, Objective, Style, Tone, Audience or Response), not merely somewhere in
   the prompt. A regex-safety test also checks every shipped and example pattern.

@@ -1,7 +1,7 @@
 # Known limitations
 
-An independent audit of v1.0.0 (December 2026) reported 14 findings. Releases 1.0.1 and the 1.0.2 work fixed
-six of them: a bare Column H rating (F2), the Use Case 3 state that was matched anywhere in
+An independent audit of v1.0.0 (December 2026) reported 14 findings. Releases 1.0.1 and 1.0.2 fixed six
+of them: a bare Column H rating (F2), the Use Case 3 state that was matched anywhere in
 Column N (F4), citation checks that were skipped without saying so (F6), the label on the
 system-of-record checks (F7), documentation errors (F9), and outcome IDs from other catalogs read
 as CSF IDs (F13). This page lists what is still open. For each item it says what happens, what to do

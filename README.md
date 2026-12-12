@@ -16,7 +16,7 @@ and produces a report that lists every finding, the check behind it, and the NIS
 is derived from. SP 1353 is a draft guide with example prompts, not a set of rules; csf-verify's
 checks are its own reading of those prompts, and each one quotes the passage it comes from.
 
-> **Status: v1.0.1.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
+> **Status: v1.0.2.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
 > Use Case 3 (Target State Profile) work end to end, from the command line or a browser page, with
 > optional AI-assisted checks. Documentation: https://henriquebianco-hub.github.io/csf-verify/. Browser page, nothing to install:
 > https://henriquebianco-hub.github.io/csf-verify/app/. See the [product spec](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/product-spec.md) and
@@ -122,9 +122,9 @@ it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST 
 
 ## Known limitations
 
-Some audit findings are still open: how Use Case 3 reads the state in Column N, some uncited
-claims after "No ...", prompt requirements with no check, and places where the SP 1353 prompts
-and NIST's template disagree. [Known limitations](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/known-limitations.md)
+Some audit findings are still open: some uncited claims after "No ...", how the two Use Case 3
+profiles read Assumptions note (a), prompt requirements with no check, and places where the
+SP 1353 prompts and NIST's template disagree. [Known limitations](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/known-limitations.md)
 lists each one, what to do about it when you review a report, and the plan.
 
 ## Roadmap
