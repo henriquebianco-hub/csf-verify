@@ -16,7 +16,7 @@ and produces a report that lists every finding, the check behind it, and the NIS
 is derived from. SP 1353 is a draft guide with example prompts, not a set of rules; csf-verify's
 checks are its own reading of those prompts, and each one quotes the passage it comes from.
 
-> **Status: v1.0.0.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
+> **Status: v1.0.1.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
 > Use Case 3 (Target State Profile) work end to end, from the command line or a browser page, with
 > optional AI-assisted checks. Documentation: https://henriquebianco-hub.github.io/csf-verify/. Browser page, nothing to install:
 > https://henriquebianco-hub.github.io/csf-verify/app/. See the [product spec](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/product-spec.md) and

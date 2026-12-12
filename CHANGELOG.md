@@ -3,7 +3,7 @@
 All notable changes to csf-verify. The format follows Keep a Changelog; versions follow semantic
 versioning. Profiles carry their own versions, recorded in every report.
 
-## [Unreleased]
+## [1.0.1] - 2026-12-12
 
 Fixes from an independent review of v1.0.0. Profiles `sp1353-ipd.uc2`, `sp1353-ipd.uc3`,
 `sp1353-ipd-abbreviated.uc2` and `sp1353-ipd-abbreviated.uc3` move to version 0.1.1.
