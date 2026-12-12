@@ -28,6 +28,15 @@ def test_g_word_limit_boundary() -> None:
     assert _count(_words(41), "G", params) == 1
 
 
+def test_word_limit_finding_points_at_the_cell() -> None:
+    params = _params("sp1353-ipd.uc2", "g-word-limit")
+    text = _words(41)
+    found = run_check(ctx(analysis([row("GV.OC-01", 2, G=text)])), "word_limit", params)
+    assert len(found) == 1
+    assert found[0].location.column == "G"
+    assert found[0].evidence == text
+
+
 def test_h_word_limit_boundary() -> None:
     params = _params("sp1353-ipd.uc2", "h-word-limit")
     assert _count("Strength — " + _words(40), "H", params) == 0

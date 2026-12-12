@@ -18,6 +18,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 - A user-supplied pattern that nests a quantifier inside a quantified group (for example
   `(a+)+`), or that is longer than 2,000 characters, is rejected when the config loads. Python's
   `re` has no timeout, and such a pattern can hang on one long cell.
+- A workbook sheet with more than 200,000 rows is rejected with a clear error instead of being
+  read; a formatting-only cell far below the data no longer makes the run exhaust memory.
 
 ### Added
 
@@ -36,6 +38,13 @@ versioning. Profiles carry their own versions, recorded in every report.
 - A locator-aware quote test: every rule's quote must appear in the prompt section its source
   locator names (Context, Objective, Style, Tone, Audience or Response), not merely somewhere in
   the prompt. A regex-safety test also checks every shipped and example pattern.
+- A coverage guard: every rule in every profile appears in its generated rule page, and the
+  known-limitations page lists the prompt requirements that have no check (F8).
+- The known-limitations page now records the formula-cell (P3) and title-row (P4) loader cases.
+- Mutation testing: a focused `mutmut` session on `word_limit.py` killed all 40 mutants. Two
+  initially survived because the tests checked the count but not the finding's column and
+  evidence; both are asserted now. `[tool.mutmut]` records the optional configuration and
+  CONTRIBUTING explains how to run it.
 
 ## [1.0.1] - 2026-12-12
 

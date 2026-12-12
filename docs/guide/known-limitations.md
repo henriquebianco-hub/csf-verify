@@ -89,6 +89,19 @@ csf-verify's checks are derived from the prompts. They do not cover every requir
 | Use Case 3, Assumptions (d) and (e): content, not only headings | Reviewer judgment |
 | Use Case 1: a citation for every evidentiary claim (checked per subsection today) | Reviewer judgment |
 
+
+## Workbook edge cases
+
+Two loader cases are not among the audit's numbered findings:
+
+- **Formula cells without a cached value.** openpyxl reads the value a spreadsheet application
+  last calculated. A workbook produced by a tool that wrote formulas and did not calculate them
+  reads those cells as blank, so they are reported as blank. Paste the values, or open and save
+  the workbook in Excel/LibreOffice, before checking it (P3).
+- **A title row above the header.** The template's header must be row 1. A title row is read as
+  the header and the real header row as data, which adds a spurious Core-ID finding (P4). Delete
+  the title row.
+
 ## F10: A colon or hyphen is accepted after a prefix
 
 The prompts show `<Prefix> — <text>` with an em dash. csf-verify also accepts a colon, a hyphen or

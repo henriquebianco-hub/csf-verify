@@ -24,6 +24,8 @@ The analysis is what the AI produced by following an SP 1353 prompt.
   which the SP 1353 prompts ask for. csf-verify looks for the sheet named
   "Current and Target Profile"; if there isn't one, it uses the first sheet with CSF outcome IDs in
   column A.
+- **Rows:** a sheet may have at most 200,000 rows. A formatting-only cell far below the data
+  makes the sheet look enormous to the reader; remove that formatting and try again.
 - **Columns:** the template's columns A to S. Column A holds the outcome ID (such as `GV.OC-01`)
   and column B its description. A CSV export works if it keeps the template's column headers.
 - **Other parts of the response:** the SP 1353 prompts also ask for a source register, an

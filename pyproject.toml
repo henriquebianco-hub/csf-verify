@@ -95,3 +95,7 @@ files = ["src"]
 [[tool.mypy.overrides]]
 module = ["openpyxl.*", "docx.*"]
 ignore_missing_imports = true
+
+[tool.mutmut]
+source_paths = ["src/csf_verify"]
+also_copy = ["profiles", "schemas", "reference", "examples"]
