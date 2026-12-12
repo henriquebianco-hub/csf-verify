@@ -46,7 +46,7 @@ public cannot be recalled. Then:
 - [ ] Open `https://henriquebianco-hub.github.io/csf-verify/` and `/app/`; run the demo in the
   page.
 
-## 4. Publish to PyPI (irreversible; on hold since 2026-12-11)
+## 4. Publish to PyPI (irreversible; done 2026-12-11 for 1.0.0)
 
 A version number, once uploaded, can never be reused, even after deletion.
 

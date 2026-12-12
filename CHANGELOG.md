@@ -7,7 +7,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [1.0.0] - 2026-12-11
 
-First public release. The repository, documentation site and hosted browser page are public.
+First public release. The repository, documentation site and hosted browser page are public, and
+the package is on PyPI (`uv tool install csf-verify`).
 
 ### Changed
 

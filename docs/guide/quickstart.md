@@ -1,6 +1,7 @@
 # Quick start
 
-This page assumes you have [installed csf-verify](install.md) and are in the `csf-verify` folder.
+This page assumes you have [installed csf-verify](install.md). The examples use `uv run csf-verify`,
+as in a copy of the source; if you installed it from PyPI, type just `csf-verify`.
 
 ## 1. Run the demo
 
