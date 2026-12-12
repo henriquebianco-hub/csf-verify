@@ -16,7 +16,8 @@ It runs on your computer, needs no AI or internet connection, and never uploads 
   install it and how to run your first check.
 - **Reviewing a report?** [Reading the report](guide/reading-the-report.md) explains every part.
 - **Something went wrong?** See [troubleshooting](guide/troubleshooting.md) and the
-  [FAQ](guide/faq.md).
+  [FAQ](guide/faq.md). To report a wrong or missed finding without sharing your files, see
+  [Reporting a problem](guide/reporting-a-problem.md).
 - **Can I trust the findings?** [How csf-verify is validated](validation.md) shows the source and
   tests behind every rule.
 

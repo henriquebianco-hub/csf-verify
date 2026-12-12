@@ -14,6 +14,7 @@ const LABEL = {
   "findings.sarif": "Findings (SARIF)",
 };
 let urls = [];
+let bugUrl = null;
 let busy = false;
 
 const worker = new Worker("worker.js", { type: "module" });
@@ -52,6 +53,17 @@ function setBusy(on) {
   runButton.disabled = on;
   exampleButton.disabled = on;
   runButton.setAttribute("aria-busy", String(on));
+}
+
+function offerBugReport(bug) {
+  // The redacted bug-report.json: rule IDs, cells and the shape of the files, no text from them.
+  if (bugUrl) URL.revokeObjectURL(bugUrl);
+  bugUrl = null;
+  $("#bug").hidden = !bug;
+  if (!bug) return;
+  bugUrl = URL.createObjectURL(new Blob([bug.data], { type: bug.mime }));
+  $("#bug-link").href = bugUrl;
+  $("#bug-link").download = bug.name;
 }
 
 function plural(n, word) {
@@ -98,6 +110,7 @@ worker.onmessage = (event) => {
     setBusy(false);
   } else if (msg.type === "result") {
     setBusy(false);
+    offerBugReport(msg.bug);
     if (msg.result.ok) {
       setStatus("Done.", "ok");
       showResult(msg.result, msg.files);

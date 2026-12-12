@@ -16,6 +16,16 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Added
 
+- **Report a problem without sharing your files.** `csf-verify check --report-bug` writes
+  `bug-report.json` next to the reports: the tool and profile versions, every finding's rule ID
+  and cell, and the shape of the analysis (outcome IDs, status words from the prompt, citations
+  masked as `AAA-99 §9.9`, everything else as `<text, 84 chars, 14 words>`), with no file names,
+  cell text, headings, messages or error messages. It is written even when the check stops with
+  an error, and then says where in csf-verify the error surfaced (for example
+  `TableError at loaders/tabular.py:_read_xlsx`). The browser page offers the same file under
+  **Download a bug report**. A new GitHub issue form asks for it, and a new
+  [Reporting a problem](https://henriquebianco-hub.github.io/csf-verify/guide/reporting-a-problem/)
+  page explains it.
 - **Known limitations page.** Every audit finding that is still open, what it does, what to do
   about it when reviewing a report, and the plan for it.
 

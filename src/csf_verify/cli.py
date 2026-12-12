@@ -16,6 +16,8 @@ from csf_verify.ai.cache import DEFAULT_PATH as AI_CACHE
 from csf_verify.ai.cache import CachedJudge
 from csf_verify.ai.config import AIConfigError, destination, make_judge, settings_from
 from csf_verify.ai.judge import JudgeError
+from csf_verify.bugreport import FILE_NAME as BUG_REPORT
+from csf_verify.bugreport import bug_report_bytes
 from csf_verify.engine import RunInputs, RunResult, run
 from csf_verify.examples import (
     DEMO_USE_CASES,
@@ -67,6 +69,7 @@ USE_CASES = ("uc1", "uc2", "uc3")
 PROMPT_VARIANTS = ("full", "abbreviated")
 DOCS = "https://henriquebianco-hub.github.io/csf-verify"
 TROUBLESHOOTING = f"{DOCS}/guide/troubleshooting/"
+REPORTING = f"{DOCS}/guide/reporting-a-problem/"
 
 
 def _ai_judge(
@@ -97,13 +100,33 @@ def _ai_judge(
     return judge, settings.provider
 
 
-def _run_or_explain(inputs: RunInputs) -> RunResult:
-    """Run the checks; turn a problem with the inputs into one clear line and exit status 2."""
+def _write_bug_report(
+    out: Path,
+    inputs: RunInputs,
+    result: RunResult | None = None,
+    error: BaseException | None = None,
+) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / BUG_REPORT
+    path.write_bytes(bug_report_bytes(inputs, result, error))
+    typer.echo(
+        f"Wrote {path}: a summary for a bug report, with no text from your files. "
+        "Read it before you share it.",
+        err=error is not None,
+    )
+    typer.echo(f"How to report a problem: {REPORTING}", err=error is not None)
+
+
+def _run_or_explain(inputs: RunInputs, bug_out: Path | None = None) -> RunResult:
+    """Run the checks; turn a problem with the inputs into one clear line and exit status 2.
+    With ``bug_out``, a run that stops also writes the redacted bug report there."""
     try:
         return run(inputs)
     except JudgeError as exc:
         typer.echo(f"\ncsf-verify: the AI-assisted checks stopped: {exc}", err=True)
         typer.echo("Run without --ai for the deterministic checks only.", err=True)
+        if bug_out is not None:
+            _write_bug_report(bug_out, inputs, error=exc)
         raise typer.Exit(2) from None
     except (ValueError, yaml.YAMLError) as exc:
         lines = [line.rstrip() for line in str(exc).strip().splitlines()] or [type(exc).__name__]
@@ -111,7 +134,24 @@ def _run_or_explain(inputs: RunInputs) -> RunResult:
         for line in lines[1:8]:  # YAML and config errors explain themselves over a few lines
             typer.echo(f"  {line}", err=True)
         typer.echo(f"See {TROUBLESHOOTING} for common causes and fixes.", err=True)
+        if bug_out is not None:
+            _write_bug_report(bug_out, inputs, error=exc)
+        else:
+            typer.echo(_REPORT_HINT, err=True)
         raise typer.Exit(2) from None
+    except Exception as exc:
+        typer.echo(f"csf-verify stopped with an internal error ({type(exc).__name__}).", err=True)
+        if bug_out is not None:
+            _write_bug_report(bug_out, inputs, error=exc)
+        else:
+            typer.echo(_REPORT_HINT, err=True)
+        raise
+
+
+_REPORT_HINT = (
+    "If you think csf-verify is wrong, run the same command with --report-bug and see "
+    f"{REPORTING}: your files never need to leave your computer."
+)
 
 
 def _source_date_epoch() -> int | None:
@@ -293,6 +333,15 @@ def check(
             help="Reuse earlier answers from .csf-verify-cache/ai.sqlite in this folder.",
         ),
     ] = True,
+    report_bug: Annotated[
+        bool,
+        typer.Option(
+            "--report-bug",
+            help="Also write bug-report.json to the output folder: the shape of the run (rule "
+            "IDs, cells, outcome IDs, status words) with no text from your files, to attach to "
+            "a bug report. Written even when the check stops with an error.",
+        ),
+    ] = False,
 ) -> None:
     """Check an analysis and write the reports."""
     if fail_on not in ("error", "warning", "info", "none"):
@@ -326,7 +375,7 @@ def check(
         judge, provider = _ai_judge(ai_provider, ai_model, ai_endpoint, ai_limit, ai_cache)
         inputs = dataclasses.replace(inputs, judge=judge, ai_provider=provider)
     try:
-        result = _run_or_explain(inputs)
+        result = _run_or_explain(inputs, out if report_bug else None)
     finally:
         if judge is not None:
             judge.close()
@@ -334,6 +383,8 @@ def check(
         typer.echo("", err=True)  # end the progress line
     written = write_reports(result.report, out, _parse_formats(formats), inputs.analysis)
     _summary(result.report, written)
+    if report_bug:
+        _write_bug_report(out, inputs, result)
     raise typer.Exit(_exit_code(result.report, fail_on))
 
 

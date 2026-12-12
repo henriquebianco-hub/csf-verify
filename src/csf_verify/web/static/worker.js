@@ -75,7 +75,9 @@ onmessage = async (event) => {
     const files = (result.outputs || []).map((o) => ({
       name: o.name, mime: o.mime, data: pyodide.FS.readFile(o.path),
     }));
-    postMessage({ type: "result", result, files });
+    const b = result.bug_report;
+    const bug = b ? { name: b.name, mime: b.mime, data: pyodide.FS.readFile(b.path) } : null;
+    postMessage({ type: "result", result, files, bug });
   } catch (err) {
     postMessage({ type: "failed", text: String(err && err.message ? err.message : err) });
   }

@@ -51,6 +51,15 @@ as the documents you checked:
   and a SHA-256 fingerprint of each file, so a reviewer can confirm which files were checked.
 - **Tool and rule versions,** so the result can be reproduced.
 
+### The bug report (`--report-bug`)
+
+`bug-report.json`, written only when you ask for it with `--report-bug` or **Download a bug
+report** on the browser page, is different: it is made to be shared, so it holds **no text from
+your files**. It lists rule IDs, cells, outcome IDs, status words from NIST's prompts, and counts
+such as `<text, 84 chars, 14 words>`, never file names, cell text, headings, finding messages or
+error messages. Making it involves no network; it leaves your computer only if you attach it to
+an issue yourself. See [Reporting a problem](guide/reporting-a-problem.md) for what it contains.
+
 Reports do **not** contain your user name, computer name or folder paths. They contain no date or
 time unless you set the `SOURCE_DATE_EPOCH` environment variable yourself. The annotated workbook
 keeps the document properties (such as author) of the spreadsheet you gave it, as a copy should.
@@ -81,4 +90,4 @@ Questions or concerns about privacy: open an issue on the
 [GitHub repository](https://github.com/henriquebianco-hub/csf-verify/issues). For anything
 sensitive, see [SECURITY.md](SECURITY.md) for how to reach the maintainer privately.
 
-*Last updated: December 11, 2026 (csf-verify 0.5.0).*
+*Last updated: December 12, 2026 (csf-verify 1.0.2).*

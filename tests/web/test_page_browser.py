@@ -3,6 +3,7 @@ tab, and the reports show and download. Needs internet access (for Pyodide only)
 
 from __future__ import annotations
 
+import json
 import threading
 from collections.abc import Iterator
 from pathlib import Path
@@ -69,6 +70,14 @@ def test_example_runs_and_its_report_shows(page: Page) -> None:
         data = Path(info.value.path()).read_bytes()
         expected = (EXAMPLE / "uc1" / "expected" / name).read_bytes()
         assert data == expected, f"{name} from the browser differs from the command line's"
+    # The redacted bug report: offered after a run, with no text from the files.
+    expect(page.locator("#bug")).to_be_visible()
+    with page.expect_download() as info:
+        page.get_by_role("link", name="Download a bug report").click()
+    assert info.value.suggested_filename == "bug-report.json"
+    report = json.loads(Path(info.value.path()).read_text("utf-8"))
+    assert report["run"]["use_case"] == "uc1" and report["tool"]["platform"] == "Emscripten"
+    assert "Larkspur" not in json.dumps(report)
 
 
 def test_chosen_files_are_checked_and_never_sent(page: Page, requests: list[Any]) -> None:
@@ -106,6 +115,7 @@ def test_missing_analysis_and_bad_input_are_explained(page: Page) -> None:
     page.click("#run")
     expect(page.locator("#status")).to_contain_text("csf-verify could not check this")
     expect(page.locator("#run")).to_be_enabled()
+    expect(page.get_by_role("link", name="Download a bug report")).to_be_visible()
 
 
 def test_fields_follow_the_use_case(page: Page) -> None:

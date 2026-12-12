@@ -86,8 +86,8 @@ Markdown; a `.doc`, `.pdf` or `.odt` file needs converting first.
 **A mistake I know is there isn't reported.**
 The check that catches it may need an input you didn't supply (for example `--records` or
 `--risk-register`). Look for **Checks not run** in the report's summary: it lists each skipped
-check and the option that turns it on. See also [Preparing your inputs](inputs.md). If you supplied everything, please report it with a small
-synthetic example (see [CONTRIBUTING](../CONTRIBUTING.md)).
+check and the option that turns it on. See also [Preparing your inputs](inputs.md). If you supplied everything, please report it: see
+[Reporting a problem](reporting-a-problem.md).
 
 **The report shows everything but the filters and search do nothing.**
 JavaScript is turned off or blocked, for example in an email preview. The report is still complete
@@ -101,5 +101,7 @@ without failing, or `--fail-on warning` to be stricter. Exit code 2 means the ch
 
 ## Still stuck?
 
-Open an issue with the command you ran, the full message, and if possible a small synthetic file
-that shows the problem. Never attach real organizational documents.
+Run the same command with `--report-bug` (or select **Download a bug report** on the browser page)
+and open an issue as described in [Reporting a problem](reporting-a-problem.md). The bug report
+describes your files without their text, so you never need to attach real organizational
+documents.

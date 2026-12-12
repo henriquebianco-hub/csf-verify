@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/SECURITY.md
+    about: Please do not open a public issue for a vulnerability.
+  - name: How to report a problem without sharing your files
+    url: https://henriquebianco-hub.github.io/csf-verify/guide/reporting-a-problem/
+    about: Make a redacted bug report with --report-bug.

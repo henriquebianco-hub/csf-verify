@@ -14,7 +14,9 @@ from typing import Any
 import yaml
 
 from csf_verify import __version__
-from csf_verify.engine import RunInputs, run
+from csf_verify.bugreport import FILE_NAME as BUG_REPORT
+from csf_verify.bugreport import bug_report_bytes
+from csf_verify.engine import RunInputs, RunResult, run
 from csf_verify.examples import browser_example
 from csf_verify.loaders import InputFile
 from csf_verify.outputs import FORMATS, render_outputs
@@ -65,20 +67,50 @@ def inputs_from(request: dict[str, Any]) -> RunInputs:
     )
 
 
-def check(request_json: str, out_dir: str = "/csfv/out") -> str:
-    """Run the checks and write every output into ``out_dir``. Returns JSON: on success
-    ``{"ok": true, "summary": {...}, "outputs": [{"name", "path", "mime"}]}``, otherwise
-    ``{"ok": false, "error": "...", "details": [...]}`` for a problem with the inputs."""
-    try:
-        inputs = inputs_from(json.loads(request_json))
-        result = run(inputs)
-    except (ValueError, yaml.YAMLError) as exc:
-        lines = [line.rstrip() for line in str(exc).strip().splitlines()] or [type(exc).__name__]
-        return json.dumps({"ok": False, "error": lines[0], "details": lines[1:8]})
+def _bug_report(
+    out: Path, inputs: RunInputs, result: RunResult | None, error: BaseException | None
+) -> dict[str, str]:
+    """Write the redacted bug report (no text from the user's files) next to the outputs."""
+    path = out / BUG_REPORT
+    path.write_bytes(bug_report_bytes(inputs, result, error))
+    return {"name": BUG_REPORT, "path": str(path), "mime": MIME[".json"]}
+
+
+def _clear(out_dir: str) -> Path:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     for old in out.iterdir():
         old.unlink()
+    return out
+
+
+def check(request_json: str, out_dir: str = "/csfv/out") -> str:
+    """Run the checks and write every output into ``out_dir``. Returns JSON: on success
+    ``{"ok": true, "summary": {...}, "outputs": [{"name", "path", "mime"}], "bug_report":
+    {...}}``, otherwise ``{"ok": false, "error": "...", "details": [...], "bug_report": ...}``
+    for a problem with the inputs. ``bug_report`` is the redacted ``bug-report.json`` (null
+    when the request itself was malformed)."""
+    try:
+        inputs = inputs_from(json.loads(request_json))
+    except (ValueError, yaml.YAMLError) as exc:
+        lines = [line.rstrip() for line in str(exc).strip().splitlines()] or [type(exc).__name__]
+        return json.dumps(
+            {"ok": False, "error": lines[0], "details": lines[1:8], "bug_report": None}
+        )
+    try:
+        result = run(inputs)
+    except Exception as exc:
+        out = _clear(out_dir)
+        bug = _bug_report(out, inputs, None, exc)
+        if isinstance(exc, (ValueError, yaml.YAMLError)):
+            lines = [line.rstrip() for line in str(exc).strip().splitlines()]
+            lines = lines or [type(exc).__name__]
+        else:  # an internal error: the page says so, and the bug report says where
+            lines = [f"internal error ({type(exc).__name__}). Please report it."]
+        return json.dumps(
+            {"ok": False, "error": lines[0], "details": lines[1:8], "bug_report": bug}
+        )
+    out = _clear(out_dir)
     outputs = []
     for name, data in render_outputs(result.report, list(FORMATS), inputs.analysis):
         (out / name).write_bytes(data)
@@ -93,7 +125,8 @@ def check(request_json: str, out_dir: str = "/csfv/out") -> str:
         "not_run": len(report.run.not_run),
         "tool_version": __version__,
     }
-    return json.dumps({"ok": True, "summary": summary, "outputs": outputs})
+    bug = _bug_report(out, inputs, result, None)
+    return json.dumps({"ok": True, "summary": summary, "outputs": outputs, "bug_report": bug})
 
 
 def example_files(use_case: str) -> str:
