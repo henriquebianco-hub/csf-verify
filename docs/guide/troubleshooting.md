@@ -33,6 +33,14 @@ Open the file in Excel or LibreOffice and save it as `.xlsx` (Excel Workbook) or
 The file is damaged, password-protected, or not really an Excel file. Open it in Excel, remove any
 password, and save a fresh `.xlsx`.
 
+**`N formula cell(s) have no cached value`**
+The workbook contains formulas that the application that wrote it did not calculate. Open it in
+Excel or LibreOffice and save it (which stores the values), or paste the values, then run again.
+
+**`sheet '...' has N rows; the limit is 200000`**
+A formatting-only cell far below the data makes the sheet look enormous. Delete the empty rows
+below the data, or clear their formatting, and save.
+
 **`source register needs columns id, title, path, type`**
 Your `--register` CSV needs a header row with exactly those column names. See
 [Source register](inputs.md#source-register).
@@ -50,6 +58,10 @@ A key is misspelled or in the wrong place. The top-level keys are `organization`
 
 **`citation pattern 'requirement' needs a named group 'id'`**
 Each pattern must mark the key with `(?P<id>...)`, for example `'(?P<id>\bREQ-[0-9]{3})\b'`.
+
+**`... nests a quantifier inside a quantified group` or `... is longer than 2000 characters`**
+The pattern could hang the run on a long cell. Simplify it, for example replace `(\w+)*` with
+`\w*`, and keep patterns short.
 
 ## Problems with the options
 

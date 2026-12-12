@@ -124,6 +124,7 @@ uv run csf-verify check examples/device-lifecycle/analysis-uc2.xlsx --use-case u
 uv run csf-verify report /tmp/report/findings.json --out /tmp/report   # re-render reports
 uv run pytest tests/report tests/web -m browser   # browser tests (Playwright; the report tests
                                           # block the network, the web page tests fetch Pyodide)
+uv pip install mutmut && .venv/bin/mutmut run --max-children 2  # optional mutation session (slow)
 uv run csf-verify ui                      # open the browser page (served on 127.0.0.1)
 uv run python scripts/fetch_pyodide.py    # download Pyodide for `csf-verify ui --pyodide-dir pyodide`
                                           # (CSFV_CHROMIUM=/path/to/chrome uses a local Chromium)
