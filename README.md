@@ -16,10 +16,10 @@ and produces a report that lists every finding, the check behind it, and the NIS
 is derived from. SP 1353 is a draft guide with example prompts, not a set of rules; csf-verify's
 checks are its own reading of those prompts, and each one quotes the passage it comes from.
 
-> **Status: v0.6.0.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
+> **Status: v1.0.0.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
 > Use Case 3 (Target State Profile) work end to end, from the command line or a browser page, with
-> optional AI-assisted checks.
-> Not yet on PyPI. See the [product spec](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/product-spec.md) and
+> optional AI-assisted checks. Documentation: https://henriquebianco-hub.github.io/csf-verify/. Browser page, nothing to install:
+> https://henriquebianco-hub.github.io/csf-verify/app/. See the [product spec](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/product-spec.md) and
 > [technical design](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/technical-design.md).
 
 New here? The [user guide](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/index.md) explains what csf-verify is for, how to install
@@ -45,7 +45,7 @@ it yourself. The fictional AI-generated analysis has
 
 ### Prefer a page to the command line?
 
-Double-click `csf-verify-ui.cmd` (Windows) or run `./csf-verify-ui.sh` (macOS, Linux), or
+Open https://henriquebianco-hub.github.io/csf-verify/app/: nothing to install. Or double-click `csf-verify-ui.cmd` (Windows) or run `./csf-verify-ui.sh` (macOS, Linux), or
 `uv run csf-verify ui`. A page opens in your browser: pick your files, select **Run the checks**,
 and read or download the same reports. The checks run inside the browser tab, so your files are
 not uploaded anywhere. If Python is missing, the launcher links to the download page. See

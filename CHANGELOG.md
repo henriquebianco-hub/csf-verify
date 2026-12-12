@@ -5,6 +5,10 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-11
+
+First public release. The repository, documentation site and hosted browser page are public.
+
 ### Changed
 
 - The CSF 2.0 Core is now built from NIST's official CSF 2.0 Reference Tool (CPRT) export, pinned
