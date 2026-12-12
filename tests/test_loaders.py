@@ -101,6 +101,10 @@ def test_id_from_another_catalog_is_not_read_as_a_csf_id() -> None:
     assert parse_outcome_id("PR.AA-1") == "PR.AA-1"
     assert parse_outcome_id("GV.OC-01 Organizational context") == "GV.OC-01"
     assert parse_outcome_id("GV.OC-01.") == "GV.OC-01"
+    assert parse_outcome_id("GV.OC-01.The organizational mission") == "GV.OC-01"
+    assert parse_outcome_id("GV.OC.Organizational Context") == "GV.OC"
+    assert parse_outcome_id("GV.OC-01.1") == "GV.OC-01.1"
+    assert parse_outcome_id("GV.OC-01x") == "GV.OC-01x"
 
 
 def test_privacy_framework_row_is_reported_as_not_a_csf_id() -> None:
