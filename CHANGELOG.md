@@ -10,6 +10,10 @@ Fixes from an independent review of v1.0.0. Profiles `sp1353-ipd.uc2`, `sp1353-i
 
 ### Fixed
 
+- **IDs from other catalogs read as CSF Categories.** A Privacy Framework ID such as `ID.IM-P1`
+  was read as the CSF Category `ID.IM`, so the row passed the Core ID check and, in a
+  Subcategory-only analysis, was left out of the row checks with only a text warning. The whole
+  ID is now read, and the Core ID check reports it as not a CSF outcome identifier.
 - **Combined Current and Target workbooks.** NIST's template keeps both halves on one sheet, and
   the Use Case 3 prompt expects a current-state assessment may already be there. Checking such a
   workbook gave one warning per cell of the other half (hundreds of findings). When more than 10
@@ -22,7 +26,10 @@ Fixes from an independent review of v1.0.0. Profiles `sp1353-ipd.uc2`, `sp1353-i
 - **Uncited claims after "No" or "sources are silent".** Any cell that began with "No" or "None",
   or mentioned that the sources are silent, was exempt from the citation check, even when it went
   on to make a claim ("No documented requirement exists; staff patch monthly."). The exemption
-  now covers only a cell whose whole text is one absence statement.
+  now stops at the first semicolon, full stop, question or exclamation mark, or "but": a cell
+  that says something after one of those must cite. A claim joined to the absence with "and" or
+  a comma ("No policy exists, and staff patch monthly.") is still exempt, so review such cells by
+  hand. A two-clause absence ("No policy exists; practice is unverified.") now needs a citation.
 - **Citation checks without citation keys are listed under Checks not run.** Without declared
   keys (Use Cases 1 and 3, or Use Case 2 with your own keys), citation checks found nothing and
   passed silently. They are now listed under **Checks not run** with
