@@ -572,6 +572,8 @@ def rules_explain(
             if r.id == rule_id:
                 typer.echo(f"{r.id}: {r.title}")
                 typer.echo(f"  Profile:  {p.id} {p.version} ({p.layer})")
+                if r.layer and r.layer != p.layer:
+                    typer.echo(f"  Layer:    {r.layer} (Extension, not NIST guidance)")
                 typer.echo(f"  Severity: {r.severity}")
                 typer.echo(f"  Check:    {r.check} {dict(r.params) if r.params else ''}")
                 typer.echo(

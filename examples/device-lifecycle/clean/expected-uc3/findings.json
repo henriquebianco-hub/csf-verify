@@ -18,7 +18,7 @@
     "csf-2.0.core.text-matches": {
       "check": "core_text_matches",
       "layer": "baseline",
-      "notes": "Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot comes from columns A-B of NIST's Organizational Profile Template v1.0 until the CPRT export is confirmed.",
+      "notes": "Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text.",
       "profile": "csf-2.0",
       "severity": "warning",
       "source": {
@@ -256,7 +256,7 @@
     "sp1353-ipd.uc3.no-blank": {
       "check": "cell_not_blank",
       "layer": "baseline",
-      "notes": "Columns D and M are left out here because Objective 1 limits them: D only where C is no or the inclusion is non-obvious, M only on Function and Category rows. Their own rules cover them.",
+      "notes": "Columns D and M are left out here because Objective 1 limits them: D only where C is no or the inclusion is non-obvious, M only on Function and Category rows. Their own rules cover them. NIST's Organizational Profile template differs: its Column Descriptions say that when Included in Profile? is no, all other fields are left blank except Notes, and that a blank value means no. This rule follows the prompt, which asks for all 134 rows to be populated, so an analysis that followed the template's convention for excluded rows gets findings here.",
       "profile": "sp1353-ipd.uc3",
       "severity": "error",
       "source": {
@@ -326,7 +326,7 @@
     "sp1353-ipd.uc3.q-citation-required": {
       "check": "citation_required",
       "layer": "baseline",
-      "notes": "A cell that begins \"No\" or \"None\" (for example on a Not addressed row whose target is best practice) states an absence rather than a claim and is not reported.",
+      "notes": "A cell whose whole text is one statement beginning \"No\" or \"None\" (for example on a Not addressed row whose target is best practice) states an absence rather than a claim and is not reported.",
       "profile": "sp1353-ipd.uc3",
       "severity": "error",
       "source": {
@@ -339,8 +339,8 @@
     },
     "sp1353-ipd.uc3.records-agree": {
       "check": "record_consistency",
-      "layer": "baseline",
-      "notes": "The comparison method is csf-verify's: the organization declares which claims map to which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs without that config and a --records file.",
+      "layer": "extension",
+      "notes": "Extension, not NIST guidance: NIST's prompts ask for no comparison with a system of record, and the quote is NIST's general call for qualified review, which this check supports but does not come from. The comparison method is csf-verify's: the organization declares which claims map to which system-of-record fields (record_checks in csf-verify.org.yaml). Nothing runs without that config and a --records file.",
       "profile": "sp1353-ipd.uc3",
       "severity": "error",
       "source": {
@@ -382,7 +382,7 @@
     "sp1353-ipd.uc3.untouched-columns": {
       "check": "cell_blank",
       "layer": "baseline",
-      "notes": "Columns R (Notes) and S (Considerations) are not checked, because the prompt asks for notes on requirement-vs-exposure disagreements and sends justifications and rejected alternatives to Considerations (S).",
+      "notes": "Columns R (Notes) and S (Considerations) are not checked, because the prompt asks for notes on requirement-vs-exposure disagreements and sends justifications and rejected alternatives to Considerations (S). \"Untouched\" means not changed, and the prompt's Context expects a current-state assessment may already exist (\"replace this whole paragraph if a current-state assessment exists\"). csf-verify sees only the output, so when more than 10 rows hold current-profile content it reports one sheet-level finding (the workbook probably already held a Current Profile) instead of one per cell.",
       "profile": "sp1353-ipd.uc3",
       "severity": "warning",
       "source": {
@@ -576,7 +576,7 @@
         "id": "sp1353-ipd.uc3",
         "layer": "baseline",
         "title": "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)",
-        "version": "0.1.0"
+        "version": "0.1.1"
       }
     ],
     "prompt_variant": "full",

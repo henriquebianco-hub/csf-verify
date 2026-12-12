@@ -35,7 +35,8 @@ def test_sarif_matches_findings_json(folder) -> None:  # type: ignore[no-untyped
     for r, f in zip(results, report.findings, strict=True):
         assert r["ruleId"] == f.rule_id and rules[r["ruleIndex"]]["id"] == f.rule_id
         assert r["level"] == level[f.severity]
-        assert r["message"]["text"] == f.message
+        label = "[Extension, not NIST guidance] " if f.layer == "extension" else ""
+        assert r["message"]["text"] == label + f.message
         phys = r["locations"][0]["physicalLocation"]
         assert phys["artifactLocation"]["uri"] == run["artifacts"][0]["location"]["uri"]
         if f.location.row and report.run.analysis.format != "docx":

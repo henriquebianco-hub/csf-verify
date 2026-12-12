@@ -135,6 +135,19 @@ class CheckContext:
         return {e.id for e in self.analysis.source_register}
 
 
+CITATION_KEYS_INPUT = "citations in --org-config"
+
+
+def citation_keys_missing(ctx: CheckContext, kinds: list[str] | None = None) -> list[Missing]:
+    """What a citation-reading rule lacks when no citation key it reads is declared: without a
+    pattern it can find no citation, so it would pass every row without having checked any.
+    ``kinds``: the citation kinds the rule reads (empty or None: any kind)."""
+    declared = ctx.citations.patterns
+    if not declared or (kinds and not any(k in declared for k in kinds)):
+        return [Missing(input=CITATION_KEYS_INPUT)]
+    return []
+
+
 def split_prefix(text: str, prefixes: list[str]) -> tuple[str | None, str]:
     """Return (prefix, rest) when ``text`` starts with one of ``prefixes`` followed by a dash,
     colon or the end of the text. Matching ignores case; the canonical prefix is returned."""

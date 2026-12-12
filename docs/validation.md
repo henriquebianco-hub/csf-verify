@@ -9,11 +9,16 @@ report.
 
 ## At a glance
 
-- **106 rules** in 10 profiles. Each quotes the NIST text it comes
-  from, and a test checks every quote word for word against pinned copies of NIST's files
+- **106 rules** in 10 profiles. 100 quote a pinned NIST
+  prompt file, and a test checks each of those quotes word for word against that file
   (`test_every_quote_appears_in_the_reference_file` in
   [test_profiles.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_profiles.py)), whose SHA-256 values are also
-  checked.
+  checked; the test confirms the quote is in the file, not that it sits at the stated
+  locator. 4 quote the SP 1353 PDF, which is not pinned, so their quotes are not
+  machine-checked. 2 (the CSF Core ID and text checks) have no quote, because
+  they compare against the Core itself.
+- **4 rules are labeled extension** (Extension, not NIST guidance): their method
+  is csf-verify's own, though they sit in a baseline profile.
 - **Planted-mistake examples** for Use Cases 1, 2 and 3: fictional analyses with known
   mistakes. Tests assert that every rule fires and that each planted mistake is caught
   by the rule listed in the example's README, and nothing else.
@@ -117,7 +122,7 @@ Profile `sp1353-ipd.uc1` 0.1.0.
 
 ### SP 1353 IPD, Use Case 2: Current State Profile (full prompt)
 
-Profile `sp1353-ipd.uc2` 0.1.0.
+Profile `sp1353-ipd.uc2` 0.1.1.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
@@ -144,7 +149,7 @@ Profile `sp1353-ipd.uc2` 0.1.0.
 
 ### SP 1353 IPD, Use Case 3: Target State Profile (full prompt)
 
-Profile `sp1353-ipd.uc3` 0.1.0.
+Profile `sp1353-ipd.uc3` 0.1.1.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
@@ -198,7 +203,7 @@ Profile `sp1353-ipd-abbreviated.uc1` 0.1.0.
 
 ### SP 1353 IPD, Use Case 2: Current State Profile (abbreviated slide prompt)
 
-Profile `sp1353-ipd-abbreviated.uc2` 0.1.0.
+Profile `sp1353-ipd-abbreviated.uc2` 0.1.1.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
@@ -214,7 +219,7 @@ Profile `sp1353-ipd-abbreviated.uc2` 0.1.0.
 
 ### SP 1353 IPD, Use Case 3: Target State Profile (abbreviated slide prompt)
 
-Profile `sp1353-ipd-abbreviated.uc3` 0.1.0.
+Profile `sp1353-ipd-abbreviated.uc3` 0.1.1.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |

@@ -28,3 +28,19 @@ def test_unknown_prefix_and_missing_reason_fail() -> None:
     found = run_check(ctx(analysis(rows)), "allowed_prefix", PARAMS)
     assert [f.location.row for f in found] == [2, 3, 4]
     assert "gives no reason" in found[2].message
+
+
+def test_bare_rating_word_is_reported_when_text_is_required() -> None:
+    """The UC2 format is "<Prefix> — <1–2 sentences>": a bare "Gap" is not enough (audit F2)."""
+    rows = [
+        row("GV.OC-01", 2, H="Gap"),
+        row("GV.OC-02", 3, H="Undetermined —"),
+        row("GV.OC-03", 4, H="Gap — No practice evidence in the interviews."),
+    ]
+    params = {
+        "column": "H",
+        "values": ["Strength", "Partial", "Gap", "Undetermined"],
+        "reason_required": ["Strength", "Partial", "Gap", "Undetermined", "Not applicable"],
+    }
+    found = run_check(ctx(analysis(rows)), "allowed_prefix", params)
+    assert [f.location.outcome_id for f in found] == ["GV.OC-01", "GV.OC-02"]

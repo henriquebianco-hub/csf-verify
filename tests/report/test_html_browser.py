@@ -112,10 +112,13 @@ def test_filters_search_and_count(report: Page) -> None:
     assert {r["category"] for r in _visible_rows(report)} == {"ID.RA"}
     report.click("#f-reset")
 
+    extension = sum(1 for f in FINDINGS if f["layer"] == "extension")
+    assert extension == 1  # records-agree, labeled "Extension, not NIST guidance"
     report.select_option("#f-layer", "baseline")
-    assert len(_visible_rows(report)) == TOTAL
+    assert len(_visible_rows(report)) == TOTAL - extension
     report.select_option("#f-layer", "extension")
-    expect(report.locator("#count")).to_have_text(f"Showing 0 of {TOTAL} findings")
+    expect(report.locator("#count")).to_have_text(f"Showing {extension} of {TOTAL} findings")
+    assert {r["rule"] for r in _visible_rows(report)} == {"sp1353-ipd.uc2.records-agree"}
     report.click("#f-reset")
 
     report.select_option("#f-rule", "sp1353-ipd.uc2.row-set")

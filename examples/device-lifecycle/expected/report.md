@@ -12,8 +12,8 @@ This report lists findings against the rules named in each finding. It is an aid
   - ! Warning: 13
   - i Info: 0
 - By layer:
-  - Baseline (NIST as written): 30
-  - Extension, not NIST guidance: 0
+  - Baseline (NIST as written): 29
+  - Extension, not NIST guidance: 1
   - AI-assisted, advisory: 0
 
 ## Run
@@ -23,7 +23,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | Tool | csf-verify 1.0.0 |
 | Use case | uc2 (full prompt) |
 | Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc2 0.1.0 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc2 0.1.1 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |
@@ -76,7 +76,7 @@ Findings about the analysis as a whole (not one row): 1
 | 16 | PR.DS-11 | H82 | ✕ Error | Baseline | `sp1353-ipd.uc2.strength-not-observed` | PR.DS-11 is rated Strength but says 'documented process; not observed'. Strength requires corroborated practice. |
 | 17 | PR.DS-11 | H82 | ! Warning | Baseline | `sp1353-ipd.uc2.strength-practice-source` | PR.DS-11 is rated Strength without an interview or risk citation. Column H describes practice per interviews and risk responses. |
 | 18 | PR.PS-01 | H84 | ✕ Error | Baseline | `sp1353-ipd.uc2.assumptions-cover-flagged-rows` | PR.PS-01 is marked 'documented process; not observed' but is not in the assumptions & evidence gaps table. |
-| 19 | PR.PS-02 | H85 | ✕ Error | Baseline | `sp1353-ipd.uc2.records-agree` | PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005). |
+| 19 | PR.PS-02 | H85 | ✕ Error | Extension | `sp1353-ipd.uc2.records-agree` | PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005). |
 | 20 | DE.CM-01 | H97 | ! Warning | Baseline | `sp1353-ipd.uc2.not-observed-marker` | Column H for DE.CM-01 cites only policy sources but lacks '(documented process; not observed)'. |
 | 21 | DE.CM-01 | H97 | ! Warning | Baseline | `sp1353-ipd.uc2.strength-practice-source` | DE.CM-01 is rated Strength without an interview or risk citation. Column H describes practice per interviews and risk responses. |
 | 22 | DE.CM-02 | H98 | ! Warning | Baseline | `sp1353-ipd.uc2.gap-vs-undetermined` | DE.CM-02 is rated Gap but says 'Interviews did not cover'. Gap means no policy and no practice evidence; silent or thin sources are Undetermined. |
@@ -325,7 +325,7 @@ Findings about the analysis as a whole (not one row): 1
 ### 19. ✕ Error: PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005).
 
 - Finding ID: `73b7118ab125`
-- Layer: Baseline (NIST as written)
+- Layer: Extension, not NIST guidance
 - Location: sheet "Current and Target Profile", column H, row 85
 - Outcome: PR.PS-02 — Software is maintained, replaced, and removed commensurate with risk
 - Rule: `sp1353-ipd.uc2.records-agree` — Claims agree with the organization's system of record

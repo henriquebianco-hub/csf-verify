@@ -6,7 +6,7 @@ from typing import Any
 
 from pydantic import Field
 
-from csf_verify.checks.context import CheckContext, LevelParams
+from csf_verify.checks.context import CheckContext, LevelParams, Missing, citation_keys_missing
 from csf_verify.models import Finding
 
 
@@ -18,6 +18,10 @@ class P(LevelParams):
     columns: list[str]
     kinds: list[str] = Field(default_factory=list)
     reason: str = ""
+
+
+def needs(ctx: CheckContext, params: dict[str, Any]) -> list[Missing]:
+    return citation_keys_missing(ctx, params.get("kinds"))
 
 
 def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:

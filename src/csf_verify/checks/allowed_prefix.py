@@ -13,7 +13,7 @@ from csf_verify.models import Finding
 class P(LevelParams):
     """``column``: the cell to check. ``values``: allowed prefixes, followed by a dash, colon
     or the end of the text. ``reason_required``: prefixes that need text after them (for
-    example a reason)."""
+    example a reason, or the sentences a rating introduces)."""
 
     column: str
     values: list[str]
@@ -43,7 +43,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                 ctx.finding(
                     ctx.at(row, p.column),
                     f"'{prefix}' in {ctx.where(p.column).lower()} for {row.outcome_id} "
-                    "gives no reason.",
+                    "gives no reason or evidence after it.",
                     evidence=text,
                 )
             )

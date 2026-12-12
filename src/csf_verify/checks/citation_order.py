@@ -6,7 +6,7 @@ from __future__ import annotations
 from itertools import pairwise
 from typing import Any
 
-from csf_verify.checks.context import CheckContext, LevelParams
+from csf_verify.checks.context import CheckContext, LevelParams, Missing, citation_keys_missing
 from csf_verify.models import Finding
 
 
@@ -16,6 +16,10 @@ class P(LevelParams):
 
     column: str
     kind_order: list[str]
+
+
+def needs(ctx: CheckContext, params: dict[str, Any]) -> list[Missing]:
+    return citation_keys_missing(ctx, params.get("kind_order"))
 
 
 def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:

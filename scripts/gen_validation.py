@@ -16,7 +16,7 @@ from pathlib import Path
 
 from csf_verify.engine import RunInputs, run
 from csf_verify.loaders import InputFile
-from csf_verify.profiles import Profile, available_profiles, load_profile
+from csf_verify.profiles import Profile, RuleSpec, available_profiles, load_profile
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "validation.md"
@@ -124,6 +124,14 @@ def page() -> str:
     tagged = _tests_by_tag()
     profiles = [load_profile(pid) for pid in available_profiles()]
     n_rules = sum(len(p.rules) for p in profiles)
+
+    def other_doc(p: Profile, r: RuleSpec) -> bool:
+        return bool(r.source.document) and r.source.document != p.source.document
+
+    n_unquoted = sum(1 for p in profiles for r in p.rules if not r.source.quote)
+    n_pdf = sum(1 for p in profiles for r in p.rules if r.source.quote and other_doc(p, r))
+    n_checked = sum(1 for p in profiles if p.source.file for r in p.rules if not other_doc(p, r))
+    n_ext = sum(1 for p in profiles for r in p.rules if (r.layer or p.layer) == "extension")
     out = [
         "# How csf-verify is validated",
         "",
@@ -136,11 +144,16 @@ def page() -> str:
         "",
         "## At a glance",
         "",
-        f"- **{n_rules} rules** in {len(profiles)} profiles. Each quotes the NIST text it comes",
-        "  from, and a test checks every quote word for word against pinned copies of NIST's files",
+        f"- **{n_rules} rules** in {len(profiles)} profiles. {n_checked} quote a pinned NIST",
+        "  prompt file, and a test checks each of those quotes word for word against that file",
         "  (`test_every_quote_appears_in_the_reference_file` in",
         f"  {_link('tests/test_profiles.py', 'test_profiles.py')}), whose SHA-256 values are also",
-        "  checked.",
+        "  checked; the test confirms the quote is in the file, not that it sits at the stated",
+        f"  locator. {n_pdf} quote the SP 1353 PDF, which is not pinned, so their quotes are not",
+        f"  machine-checked. {n_unquoted} (the CSF Core ID and text checks) have no quote, because",
+        "  they compare against the Core itself.",
+        f"- **{n_ext} rules are labeled extension** (Extension, not NIST guidance): their method",
+        "  is csf-verify's own, though they sit in a baseline profile.",
         "- **Planted-mistake examples** for Use Cases 1, 2 and 3: fictional analyses with known",
         "  mistakes. Tests assert that every rule fires and that each planted mistake is caught",
         "  by the rule listed in the example's README, and nothing else.",
