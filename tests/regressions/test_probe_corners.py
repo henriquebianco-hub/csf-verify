@@ -14,6 +14,7 @@ import pytest
 
 from csf_verify.config import load_org_config_bytes
 from csf_verify.examples import example_dir
+from csf_verify.loaders.tabular import TableError
 from tests.regressions.helpers import (
     SHEET,
     by_rule,
@@ -46,19 +47,17 @@ record_checks:
         load_org_config_bytes(data)
 
 
-@pytest.mark.xfail(strict=False, reason="P3: data_only=True reads an uncached formula as blank")
-def test_p3_formula_cell_is_not_blank(tmp_path: Path) -> None:
+def test_p3_formula_cell_is_a_clear_input_error(tmp_path: Path) -> None:
     p = clean_analysis("uc2", tmp_path)
     wb, ws = sheet(p)
     set_cell(ws, "GV.OC-01", "G", '=CONCAT("Policy requires it ","[POL-ISP §1.1].")')
     set_cell(ws, "GV.OC-01", "H", '=CONCAT("Strength — staff confirm it ","[INT-CISO].")')
     wb.save(p)
 
-    findings = run_analysis("uc2", p).report.findings
-    assert [f for f in findings if f.location.outcome_id == "GV.OC-01"] == []
+    with pytest.raises(TableError, match="formula"):
+        run_analysis("uc2", p)
 
 
-@pytest.mark.xfail(strict=False, reason="P4: a title row is read as the header, the header as data")
 def test_p4_title_row_above_header_is_not_data(tmp_path: Path) -> None:
     source = openpyxl.load_workbook(
         example_dir() / "clean" / "analysis-uc2-clean.xlsx", data_only=True

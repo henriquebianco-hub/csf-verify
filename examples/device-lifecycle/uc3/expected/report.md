@@ -23,7 +23,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | Tool | csf-verify 1.0.1 |
 | Use case | uc3 (full prompt) |
 | Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc3 0.1.1 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc3 0.1.2 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |
@@ -56,7 +56,7 @@ Findings about the analysis as a whole (not one row): 1
 | 4 | GV.OC-04 | C7 | ✕ Error | Baseline | `sp1353-ipd.uc3.c-values` | Column C for GV.OC-04 does not start with one of: yes, no. |
 | 5 | GV.RR-02 | Q19 | ✕ Error | Baseline | `sp1353-ipd.uc3.q-citation-required` | Column Q for GV.RR-02 makes a claim with no citation ID. |
 | 6 | GV.PO-01 | N23 | ! Warning | Baseline | `sp1353-ipd.uc3.n-word-limit` | Column N for GV.PO-01 has 59 words; the limit is 55. |
-| 7 | ID.AM-02 | N43 | ✕ Error | Baseline | `sp1353-ipd.uc3.n-state` | Column N for ID.AM-02 does not state Addressed, Partially addressed or Not addressed. |
+| 7 | ID.AM-02 | N43 | ✕ Error | Baseline | `sp1353-ipd.uc3.n-state` | Column N for ID.AM-02 does not start with one of: Addressed, Partially addressed, Not addressed. |
 | 8 | ID.RA-01 | P50 | ! Warning | Baseline | `sp1353-ipd.uc3.p-role-titles` | Column P for ID.RA-01 has a role title of 15 words ('The SOC lead runs the scans every month…'); expected short role titles separated by ','. |
 | 9 | ID.RA-01 | P50 | ! Warning | Baseline | `sp1353-ipd.uc3.p-role-titles` | Column P for ID.RA-01 has a role title that contains sentence punctuation. |
 | 10 | ID.IM | — | ✕ Error | Baseline | `sp1353-ipd.uc3.row-set` | ID.IM is missing; the table must list all 134 outcome rows. |
@@ -74,7 +74,7 @@ Findings about the analysis as a whole (not one row): 1
 | 22 | RS.MA | M107 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-rollup-filled` | Column M (Target CSF Tier) is blank for RS.MA. |
 | 23 | RS.MA-01 | N108 | ! Warning | Baseline | `sp1353-ipd.uc3.tone-terms` | Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out. |
 | 24 | RS.MI-02 | N123 | ! Warning | Baseline | `sp1353-ipd.uc3.best-practice-names-standard` | Column N for RS.MI-02 does not name the standard after 'Best practice applied:'. |
-| 25 | RC.CO-04 | N134 | ✕ Error | Baseline | `sp1353-ipd.uc3.assumptions-cover-not-addressed` | RC.CO-04 is marked 'Not addressed' but is not in the Assumptions & Evidence Gaps sheet. |
+| 25 | RC.CO-04 | N134 | ✕ Error | Baseline | `sp1353-ipd.uc3.assumptions-cover-not-addressed` | RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet. |
 
 ## Finding details
 
@@ -152,13 +152,13 @@ Findings about the analysis as a whole (not one row): 1
 
 > Addressed — Publish the Information Security Policy on the intranet, have the Chief Executive Officer approve it, and require every employee and contractor to acknowledge it at onboarding and every year after that, with acknowledgements recorded in the HR system and chased by line managers within thirty days, so that no member of staff works without a current acknowledgement on file.
 
-### 7. ✕ Error: Column N for ID.AM-02 does not state Addressed, Partially addressed or Not addressed.
+### 7. ✕ Error: Column N for ID.AM-02 does not start with one of: Addressed, Partially addressed, Not addressed.
 
-- Finding ID: `c8b8fee0e0d0`
+- Finding ID: `a8e31ccdb9c3`
 - Layer: Baseline (NIST as written)
 - Location: sheet "Current and Target Profile", column N, row 43
 - Outcome: ID.AM-02 — Inventories of software, services, and systems managed by the organization are maintained
-- Rule: `sp1353-ipd.uc3.n-state` — Column N states Addressed, Partially addressed or Not addressed
+- Rule: `sp1353-ipd.uc3.n-state` — Column N opens with Addressed, Partially addressed or Not addressed
 - Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (epistemic state)
 - Quote: "**3. Assign one epistemic state per row** and make it visible in N:"
 - Cell text:
@@ -374,7 +374,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Not addressed — the sources set no eradication target. Best practice applied: Reimage affected gateways from a known-good firmware image.
 
-### 25. ✕ Error: RC.CO-04 is marked 'Not addressed' but is not in the Assumptions & Evidence Gaps sheet.
+### 25. ✕ Error: RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet.
 
 - Finding ID: `6d6999780ca0`
 - Layer: Baseline (NIST as written)

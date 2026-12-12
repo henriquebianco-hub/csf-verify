@@ -20,6 +20,16 @@ versioning. Profiles carry their own versions, recorded in every report.
   `re` has no timeout, and such a pattern can hang on one long cell.
 - A workbook sheet with more than 200,000 rows is rejected with a clear error instead of being
   read; a formatting-only cell far below the data no longer makes the run exhaust memory.
+- A newline now ends the citation exemption for "No ..." and "sources are silent" cells, so a
+  claim on the next line is no longer exempt (the exemption still does not stop at "and" or a
+  comma; see the known limitations).
+- A workbook with formula cells that have no cached value is rejected with a clear error instead
+  of reporting those cells as blank.
+- The header row is detected from the template's column names, so a title row above the header is
+  skipped instead of being read as the header and the real header as data.
+- Use Case 3 reads the epistemic state from the start of Column N: prose that mentions
+  "addressed" no longer satisfies the state check, and "not addressed" only counts as the first
+  clause. The "Best practice applied:" and Assumptions cross-checks use the same rule.
 
 ### Added
 
@@ -45,6 +55,12 @@ versioning. Profiles carry their own versions, recorded in every report.
   initially survived because the tests checked the count but not the finding's column and
   evidence; both are asserted now. `[tool.mutmut]` records the optional configuration and
   CONTRIBUTING explains how to run it.
+
+### Changed
+
+- Profiles `sp1353-ipd.uc2`, `sp1353-ipd-abbreviated.uc2` and `sp1353-ipd.uc3` move to version
+  0.1.2. The known-limitations page drops the fixed Use Case 3 state item (F4) and describes the
+  formula-cell and title-row behaviour as it now works.
 
 ## [1.0.1] - 2026-12-12
 

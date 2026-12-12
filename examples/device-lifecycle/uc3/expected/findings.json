@@ -122,7 +122,7 @@
     },
     {
       "evidence": "Record firmware and software versions for every device model, including roadside sensors.",
-      "id": "c8b8fee0e0d0",
+      "id": "a8e31ccdb9c3",
       "layer": "baseline",
       "location": {
         "column": "N",
@@ -130,7 +130,7 @@
         "row": 43,
         "sheet": "Current and Target Profile"
       },
-      "message": "Column N for ID.AM-02 does not state Addressed, Partially addressed or Not addressed.",
+      "message": "Column N for ID.AM-02 does not start with one of: Addressed, Partially addressed, Not addressed.",
       "rule_id": "sp1353-ipd.uc3.n-state",
       "rule_source": {
         "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
@@ -490,7 +490,7 @@
         "row": 134,
         "sheet": "Current and Target Profile"
       },
-      "message": "RC.CO-04 is marked 'Not addressed' but is not in the Assumptions & Evidence Gaps sheet.",
+      "message": "RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet.",
       "rule_id": "sp1353-ipd.uc3.assumptions-cover-not-addressed",
       "rule_source": {
         "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
@@ -727,9 +727,9 @@
       "title": "Column N carries no citations; they go in column Q"
     },
     "sp1353-ipd.uc3.n-state": {
-      "check": "text_pattern",
+      "check": "allowed_prefix",
       "layer": "baseline",
-      "notes": "The state is recognized when it is followed by a dash, colon, period or closing parenthesis (for example \"Addressed — Maintain ...\" or \"... (Partially addressed)\").",
+      "notes": "The state must open the cell, because the prompt asks for one state per row and \"Not addressed\" only works as the first clause. Prose that mentions \"addressed\" does not count.",
       "profile": "sp1353-ipd.uc3",
       "severity": "error",
       "source": {
@@ -738,7 +738,7 @@
         "quote": "**3. Assign one epistemic state per row** and make it visible in N:",
         "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
       },
-      "title": "Column N states Addressed, Partially addressed or Not addressed"
+      "title": "Column N opens with Addressed, Partially addressed or Not addressed"
     },
     "sp1353-ipd.uc3.n-word-limit": {
       "check": "word_limit",
@@ -1076,7 +1076,7 @@
         "id": "sp1353-ipd.uc3",
         "layer": "baseline",
         "title": "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)",
-        "version": "0.1.1"
+        "version": "0.1.2"
       }
     ],
     "prompt_variant": "full",

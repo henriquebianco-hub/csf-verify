@@ -119,7 +119,6 @@ def test_f3_two_clause_absence_is_not_reported(tmp_path: Path) -> None:
     assert at(by_rule(findings, "citation-required"), "GV.OC-01", "G") == []
 
 
-@pytest.mark.xfail(strict=False, reason="P2: the exemption regex crosses a newline")
 def test_f3_claim_after_newline_is_reported(tmp_path: Path) -> None:
     p = _uc2_with_g(tmp_path, "No policy exists\nstaff patch monthly.")
     findings = run_analysis("uc2", p).report.findings
@@ -137,17 +136,17 @@ def _uc3_with_n(tmp_path: Path, text: str) -> Path:
     return p
 
 
-@pytest.mark.xfail(strict=False, reason="F4: 'addressed' as a verb satisfies n-state")
 def test_f4_prose_addressed_is_not_a_state(tmp_path: Path) -> None:
     p = _uc3_with_n(tmp_path, "Implement controls so that identified gaps are addressed.")
     assert len(by_rule(run_analysis("uc3", p).report.findings, "n-state")) == 1
 
 
-@pytest.mark.xfail(strict=False, reason="F4: prose 'not addressed' is treated as the state")
-def test_f4_prose_not_addressed_is_not_the_state(tmp_path: Path) -> None:
+def test_f4_prose_not_addressed_is_only_missing_a_state(tmp_path: Path) -> None:
     p = _uc3_with_n(tmp_path, "Document why some risks are not addressed by the current policy.")
     findings = run_analysis("uc3", p).report.findings
-    assert [f for f in findings if f.location.outcome_id == "GV.OC-01"] == []
+    assert [f.rule_id for f in findings if f.location.outcome_id == "GV.OC-01"] == [
+        "sp1353-ipd.uc3.n-state"
+    ]
 
 
 # --- F5: note (a) differs between the full and abbreviated UC3 profiles ---------------------

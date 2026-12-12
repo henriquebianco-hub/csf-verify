@@ -42,6 +42,7 @@ def read_grids(file: InputFile) -> dict[str, Grid]:
 def _read_xlsx(data: bytes, name: str = "workbook") -> dict[str, Grid]:
     try:
         wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
+        wb_formulas = openpyxl.load_workbook(io.BytesIO(data), data_only=False)
     except Exception as exc:  # openpyxl raises several unrelated types
         raise TableError(f"cannot read workbook: {exc}") from exc
     grids: dict[str, Grid] = {}
@@ -50,6 +51,18 @@ def _read_xlsx(data: bytes, name: str = "workbook") -> dict[str, Grid]:
             raise TableError(
                 f"{name}: sheet {ws.title!r} has {ws.max_row} rows; the limit is "
                 f"{MAX_SHEET_ROWS}. Remove formatting from the empty rows below the data."
+            )
+        uncached = [
+            c.coordinate
+            for row in wb_formulas[ws.title].iter_rows()
+            for c in row
+            if c.data_type == "f" and ws[c.coordinate].value is None
+        ]
+        if uncached:
+            raise TableError(
+                f"{name}: {len(uncached)} formula cell(s) have no cached value (for example "
+                f"{ws.title}!{uncached[0]}). Open and save the workbook in Excel/LibreOffice, "
+                "or paste the values, then try again."
             )
         grid: Grid = [
             [clean_text(v) for v in row]

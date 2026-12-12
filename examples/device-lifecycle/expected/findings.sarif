@@ -197,7 +197,7 @@
             "id": "sp1353-ipd.uc2",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-            "version": "0.1.1"
+            "version": "0.1.2"
           }
         ],
         "promptVariant": "full",
@@ -1601,7 +1601,7 @@
                 "text": "Every claim in G and H carries a citation ID. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style."
               },
               "help": {
-                "text": "Every claim in G and H carries a citation ID.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style.\nQuote: \"An uncited assertion is a fabrication.\"\nHow it is applied: Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells whose whole text is one absence statement (beginning \"No\" or \"None\", or saying the sources are silent), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that goes on to a second clause or sentence (after a semicolon, a full stop or \"but\") is not exempt, because that clause can carry an uncited claim."
+                "text": "Every claim in G and H carries a citation ID.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style.\nQuote: \"An uncited assertion is a fabrication.\"\nHow it is applied: Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells whose whole text is one absence statement (beginning \"No\" or \"None\", or saying the sources are silent), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that goes on to a second clause or sentence (after a semicolon, a full stop, a newline or \"but\") is not exempt, because that clause can carry an uncited claim."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2citation-required",
               "id": "sp1353-ipd.uc2.citation-required",

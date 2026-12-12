@@ -85,7 +85,7 @@
             "id": "sp1353-ipd.uc3",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)",
-            "version": "0.1.1"
+            "version": "0.1.2"
           }
         ],
         "promptVariant": "full",
@@ -363,15 +363,15 @@
             }
           ],
           "message": {
-            "text": "Column N for ID.AM-02 does not state Addressed, Partially addressed or Not addressed."
+            "text": "Column N for ID.AM-02 does not start with one of: Addressed, Partially addressed, Not addressed."
           },
           "partialFingerprints": {
-            "csfVerifyFindingId/v1": "c8b8fee0e0d0"
+            "csfVerifyFindingId/v1": "a8e31ccdb9c3"
           },
           "properties": {
             "cell": "N43",
             "evidence": "Record firmware and software versions for every device model, including roadside sensors.",
-            "findingId": "c8b8fee0e0d0",
+            "findingId": "a8e31ccdb9c3",
             "layer": "baseline",
             "outcomeId": "ID.AM-02",
             "sheet": "Current and Target Profile"
@@ -1116,7 +1116,7 @@
             }
           ],
           "message": {
-            "text": "RC.CO-04 is marked 'Not addressed' but is not in the Assumptions & Evidence Gaps sheet."
+            "text": "RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet."
           },
           "partialFingerprints": {
             "csfVerifyFindingId/v1": "6d6999780ca0"
@@ -1669,16 +1669,16 @@
                 "level": "error"
               },
               "fullDescription": {
-                "text": "Column N states Addressed, Partially addressed or Not addressed. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (epistemic state)."
+                "text": "Column N opens with Addressed, Partially addressed or Not addressed. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (epistemic state)."
               },
               "help": {
-                "text": "Column N states Addressed, Partially addressed or Not addressed.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (epistemic state).\nQuote: \"**3. Assign one epistemic state per row** and make it visible in N:\"\nHow it is applied: The state is recognized when it is followed by a dash, colon, period or closing parenthesis (for example \"Addressed — Maintain ...\" or \"... (Partially addressed)\")."
+                "text": "Column N opens with Addressed, Partially addressed or Not addressed.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 3 (epistemic state).\nQuote: \"**3. Assign one epistemic state per row** and make it visible in N:\"\nHow it is applied: The state must open the cell, because the prompt asks for one state per row and \"Not addressed\" only works as the first clause. Prose that mentions \"addressed\" does not count."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3n-state",
               "id": "sp1353-ipd.uc3.n-state",
               "name": "sp1353-ipd.uc3.n-state",
               "properties": {
-                "check": "text_pattern",
+                "check": "allowed_prefix",
                 "layer": "baseline",
                 "profile": "sp1353-ipd.uc3",
                 "source": {
@@ -1694,7 +1694,7 @@
                 ]
               },
               "shortDescription": {
-                "text": "Column N states Addressed, Partially addressed or Not addressed"
+                "text": "Column N opens with Addressed, Partially addressed or Not addressed"
               }
             },
             {
