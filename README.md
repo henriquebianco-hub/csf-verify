@@ -30,7 +30,15 @@ fires in the examples and the tests that cover it. To browse all of it as a webs
 
 ## Quick start
 
-You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
+Install it from [PyPI](https://pypi.org/project/csf-verify/) with
+[uv](https://docs.astral.sh/uv/) (or `pipx install csf-verify`) and run the demo:
+
+```bash
+uv tool install csf-verify
+csf-verify demo --out demo-report
+```
+
+To work from the source instead (Python 3.11 or newer):
 
 ```bash
 git clone https://github.com/henriquebianco-hub/csf-verify && cd csf-verify

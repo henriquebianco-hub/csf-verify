@@ -18,43 +18,52 @@ tells you where to get it, and it installs the rest by itself. See [Use the brow
 
 ## Install
 
+From [PyPI](https://pypi.org/project/csf-verify/):
+
+```bash
+uv tool install csf-verify
+```
+
+(`pipx install csf-verify` or `pip install csf-verify` work too.) This gives you a `csf-verify`
+command you can run from any folder, in its own environment; it does not change your system
+Python.
+
+## Check it works
+
+```bash
+csf-verify --version
+csf-verify demo --out demo-report
+```
+
+The second command should end with "This is a demo on fictional data; the findings are expected."
+Open `demo-report/report.html` in your browser.
+
+## Or work from the source
+
+To read the code, change it, or use the browser page launchers (`csf-verify-ui.cmd`,
+`csf-verify-ui.sh`), clone the repository instead:
+
 ```bash
 git clone https://github.com/henriquebianco-hub/csf-verify
 cd csf-verify
 uv sync
 ```
 
-`uv sync` creates a private environment inside the `csf-verify` folder and installs everything
-there. It does not change your system Python.
-
-## Check it works
-
-```bash
-uv run csf-verify version
-uv run csf-verify demo --out demo-report
-```
-
-The second command should end with "This is a demo on fictional data; the findings are expected."
-Open `demo-report/report.html` in your browser.
-
-## Running commands
-
-Inside the `csf-verify` folder, put `uv run` in front of every command, as in the examples in this
-guide. If you'd rather type `csf-verify` from anywhere, install it as a tool:
-
-```bash
-uv tool install .
-```
+`uv sync` creates a private environment inside the `csf-verify` folder. There, put `uv run` in
+front of every command, as in `uv run csf-verify demo --out demo-report`.
 
 ## Update
 
 ```bash
-cd csf-verify
-git pull
-uv sync
+uv tool upgrade csf-verify
 ```
+
+From the source: `git pull` and `uv sync` in the `csf-verify` folder.
 
 ## Uninstall
 
-Delete the `csf-verify` folder. If you ran `uv tool install .`, also run
-`uv tool uninstall csf-verify`.
+```bash
+uv tool uninstall csf-verify
+```
+
+From the source: delete the `csf-verify` folder.
