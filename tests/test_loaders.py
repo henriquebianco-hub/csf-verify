@@ -89,3 +89,30 @@ def test_csf_11_subcategory_is_not_read_as_its_category() -> None:
     assert parse_outcome_id("PR.IP-12") == "PR.IP-12"
     assert parse_outcome_id("GV.OC-01") == "GV.OC-01"
     assert parse_outcome_id("GV.OC") == "GV.OC"
+
+
+def test_id_from_another_catalog_is_not_read_as_a_csf_id() -> None:
+    from csf_verify.core import parse_outcome_id
+
+    # Privacy Framework outcomes start like CSF Categories; they must be kept whole.
+    assert parse_outcome_id("ID.IM-P1") == "ID.IM-P1"
+    assert parse_outcome_id("GV.RM-P2: Risk tolerance") == "GV.RM-P2"
+    assert parse_outcome_id("PR.AA-99") == "PR.AA-99"
+    assert parse_outcome_id("PR.AA-1") == "PR.AA-1"
+    assert parse_outcome_id("GV.OC-01 Organizational context") == "GV.OC-01"
+    assert parse_outcome_id("GV.OC-01.") == "GV.OC-01"
+
+
+def test_privacy_framework_row_is_reported_as_not_a_csf_id() -> None:
+    from tests.helpers import ctx, run_check
+
+    data = (
+        "A,G,H\n"
+        "GV.OC-01,Policy [POL-A §1].,Strength — ok [INT-X].\n"
+        "ID.IM-P1,Policy [POL-A §1].,Strength — ok [INT-X].\n"
+    ).encode()
+    a = load_analysis(InputFile("out.csv", data), LAYOUT, CITATIONS)
+    assert [r.outcome_id for r in a.rows] == ["GV.OC-01", "ID.IM-P1"]
+    found = run_check(ctx(a), "core_id_valid")
+    assert len(found) == 1 and found[0].location.outcome_id == "ID.IM-P1"
+    assert "not a CSF outcome identifier" in found[0].message
