@@ -154,6 +154,11 @@ citations:
     risk: '(?P<id>\bR-[0-9]{2})\b'
 ```
 
+Citation patterns are regular expressions, run on every cell. Python's `re` has no
+execution timeout, so a pattern that nests a quantifier inside a quantified group (for example
+`(a+)+`) or that is longer than 2,000 characters is rejected when the config loads. `claim_pattern`
+under `record_checks` is checked the same way.
+
 Working examples: [Use Case 2](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/csf-verify.org.yaml) and
 [Use Case 3](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/csf-verify.org.yaml) and
 [Use Case 1](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc1/csf-verify.org.yaml).

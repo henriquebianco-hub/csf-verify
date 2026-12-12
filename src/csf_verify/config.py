@@ -14,6 +14,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from csf_verify.profiles import CitationsSpec
+from csf_verify.regex_safety import problem as regex_problem
 
 
 class _Strict(BaseModel):
@@ -50,6 +51,9 @@ class RecordCheck(_Strict):
     @field_validator("claim_pattern")
     @classmethod
     def _claim_pattern_compiles(cls, v: str) -> str:
+        issue = regex_problem(v)
+        if issue is not None:
+            raise ValueError(f"claim_pattern {issue}")
         try:
             re.compile(v)
         except re.error as exc:

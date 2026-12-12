@@ -15,6 +15,9 @@ versioning. Profiles carry their own versions, recorded in every report.
   missing from the sdist, so one docs-link test failed when run from the sdist (since 1.0.0).
 - A malformed regular expression in `csf-verify.org.yaml` (in `citations` or
   `record_checks.claim_pattern`) is now a one-line input error with exit status 2, not a traceback.
+- A user-supplied pattern that nests a quantifier inside a quantified group (for example
+  `(a+)+`), or that is longer than 2,000 characters, is rejected when the config loads. Python's
+  `re` has no timeout, and such a pattern can hang on one long cell.
 
 ### Added
 
@@ -30,6 +33,9 @@ versioning. Profiles carry their own versions, recorded in every report.
   Function, Category and Subcategory text matches the export; 134 current and 91 withdrawn elements.
 - A CI `release` job: builds the wheel and sdist, `twine check`, installs the wheel and smoke-tests
   `--version`/`demo`, and runs the sdist's docs-link test.
+- A locator-aware quote test: every rule's quote must appear in the prompt section its source
+  locator names (Context, Objective, Style, Tone, Audience or Response), not merely somewhere in
+  the prompt. A regex-safety test also checks every shipped and example pattern.
 
 ## [1.0.1] - 2026-12-12
 
