@@ -26,6 +26,11 @@ The analysis is what the AI produced by following an SP 1353 prompt.
   column A.
 - **Rows:** a sheet may have at most 200,000 rows. A formatting-only cell far below the data
   makes the sheet look enormous to the reader; remove that formatting and try again.
+- **Header:** the header row is detected from the template's column names, so a title row above it
+  is skipped instead of being read as the header.
+- **Formulas:** csf-verify reads the value a spreadsheet application last calculated. A workbook
+  whose formula cells have no cached value is rejected with a clear error; open and save it in
+  Excel/LibreOffice, or paste the values.
 - **Columns:** the template's columns A to S. Column A holds the outcome ID (such as `GV.OC-01`)
   and column B its description. A CSV export works if it keeps the template's column headers.
 - **Other parts of the response:** the SP 1353 prompts also ask for a source register, an

@@ -187,10 +187,10 @@ function plus tests.
   It keeps the CSF 1.1 elements that CSF 2.0 withdrew, with NIST's reason, so the ID check can say
   where an outdated identifier went. Category order follows CSWP 29 Appendix A. Offline: nothing
   is downloaded at run time.
-- **Analysis tables:** openpyxl for XLSX, the stdlib csv module for CSV. Sheet, header row and column
-  letters come from the profile layout and can be overridden on the command line for non-template
-  layouts. Merged cells and line breaks inside cells are handled explicitly, since AI tools produce
-  both.
+- **Analysis tables:** openpyxl for XLSX, the stdlib csv module for CSV. Column letters come from
+  the profile layout; the header row is detected from the template's column names, so a title row
+  above it is skipped. Merged cells and line breaks inside cells are handled explicitly, since AI
+  tools produce both.
 - **Sources:** Markdown and TXT read directly; DOCX via python-docx; PDF via pypdf, keeping page
   numbers as anchors. Scanned PDFs without text are reported, not OCRed.
 - **Source register:** CSV with `id, title, path, type` (policy, requirement, risk register,
@@ -202,10 +202,15 @@ Two loader details come from the full prompts. UC2 asks the AI to emit its own s
 (part 1), so the loader parses that register from the output and checks it against the
 organization's real source list: a register entry with no matching document is itself a finding. The
 NIST Organizational Profile Template v1.0 is built in as a known layout (sheet "Current and Target
-Profile", header row 1, columns A–S, 134 outcome rows of which 106 are Subcategories), so users of
-the template need no column mapping.
+Profile", the header detected from its column names, columns A–S, 134 outcome rows of which 106 are
+Subcategories), so users of the template need no column mapping.
 
 Every loader accepts bytes as well as a path, so the browser build can reuse it.
+
+Loader limits: a sheet may have at most 200,000 rows (a formatting-only cell far below the data is
+rejected rather than read); a workbook with formula cells that have no cached value is rejected with
+a clear error; and user-supplied patterns that nest a quantifier inside a quantified group, or
+exceed 2,000 characters, are rejected when the config loads.
 
 ## AI-assisted layer
 
