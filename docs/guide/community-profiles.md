@@ -30,7 +30,7 @@ means the profile covers the whole Core.
 | [Incident Response](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (NIST SP 800-61 Rev. 3) | Final, Apr 2025 | [PDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf), `e5593d6bb85d` | 106 | None | Yes |
 | [Semiconductor Manufacturing](https://csrc.nist.gov/pubs/ir/8546/2pd) (NIST IR 8546) | Second public draft, Dec 2026 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8546.2pd.pdf), `3bc77d21b1f3` | 106 | None | Yes |
 | [Ransomware](https://csrc.nist.gov/pubs/ir/8374/r1/final) (NIST IR 8374 Rev. 1) | Final, Jun 2026 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8374r1.pdf), `f32db66cfa00` | 43 | None | Yes |
-| [Genomic Data](https://csrc.nist.gov/pubs/ir/8467/2pd) (NIST IR 8467) | Second public draft, Dec 2024 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8467.2pd.pdf), `573191dee67b` | 106 | 100 Privacy Framework 1.0 IDs | The CSF outcomes, yes. Privacy Framework outcomes are not checked |
+| [Genomic Data](https://csrc.nist.gov/pubs/ir/8467/2pd) (NIST IR 8467) | Second public draft, Dec 2024 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8467.2pd.pdf), `573191dee67b` | 106 | 100 Privacy Framework 1.0 IDs | The CSF outcomes, yes. Each of the 100 Privacy Framework rows is reported as an error (not a CSF outcome identifier), so a full profile fails `--fail-on error` |
 
 Reviewed from the publisher's page only, without the profile file:
 
@@ -72,7 +72,10 @@ its IDs, its text and its version, with a pinned source. The trade-off:
   CCM and CRI come with their own terms of use, which must allow redistribution before any of their
   text goes into csf-verify; without that, csf-verify could check only the IDs a user supplies.
 - **What happens today:** rows with IDs from those catalogs are reported by the Core ID check as
-  not CSF outcome identifiers, so they are visible, not silently accepted.
+  not CSF outcome identifiers, so they are visible, not silently accepted. These are errors, so a
+  profile with such rows fails the default `--fail-on error`; read them as expected findings. An
+  ID that starts like a CSF one (`ID.IM-P1`) is read whole and reported the same way (since
+  v1.0.1; before that it was read as the CSF Category `ID.IM`).
 
 The NIST Privacy Framework is the natural first candidate if this is taken on: it is free, it comes
 from NIST, and it uses the same Function, Category and Subcategory structure as the CSF.

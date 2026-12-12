@@ -81,3 +81,9 @@ For scripts and pipelines, `csf-verify check` exits with:
 
 Use `--fail-on warning` to fail on warnings too, or `--fail-on none` to always exit 0 when the
 check runs.
+
+Every deterministic finding counts toward the exit code, including findings labeled
+"Extension, not NIST guidance". The system-of-record comparisons (`records-agree`) are such
+extension checks: they run only when your `csf-verify.org.yaml` declares `record_checks`, and
+their findings are errors, so a mismatch fails `--fail-on error`. Only AI-assisted findings never
+affect the exit code.
