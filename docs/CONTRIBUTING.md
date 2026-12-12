@@ -19,8 +19,9 @@ traceability matter more than speed. This page covers what you need to know; the
 
 ## Reporting a problem
 
-- **Wrong or missing finding:** open an issue with the rule ID, a small synthetic file that shows
-  it, and what you expected.
+- **Wrong or missing finding, or a check that stops with an error:** open an issue with the rule
+  ID (or error code), a made-up sentence that reproduces it, what you expected, and the redacted
+  `bug-report.json` from `--report-bug`. See [Reporting a problem](guide/reporting-a-problem.md).
 - **Unclear documentation:** open an issue quoting the confusing part. Docs bugs are real bugs.
 - **Security problem:** don't open an issue; follow [SECURITY.md](SECURITY.md).
 

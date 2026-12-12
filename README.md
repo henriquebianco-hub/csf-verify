@@ -146,6 +146,7 @@ lists each one, what to do about it when you review a report, and the plan.
 
 ## Privacy, security and contributing
 
+- [Reporting a problem](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/reporting-a-problem.md): found a wrong or missed finding, or an error? Run the check again with `--report-bug` for a summary to attach to an issue, with no text from your files.
 - [Privacy](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/PRIVACY.md): csf-verify runs on your computer and sends nothing anywhere.
 - [Security policy](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/SECURITY.md): how to report a vulnerability privately.
 - [Contributing](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/CONTRIBUTING.md) and [code of conduct](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/CODE_OF_CONDUCT.md).

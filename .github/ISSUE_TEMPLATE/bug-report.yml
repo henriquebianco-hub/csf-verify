@@ -1,0 +1,67 @@
+name: Report a problem with a check
+description: A false alarm, a missed problem, or a check that stopped with an error. Your files stay on your computer.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. **Please do not attach or paste your real documents, analyses or reports, even edited.**
+        csf-verify can describe the problem without them: run the same check with `--report-bug` (or select
+        **Download a bug report** on the browser page) and read the `bug-report.json` it writes before sharing it.
+        See [Reporting a problem](https://henriquebianco-hub.github.io/csf-verify/guide/reporting-a-problem/).
+
+        A security problem does not belong here: follow the [security policy](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/SECURITY.md).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - False alarm (a finding that should not be there)
+        - Missed problem (a mistake with no finding)
+        - Error (the check stopped, or the report is broken)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID or error code
+      description: The rule behind the finding (for example `sp1353-ipd.uc2.citation-resolves`), the rule you expected to fire, or the `code` in the bug report's `error` block.
+      placeholder: sp1353-ipd.uc2.citation-resolves
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: A made-up sentence that reproduces it
+      description: Write a fictional cell or paragraph in the same form as the real one, and say which column or section it was in. Made-up names and facts only.
+      placeholder: |
+        Column H of GV.PO-01: "Partial — Staff review the fictional policy each quarter [POL-01 §2]."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: bundle
+    attributes:
+      label: bug-report.json
+      description: Paste the file here, or drag it into this box to attach it. Read it first; it should hold no text from your files.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: csf-verify version
+      description: "`csf-verify --version`, or the version at the top of the browser page. Also in bug-report.json."
+      placeholder: "1.0.2"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you submit
+      options:
+        - label: This issue contains no real organizational documents or text from them.
+          required: true
