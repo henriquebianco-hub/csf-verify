@@ -12,8 +12,10 @@ from importlib import resources
 # Two-digit Subcategory numbers are CSF 2.0's; one digit ("ID.AM-1") is CSF 1.1's. Both are read
 # whole, so a CSF 1.1 Subcategory is not mistaken for its Category. The ID must end the token: an
 # identifier from another catalog that starts like a CSF one ("ID.IM-P1", a Privacy Framework
-# outcome) is kept whole, so the Core ID check reports it instead of reading it as "ID.IM".
-OUTCOME_ID_RE = re.compile(r"^\s*([A-Z]{2}(?:\.[A-Z]{2}(?:-[A-Za-z0-9]+)?)?)(?![\w-]|\.\w)")
+# outcome) is kept whole, so the Core ID check reports it instead of reading it as "ID.IM". A full
+# stop ends the ID unless a digit follows it ("GV.OC-01.The mission" is GV.OC-01; "GV.OC-01.1" is
+# not a CSF ID). The group is atomic, so a rejected ID is never shortened to a shorter valid one.
+OUTCOME_ID_RE = re.compile(r"^\s*(?>([A-Z]{2}(?:\.[A-Z]{2}(?:-[A-Za-z0-9]+)?)?))(?![\w-]|\.\d)")
 CSF11_SUBCATEGORY_RE = re.compile(r"([A-Z]{2}\.[A-Z]{2})-(\d)")
 
 

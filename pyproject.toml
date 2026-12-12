@@ -69,7 +69,7 @@ packages = ["src/csf_verify"]
 "examples/device-lifecycle" = "csf_verify/_data/examples/device-lifecycle"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "profiles", "csf-verify-ui.sh", "csf-verify-ui.cmd", "schemas", "examples", "reference", "tests", "scripts", "docs", "LICENSE", "NOTICE", "README.md", "THIRD_PARTY.md", "CHANGELOG.md"]
+include = ["src", "profiles", "csf-verify-ui.sh", "csf-verify-ui.cmd", "schemas", "examples", "reference", "tests", "scripts", "docs", "LICENSE", "NOTICE", "README.md", "THIRD_PARTY.md", "CHANGELOG.md", "CLAUDE.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
