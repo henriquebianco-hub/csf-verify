@@ -24,6 +24,8 @@ The analysis is what the AI produced by following an SP 1353 prompt.
   which the SP 1353 prompts ask for. csf-verify looks for the sheet named
   "Current and Target Profile"; if there isn't one, it uses the first sheet with CSF outcome IDs in
   column A.
+- **Rows:** a sheet may have at most 200,000 rows. A formatting-only cell far below the data
+  makes the sheet look enormous to the reader; remove that formatting and try again.
 - **Columns:** the template's columns A to S. Column A holds the outcome ID (such as `GV.OC-01`)
   and column B its description. A CSV export works if it keeps the template's column headers.
 - **Other parts of the response:** the SP 1353 prompts also ask for a source register, an
@@ -153,6 +155,11 @@ citations:
     control: '(?P<id>\bREQ-[A-Z]{2}-[0-9]{2})\b'
     risk: '(?P<id>\bR-[0-9]{2})\b'
 ```
+
+Citation patterns are regular expressions, run on every cell. Python's `re` has no
+execution timeout, so a pattern that nests a quantifier inside a quantified group (for example
+`(a+)+`) or that is longer than 2,000 characters is rejected when the config loads. `claim_pattern`
+under `record_checks` is checked the same way.
 
 Working examples: [Use Case 2](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/csf-verify.org.yaml) and
 [Use Case 3](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/csf-verify.org.yaml) and

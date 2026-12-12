@@ -1,9 +1,10 @@
 # Known limitations
 
-An independent audit of v1.0.0 (December 2026) reported 14 findings. Releases 1.0.1 and 1.0.2 fixed
-five of them: a bare Column H rating (F2), citation checks that were skipped without saying so
-(F6), the label on the system-of-record checks (F7), documentation errors (F9), and outcome IDs
-from other catalogs read as CSF IDs (F13). This page lists what is still open. For each item it says what happens, what to do
+An independent audit of v1.0.0 (December 2026) reported 14 findings. Releases 1.0.1 and the 1.0.2 work fixed
+six of them: a bare Column H rating (F2), the Use Case 3 state that was matched anywhere in
+Column N (F4), citation checks that were skipped without saying so (F6), the label on the
+system-of-record checks (F7), documentation errors (F9), and outcome IDs from other catalogs read
+as CSF IDs (F13). This page lists what is still open. For each item it says what happens, what to do
 about it when you review a report, and what is planned.
 
 Each item keeps the audit's number (F1 to F14), so you can match it to the audit report.
@@ -14,7 +15,6 @@ Each item keeps the audit's number (F1 to F14), so you can match it to the audit
 | --- | --- | --- | --- |
 | [F1](#f1-combined-current-and-target-workbooks) | A workbook that holds both the Current and the Target Profile gets one warning about the other half | Mitigated | Optional input workbook to compare against (v1.3) |
 | [F3](#f3-absence-statements-and-the-citation-check) | Some uncited claims after "No ..." pass; some two-part absence statements are flagged | Partly fixed | Report mixed cells as warnings instead of passing them (v1.1) |
-| [F4](#f4-the-use-case-3-state-is-matched-anywhere-in-column-n) | Use Case 3 finds "addressed" or "not addressed" anywhere in Column N, not only as the row's state | Open | Read the state from the start of Column N, once, for all three rules (v1.1) |
 | [F5](#f5-note-a-is-read-differently-by-the-two-use-case-3-profiles) | The full and abbreviated Use Case 3 profiles read note (a) differently | Open | Use one reading in both profiles (v1.1) |
 | [F8](#f8-prompt-requirements-with-no-check) | Some prompt requirements have no check | Open | Add the deterministic ones (v1.1); the rest stay with the reviewer |
 | [F10](#f10-a-colon-or-hyphen-is-accepted-after-a-prefix) | A colon or hyphen is accepted where the prompt shows an em dash | By design | Keep; possibly a strict option later |
@@ -42,24 +42,13 @@ The Use Case 2 prompt says "An uncited assertion is a fabrication." A cell that 
 sources are silent ("No documented policy exists.") makes no claim, so it needs no citation.
 
 - **What happens now.** The exemption stops at a semicolon, a full stop, a question or exclamation
-  mark, or "but". It does not stop at "and" or a comma. So "No policy exists, and staff patch
-  monthly." passes without a citation, and "No policy exists; practice is unverified." is
+  mark, "but", or a newline. It does not stop at "and" or a comma. So "No policy exists, and staff
+  patch monthly." passes without a citation, and "No policy exists; practice is unverified." is
   flagged.
 - **What to do.** Read cells that start with "No", "None" or "The sources are silent" in full.
 - **Plan (v1.1).** Exempt only a cell that is one absence clause. Report a cell that adds another
   clause as a warning ("states an absence and another statement without a citation"), so neither
   case passes silently and neither fails a pipeline.
-
-## F4: The Use Case 3 state is matched anywhere in Column N
-
-The prompt asks for one state per row in Column N: Addressed, Partially addressed or Not addressed.
-
-- **What happens now.** Three rules look for the words anywhere in the cell. "Implement controls
-  so that identified gaps are addressed." passes, though it states no state. "Document why some
-  risks are not addressed by the current policy." gets three errors, though it is a valid target.
-- **What to do.** Check that each Column N cell opens with its state.
-- **Plan (v1.1).** Read the state once, from the start of Column N, and share it between the state
-  check, the "Best practice applied:" check and the Assumptions cross-check.
 
 ## F5: Note (a) is read differently by the two Use Case 3 profiles
 
@@ -88,6 +77,18 @@ csf-verify's checks are derived from the prompts. They do not cover every requir
 | Use Case 3: do not restate the requirement as the target; record rejected alternatives in Column S | Reviewer judgment; candidate for the optional AI checks |
 | Use Case 3, Assumptions (d) and (e): content, not only headings | Reviewer judgment |
 | Use Case 1: a citation for every evidentiary claim (checked per subsection today) | Reviewer judgment |
+
+
+## Workbook edge cases
+
+Two loader cases are not among the audit's numbered findings:
+
+- **Formula cells without a cached value.** openpyxl reads the value a spreadsheet application
+  last calculated. A workbook produced by a tool that wrote formulas and did not calculate them
+  has no value to read, so csf-verify now rejects it with a clear error instead of reporting the
+  cells as blank. Open and save the workbook in Excel/LibreOffice, or paste the values (P3).
+- **A title row above the header.** The header row is now detected from the template's column
+  names, so a title row above it is skipped instead of being read as the header (P4).
 
 ## F10: A colon or hyphen is accepted after a prefix
 

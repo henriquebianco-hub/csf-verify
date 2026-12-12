@@ -8,7 +8,7 @@
 # patterns. The organization declares its keys under `citations` in csf-verify.org.yaml, using
 # the kind names requirement and risk ("the specific requirement(s) and/or risk response(s)").
 id: sp1353-ipd-abbreviated.uc2
-version: 0.1.1
+version: 0.1.2
 title: "SP 1353 IPD, Use Case 2: Current State Profile (abbreviated slide prompt)"
 layer: baseline
 use_case: uc2
@@ -109,9 +109,9 @@ rules:
       columns: [G, H]
       level: all
       exempt_patterns:
-        - '(?i)^\s*(?:no|none)\b(?!.*\bbut\b)[^;.!?]*[.!?]?\s*$'
-        - '(?i)^(?!.*\bbut\b)[^;.!?]*\bnot addressed\b[^;.!?]*[.!?]?\s*$'
-        - '(?i)^(?!.*\bbut\b)[^;.!?]*\bsources? (?:are|is|were|was) (?:silent|thin)\b[^;.!?]*[.!?]?\s*$'
+        - '(?i)^\s*(?:no|none)\b(?!.*\bbut\b)[^;.!?\n]*[.!?]?\s*$'
+        - '(?i)^(?!.*\bbut\b)[^;.!?\n]*\bnot addressed\b[^;.!?\n]*[.!?]?\s*$'
+        - '(?i)^(?!.*\bbut\b)[^;.!?\n]*\bsources? (?:are|is|were|was) (?:silent|thin)\b[^;.!?\n]*[.!?]?\s*$'
     severity: error
     source:
       locator: "Objective"
@@ -120,7 +120,7 @@ rules:
       Cells whose whole text says the outcome is not addressed or that the sources are silent
       are exempt, since the Style asks: If an outcome is not addressed in the sources, say so
       plainly. A cell that goes on to a second clause or sentence (after a semicolon, a full
-      stop or "but") is not exempt.
+      stop, a newline or "but") is not exempt.
 
   - id: sp1353-ipd-abbreviated.uc2.assumptions-present
     title: The Assumptions & Evidence Gaps note is present

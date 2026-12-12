@@ -49,6 +49,22 @@ def _header_map(header: list[str], layout: LayoutSpec) -> dict[int, str]:
     return mapping
 
 
+def _header_index(grid: Grid, layout: LayoutSpec) -> int:
+    """The row that looks most like the template header (title rows above it are common)."""
+    wanted = {_norm(value) for value in layout.columns.values()}
+    default = layout.header_row - 1
+    best, best_score = default, 0
+    for i, row in enumerate(grid[:12]):
+        score = 0
+        for value in row:
+            text = value.strip()
+            if _norm(text) in wanted or re.fullmatch(r"[A-Z]{1,2}", text):
+                score += 1
+        if score > best_score:
+            best, best_score = i, score
+    return best if best_score >= 3 else default
+
+
 def _table_sheet(grids: dict[str, Grid], layout: LayoutSpec) -> str:
     if layout.sheet in grids:
         return layout.sheet
@@ -63,12 +79,13 @@ def _table_sheet(grids: dict[str, Grid], layout: LayoutSpec) -> str:
 
 
 def parse_rows(grid: Grid, sheet: str, layout: LayoutSpec) -> list[Row]:
-    header = grid[layout.header_row - 1] if len(grid) >= layout.header_row else []
+    header_index = _header_index(grid, layout)
+    header = grid[header_index] if header_index < len(grid) else []
     mapping = _header_map(header, layout)
     id_letter = layout.outcome_id_column
     text_letter = layout.outcome_text_column
     rows: list[Row] = []
-    for offset, grid_row in enumerate(grid[layout.header_row :], start=layout.header_row + 1):
+    for offset, grid_row in enumerate(grid[header_index + 1 :], start=header_index + 2):
         cells = {mapping.get(i, column_letter(i)): v for i, v in enumerate(grid_row) if v}
         raw_id = cells.get(id_letter, "")
         if not raw_id:

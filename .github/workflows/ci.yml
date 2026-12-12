@@ -60,6 +60,30 @@ jobs:
           path: site/
           retention-days: 14
 
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked
+      - run: uv build
+      - run: uv run --with twine twine check dist/*
+      - name: Install the wheel and smoke-test it
+        run: |
+          uv venv /tmp/wheel
+          uv pip install --python /tmp/wheel/bin/python dist/*.whl
+          /tmp/wheel/bin/csf-verify --version
+          /tmp/wheel/bin/csf-verify demo --out /tmp/demo
+          test -s /tmp/demo/report.html
+      - name: The sdist's docs links resolve
+        run: |
+          mkdir /tmp/sdist
+          tar xzf dist/*.tar.gz -C /tmp/sdist
+          cd /tmp/sdist/csf_verify-*
+          uv run --no-project --with pytest pytest tests/test_docs_links.py -q
+
   browser:
     runs-on: ubuntu-latest
     steps:

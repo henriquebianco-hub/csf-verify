@@ -18,6 +18,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from csf_verify.models import Layer, ProfileRef, RuleSource, Severity
+from csf_verify.regex_safety import problem as regex_problem
 
 
 class _Strict(BaseModel):
@@ -91,7 +92,15 @@ class CitationsSpec(_Strict):
     @classmethod
     def _patterns_compile(cls, v: dict[str, str]) -> dict[str, str]:
         for kind, pattern in v.items():
-            rx = re.compile(pattern)
+            issue = regex_problem(pattern)
+            if issue is not None:
+                raise ValueError(f"citation pattern {kind!r} {issue}")
+            try:
+                rx = re.compile(pattern)
+            except re.error as exc:
+                raise ValueError(
+                    f"citation pattern {kind!r} is not a valid regular expression: {exc}"
+                ) from exc
             if "id" not in rx.groupindex:
                 raise ValueError(f"citation pattern {kind!r} needs a named group 'id'")
         return v

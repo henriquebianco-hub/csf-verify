@@ -12,6 +12,10 @@ from csf_verify.loaders import InputFile, clean_text
 
 Grid = list[list[str]]
 
+# A CSF analysis has 134 rows and a system-of-record file is far smaller. A formatted-only cell
+# far below the data makes openpyxl report a huge max_row; reading it would use gigabytes.
+MAX_SHEET_ROWS = 200_000
+
 
 class TableError(ValueError):
     pass
@@ -29,19 +33,37 @@ def read_grids(file: InputFile) -> dict[str, Grid]:
     tools often merge cells and each covered row should read as written.
     """
     if file.suffix in (".xlsx", ".xlsm"):
-        return _read_xlsx(file.data)
+        return _read_xlsx(file.data, file.name)
     if file.suffix in (".csv", ".txt"):
         return {file.stem: _read_csv(file.data)}
     raise TableError(f"{file.name}: unsupported table format {file.suffix!r} (use .xlsx or .csv)")
 
 
-def _read_xlsx(data: bytes) -> dict[str, Grid]:
+def _read_xlsx(data: bytes, name: str = "workbook") -> dict[str, Grid]:
     try:
         wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
+        wb_formulas = openpyxl.load_workbook(io.BytesIO(data), data_only=False)
     except Exception as exc:  # openpyxl raises several unrelated types
         raise TableError(f"cannot read workbook: {exc}") from exc
     grids: dict[str, Grid] = {}
     for ws in wb.worksheets:
+        if ws.max_row > MAX_SHEET_ROWS:
+            raise TableError(
+                f"{name}: sheet {ws.title!r} has {ws.max_row} rows; the limit is "
+                f"{MAX_SHEET_ROWS}. Remove formatting from the empty rows below the data."
+            )
+        uncached = [
+            c.coordinate
+            for row in wb_formulas[ws.title].iter_rows()
+            for c in row
+            if c.data_type == "f" and ws[c.coordinate].value is None
+        ]
+        if uncached:
+            raise TableError(
+                f"{name}: {len(uncached)} formula cell(s) have no cached value (for example "
+                f"{ws.title}!{uncached[0]}). Open and save the workbook in Excel/LibreOffice, "
+                "or paste the values, then try again."
+            )
         grid: Grid = [
             [clean_text(v) for v in row]
             for row in ws.iter_rows(min_row=1, max_row=ws.max_row, values_only=True)

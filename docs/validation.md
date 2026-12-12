@@ -122,7 +122,7 @@ Profile `sp1353-ipd.uc1` 0.1.0.
 
 ### SP 1353 IPD, Use Case 2: Current State Profile (full prompt)
 
-Profile `sp1353-ipd.uc2` 0.1.1.
+Profile `sp1353-ipd.uc2` 0.1.2.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ Profile `sp1353-ipd.uc2` 0.1.1.
 
 ### SP 1353 IPD, Use Case 3: Target State Profile (full prompt)
 
-Profile `sp1353-ipd.uc3` 0.1.1.
+Profile `sp1353-ipd.uc3` 0.1.2.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
@@ -163,7 +163,7 @@ Profile `sp1353-ipd.uc3` 0.1.1.
 | [`sp1353-ipd.uc3.m-subcategory-blank`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3m-subcategory-blank)<br>Column M (Target CSF Tier) is blank on Subcategory rows | error | Objective 1 (Column M): “Functions and Categories only (1–4). Leave blank at Subcategory level” | UC3 example, PR.AA-01 | [cell_blank unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_cell_blank.py) |
 | [`sp1353-ipd.uc3.m-rollup-filled`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3m-rollup-filled)<br>Column M (Target CSF Tier) is set on every Function and Category row | error | Style (Function and Category rows): “Set Target CSF Tier here.” | UC3 example, RS.MA | [cell_not_blank unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_cell_not_blank.py) |
 | [`sp1353-ipd.uc3.m-values`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3m-values)<br>Column M (Target CSF Tier) is 1, 2, 3 or 4 | error | Objective 1 (Column M): “Functions and Categories only (1–4). Leave blank at Subcategory level” | UC3 example, DE | [allowed_prefix unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_allowed_prefix.py) |
-| [`sp1353-ipd.uc3.n-state`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3n-state)<br>Column N states Addressed, Partially addressed or Not addressed | error | Objective 3 (epistemic state): “**3. Assign one epistemic state per row** and make it visible in N:” | UC3 example, ID.AM-02 | [text_pattern unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_text_pattern.py) |
+| [`sp1353-ipd.uc3.n-state`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3n-state)<br>Column N opens with Addressed, Partially addressed or Not addressed | error | Objective 3 (epistemic state): “**3. Assign one epistemic state per row** and make it visible in N:” | UC3 example, ID.AM-02 | [allowed_prefix unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_allowed_prefix.py) |
 | [`sp1353-ipd.uc3.not-addressed-best-practice`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3not-addressed-best-practice)<br>A Not addressed row proposes its target only as "Best practice applied:" | error | Objective 3 (Not addressed): “Only then propose a target, and only prefixed `Best practice applied:` with the standard named.” | UC3 example, DE.CM-02 | [text_pattern unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_text_pattern.py) |
 | [`sp1353-ipd.uc3.best-practice-names-standard`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3best-practice-names-standard)<br>"Best practice applied:" names the standard applied | warning | Objective 3 (Not addressed): “Only then propose a target, and only prefixed `Best practice applied:` with the standard named.” | UC3 example, RS.MI-02 | [text_pattern unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_text_pattern.py) |
 | [`sp1353-ipd.uc3.n-no-citations`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3n-no-citations)<br>Column N carries no citations; they go in column Q | error | Objective 1 (Column Q); Style (Column N): “**All citations go here, not inline in N**” | UC3 example, PR.DS-02 | [citation_absent unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_absent.py) |
@@ -203,7 +203,7 @@ Profile `sp1353-ipd-abbreviated.uc1` 0.1.0.
 
 ### SP 1353 IPD, Use Case 2: Current State Profile (abbreviated slide prompt)
 
-Profile `sp1353-ipd-abbreviated.uc2` 0.1.1.
+Profile `sp1353-ipd-abbreviated.uc2` 0.1.2.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |

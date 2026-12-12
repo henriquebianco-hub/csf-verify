@@ -16,3 +16,6 @@ test-results/
 /report/
 site/
 .venv-ui/
+.hypothesis/
+.mutmut-cache
+/mutants/

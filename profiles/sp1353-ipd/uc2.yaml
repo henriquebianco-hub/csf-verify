@@ -4,7 +4,7 @@
 # Organization specifics (citation keys beyond the prompt's defaults, risk register columns,
 # record comparisons) belong in csf-verify.org.yaml, not here.
 id: sp1353-ipd.uc2
-version: 0.1.1
+version: 0.1.2
 title: "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)"
 layer: baseline
 use_case: uc2
@@ -145,8 +145,8 @@ rules:
       level: subcategory
       exempt_prefixes: [Undetermined, Gap, "Not applicable"]
       exempt_patterns:
-        - '(?i)^\s*(?:no|none)\b(?!.*\bbut\b)[^;.!?]*[.!?]?\s*$'
-        - '(?i)^(?!.*\bbut\b)[^;.!?]*\bsources? (?:are|is|were|was) silent\b[^;.!?]*[.!?]?\s*$'
+        - '(?i)^\s*(?:no|none)\b(?!.*\bbut\b)[^;.!?\n]*[.!?]?\s*$'
+        - '(?i)^(?!.*\bbut\b)[^;.!?\n]*\bsources? (?:are|is|were|was) silent\b[^;.!?\n]*[.!?]?\s*$'
     severity: error
     source:
       locator: "Context (Evidence rules); Style"
@@ -156,7 +156,7 @@ rules:
       Not applicable, and cells whose whole text is one absence statement (beginning "No" or
       "None", or saying the sources are silent), since the Style asks: Where sources are
       silent, say so plainly rather than filling the cell. A cell that goes on to a second
-      clause or sentence (after a semicolon, a full stop or "but") is not exempt, because that
+      clause or sentence (after a semicolon, a full stop, a newline or "but") is not exempt, because that
       clause can carry an uncited claim.
 
   - id: sp1353-ipd.uc2.citation-resolves

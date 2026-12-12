@@ -48,6 +48,23 @@ Before opening a pull request:
 
 Commits use the imperative mood ("Add UC1 section check") and hold one logical change each.
 
+## Mutation testing (optional)
+
+`mutmut` is not a project dependency. To check that the tests notice small code changes, install it
+into the project environment and run a session:
+
+```bash
+uv pip install mutmut
+.venv/bin/mutmut run --max-children 2
+```
+
+`[tool.mutmut]` in `pyproject.toml` copies `profiles/`, `schemas/`, `reference/` and `examples/`
+into the mutation workspace. A full run is slow; focus it by adding `only_mutate` and
+`pytest_add_cli_args_test_selection` to that table, for example on one check module and its tests.
+The v1.0.2 work ran a focused session on `src/csf_verify/checks/word_limit.py`: 40 mutants, all
+killed. Two initially survived because the tests checked the count but not the finding's column
+and evidence; both are asserted now.
+
 ## License
 
 By contributing, you agree that your contribution is licensed under the

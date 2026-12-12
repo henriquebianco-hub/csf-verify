@@ -13,6 +13,23 @@ versioning. Profiles carry their own versions, recorded in every report.
   not a CSF ID).
 - **The source package's own tests pass.** `docs/CONTRIBUTING.md` links to `CLAUDE.md`, which was
   missing from the sdist, so one docs-link test failed when run from the sdist (since 1.0.0).
+- A malformed regular expression in `csf-verify.org.yaml` (in `citations` or
+  `record_checks.claim_pattern`) is now a one-line input error with exit status 2, not a traceback.
+- A user-supplied pattern that nests a quantifier inside a quantified group (for example
+  `(a+)+`), or that is longer than 2,000 characters, is rejected when the config loads. Python's
+  `re` has no timeout, and such a pattern can hang on one long cell.
+- A workbook sheet with more than 200,000 rows is rejected with a clear error instead of being
+  read; a formatting-only cell far below the data no longer makes the run exhaust memory.
+- A newline now ends the citation exemption for "No ..." and "sources are silent" cells, so a
+  claim on the next line is no longer exempt (the exemption still does not stop at "and" or a
+  comma; see the known limitations).
+- A workbook with formula cells that have no cached value is rejected with a clear error instead
+  of reporting those cells as blank.
+- The header row is detected from the template's column names, so a title row above the header is
+  skipped instead of being read as the header and the real header as data.
+- Use Case 3 reads the epistemic state from the start of Column N: prose that mentions
+  "addressed" no longer satisfies the state check, and "not addressed" only counts as the first
+  clause. The "Best practice applied:" and Assumptions cross-checks use the same rule.
 
 ### Added
 
@@ -28,6 +45,32 @@ versioning. Profiles carry their own versions, recorded in every report.
   page explains it.
 - **Known limitations page.** Every audit finding that is still open, what it does, what to do
   about it when reviewing a report, and the plan for it.
+- Regression tests for the audit findings and corner cases (`tests/regressions/`) and property-based
+  tests for the ID, prefix, word-count, citation and fuzzy helpers (`tests/property/`).
+  `hypothesis` is a development dependency.
+- Adversarial workbook/CSV matrix (merged cells, hidden sheets, formulas, Unicode, error values,
+  dates, duplicate IDs, long cells, blank headers, title rows), boundary tests for word limits,
+  thresholds, row sets and record messages, encoding tests, and a CSV-vs-XLSX differential.
+- A Core snapshot test: the vendored data is pinned to the CPRT export's SHA-256 and every
+  Function, Category and Subcategory text matches the export; 134 current and 91 withdrawn elements.
+- A CI `release` job: builds the wheel and sdist, `twine check`, installs the wheel and smoke-tests
+  `--version`/`demo`, and runs the sdist's docs-link test.
+- A locator-aware quote test: every rule's quote must appear in the prompt section its source
+  locator names (Context, Objective, Style, Tone, Audience or Response), not merely somewhere in
+  the prompt. A regex-safety test also checks every shipped and example pattern.
+- A coverage guard: every rule in every profile appears in its generated rule page, and the
+  known-limitations page lists the prompt requirements that have no check (F8).
+- The known-limitations page now records the formula-cell (P3) and title-row (P4) loader cases.
+- Mutation testing: a focused `mutmut` session on `word_limit.py` killed all 40 mutants. Two
+  initially survived because the tests checked the count but not the finding's column and
+  evidence; both are asserted now. `[tool.mutmut]` records the optional configuration and
+  CONTRIBUTING explains how to run it.
+
+### Changed
+
+- Profiles `sp1353-ipd.uc2`, `sp1353-ipd-abbreviated.uc2` and `sp1353-ipd.uc3` move to version
+  0.1.2. The known-limitations page drops the fixed Use Case 3 state item (F4) and describes the
+  formula-cell and title-row behaviour as it now works.
 
 ## [1.0.1] - 2026-12-12
 
