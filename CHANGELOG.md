@@ -3,6 +3,21 @@
 All notable changes to csf-verify. The format follows Keep a Changelog; versions follow semantic
 versioning. Profiles carry their own versions, recorded in every report.
 
+## [Unreleased]
+
+### Fixed
+
+- **Fewer false alarms on real AI output (Use Case 2).** Tested on three real model answers to
+  NIST's Use Case 2 full prompt on NIST's Halverston files, 36 of 37 findings were false alarms.
+  Profile `sp1353-ipd.uc2` 0.1.3 changes three rules:
+  - `scope-fence-terms` looks for advice ("we recommend", "the bank should", "high priority"),
+    not the bare words "remediation", "recommend" and "prioritize", which policies use too.
+  - `open-risk-not-control` skips GV.RM-06 and ID.RA-03 to ID.RA-06. For those outcomes a risk
+    register entry shows that a risk was recorded, not that a control works. The check type
+    has a new `exempt_outcomes` parameter.
+  - `citation-required` treats "Sources silent: ..." and "Neither ... nor ..." as absence
+    statements, and accepts named risk keys such as `RR-METH`.
+
 ## [1.0.2] - 2026-12-12
 
 ### Fixed

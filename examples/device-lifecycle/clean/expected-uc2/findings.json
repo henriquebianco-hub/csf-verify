@@ -60,7 +60,7 @@
     "sp1353-ipd.uc2.citation-required": {
       "check": "citation_required",
       "layer": "baseline",
-      "notes": "Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells whose whole text is one absence statement (beginning \"No\" or \"None\", or saying the sources are silent), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that goes on to a second clause or sentence (after a semicolon, a full stop, a newline or \"but\") is not exempt, because that clause can carry an uncited claim.",
+      "notes": "Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells whose whole text is one absence statement (beginning \"No\", \"None\" or \"Neither ... nor\", or saying the sources are silent, as in \"Sources silent: ...\"), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that goes on to a second clause or sentence (after a semicolon, a full stop, a newline or \"but\") is not exempt, because that clause can carry an uncited claim.",
       "profile": "sp1353-ipd.uc2",
       "severity": "error",
       "source": {
@@ -172,7 +172,7 @@
     "sp1353-ipd.uc2.open-risk-not-control": {
       "check": "risk_entry_as_evidence",
       "layer": "baseline",
-      "notes": "Needs the organization's risk register (--risk-register) to read each entry's status. The register's column names can be set in csf-verify.org.yaml.",
+      "notes": "Needs the organization's risk register (--risk-register) to read each entry's status. The register's column names can be set in csf-verify.org.yaml. The rule applies where a register entry is cited as evidence of a control, since the same Evidence rules say the register \"evidences practice (column H) where it describes implemented treatment\". It skips GV.RM-06 and ID.RA-03 to ID.RA-06, whose outcomes are the recording, assessment, prioritization and tracking of risks: there a register entry shows the risk was recorded, whatever its treatment status. Found on real model output (Dec 2026), where every model cited register entries under ID.RA-03 \"threats ... are identified and recorded\".",
       "profile": "sp1353-ipd.uc2",
       "severity": "error",
       "source": {
@@ -242,7 +242,7 @@
     "sp1353-ipd.uc2.scope-fence-terms": {
       "check": "forbidden_terms",
       "layer": "baseline",
-      "notes": "Heuristic word search; a human should confirm each hit.",
+      "notes": "Heuristic word search; a human should confirm each hit. Recommendations and prioritization are matched by advice-shaped phrasing (\"we recommend\", \"the bank should\", \"high priority\") rather than the bare words, because cells that describe the organization's own policy (\"requires prioritized remediation\") are current-state content. Narrowed in Dec 2026 after the bare words gave 21 false alarms on three real model outputs.",
       "profile": "sp1353-ipd.uc2",
       "severity": "warning",
       "source": {
@@ -532,7 +532,7 @@
         "id": "sp1353-ipd.uc2",
         "layer": "baseline",
         "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-        "version": "0.1.2"
+        "version": "0.1.3"
       }
     ],
     "prompt_variant": "full",

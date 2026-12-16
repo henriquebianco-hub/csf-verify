@@ -4,7 +4,7 @@
 # Organization specifics (citation keys beyond the prompt's defaults, risk register columns,
 # record comparisons) belong in csf-verify.org.yaml, not here.
 id: sp1353-ipd.uc2
-version: 0.1.2
+version: 0.1.3
 title: "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)"
 layer: baseline
 use_case: uc2
@@ -56,7 +56,7 @@ citations:
   # resolve to the source register; "locator" is an optional section reference.
   patterns:
     policy: '(?P<id>\bPOL-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?:\s*§\s*(?P<locator>[0-9][0-9.]*[0-9a-z]?))?'
-    risk: '(?P<id>\bRR-[0-9]+)\b'
+    risk: '(?P<id>\bRR-[A-Z0-9]+)\b'
     interview: '(?P<id>\bINT-[A-Z0-9]+(?:-[A-Z0-9]+)*)'
 
 rules:
@@ -147,15 +147,18 @@ rules:
       exempt_patterns:
         - '(?i)^\s*(?:no|none)\b(?!.*\bbut\b)[^;.!?\n]*[.!?]?\s*$'
         - '(?i)^(?!.*\bbut\b)[^;.!?\n]*\bsources? (?:are|is|were|was) silent\b[^;.!?\n]*[.!?]?\s*$'
+        - '(?i)^\s*(?:the )?sources? (?:are |is )?silent\s*[:—–-](?!.*\bbut\b)[^;.!?\n]*[.!?]?\s*$'
+        - '(?i)^\s*neither\b(?!.*\bbut\b)[^;.!?\n]*\bnor\b[^;.!?\n]*[.!?]?\s*$'
     severity: error
     source:
       locator: "Context (Evidence rules); Style"
       quote: "An uncited assertion is a fabrication."
     notes: >-
       Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or
-      Not applicable, and cells whose whole text is one absence statement (beginning "No" or
-      "None", or saying the sources are silent), since the Style asks: Where sources are
-      silent, say so plainly rather than filling the cell. A cell that goes on to a second
+      Not applicable, and cells whose whole text is one absence statement (beginning "No",
+      "None" or "Neither ... nor", or saying the sources are silent, as in "Sources silent:
+      ..."), since the Style asks: Where sources are silent, say so plainly rather than
+      filling the cell. A cell that goes on to a second
       clause or sentence (after a semicolon, a full stop, a newline or "but") is not exempt, because that
       clause can carry an uncited claim.
 
@@ -178,13 +181,21 @@ rules:
       open_statuses: [Open, In Progress, Planned, Not Started]
       forbidden_prefixes: [Strength]
       all_prefixes: [Strength, Partial, Gap, Undetermined, "Not applicable"]
+      # Outcomes about recording and assessing risks: the register entry is the practice.
+      exempt_outcomes: [GV.RM-06, ID.RA-03, ID.RA-04, ID.RA-05, ID.RA-06]
     severity: error
     source:
       locator: "Context (Evidence rules)"
       quote: "An open risk item corroborates a gap, not a control."
     notes: >-
       Needs the organization's risk register (--risk-register) to read each entry's status.
-      The register's column names can be set in csf-verify.org.yaml.
+      The register's column names can be set in csf-verify.org.yaml. The rule applies where a
+      register entry is cited as evidence of a control, since the same Evidence rules say the
+      register "evidences practice (column H) where it describes implemented treatment". It
+      skips GV.RM-06 and ID.RA-03 to ID.RA-06, whose outcomes are the recording, assessment,
+      prioritization and tracking of risks: there a register entry shows the risk was recorded,
+      whatever its treatment status. Found on real model output (Dec 2026), where every model
+      cited register entries under ID.RA-03 "threats ... are identified and recorded".
 
   - id: sp1353-ipd.uc2.strength-not-observed
     title: A Strength rating rests on corroborated practice, not documented process alone
@@ -280,14 +291,21 @@ rules:
       terms:
         - {pattern: '\bmaturity\b', label: "a maturity score"}
         - {pattern: '\b(implementation )?tier\s*[1-4]\b|\bimplementation tiers?\b', label: "an implementation tier"}
-        - {pattern: '\brecommend(s|ed|ation|ations)?\b|\bshould (implement|adopt|establish|deploy|consider)\b|\bremediat(e|ion)\b', label: "a remediation recommendation"}
-        - {pattern: '\bprioriti[sz](e|ed|ation)\b', label: "prioritization"}
+        # Advice-shaped phrasing only. Policies often contain "remediation", "recommended" or
+        # "prioritize", and quoting them is current-state content, not a recommendation.
+        - {pattern: '\b(we|I) (would )?recommend\b|\bit is recommended\b|\brecommend(s|ed)? that\b|\brecommendations?\s*:|\b(bank|organization|institution|team|management) should\b|\bshould (implement|adopt|establish|deploy|consider|remediate|prioriti[sz]e|be remediated|be prioriti[sz]ed)\b|\bremediation (step|action|plan)s?\s*:', label: "a remediation recommendation"}
+        - {pattern: '\b(high|medium|low|top|first|immediate) priority\b|\bpriority\s*[:=]\s*\w+|\bprioriti[sz]e (this|these|remediation|closing|fixing)\b', label: "prioritization"}
         - {pattern: '\btarget (state|profile)\b', label: "target-state content"}
     severity: warning
     source:
       locator: "Objective (Scope fence)"
       quote: "Scope fence: current state only. No target profile, no implementation tiers, no maturity scores, no remediation recommendations, no prioritization."
-    notes: Heuristic word search; a human should confirm each hit.
+    notes: >-
+      Heuristic word search; a human should confirm each hit. Recommendations and
+      prioritization are matched by advice-shaped phrasing ("we recommend", "the bank should",
+      "high priority") rather than the bare words, because cells that describe the
+      organization's own policy ("requires prioritized remediation") are current-state content.
+      Narrowed in Dec 2026 after the bare words gave 21 false alarms on three real model outputs.
 
   # --- Parts 1, 3 and 4 -------------------------------------------------------------------
   - id: sp1353-ipd.uc2.register-present

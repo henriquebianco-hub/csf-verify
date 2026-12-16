@@ -1520,7 +1520,7 @@
     },
     "params_risk_entry_as_evidence": {
       "additionalProperties": false,
-      "description": "``column``: the practice cell. ``citation_kind``: the citation kind that names risk register entries. ``open_statuses``: risk statuses that mean the risk is not yet treated. ``forbidden_prefixes``: ratings that claim a working control. ``all_prefixes``: every prefix the column may use.",
+      "description": "``column``: the practice cell. ``citation_kind``: the citation kind that names risk register entries. ``open_statuses``: risk statuses that mean the risk is not yet treated. ``forbidden_prefixes``: ratings that claim a working control. ``all_prefixes``: every prefix the column may use. ``exempt_outcomes``: outcomes whose subject is the recording or assessment of risks themselves, where citing a register entry shows that the risk was recorded rather than that a control works.",
       "properties": {
         "all_prefixes": {
           "items": {
@@ -1537,6 +1537,13 @@
         "column": {
           "title": "Column",
           "type": "string"
+        },
+        "exempt_outcomes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exempt Outcomes",
+          "type": "array"
         },
         "forbidden_prefixes": {
           "items": {
