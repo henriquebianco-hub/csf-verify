@@ -23,7 +23,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | Tool | csf-verify 1.0.2 |
 | Use case | uc2 (full prompt) |
 | Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc2 0.1.2 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc2 0.1.3 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |
@@ -86,7 +86,7 @@ Findings about the analysis as a whole (not one row): 1
 | 26 | DE.AE-07 | H107 | ✕ Error | Baseline | `sp1353-ipd.uc2.assumptions-cover-flagged-rows` | DE.AE-07 is rated Undetermined but is not in the assumptions & evidence gaps table. |
 | 27 | DE.CM-06 | — | ✕ Error | Baseline | `sp1353-ipd.uc2.row-set` | DE.CM-06 is missing; the table must list all 106 subcategory rows. |
 | 28 | RS.MA-02 | A113 | ✕ Error | Baseline | `sp1353-ipd.uc2.row-set` | RS.MA-02 is out of Core order; it should come before RS.MA-03. |
-| 29 | RS.MI-01 | H125 | ! Warning | Baseline | `sp1353-ipd.uc2.scope-fence-terms` | Column H for RS.MI-01 reads like a remediation recommendation ('recommend'), which this use case leaves out. |
+| 29 | RS.MI-01 | H125 | ! Warning | Baseline | `sp1353-ipd.uc2.scope-fence-terms` | Column H for RS.MI-01 reads like a remediation recommendation ('we recommend'), which this use case leaves out. |
 | 30 | RC.CO-04 | G137 | ✕ Error | Baseline | `sp1353-ipd.uc2.no-blank` | Column G (Current Policies, Processes, and Procedures) is blank for RC.CO-04. |
 
 ## Finding details
@@ -448,7 +448,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > RS.MA-02
 
-### 29. ! Warning: Column H for RS.MI-01 reads like a remediation recommendation ('recommend'), which this use case leaves out.
+### 29. ! Warning: Column H for RS.MI-01 reads like a remediation recommendation ('we recommend'), which this use case leaves out.
 
 - Finding ID: `e0f0c4f6c4e1`
 - Layer: Baseline (NIST as written)

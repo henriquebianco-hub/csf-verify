@@ -122,7 +122,7 @@ Profile `sp1353-ipd.uc1` 0.1.0.
 
 ### SP 1353 IPD, Use Case 2: Current State Profile (full prompt)
 
-Profile `sp1353-ipd.uc2` 0.1.2.
+Profile `sp1353-ipd.uc2` 0.1.3.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |

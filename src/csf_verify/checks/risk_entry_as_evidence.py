@@ -16,13 +16,16 @@ class P(LevelParams):
     """``column``: the practice cell. ``citation_kind``: the citation kind that names risk
     register entries. ``open_statuses``: risk statuses that mean the risk is not yet treated.
     ``forbidden_prefixes``: ratings that claim a working control. ``all_prefixes``: every
-    prefix the column may use."""
+    prefix the column may use. ``exempt_outcomes``: outcomes whose subject is the recording
+    or assessment of risks themselves, where citing a register entry shows that the risk was
+    recorded rather than that a control works."""
 
     column: str
     citation_kind: str = "risk"
     open_statuses: list[str]
     forbidden_prefixes: list[str]
     all_prefixes: list[str] = Field(default_factory=list)
+    exempt_outcomes: list[str] = Field(default_factory=list)
 
 
 def _lookup(ctx: CheckContext, target: str) -> Record | None:
@@ -47,7 +50,10 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
         return []
     open_statuses = {s.lower() for s in p.open_statuses}
     out: list[Finding] = []
+    exempt = set(p.exempt_outcomes)
     for row in ctx.rows(p.level):
+        if row.outcome_id in exempt:
+            continue
         text = row.cell(p.column)
         prefix = split_prefix(text, p.all_prefixes or p.forbidden_prefixes)[0]
         if prefix not in p.forbidden_prefixes:
