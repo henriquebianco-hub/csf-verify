@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-pRUuNbgBmuyacor/6sptdkX/KOe8OCvJFbNI+cWAsJo='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-mobA/vw9m60OZ0gnxalggCVjv022bwzL93xP+nPasMA='; base-uri 'none'; form-action 'none'">
 <meta name="generator" content="csf-verify 1.0.2">
 <meta name="referrer" content="no-referrer">
 <title>csf-verify review report: analysis-uc3-clean.xlsx</title>
@@ -27,10 +27,11 @@
   --fill-missing: #ffffff;
   color-scheme: light dark;
 }
-/* Dark theme follows the system setting (R15). Severity colors stay the same: their badges and
-   chart fills carry dark text, which meets AA on them in both themes. */
+/* Dark theme follows the system setting (R15), unless the reader picks one with the theme
+   button (data-theme on the root). Severity colors stay the same: their badges and chart fills
+   carry dark text, which meets AA on them in both themes. */
 @media screen and (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ink: #ececec;
     --muted: #b8b8b8;
     --line: #5a5a5a;
@@ -44,6 +45,24 @@
     --fill-none: #2e2e2e;
     --fill-missing: #161616;
   }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #ececec;
+    --muted: #b8b8b8;
+    --line: #5a5a5a;
+    --bg: #161616;
+    --panel: #242424;
+    --link: #8ab8ff;
+    --focus: #8ab8ff;
+    --error-tint: #3d2414;
+    --warning-tint: #3b2e10;
+    --info-tint: #14303f;
+    --fill-none: #2e2e2e;
+    --fill-missing: #161616;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
 }
 /* Chart colors that follow the theme (CSS overrides the SVG presentation attributes, which
    remain as the fallback). */
@@ -96,7 +115,17 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
 .tile.sev-error { border-left: 6px solid var(--error); }
 .tile.sev-warning { border-left: 6px solid var(--warning); }
 .tile.sev-info { border-left: 6px solid var(--info); }
+.tile.tile-attn { border-left: 6px solid var(--ink); }
 .layers { padding-left: 1.2rem; }
+.verdict { margin: 1.5rem 0 0; padding: 0.75rem 1rem; border: 1px solid var(--line); border-left: 8px solid var(--line); border-radius: 6px; background: var(--panel); }
+.verdict p { margin: 0.25rem 0; }
+.verdict-headline { font-size: 1.2rem; font-weight: 700; }
+.verdict-error { border-left-color: var(--error); background: var(--error-tint); }
+.verdict-warning { border-left-color: var(--warning); background: var(--warning-tint); }
+.verdict-clean { border-left-color: var(--ink); }
+.theme { margin: 0 0 0.5rem; }
+.as-table { margin: 0.5rem 0 0; max-width: 760px; }
+.as-table summary { cursor: pointer; color: var(--link); }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
 thead th { border-bottom: 2px solid var(--ink); white-space: nowrap; }
@@ -168,6 +197,7 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
 <header class="page-header">
   <p class="eyebrow">csf-verify 1.0.2 · Use case UC3 · full prompt</p>
   <h1>Review report: analysis-uc3-clean.xlsx</h1>
+  <p class="theme js-only" hidden><button type="button" id="theme-toggle" aria-describedby="theme-hint">Theme: system</button> <span id="theme-hint" class="hint">Switches between the system setting, light and dark.</span></p>
   
   <blockquote class="qualified">
     <p>“AI-generated content should always be reviewed by qualified personnel.”</p>
@@ -176,10 +206,19 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
 </header>
 
 <main>
+<section id="verdict" class="verdict verdict-clean" aria-labelledby="h-verdict">
+  <h2 id="h-verdict" class="visually-hidden">Result</h2>
+  <p class="verdict-headline"><span class="sym" aria-hidden="true">✓</span> No errors or warnings from the checks that ran.</p>
+  
+  <p>This does not show that every row is right, and it is not a compliance determination. A qualified reviewer still reads the analysis.</p>
+  
+</section>
+
 <section id="summary" aria-labelledby="h-summary">
   <h2 id="h-summary">Summary</h2>
   <ul class="tiles">
     <li class="tile"><span class="tile-n">134</span> <span class="tile-l">rows checked</span></li>
+    <li class="tile"><span class="tile-n">0</span> <span class="tile-l">rows with an error</span></li>
     <li class="tile"><span class="tile-n">0</span> <span class="tile-l">findings</span></li>
     
     <li class="tile sev-error"><span class="tile-n"><span class="sym" aria-hidden="true">✕</span> 0</span> <span class="tile-l">errors</span></li>
@@ -187,6 +226,8 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
     <li class="tile sev-warning"><span class="tile-n"><span class="sym" aria-hidden="true">!</span> 0</span> <span class="tile-l">warnings</span></li>
     
     <li class="tile sev-info"><span class="tile-n"><span class="sym" aria-hidden="true">i</span> 0</span> <span class="tile-l">info</span></li>
+    
+    <li class="tile"><span class="tile-n">0</span> <span class="tile-l">checks not run</span></li>
     
   </ul>
   <h3>Findings by layer</h3>
@@ -200,35 +241,6 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
     
   </ul>
   
-  <h3>Run</h3>
-  <table class="meta">
-    <tbody>
-      <tr><th scope="row">Tool</th><td>csf-verify 1.0.2</td></tr>
-      <tr><th scope="row">Use case</th><td>UC3 (full prompt)</td></tr>
-      
-      <tr><th scope="row">Profile</th><td><code>csf-2.0</code> 0.2.0: CSF 2.0 Core identifiers and outcome text (Baseline (NIST as written))</td></tr>
-      
-      <tr><th scope="row">Profile</th><td><code>sp1353-ipd.uc3</code> 0.1.2: SP 1353 IPD, Use Case 3: Target State Profile (full prompt) (Baseline (NIST as written))</td></tr>
-      
-      <tr><th scope="row">CSF Core</th><td>2.0 (NIST CSF 2.0 Reference Tool (CPRT) export of CSF_2_0_0), SHA256 <code class="hash">ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f</code></td></tr>
-      <tr><th scope="row">Table</th><td>Sheet “Current and Target Profile”</td></tr>
-    </tbody>
-  </table>
-  <h3>Input files</h3>
-  <table class="meta inputs">
-    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
-    <tbody>
-      
-      <tr><td>analysis</td><td>analysis-uc3-clean.xlsx</td><td><code class="hash">1567a03386915eeebb7c48c8d580f3080b76bf14cd53daebf76c3898ff2efa05</code></td></tr>
-      
-      <tr><td>org-config</td><td>csf-verify.org.yaml</td><td><code class="hash">36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f</code></td></tr>
-      
-      <tr><td>records</td><td>inventory.csv</td><td><code class="hash">ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822</code></td></tr>
-      
-      <tr><td>records</td><td>requirements.csv</td><td><code class="hash">fb7737dab40cc5a73860d26704ed6feddf61bfd59ebb5605cafae914e1930818</code></td></tr>
-      
-    </tbody>
-  </table>
 </section>
 
 <section id="charts" aria-labelledby="h-charts">
@@ -237,6 +249,28 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
   <figure>
     <figcaption><h3>Findings by Function</h3></figcaption>
     <svg xmlns="http://www.w3.org/2000/svg" class="chart" role="group" aria-labelledby="chart-fn-title" viewBox="0 0 760 274" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="chart-fn-title">Rows with and without findings, by CSF Function</title><g class="bar" data-filter-key="function" data-filter-value="GV" aria-label="GV Govern 0 of 31 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 31 with no findings"><rect x="130" y="24" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="38" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">GV Govern</tspan> <tspan x="562" font-size="12">0 of 31 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="ID" aria-label="ID Identify 0 of 21 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 21 with no findings"><rect x="130" y="58" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="72" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">ID Identify</tspan> <tspan x="562" font-size="12">0 of 21 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="PR" aria-label="PR Protect 0 of 22 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 22 with no findings"><rect x="130" y="92" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="106" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">PR Protect</tspan> <tspan x="562" font-size="12">0 of 22 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="DE" aria-label="DE Detect 0 of 11 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 11 with no findings"><rect x="130" y="126" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="140" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">DE Detect</tspan> <tspan x="562" font-size="12">0 of 11 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="RS" aria-label="RS Respond 0 of 13 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 13 with no findings"><rect x="130" y="160" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="174" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">RS Respond</tspan> <tspan x="562" font-size="12">0 of 13 rows have findings</tspan></text></g><g class="bar" data-filter-key="function" data-filter-value="RC" aria-label="RC Recover 0 of 8 rows have findings: 0 with errors, 0 with warnings only, 0 with info only, 8 with no findings"><rect x="130" y="194" width="420" height="20" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="0.5" class="fill-none line"/><text y="208" font-size="13" fill="#1A1A1A" class="ink"><tspan x="0">RC Recover</tspan> <tspan x="562" font-size="12">0 of 8 rows have findings</tspan></text></g><rect x="0" y="248" width="14" height="14" fill="#D55E00" stroke="#4D4D4D" stroke-width="1" class="line"/><text x="20" y="260" font-size="12" fill="#1A1A1A" class="ink">✕ Errors</text><rect x="96" y="248" width="14" height="14" fill="#E69F00" stroke="#4D4D4D" stroke-width="1" class="line"/><text x="116" y="260" font-size="12" fill="#1A1A1A" class="ink">! Warnings only</text><rect x="241" y="248" width="14" height="14" fill="#56B4E9" stroke="#4D4D4D" stroke-width="1" class="line"/><text x="261" y="260" font-size="12" fill="#1A1A1A" class="ink">i Info only</text><rect x="358" y="248" width="14" height="14" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1" class="fill-none line"/><text x="378" y="260" font-size="12" fill="#1A1A1A" class="ink">No findings</text></svg>
+    <details class="as-table">
+      <summary>View as table</summary>
+      <table class="meta">
+        <caption class="visually-hidden">Rows with and without findings, by CSF Function</caption>
+        <thead><tr><th scope="col">Function</th><th scope="col">Rows</th><th scope="col">With errors</th><th scope="col">Warnings only</th><th scope="col">Info only</th><th scope="col">No findings</th></tr></thead>
+        <tbody>
+          
+          <tr><th scope="row">GV Govern</th><td>31</td><td>0</td><td>0</td><td>0</td><td>31</td></tr>
+          
+          <tr><th scope="row">ID Identify</th><td>21</td><td>0</td><td>0</td><td>0</td><td>21</td></tr>
+          
+          <tr><th scope="row">PR Protect</th><td>22</td><td>0</td><td>0</td><td>0</td><td>22</td></tr>
+          
+          <tr><th scope="row">DE Detect</th><td>11</td><td>0</td><td>0</td><td>0</td><td>11</td></tr>
+          
+          <tr><th scope="row">RS Respond</th><td>13</td><td>0</td><td>0</td><td>0</td><td>13</td></tr>
+          
+          <tr><th scope="row">RC Recover</th><td>8</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
+          
+        </tbody>
+      </table>
+    </details>
     
   </figure>
   <figure>
@@ -294,6 +328,39 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
   <h2 id="h-details">Finding details</h2>
   
 </section>
+<section id="run" aria-labelledby="h-run">
+  <h2 id="h-run">Run and inputs</h2>
+  <p>What was checked and with which versions. Keep this with the report as audit evidence: the same inputs and versions give the same report.</p>
+  <h3>Run</h3>
+  <table class="meta">
+    <tbody>
+      <tr><th scope="row">Tool</th><td>csf-verify 1.0.2</td></tr>
+      <tr><th scope="row">Use case</th><td>UC3 (full prompt)</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>csf-2.0</code> 0.2.0: CSF 2.0 Core identifiers and outcome text (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>sp1353-ipd.uc3</code> 0.1.2: SP 1353 IPD, Use Case 3: Target State Profile (full prompt) (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">CSF Core</th><td>2.0 (NIST CSF 2.0 Reference Tool (CPRT) export of CSF_2_0_0), SHA256 <code class="hash">ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f</code></td></tr>
+      <tr><th scope="row">Table</th><td>Sheet “Current and Target Profile”</td></tr>
+    </tbody>
+  </table>
+  <h3>Input files</h3>
+  <table class="meta inputs">
+    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
+    <tbody>
+      
+      <tr><td>analysis</td><td>analysis-uc3-clean.xlsx</td><td><code class="hash">1567a03386915eeebb7c48c8d580f3080b76bf14cd53daebf76c3898ff2efa05</code></td></tr>
+      
+      <tr><td>org-config</td><td>csf-verify.org.yaml</td><td><code class="hash">36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f</code></td></tr>
+      
+      <tr><td>records</td><td>inventory.csv</td><td><code class="hash">ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822</code></td></tr>
+      
+      <tr><td>records</td><td>requirements.csv</td><td><code class="hash">fb7737dab40cc5a73860d26704ed6feddf61bfd59ebb5605cafae914e1930818</code></td></tr>
+      
+    </tbody>
+  </table>
+</section>
 </main>
 
 <footer class="page-footer">
@@ -309,6 +376,23 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
   var doc = document;
   doc.documentElement.classList.remove("no-js");
   doc.documentElement.classList.add("js");
+
+  /* Theme button: system setting, light, dark. Not stored, so the file stays self-contained and
+     opening it again starts from the system setting. */
+  var themeButton = doc.getElementById("theme-toggle");
+  if (themeButton) {
+    var themes = ["system", "light", "dark"];
+    var themeIndex = 0;
+    themeButton.addEventListener("click", function () {
+      themeIndex = (themeIndex + 1) % themes.length;
+      if (themes[themeIndex] === "system") {
+        doc.documentElement.removeAttribute("data-theme");
+      } else {
+        doc.documentElement.setAttribute("data-theme", themes[themeIndex]);
+      }
+      themeButton.textContent = "Theme: " + themes[themeIndex];
+    });
+  }
 
   var form = doc.getElementById("controls");
   var table = doc.getElementById("findings-table");

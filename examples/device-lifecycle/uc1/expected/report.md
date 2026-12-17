@@ -4,9 +4,16 @@
 
 This report lists findings against the rules named in each finding. It is an aid to the human reviewer, not a compliance determination.
 
+## Result
+
+**Do not rely on this analysis yet: 9 errors to resolve.**
+
+6 of 7 Categories checked have an error. Start with the errors, then read the warnings.
+
 ## Summary
 
 - Rows checked: 7 (sheet "3. GV evaluation")
+- Rows with an error: 6
 - Findings: 13
   - ✕ Error: 9
   - ! Warning: 4

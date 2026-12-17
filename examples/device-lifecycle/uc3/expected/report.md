@@ -4,9 +4,16 @@
 
 This report lists findings against the rules named in each finding. It is an aid to the human reviewer, not a compliance determination.
 
+## Result
+
+**Do not rely on this analysis yet: 16 errors to resolve.**
+
+14 of 133 rows checked have an error. Start with the errors, then read the warnings.
+
 ## Summary
 
 - Rows checked: 133 (sheet "Current and Target Profile")
+- Rows with an error: 14
 - Findings: 25
   - ✕ Error: 16
   - ! Warning: 9
