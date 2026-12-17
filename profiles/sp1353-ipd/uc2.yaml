@@ -54,12 +54,12 @@ layout:
 citations:
   # Default citation keys from the prompt's part 1. The named group "id" is the key that must
   # resolve to the source register; "locator" is an optional section reference. A key may
-  # join parts with "&" ("INT-T&P"), as models name an interview with two groups; read whole,
-  # it is reported as written instead of as its first part.
+  # join parts with "&" ("INT-T&P") or go on in lower case ("POL-Procurement"), as models
+  # write them; read whole, it is reported as written instead of as its first letters.
   patterns:
-    policy: '(?P<id>\bPOL-[A-Z0-9]+(?:[-&][A-Z0-9]+)*)(?:\s*§\s*(?P<locator>[0-9][0-9.]*[0-9a-z]?))?'
-    risk: '(?P<id>\bRR-[A-Z0-9]+(?:&[A-Z0-9]+)*)\b'
-    interview: '(?P<id>\bINT-[A-Z0-9]+(?:[-&][A-Z0-9]+)*)'
+    policy: '(?P<id>\bPOL-[A-Z0-9][A-Za-z0-9]*(?:[-&][A-Za-z0-9]+)*)(?:\s*§\s*(?P<locator>[0-9][0-9.]*[0-9a-z]?))?'
+    risk: '(?P<id>\bRR-[A-Z0-9][A-Za-z0-9]*(?:&[A-Za-z0-9]+)*)\b'
+    interview: '(?P<id>\bINT-[A-Z0-9][A-Za-z0-9]*(?:[-&][A-Za-z0-9]+)*)'
 
 rules:
   # --- Part 2: the profile table -----------------------------------------------------------
