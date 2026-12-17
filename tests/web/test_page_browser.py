@@ -62,7 +62,7 @@ def test_example_runs_and_its_report_shows(page: Page) -> None:
     expect(page.locator("#results-h")).to_be_focused()
     frame = page.frame_locator("#report")
     expect(frame.locator("h1")).to_be_visible()
-    expect(frame.locator("tbody tr").first).to_be_visible()
+    expect(frame.locator("#findings-table tbody tr").first).to_be_visible()
     for link, name in (("Findings (JSON)", "findings.json"), ("Report (HTML)", "report.html")):
         with page.expect_download() as info:
             page.get_by_role("link", name=f"Download {link}").click()
