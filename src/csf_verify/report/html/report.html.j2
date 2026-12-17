@@ -15,6 +15,7 @@
 <header class="page-header">
   <p class="eyebrow">csf-verify {{ run.tool_version }} · Use case {{ run.use_case | upper }} · {{ run.prompt_variant }} prompt</p>
   <h1>Review report: {{ analysis_name }}</h1>
+  <p class="theme js-only" hidden><button type="button" id="theme-toggle" aria-describedby="theme-hint">Theme: system</button> <span id="theme-hint" class="hint">Switches between the system setting, light and dark.</span></p>
   {% for notice in run.notices %}
   <p class="notice" role="note"><strong>Note:</strong> {{ notice }}</p>
   {% endfor %}
@@ -25,14 +26,25 @@
 </header>
 
 <main>
+<section id="verdict" class="verdict verdict-{{ verdict.kind }}" aria-labelledby="h-verdict">
+  <h2 id="h-verdict" class="visually-hidden">Result</h2>
+  <p class="verdict-headline"><span class="sym" aria-hidden="true">{{ verdict_symbol }}</span> {{ verdict.headline }}</p>
+  {% for line in verdict.details %}
+  <p>{{ line }}</p>
+  {% endfor %}
+</section>
+
 <section id="summary" aria-labelledby="h-summary">
   <h2 id="h-summary">Summary</h2>
   <ul class="tiles">
     <li class="tile"><span class="tile-n">{{ run.analysis.rows_checked }}</span> <span class="tile-l">{{ "Categories checked" if view.document else "rows checked" }}</span></li>
+    <li class="tile{{ ' sev-error' if error_rows else '' }}"><span class="tile-n">{{ error_rows }}</span> <span class="tile-l">{{ "Categories" if view.document else "rows" }} with an error</span></li>
     <li class="tile"><span class="tile-n">{{ summary.total }}</span> <span class="tile-l">findings</span></li>
     {% for sev in severities %}
     <li class="tile sev-{{ sev }}"><span class="tile-n"><span class="sym" aria-hidden="true">{{ symbols[sev] }}</span> {{ summary.by_severity[sev] }}</span> <span class="tile-l">{{ sev_labels[sev] | lower }}{{ "s" if sev != "info" else "" }}</span></li>
     {% endfor %}
+    <li class="tile{{ ' tile-attn' if run.not_run else '' }}"><span class="tile-n">{{ run.not_run | length }}</span> <span class="tile-l">checks not run</span></li>
+    {% if run.ai %}<li class="tile"><span class="tile-n">{{ summary.by_layer["ai-advisory"] }}</span> <span class="tile-l">AI-assisted, advisory</span></li>{% endif %}
   </ul>
   <h3>Findings by layer</h3>
   <ul class="layers">
@@ -51,30 +63,6 @@
     </ul>
   </div>
   {% endif %}
-  <h3>Run</h3>
-  <table class="meta">
-    <tbody>
-      <tr><th scope="row">Tool</th><td>{{ run.tool }} {{ run.tool_version }}</td></tr>
-      <tr><th scope="row">Use case</th><td>{{ run.use_case | upper }} ({{ run.prompt_variant }} prompt)</td></tr>
-      {% for p in run.profiles %}
-      <tr><th scope="row">Profile</th><td><code>{{ p.id }}</code> {{ p.version }}: {{ p.title }} ({{ layer_labels[p.layer] }})</td></tr>
-      {% endfor %}
-      {%- if run.ai %}
-      <tr><th scope="row">AI model</th><td>{{ run.ai.model }} ({{ run.ai.provider }}), prompt {{ run.ai.prompt_version }}: {{ run.ai.calls }} questions asked, {{ run.ai.cached }} answers from the cache{% if run.ai.limit_reached %}; the question limit was reached, so some citations were not checked{% endif %}. Its findings are advisory.</td></tr>
-      {%- endif %}
-      <tr><th scope="row">CSF Core</th><td>{{ run.core.version }} ({{ run.core.source }}), SHA256 <code class="hash">{{ run.core.sha256 }}</code></td></tr>
-      <tr><th scope="row">{{ view.table_label }}</th><td>{{ view.table_value }}</td></tr>
-    </tbody>
-  </table>
-  <h3>Input files</h3>
-  <table class="meta inputs">
-    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
-    <tbody>
-      {% for i in run.inputs %}
-      <tr><td>{{ i.role }}</td><td>{{ i.name }}</td><td><code class="hash">{{ i.sha256 }}</code></td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
 </section>
 
 <section id="charts" aria-labelledby="h-charts">
@@ -86,6 +74,18 @@
   <figure>
     <figcaption><h3>Findings by Function</h3></figcaption>
     {{ chart_functions }}
+    <details class="as-table">
+      <summary>View as table</summary>
+      <table class="meta">
+        <caption class="visually-hidden">Rows with and without findings, by CSF Function</caption>
+        <thead><tr><th scope="col">Function</th><th scope="col">Rows</th><th scope="col">With errors</th><th scope="col">Warnings only</th><th scope="col">Info only</th><th scope="col">No findings</th></tr></thead>
+        <tbody>
+          {% for b in view.function_bars %}
+          <tr><th scope="row">{{ b.code }} {{ b.name }}</th><td>{{ b.rows }}</td><td>{{ b.errors }}</td><td>{{ b.warnings }}</td><td>{{ b.infos }}</td><td>{{ b.clean }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
     {% if view.analysis_level %}<p class="note">Plus {{ view.analysis_level }} finding{{ "s" if view.analysis_level != 1 else "" }} about the analysis as a whole (not one row).</p>{% endif %}
   </figure>
   <figure>
@@ -96,6 +96,20 @@
   <figure>
     <figcaption><h3>Rules with the most findings</h3></figcaption>
     {{ chart_rules }}
+    {%- if view.rule_bars %}
+    <details class="as-table">
+      <summary>View as table</summary>
+      <table class="meta">
+        <caption class="visually-hidden">Rules with the most findings</caption>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Findings</th></tr></thead>
+        <tbody>
+          {% for b in view.rule_bars %}
+          <tr><th scope="row"><code>{{ b.rule_id }}</code> {{ b.title }}</th><td>{{ symbols[b.severity] }} {{ sev_labels[b.severity] }}</td><td>{{ b.count }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
+    {%- endif %}
     {%- if view.document and view.analysis_level %}
     <p class="note">{{ view.analysis_level }} finding{{ "s are" if view.analysis_level != 1 else " is" }} about the report as a whole (not one Category).</p>{% endif %}
   </figure>
@@ -192,6 +206,34 @@
     </dl>
   </article>
   {% endfor %}{% endfilter %}
+</section>
+<section id="run" aria-labelledby="h-run">
+  <h2 id="h-run">Run and inputs</h2>
+  <p>What was checked and with which versions. Keep this with the report as audit evidence: the same inputs and versions give the same report.</p>
+  <h3>Run</h3>
+  <table class="meta">
+    <tbody>
+      <tr><th scope="row">Tool</th><td>{{ run.tool }} {{ run.tool_version }}</td></tr>
+      <tr><th scope="row">Use case</th><td>{{ run.use_case | upper }} ({{ run.prompt_variant }} prompt)</td></tr>
+      {% for p in run.profiles %}
+      <tr><th scope="row">Profile</th><td><code>{{ p.id }}</code> {{ p.version }}: {{ p.title }} ({{ layer_labels[p.layer] }})</td></tr>
+      {% endfor %}
+      {%- if run.ai %}
+      <tr><th scope="row">AI model</th><td>{{ run.ai.model }} ({{ run.ai.provider }}), prompt {{ run.ai.prompt_version }}: {{ run.ai.calls }} questions asked, {{ run.ai.cached }} answers from the cache{% if run.ai.limit_reached %}; the question limit was reached, so some citations were not checked{% endif %}. Its findings are advisory.</td></tr>
+      {%- endif %}
+      <tr><th scope="row">CSF Core</th><td>{{ run.core.version }} ({{ run.core.source }}), SHA256 <code class="hash">{{ run.core.sha256 }}</code></td></tr>
+      <tr><th scope="row">{{ view.table_label }}</th><td>{{ view.table_value }}</td></tr>
+    </tbody>
+  </table>
+  <h3>Input files</h3>
+  <table class="meta inputs">
+    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
+    <tbody>
+      {% for i in run.inputs %}
+      <tr><td>{{ i.role }}</td><td>{{ i.name }}</td><td><code class="hash">{{ i.sha256 }}</code></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
 </section>
 </main>
 

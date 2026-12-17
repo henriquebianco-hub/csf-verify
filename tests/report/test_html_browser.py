@@ -245,3 +245,24 @@ def test_print_shows_everything_without_controls(report: Page, tmp_path: Any) ->
         expect(details.nth(i)).to_be_visible()
     pdf = report.pdf(path=str(tmp_path / "report.pdf"))
     assert len(pdf) > 10_000
+
+
+def test_theme_button_cycles_system_light_dark(report: Page) -> None:
+    """The theme button overrides the system setting (R15 still applies to both themes)."""
+    button = report.locator("#theme-toggle")
+    expect(button).to_be_visible()
+    expect(button).to_have_text("Theme: system")
+    bg = "getComputedStyle(document.body).backgroundColor"
+    report.emulate_media(color_scheme="light")
+    button.click()
+    expect(button).to_have_text("Theme: light")
+    assert report.evaluate(bg) == "rgb(255, 255, 255)"
+    button.click()
+    expect(button).to_have_text("Theme: dark")
+    assert report.evaluate(bg) == "rgb(22, 22, 22)"
+    report.emulate_media(color_scheme="dark")
+    button.click()
+    expect(button).to_have_text("Theme: system")
+    assert report.evaluate(bg) == "rgb(22, 22, 22)"
+    report.emulate_media(color_scheme="light")
+    assert report.evaluate(bg) == "rgb(255, 255, 255)"

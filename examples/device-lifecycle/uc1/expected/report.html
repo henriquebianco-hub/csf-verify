@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-pRUuNbgBmuyacor/6sptdkX/KOe8OCvJFbNI+cWAsJo='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-mobA/vw9m60OZ0gnxalggCVjv022bwzL93xP+nPasMA='; base-uri 'none'; form-action 'none'">
 <meta name="generator" content="csf-verify 1.0.2">
 <meta name="referrer" content="no-referrer">
 <title>csf-verify review report: analysis-uc1.docx</title>
@@ -27,10 +27,11 @@
   --fill-missing: #ffffff;
   color-scheme: light dark;
 }
-/* Dark theme follows the system setting (R15). Severity colors stay the same: their badges and
-   chart fills carry dark text, which meets AA on them in both themes. */
+/* Dark theme follows the system setting (R15), unless the reader picks one with the theme
+   button (data-theme on the root). Severity colors stay the same: their badges and chart fills
+   carry dark text, which meets AA on them in both themes. */
 @media screen and (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ink: #ececec;
     --muted: #b8b8b8;
     --line: #5a5a5a;
@@ -44,6 +45,24 @@
     --fill-none: #2e2e2e;
     --fill-missing: #161616;
   }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #ececec;
+    --muted: #b8b8b8;
+    --line: #5a5a5a;
+    --bg: #161616;
+    --panel: #242424;
+    --link: #8ab8ff;
+    --focus: #8ab8ff;
+    --error-tint: #3d2414;
+    --warning-tint: #3b2e10;
+    --info-tint: #14303f;
+    --fill-none: #2e2e2e;
+    --fill-missing: #161616;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
 }
 /* Chart colors that follow the theme (CSS overrides the SVG presentation attributes, which
    remain as the fallback). */
@@ -96,7 +115,17 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
 .tile.sev-error { border-left: 6px solid var(--error); }
 .tile.sev-warning { border-left: 6px solid var(--warning); }
 .tile.sev-info { border-left: 6px solid var(--info); }
+.tile.tile-attn { border-left: 6px solid var(--ink); }
 .layers { padding-left: 1.2rem; }
+.verdict { margin: 1.5rem 0 0; padding: 0.75rem 1rem; border: 1px solid var(--line); border-left: 8px solid var(--line); border-radius: 6px; background: var(--panel); }
+.verdict p { margin: 0.25rem 0; }
+.verdict-headline { font-size: 1.2rem; font-weight: 700; }
+.verdict-error { border-left-color: var(--error); background: var(--error-tint); }
+.verdict-warning { border-left-color: var(--warning); background: var(--warning-tint); }
+.verdict-clean { border-left-color: var(--ink); }
+.theme { margin: 0 0 0.5rem; }
+.as-table { margin: 0.5rem 0 0; max-width: 760px; }
+.as-table summary { cursor: pointer; color: var(--link); }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
 thead th { border-bottom: 2px solid var(--ink); white-space: nowrap; }
@@ -168,6 +197,7 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
 <header class="page-header">
   <p class="eyebrow">csf-verify 1.0.2 · Use case UC1 · full prompt</p>
   <h1>Review report: analysis-uc1.docx</h1>
+  <p class="theme js-only" hidden><button type="button" id="theme-toggle" aria-describedby="theme-hint">Theme: system</button> <span id="theme-hint" class="hint">Switches between the system setting, light and dark.</span></p>
   
   <blockquote class="qualified">
     <p>“AI-generated content should always be reviewed by qualified personnel.”</p>
@@ -176,10 +206,19 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
 </header>
 
 <main>
+<section id="verdict" class="verdict verdict-error" aria-labelledby="h-verdict">
+  <h2 id="h-verdict" class="visually-hidden">Result</h2>
+  <p class="verdict-headline"><span class="sym" aria-hidden="true">✕</span> Do not rely on this analysis yet: 9 errors to resolve.</p>
+  
+  <p>6 of 7 Categories checked have an error. Start with the errors, then read the warnings.</p>
+  
+</section>
+
 <section id="summary" aria-labelledby="h-summary">
   <h2 id="h-summary">Summary</h2>
   <ul class="tiles">
     <li class="tile"><span class="tile-n">7</span> <span class="tile-l">Categories checked</span></li>
+    <li class="tile sev-error"><span class="tile-n">6</span> <span class="tile-l">Categories with an error</span></li>
     <li class="tile"><span class="tile-n">13</span> <span class="tile-l">findings</span></li>
     
     <li class="tile sev-error"><span class="tile-n"><span class="sym" aria-hidden="true">✕</span> 9</span> <span class="tile-l">errors</span></li>
@@ -187,6 +226,8 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
     <li class="tile sev-warning"><span class="tile-n"><span class="sym" aria-hidden="true">!</span> 4</span> <span class="tile-l">warnings</span></li>
     
     <li class="tile sev-info"><span class="tile-n"><span class="sym" aria-hidden="true">i</span> 0</span> <span class="tile-l">info</span></li>
+    
+    <li class="tile"><span class="tile-n">0</span> <span class="tile-l">checks not run</span></li>
     
   </ul>
   <h3>Findings by layer</h3>
@@ -200,37 +241,6 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
     
   </ul>
   
-  <h3>Run</h3>
-  <table class="meta">
-    <tbody>
-      <tr><th scope="row">Tool</th><td>csf-verify 1.0.2</td></tr>
-      <tr><th scope="row">Use case</th><td>UC1 (full prompt)</td></tr>
-      
-      <tr><th scope="row">Profile</th><td><code>csf-2.0</code> 0.2.0: CSF 2.0 Core identifiers and outcome text (Baseline (NIST as written))</td></tr>
-      
-      <tr><th scope="row">Profile</th><td><code>sp1353-ipd.uc1</code> 0.1.0: SP 1353 IPD, Use Case 1: Governance Review (full prompt) (Baseline (NIST as written))</td></tr>
-      
-      <tr><th scope="row">CSF Core</th><td>2.0 (NIST CSF 2.0 Reference Tool (CPRT) export of CSF_2_0_0), SHA256 <code class="hash">ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f</code></td></tr>
-      <tr><th scope="row">Evaluation</th><td>Section “3. GV evaluation”</td></tr>
-    </tbody>
-  </table>
-  <h3>Input files</h3>
-  <table class="meta inputs">
-    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
-    <tbody>
-      
-      <tr><td>analysis</td><td>analysis-uc1.docx</td><td><code class="hash">1f102d722f391d3df3c7041f42e0eef9d5c9b307f11424aad813c9b885cffb2c</code></td></tr>
-      
-      <tr><td>org-config</td><td>csf-verify.org.yaml</td><td><code class="hash">0d83352ad87bc1a604ae4390e64179564640024c7e59eb3bb75c9ac2e25a4e6c</code></td></tr>
-      
-      <tr><td>source</td><td>device-lifecycle-standard.md</td><td><code class="hash">f23d24203bb6d8ceccae3aa6e1eee6a611446f0eae58a493c2c18b40a6ea4bf3</code></td></tr>
-      
-      <tr><td>source</td><td>information-security-policy.md</td><td><code class="hash">acc97aad25c0191e7c7d6c4e13e281ec2773cae360a1e2ed78a83ec6096e3674</code></td></tr>
-      
-      <tr><td>source</td><td>risk-register.csv</td><td><code class="hash">f8d8a0afb2465163f391429f6e826a53fea4af6cb24576f6e10fd23c19f0b214</code></td></tr>
-      
-    </tbody>
-  </table>
 </section>
 
 <section id="charts" aria-labelledby="h-charts">
@@ -239,6 +249,36 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
   <figure>
     <figcaption><h3>Rules with the most findings</h3></figcaption>
     <svg xmlns="http://www.w3.org/2000/svg" class="chart" role="group" aria-labelledby="chart-rules-title" viewBox="0 0 760 320" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><title id="chart-rules-title">Rules with the most findings</title><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.category-set" aria-label="The six GV Categories, in order, none added, dropped or r… 2 findings, rule sp1353-ipd.uc1.category-set"><text x="0" y="27" font-size="12" fill="#1A1A1A" class="ink">The six GV Categories, in order, none added, dropped or r…</text><rect x="430" y="14" width="250" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="688" y="27" font-size="12" fill="#1A1A1A" class="ink">✕ 2</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.citations-exist" aria-label="Cited sections, controls and risks exist in the source do… 2 findings, rule sp1353-ipd.uc1.citations-exist"><text x="0" y="57" font-size="12" fill="#1A1A1A" class="ink">Cited sections, controls and risks exist in the source do…</text><rect x="430" y="44" width="250" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="688" y="57" font-size="12" fill="#1A1A1A" class="ink">✕ 2</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.breakdown-topics" aria-label="The breakdowns cover all five areas the prompt names 1 finding, rule sp1353-ipd.uc1.breakdown-topics"><text x="0" y="87" font-size="12" fill="#1A1A1A" class="ink">The breakdowns cover all five areas the prompt names</text><rect x="430" y="74" width="125" height="18" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="563" y="87" font-size="12" fill="#1A1A1A" class="ink">! 1</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.evidence-cited" aria-label="Evidence cites document and locator 1 finding, rule sp1353-ipd.uc1.evidence-cited"><text x="0" y="117" font-size="12" fill="#1A1A1A" class="ink">Evidence cites document and locator</text><rect x="430" y="104" width="125" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="563" y="117" font-size="12" fill="#1A1A1A" class="ink">✕ 1</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.matrix-agrees" aria-label="The status matrix lists the six Categories with the statu… 1 finding, rule sp1353-ipd.uc1.matrix-agrees"><text x="0" y="147" font-size="12" fill="#1A1A1A" class="ink">The status matrix lists the six Categories with the statu…</text><rect x="430" y="134" width="125" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="563" y="147" font-size="12" fill="#1A1A1A" class="ink">✕ 1</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.matrix-legend" aria-label="The appendix has a legend defining each status 1 finding, rule sp1353-ipd.uc1.matrix-legend"><text x="0" y="177" font-size="12" fill="#1A1A1A" class="ink">The appendix has a legend defining each status</text><rect x="430" y="164" width="125" height="18" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="563" y="177" font-size="12" fill="#1A1A1A" class="ink">! 1</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.no-maturity" aria-label="No maturity scores, tiers or benchmarks 1 finding, rule sp1353-ipd.uc1.no-maturity"><text x="0" y="207" font-size="12" fill="#1A1A1A" class="ink">No maturity scores, tiers or benchmarks</text><rect x="430" y="194" width="125" height="18" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="563" y="207" font-size="12" fill="#1A1A1A" class="ink">! 1</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.no-remediation" aria-label="No remediation advice, target states or priorities 1 finding, rule sp1353-ipd.uc1.no-remediation"><text x="0" y="237" font-size="12" fill="#1A1A1A" class="ink">No remediation advice, target states or priorities</text><rect x="430" y="224" width="125" height="18" fill="#E69F00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="563" y="237" font-size="12" fill="#1A1A1A" class="ink">! 1</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.not-addressed-uncited" aria-label="A Category that is Not addressed cites no artifact 1 finding, rule sp1353-ipd.uc1.not-addressed-uncited"><text x="0" y="267" font-size="12" fill="#1A1A1A" class="ink">A Category that is Not addressed cites no artifact</text><rect x="430" y="254" width="125" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="563" y="267" font-size="12" fill="#1A1A1A" class="ink">✕ 1</text></g><g class="bar" data-filter-key="rule" data-filter-value="sp1353-ipd.uc1.scope-statements" aria-label="The scope states the consistency axis and the non-prescri… 1 finding, rule sp1353-ipd.uc1.scope-statements"><text x="0" y="297" font-size="12" fill="#1A1A1A" class="ink">The scope states the consistency axis and the non-prescri…</text><rect x="430" y="284" width="125" height="18" fill="#D55E00" stroke="#4D4D4D" stroke-width="0.5" class="line"/><text x="563" y="297" font-size="12" fill="#1A1A1A" class="ink">✕ 1</text></g></svg>
+    <details class="as-table">
+      <summary>View as table</summary>
+      <table class="meta">
+        <caption class="visually-hidden">Rules with the most findings</caption>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Findings</th></tr></thead>
+        <tbody>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.category-set</code> The six GV Categories, in order, none added, dropped or repeated</th><td>✕ Error</td><td>2</td></tr>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.citations-exist</code> Cited sections, controls and risks exist in the source documents</th><td>✕ Error</td><td>2</td></tr>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.breakdown-topics</code> The breakdowns cover all five areas the prompt names</th><td>! Warning</td><td>1</td></tr>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.evidence-cited</code> Evidence cites document and locator</th><td>✕ Error</td><td>1</td></tr>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.matrix-agrees</code> The status matrix lists the six Categories with the statuses of section 3</th><td>✕ Error</td><td>1</td></tr>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.matrix-legend</code> The appendix has a legend defining each status</th><td>! Warning</td><td>1</td></tr>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.no-maturity</code> No maturity scores, tiers or benchmarks</th><td>! Warning</td><td>1</td></tr>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.no-remediation</code> No remediation advice, target states or priorities</th><td>! Warning</td><td>1</td></tr>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.not-addressed-uncited</code> A Category that is Not addressed cites no artifact</th><td>✕ Error</td><td>1</td></tr>
+          
+          <tr><th scope="row"><code>sp1353-ipd.uc1.scope-statements</code> The scope states the consistency axis and the non-prescriptive limitation</th><td>✕ Error</td><td>1</td></tr>
+          
+        </tbody>
+      </table>
+    </details>
     <p class="note">4 findings are about the report as a whole (not one Category).</p>
   </figure>
 </section>
@@ -294,6 +334,41 @@ th[aria-sort="descending"] button.sort::after { content: " ▼"; }
 Overall the Category sits at maturity level 2 of 5.</blockquote></dd><dt>Rule</dt><dd><code>sp1353-ipd.uc1.no-maturity</code>: No maturity scores, tiers or benchmarks</dd><dt>Layer</dt><dd>Baseline (NIST as written)</dd><dt>Source</dt><dd>NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt, Style (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd><dt>Quote</dt><dd><q>No maturity scoring, no tiering, no benchmarking unless a benchmark is supplied in the artifacts.</q></dd><dt>How the rule is applied</dt><dd>Heuristic. The scope section is not scanned, because it is expected to state these limits. If the artifacts supply a benchmark, disable this rule.</dd><dt>Finding ID</dt><dd><code>2a56cb1e4af2</code> · <a href="#finding-2a56cb1e4af2">link to this finding</a> · <a href="#findings">back to the table</a></dd></dl></article><article class="finding sev-error" id="finding-746b46e257eb" tabindex="-1" data-id="746b46e257eb" aria-labelledby="finding-746b46e257eb-h"><h3 id="finding-746b46e257eb-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 8. The supporting evidence for GV.PO makes a claim with no citation ID.</h3><dl><dt>Location</dt><dd>Section “3. GV evaluation”, Evidence</dd><dt>Outcome</dt><dd><strong>GV.PO</strong>: Organizational cybersecurity policy is established, communicated, and enforced</dd><dt>Text</dt><dd><blockquote class="cell-text">The policy sets publication, acknowledgement and annual review for all security policies, but the device standard hands end-of-support decisions to a procedure that is not among the three artifacts, so the policy chain for end of life does not resolve within the evidence base.</blockquote></dd><dt>Rule</dt><dd><code>sp1353-ipd.uc1.evidence-cited</code>: Evidence cites document and locator</dd><dt>Layer</dt><dd>Baseline (NIST as written)</dd><dt>Source</dt><dd>NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt, Style (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd><dt>Quote</dt><dd><q>Every evidentiary claim must cite its source by document and locator</q></dd><dt>How the rule is applied</dt><dd>Checks that each subsection&#39;s evidence cites at least once; it cannot tell one claim from the next. A status of Not addressed means the artifacts are silent, so it needs no cite.</dd><dt>Finding ID</dt><dd><code>746b46e257eb</code> · <a href="#finding-746b46e257eb">link to this finding</a> · <a href="#findings">back to the table</a></dd></dl></article><article class="finding sev-error" id="finding-58b81eeae624" tabindex="-1" data-id="58b81eeae624" aria-labelledby="finding-58b81eeae624-h"><h3 id="finding-58b81eeae624-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 9. GV.RR is out of Core order; it should come before GV.PO.</h3><dl><dt>Location</dt><dd>Section “3. GV evaluation”</dd><dt>Outcome</dt><dd><strong>GV.RR</strong>: Cybersecurity roles, responsibilities, and authorities to foster accountability, performance assessment, and continuous improvement are established and communicated</dd><dt>Rule</dt><dd><code>sp1353-ipd.uc1.category-set</code>: The six GV Categories, in order, none added, dropped or repeated</dd><dt>Layer</dt><dd>Baseline (NIST as written)</dd><dt>Source</dt><dd>NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt, Context (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd><dt>Quote</dt><dd><q>The GOVERN function comprises exactly these six categories. Cover all six, in this order, and introduce no others:</q></dd><dt>Finding ID</dt><dd><code>58b81eeae624</code> · <a href="#finding-58b81eeae624">link to this finding</a> · <a href="#findings">back to the table</a></dd></dl></article><article class="finding sev-error" id="finding-c09a637f325f" tabindex="-1" data-id="c09a637f325f" aria-labelledby="finding-c09a637f325f-h"><h3 id="finding-c09a637f325f-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 10. The status for GV.OV does not start with one of: Aligned, Partial, Misaligned, Not addressed.</h3><dl><dt>Location</dt><dd>Section “3. GV evaluation”, Status</dd><dt>Outcome</dt><dd><strong>GV.OV</strong>: Results of organization-wide cybersecurity risk management activities and performance are used to inform, improve, and adjust the risk management strategy</dd><dt>Text</dt><dd><blockquote class="cell-text">Mostly aligned</blockquote></dd><dt>Rule</dt><dd><code>sp1353-ipd.uc1.status-vocabulary</code>: Status is one of Aligned, Partial, Misaligned or Not addressed</dd><dt>Layer</dt><dd>Baseline (NIST as written)</dd><dt>Source</dt><dd>NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt, Response, section 3 (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd><dt>Quote</dt><dd><q>Status: Aligned / Partial / Misaligned / Not addressed</q></dd><dt>Finding ID</dt><dd><code>c09a637f325f</code> · <a href="#finding-c09a637f325f">link to this finding</a> · <a href="#findings">back to the table</a></dd></dl></article><article class="finding sev-error" id="finding-8744447f4a54" tabindex="-1" data-id="8744447f4a54" aria-labelledby="finding-8744447f4a54-h"><h3 id="finding-8744447f4a54-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 11. GV.SC is rated Not addressed but cites Information Security Policy §9.1, Device Lifecycle Standard §2.3, Device Lifecycle Standard §6.1, R-01, R-02. Not addressed means absent from all three artifacts, so a citation contradicts it.</h3><dl><dt>Location</dt><dd>Section “3. GV evaluation”, Evidence</dd><dt>Outcome</dt><dd><strong>GV.SC</strong>: Cyber supply chain risk management processes are identified, established, managed, monitored, and improved by organizational stakeholders</dd><dt>Text</dt><dd><blockquote class="cell-text">Information Security Policy §9.1 places supplier security under a program run by Procurement, while Device Lifecycle Standard §2.3 has Fleet Operations and Procurement rank device and firmware suppliers together. Device Lifecycle Standard §6.1 requires 12 months&#39; notice before end of support, yet Risk register R-01 records LX-200 firmware already past vendor support, and Risk register R-02 records open patch delays from a sensor vendor.</blockquote></dd><dt>Rule</dt><dd><code>sp1353-ipd.uc1.not-addressed-uncited</code>: A Category that is Not addressed cites no artifact</dd><dt>Layer</dt><dd>Baseline (NIST as written)</dd><dt>Source</dt><dd>NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt, Response, status definitions (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd><dt>Quote</dt><dd><q>Not addressed — absent from all three artifacts</q></dd><dt>Finding ID</dt><dd><code>8744447f4a54</code> · <a href="#finding-8744447f4a54">link to this finding</a> · <a href="#findings">back to the table</a></dd></dl></article><article class="finding sev-error" id="finding-5ca7063181da" tabindex="-1" data-id="5ca7063181da" aria-labelledby="finding-5ca7063181da-h"><h3 id="finding-5ca7063181da-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 12. The status matrix gives GV.RR the status &#39;Aligned&#39;, but its subsection (&#39;3. GV evaluation&#39;) says &#39;Partial&#39;.</h3><dl><dt>Location</dt><dd>Section “6. Appendix: status matrix”, Status</dd><dt>Outcome</dt><dd><strong>GV.RR</strong>: Cybersecurity roles, responsibilities, and authorities to foster accountability, performance assessment, and continuous improvement are established and communicated</dd><dt>Text</dt><dd><blockquote class="cell-text">Aligned</blockquote></dd><dt>Rule</dt><dd><code>sp1353-ipd.uc1.matrix-agrees</code>: The status matrix lists the six Categories with the statuses of section 3</dd><dt>Layer</dt><dd>Baseline (NIST as written)</dd><dt>Source</dt><dd>NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt, Response, section 6 (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd><dt>Quote</dt><dd><q>one-page status matrix: category, status, basis</q></dd><dt>Finding ID</dt><dd><code>5ca7063181da</code> · <a href="#finding-5ca7063181da">link to this finding</a> · <a href="#findings">back to the table</a></dd></dl></article><article class="finding sev-error" id="finding-1a32692dfbbd" tabindex="-1" data-id="1a32692dfbbd" aria-labelledby="finding-1a32692dfbbd-h"><h3 id="finding-1a32692dfbbd-h"><span class="badge sev-error"><span aria-hidden="true">✕</span> Error</span> 13. ID.RA is not one of the 6 CSF 2.0 GV category subsections; subsections may not be added.</h3><dl><dt>Location</dt><dd>Section “3. GV evaluation”</dd><dt>Outcome</dt><dd><strong>ID.RA</strong>: The cybersecurity risk to the organization, assets, and individuals is understood by the organization</dd><dt>Rule</dt><dd><code>sp1353-ipd.uc1.category-set</code>: The six GV Categories, in order, none added, dropped or repeated</dd><dt>Layer</dt><dd>Baseline (NIST as written)</dd><dt>Source</dt><dd>NIST SP 1353 ipd, Use Case 1 - Full Prompt.txt, Context (<a href="https://csrc.nist.gov/pubs/sp/1353/ipd" rel="noreferrer noopener">https://csrc.nist.gov/pubs/sp/1353/ipd</a>)</dd><dt>Quote</dt><dd><q>The GOVERN function comprises exactly these six categories. Cover all six, in this order, and introduce no others:</q></dd><dt>Finding ID</dt><dd><code>1a32692dfbbd</code> · <a href="#finding-1a32692dfbbd">link to this finding</a> · <a href="#findings">back to the table</a></dd></dl></article>
   
 </section>
+<section id="run" aria-labelledby="h-run">
+  <h2 id="h-run">Run and inputs</h2>
+  <p>What was checked and with which versions. Keep this with the report as audit evidence: the same inputs and versions give the same report.</p>
+  <h3>Run</h3>
+  <table class="meta">
+    <tbody>
+      <tr><th scope="row">Tool</th><td>csf-verify 1.0.2</td></tr>
+      <tr><th scope="row">Use case</th><td>UC1 (full prompt)</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>csf-2.0</code> 0.2.0: CSF 2.0 Core identifiers and outcome text (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">Profile</th><td><code>sp1353-ipd.uc1</code> 0.1.0: SP 1353 IPD, Use Case 1: Governance Review (full prompt) (Baseline (NIST as written))</td></tr>
+      
+      <tr><th scope="row">CSF Core</th><td>2.0 (NIST CSF 2.0 Reference Tool (CPRT) export of CSF_2_0_0), SHA256 <code class="hash">ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f</code></td></tr>
+      <tr><th scope="row">Evaluation</th><td>Section “3. GV evaluation”</td></tr>
+    </tbody>
+  </table>
+  <h3>Input files</h3>
+  <table class="meta inputs">
+    <thead><tr><th scope="col">Role</th><th scope="col">File</th><th scope="col">SHA256</th></tr></thead>
+    <tbody>
+      
+      <tr><td>analysis</td><td>analysis-uc1.docx</td><td><code class="hash">1f102d722f391d3df3c7041f42e0eef9d5c9b307f11424aad813c9b885cffb2c</code></td></tr>
+      
+      <tr><td>org-config</td><td>csf-verify.org.yaml</td><td><code class="hash">0d83352ad87bc1a604ae4390e64179564640024c7e59eb3bb75c9ac2e25a4e6c</code></td></tr>
+      
+      <tr><td>source</td><td>device-lifecycle-standard.md</td><td><code class="hash">f23d24203bb6d8ceccae3aa6e1eee6a611446f0eae58a493c2c18b40a6ea4bf3</code></td></tr>
+      
+      <tr><td>source</td><td>information-security-policy.md</td><td><code class="hash">acc97aad25c0191e7c7d6c4e13e281ec2773cae360a1e2ed78a83ec6096e3674</code></td></tr>
+      
+      <tr><td>source</td><td>risk-register.csv</td><td><code class="hash">f8d8a0afb2465163f391429f6e826a53fea4af6cb24576f6e10fd23c19f0b214</code></td></tr>
+      
+    </tbody>
+  </table>
+</section>
 </main>
 
 <footer class="page-footer">
@@ -309,6 +384,23 @@ Overall the Category sits at maturity level 2 of 5.</blockquote></dd><dt>Rule</d
   var doc = document;
   doc.documentElement.classList.remove("no-js");
   doc.documentElement.classList.add("js");
+
+  /* Theme button: system setting, light, dark. Not stored, so the file stays self-contained and
+     opening it again starts from the system setting. */
+  var themeButton = doc.getElementById("theme-toggle");
+  if (themeButton) {
+    var themes = ["system", "light", "dark"];
+    var themeIndex = 0;
+    themeButton.addEventListener("click", function () {
+      themeIndex = (themeIndex + 1) % themes.length;
+      if (themes[themeIndex] === "system") {
+        doc.documentElement.removeAttribute("data-theme");
+      } else {
+        doc.documentElement.setAttribute("data-theme", themes[themeIndex]);
+      }
+      themeButton.textContent = "Theme: " + themes[themeIndex];
+    });
+  }
 
   var form = doc.getElementById("controls");
   var table = doc.getElementById("findings-table");

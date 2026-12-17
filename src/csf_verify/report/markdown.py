@@ -16,6 +16,8 @@ from csf_verify.report.view import (
     SEVERITY_SYMBOL,
     build_view,
     not_run_text,
+    rows_with_error,
+    verdict,
 )
 
 
@@ -37,6 +39,7 @@ def _quote(text: str) -> str:
 def render_markdown(report: FindingsReport, core: Core) -> str:
     view = build_view(report, core)
     run = report.run
+    result = verdict(report)
     out: list[str] = ["# csf-verify review report", ""]
     for notice in run.notices:
         out += [f"> **Note:** {_cell(notice)}", ""]
@@ -45,9 +48,16 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
         "",
         DISCLAIMER,
         "",
+        "## Result",
+        "",
+        f"**{result.headline}**",
+        "",
+        *[f"{line}" for line in result.details],
+        "",
         "## Summary",
         "",
         f'- Rows checked: {run.analysis.rows_checked} (sheet "{_cell(run.analysis.sheet)}")',
+        f"- Rows with an error: {rows_with_error(report)}",
         f"- Findings: {report.summary.total}",
     ]
     for sev in SEVERITIES:

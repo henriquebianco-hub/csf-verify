@@ -5,29 +5,39 @@ contacts the internet, and can be printed, saved as PDF or attached to an audit 
 
 ## Top to bottom
 
-1. **Run summary.** How many rows were checked and how many findings there are, by severity and by
-   layer. It also names every input file with a SHA-256 fingerprint, and the profile and Core
-   versions used, so anyone can confirm later exactly what was checked. If any check could not
-   run because an input was missing, a **Checks not run** box lists each one and what it needs.
-   No finding from a check that didn't run is not a pass.
-2. **Charts.**
+1. **Result.** One line that answers "can I rely on this analysis yet?":
+   - *Do not rely on this analysis yet: N errors to resolve*, with how many rows have an error;
+   - *No errors. N warnings for the reviewer to look at*; or
+   - *No errors or warnings from the checks that ran*, which is still not a compliance
+     determination (see [What a clean report means](#what-a-clean-report-means)).
+
+   Only baseline and extension findings decide it, the same ones that decide the exit status.
+   AI-assisted findings are advisory and never change it.
+2. **Summary.** Tiles for rows checked, rows with an error, findings by severity and checks not
+   run (and AI-assisted findings, when `--ai` ran), then the findings by layer. If any check
+   could not run because an input was missing, a **Checks not run** box lists each one and what
+   it needs. No finding from a check that didn't run is not a pass.
+3. **Charts.**
    - *Rows by Function:* for GV, ID, PR, DE, RS and RC, how many rows have findings.
    - *Outcome map:* one square per row of the analysis, shaded by its most serious finding. It
      shows at a glance where the problems cluster.
    - *Top rules:* the rules that fired most often, which often points to one systematic mistake.
 
-   Click a bar or a square to filter the table to those rows.
-3. **Findings table.** One line per finding: the outcome, the cell, severity, layer, rule and a
+   Click a bar or a square to filter the table to those rows. **View as table** under a chart
+   shows the same numbers as a table.
+4. **Findings table.** One line per finding: the outcome, the cell, severity, layer, rule and a
    short message. Filter by Function, Category, outcome, severity, layer or rule, search the text,
    or sort by any column. The count above the table always shows how many findings match.
-4. **Finding details.** Click a finding's number. You'll see the exact cell (sheet, column, row),
+5. **Finding details.** Click a finding's number. You'll see the exact cell (sheet, column, row),
    the cell's text, the official CSF outcome text, the rule, and the NIST document, section and
    quote the rule comes from. Each finding has its own link (`report.html#finding-…`) that stays
    the same when you re-run the check, so you can paste it into a ticket.
+6. **Run and inputs.** Every input file with a SHA-256 fingerprint, and the tool, profile and
+   Core versions used, so anyone can confirm later exactly what was checked.
 
 Everything works with the keyboard and with a screen reader. Severity is always shown with a
-word and a symbol as well as a color. The report follows your system's light or dark setting, and
-prints in light mode.
+word and a symbol as well as a color. The report follows your system's light or dark setting (the
+**Theme** button switches it while the page is open), and prints in light mode.
 
 ## Severity
 

@@ -190,6 +190,81 @@ def not_run_text(item: RuleNotRun) -> str:
     return f"{state}: needs {' and '.join(item.missing)}."
 
 
+@dataclass(frozen=True)
+class Verdict:
+    """The one-line answer at the top of the report: can the reviewer rely on this analysis yet?
+
+    Only baseline and extension findings decide it, as they decide the exit status; AI-assisted
+    findings are advisory. It never says the analysis or the organization is compliant."""
+
+    kind: str  # "error", "warning" or "clean"
+    headline: str
+    details: tuple[str, ...]
+
+
+def _n(count: int, word: str) -> str:
+    return f"{count} {word}{'' if count == 1 else 's'}"
+
+
+def verdict(report: FindingsReport) -> Verdict:
+    decided = [f for f in report.findings if f.layer != "ai-advisory"]
+    errors = [f for f in decided if f.severity == "error"]
+    warnings = sum(1 for f in decided if f.severity == "warning")
+    document = report.run.analysis.format != "workbook"
+    unit = "Category" if document else "row"
+    units = "Categories" if document else "rows"
+    details: list[str] = []
+    if errors:
+        kind = "error"
+        headline = f"Do not rely on this analysis yet: {_n(len(errors), 'error')} to resolve."
+        with_error = len({f.location.outcome_id for f in errors if f.location.outcome_id})
+        if with_error:
+            details.append(
+                f"{with_error} of {report.run.analysis.rows_checked} {units} checked have an "
+                "error. Start with the errors, then read the warnings."
+            )
+        else:
+            details.append("Start with the errors, then read the warnings.")
+    elif warnings:
+        kind = "warning"
+        headline = f"No errors. {_n(warnings, 'warning')} for the reviewer to look at."
+        details.append(
+            "A warning can be a real problem or an acceptable choice. Each one names its rule "
+            "and the NIST text the rule comes from."
+        )
+    else:
+        kind = "clean"
+        headline = "No errors or warnings from the checks that ran."
+        details.append(
+            f"This does not show that every {unit} is right, and it is not a compliance "
+            "determination. A qualified reviewer still reads the analysis."
+        )
+    if report.run.not_run:
+        details.append(
+            f"{_n(len(report.run.not_run), 'check')} did not run, or ran only in part, because "
+            "an input was missing. See “Checks not run”."
+        )
+    advisory = report.summary.by_layer.get("ai-advisory", 0)
+    if advisory:
+        details.append(
+            f"{_n(advisory, 'AI-assisted finding')} "
+            + ("is advisory and does not" if advisory == 1 else "are advisory and do not")
+            + " change this result."
+        )
+    return Verdict(kind=kind, headline=headline, details=tuple(details))
+
+
+def rows_with_error(report: FindingsReport) -> int:
+    """Rows (or Categories) with at least one baseline or extension error."""
+    return len(
+        {
+            f.location.outcome_id
+            for f in report.findings
+            if f.severity == "error" and f.layer != "ai-advisory" and f.location.outcome_id
+        }
+    )
+
+
 def _worst(severities: list[str]) -> str | None:
     return min(severities, key=lambda s: SEVERITY_RANK[s]) if severities else None
 
