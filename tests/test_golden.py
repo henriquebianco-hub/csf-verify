@@ -126,11 +126,29 @@ def test_nist_input_is_labeled(tmp_path: Path) -> None:
         assert not COMPLIANT.search(text)
 
 
+def _one_word_changed() -> RunInputs:
+    """The clean UC2 example with GV.SC-07 worded as one public CSF 2.0 catalog words it
+    ("identified" for "understood"), for csf-2.0.core.text-verbatim."""
+    import io
+
+    import openpyxl
+
+    inputs = clean_example_inputs("uc2")
+    wb = openpyxl.load_workbook(io.BytesIO(inputs.analysis.data))
+    ws = wb["Current and Target Profile"]
+    cell = next(r[1] for r in ws.iter_rows() if r[0].value == "GV.SC-07")
+    cell.value = str(cell.value).replace("understood", "identified")
+    buf = io.BytesIO()
+    wb.save(buf)
+    return RunInputs(analysis=InputFile("one-word.xlsx", buf.getvalue()), use_case="uc2")
+
+
 def test_every_rule_fires_on_the_examples() -> None:
     """Each profile rule has at least one fixture that triggers it."""
     fired = {f.rule_id for f in run(demo_inputs()).report.findings}
     blank = run(RunInputs(analysis=InputFile.from_path(NIST_TEMPLATE)))
     fired |= {f.rule_id for f in blank.report.findings}
+    fired |= {f.rule_id for f in run(_one_word_changed()).report.findings}
     rules = {r.spec.id for r in resolve(["csf-2.0", "sp1353-ipd.uc2"]).rules}
     assert rules - fired == set()
 

@@ -10,9 +10,13 @@ REQUIRED = ("id", "title", "path")
 
 
 def load_register(file: InputFile) -> list[RegisterEntry]:
-    grid = next(iter(read_grids(file).values()))
-    if not grid:
-        return []
+    grid = next(iter(read_grids(file).values()), [])
+    if not any(
+        any(row) for row in grid
+    ):  # an empty file would make every citation look unregistered
+        raise TableError(
+            f"{file.name}: the source register is empty (needs columns id, title, path)"
+        )
     header = [h.strip().lower() for h in grid[0]]
     missing = [c for c in REQUIRED if c not in header]
     if missing:

@@ -93,10 +93,25 @@ class Core:
         return Outdated(outcome_id, csf20, current, withdrawn)
 
 
+# Word, Excel and AI tools often write a Subcategory's hyphen as a typographic dash (en dash,
+# non-breaking hyphen, minus sign) and can leave invisible zero-width characters or a byte order
+# mark in a cell. Read as written, "GV.OC–01" would become the Category GV.OC, so these are
+# normalized before the ID is read.
+_ID_DASH_RE = re.compile(r"^(\s*[A-Z]{2}\.[A-Z]{2})[\u2010\u2011\u2012\u2013\u2014\u2212](?=\d)")
+_INVISIBLE_RE = re.compile(r"[\u200b\u200c\u200d\u2060\ufeff]")
+
+
+def normalize_id_text(value: str) -> str:
+    """``value`` with invisible characters removed and a typographic dash after a Category ID
+    turned into a hyphen, so that the outcome ID at its start reads as intended."""
+    return _ID_DASH_RE.sub(r"\1-", _INVISIBLE_RE.sub("", value or ""))
+
+
 def parse_outcome_id(value: str) -> str:
     """Return the outcome ID at the start of a cell (``"GV.OC-01: text"`` -> ``"GV.OC-01"``)."""
-    match = OUTCOME_ID_RE.match(value or "")
-    return match.group(1) if match else (value or "").strip()
+    text = normalize_id_text(value)
+    match = OUTCOME_ID_RE.match(text)
+    return match.group(1) if match else text.strip()
 
 
 def level_of(outcome_id: str) -> str | None:

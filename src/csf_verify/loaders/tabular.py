@@ -34,8 +34,8 @@ def read_grids(file: InputFile) -> dict[str, Grid]:
     """
     if file.suffix in (".xlsx", ".xlsm"):
         return _read_xlsx(file.data, file.name)
-    if file.suffix in (".csv", ".txt"):
-        return {file.stem: _read_csv(file.data)}
+    if file.suffix in (".csv", ".txt", ".tsv"):
+        return {file.stem: _read_csv(file.data, file.name)}
     raise TableError(f"{file.name}: unsupported table format {file.suffix!r} (use .xlsx or .csv)")
 
 
@@ -44,7 +44,7 @@ def _read_xlsx(data: bytes, name: str = "workbook") -> dict[str, Grid]:
         wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
         wb_formulas = openpyxl.load_workbook(io.BytesIO(data), data_only=False)
     except Exception as exc:  # openpyxl raises several unrelated types
-        raise TableError(f"cannot read workbook: {exc}") from exc
+        raise TableError(f"{name}: not a readable Excel workbook ({exc})") from exc
     grids: dict[str, Grid] = {}
     for ws in wb.worksheets:
         if ws.max_row > MAX_SHEET_ROWS:
@@ -80,12 +80,48 @@ def _read_xlsx(data: bytes, name: str = "workbook") -> dict[str, Grid]:
     return grids
 
 
-def _read_csv(data: bytes) -> Grid:
+# A long policy extract pasted into one cell can pass the csv module's 128 KiB default.
+MAX_CSV_FIELD = 16 * 1024 * 1024
+
+
+def _decode(data: bytes, name: str) -> str:
+    """CSV text: UTF-8 (with or without BOM), UTF-16 with a BOM (Excel's "Unicode Text"), or
+    Windows-1252 (Excel's plain "CSV" on Windows)."""
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return data.decode("utf-16")
     try:
-        text = data.decode("utf-8-sig")
+        return data.decode("utf-8-sig")
     except UnicodeDecodeError:
-        text = data.decode("cp1252")
-    return [[clean_text(v) for v in row] for row in csv.reader(io.StringIO(text))]
+        pass
+    try:
+        return data.decode("cp1252")
+    except UnicodeDecodeError:
+        raise TableError(
+            f'{name}: the text is neither UTF-8 nor Windows-1252. Save it as "CSV UTF-8" and '
+            "try again."
+        ) from None
+
+
+def _delimiter(text: str) -> str:
+    """Comma, unless the header line has more semicolons or tabs: Excel in many European and
+    Latin American locales saves "CSV" with semicolons, and "Unicode Text" with tabs."""
+    first = next((line for line in text.splitlines() if line.strip()), "")
+    counts = {d: first.count(d) for d in (",", ";", "\t")}
+    best = max(counts, key=lambda d: counts[d])
+    return best if counts[best] > counts[","] else ","
+
+
+def _read_csv(data: bytes, name: str = "table.csv") -> Grid:
+    text = _decode(data, name)
+    limit = csv.field_size_limit()
+    csv.field_size_limit(max(limit, MAX_CSV_FIELD))
+    try:
+        rows = list(csv.reader(io.StringIO(text), delimiter=_delimiter(text)))
+    except csv.Error as exc:
+        raise TableError(f"{name}: not a readable CSV file ({exc})") from None
+    finally:
+        csv.field_size_limit(limit)
+    return [[clean_text(v) for v in row] for row in rows]
 
 
 def cell(grid_row: list[str], index: int) -> str:

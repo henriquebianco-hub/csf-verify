@@ -22,7 +22,9 @@ from csf_verify.models import Analysis, AnalysisFormat, Row, Section
 from csf_verify.profiles import LayoutSpec
 
 PSEUDO = 9  # level of a bold line or short ID line acting as a heading
-CATEGORY = re.compile(r"\b([A-Z]{2}\.[A-Z]{2})\b(?!-\d)")
+CATEGORY = re.compile(
+    r"\b([A-Z]{2}\.[A-Z]{2})\b(?![-\u2010-\u2014\u2212]\d)"
+)  # not GV.OC-01 or GV.OC–01
 NUMBERING = re.compile(
     r"^\s*(?:(?:section|part|appendix)\s+(?:[0-9]+(?:\.[0-9]+)*|[A-Z])\b[.):]?"
     r"|[0-9]{1,2}(?:\.[0-9]{1,3})*[.):]?(?=\s)|[0-9]{1,2}(?:\.[0-9]{1,3})*[.):]"

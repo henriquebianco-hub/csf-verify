@@ -21,10 +21,22 @@ def _header_index(grid: list[list[str]], header_names: Iterable[str]) -> int:
     return 0
 
 
+def _names_header(grid: list[list[str]], header_names: Iterable[str]) -> bool:
+    """A row in the first 50 holds two of ``header_names`` (an ID and a status column)."""
+    names = {n.strip().lower() for n in header_names}
+    need = min(2, len(names))
+    return bool(names) and any(
+        sum(c.strip().lower() in names for c in row) >= need for row in grid[:50]
+    )
+
+
 def load_records(file: InputFile, header_names: Iterable[str] = ()) -> list[Record]:
-    """Read the first sheet (or the CSV). The header row is the first row naming one of
-    ``header_names``, or else the first row with two or more values."""
-    grid = next(iter(read_grids(file).values()))
+    """Read the first sheet that names one of ``header_names`` in its first rows (a risk register
+    workbook often opens with a cover or instructions sheet), else the first sheet, or the CSV.
+    The header row is the first row naming one of ``header_names``, or else the first row with
+    two or more values."""
+    grids = list(read_grids(file).values())
+    grid = next((g for g in grids if _names_header(g, header_names)), grids[0] if grids else [])
     if not grid:
         return []
     h = _header_index(grid, header_names)

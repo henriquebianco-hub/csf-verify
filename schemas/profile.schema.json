@@ -1185,12 +1185,27 @@
     },
     "params_core_text_matches": {
       "additionalProperties": false,
-      "description": "``column``: the column holding outcome text. ``threshold``: minimum similarity (0-100) between normalized texts.",
+      "description": "``column``: the column holding outcome text. A row is reported when the similarity (0-100) between the normalized texts is under ``threshold`` and at least ``floor``, so one rule can screen for large differences and another for any word changed. ``accepted``: other wordings of an outcome that count as a match (for example a NIST template's own wording), keyed by outcome ID.",
       "properties": {
+        "accepted": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Accepted",
+          "type": "object"
+        },
         "column": {
           "default": "B",
           "title": "Column",
           "type": "string"
+        },
+        "floor": {
+          "default": 0,
+          "title": "Floor",
+          "type": "integer"
         },
         "threshold": {
           "default": 90,

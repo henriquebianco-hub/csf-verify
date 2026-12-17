@@ -33,14 +33,15 @@ def find_sheet(grids: dict[str, Grid], names: Iterable[str]) -> str | None:
 def _header_map(header: list[str], layout: LayoutSpec) -> dict[int, str]:
     """Map grid column index -> template column letter.
 
-    A header cell that is a bare letter ("A", "G") or one of the template's header names maps to
-    that letter; anything else keeps its position.
+    A header cell that is a bare template column letter ("A", "G") or one of the template's
+    header names maps to that letter; anything else keeps its position. Only the template's own
+    letters count, so a header such as "ID" or "IT" is a name, not a column letter.
     """
     by_name = {_norm(v): k for k, v in layout.columns.items()}
     mapping: dict[int, str] = {}
     for i, h in enumerate(header):
         stripped = h.strip()
-        if re.fullmatch(r"[A-Z]{1,2}", stripped):
+        if stripped in layout.columns:
             mapping[i] = stripped
         elif _norm(stripped) in by_name:
             mapping[i] = by_name[_norm(stripped)]
@@ -58,7 +59,7 @@ def _header_index(grid: Grid, layout: LayoutSpec) -> int:
         score = 0
         for value in row:
             text = value.strip()
-            if _norm(text) in wanted or re.fullmatch(r"[A-Z]{1,2}", text):
+            if _norm(text) in wanted or text in layout.columns:
                 score += 1
         if score > best_score:
             best, best_score = i, score

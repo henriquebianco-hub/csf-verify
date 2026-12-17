@@ -62,12 +62,17 @@ def test_reports_hold_no_user_machine_or_path_details(
 ) -> None:
     """PRIVACY.md: no user name, computer name, folder path or date in the outputs."""
     monkeypatch.delenv("SOURCE_DATE_EPOCH", raising=False)
+    # getpass reads these first: a distinctive name shows a leak even where the real account is
+    # called "root" or "runner", words that the reports use in their own text.
+    for var in ("LOGNAME", "USER", "LNAME", "USERNAME"):
+        monkeypatch.setenv(var, "zqxuserprobe")
     out = tmp_path / "out"
     result = CliRunner().invoke(app, ["demo", "--use-case", use_case, "--out", str(out)])
     assert result.exit_code in (0, 1), result.output
     text = _output_text(out)
     for secret in {str(tmp_path), str(EXAMPLE), str(Path.home())}:
         assert secret not in text
+    assert getpass.getuser() == "zqxuserprobe"
     for name in {getpass.getuser(), socket.gethostname()}:
         if len(name) >= 4:  # a very short name could match ordinary words
             assert not re.search(rf"\b{re.escape(name)}\b", text), name

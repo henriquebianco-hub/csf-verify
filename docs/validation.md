@@ -9,13 +9,13 @@ report.
 
 ## At a glance
 
-- **106 rules** in 10 profiles. 100 quote a pinned NIST
+- **107 rules** in 10 profiles. 100 quote a pinned NIST
   prompt file, and a test checks each of those quotes word for word against that file
   (`test_every_quote_appears_in_the_reference_file` in
   [test_profiles.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_profiles.py)), whose SHA-256 values are also
   checked; the test confirms the quote is in the file, not that it sits at the stated
   locator. 4 quote the SP 1353 PDF, which is not pinned, so their quotes are not
-  machine-checked. 2 (the CSF Core ID and text checks) have no quote, because
+  machine-checked. 3 (the CSF Core ID and text checks) have no quote, because
   they compare against the Core itself.
 - **4 rules are labeled extension** (Extension, not NIST guidance): their method
   is csf-verify's own, though they sit in a baseline profile.
@@ -85,12 +85,13 @@ Profile `ai-advisory.uc3` 0.1.0.
 
 ### CSF 2.0 Core identifiers and outcome text
 
-Profile `csf-2.0` 0.1.0.
+Profile `csf-2.0` 0.2.0.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
 | [`csf-2.0.core.id-valid`](rules/csf-2.0.md#csf-20coreid-valid)<br>Outcome ID exists in the CSF 2.0 Core | error | CSF 2.0 Core: Functions, Categories and Subcategories: “” | UC2 example, PR.IP-12; UC2 example, DE.CM-04 | [core_id_valid unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_core_id_valid.py) |
 | [`csf-2.0.core.text-matches`](rules/csf-2.0.md#csf-20coretext-matches)<br>Outcome text matches the CSF 2.0 Core | warning | CSF 2.0 Core: outcome statements: “” | UC2 example, ID.AM-01 | [core_text_matches unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_core_text_matches.py) |
+| [`csf-2.0.core.text-verbatim`](rules/csf-2.0.md#csf-20coretext-verbatim)<br>Outcome text is the CSF 2.0 Core text word for word | info | CSF 2.0 Core: outcome statements: “” | Fixture in [test_golden.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_golden.py) | [core_text_matches unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_core_text_matches.py) |
 
 ### SP 1353 IPD, Use Case 1: Governance Review (full prompt)
 

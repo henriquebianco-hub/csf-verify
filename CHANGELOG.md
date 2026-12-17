@@ -5,7 +5,43 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Added
+
+- **`csf-2.0.core.text-verbatim` (info).** Reports outcome text that is 90% or more similar to
+  the Core text but not the same, and names the words that differ ("'identified' for
+  'understood'"). A sweep of 34 public CSF 2.0 catalogs found one-word changes that alter an
+  outcome and pass the 90% screen. NIST's template wording of GV.OC-04 is accepted. The
+  `text-matches` warning now names the changed words too. Profile `csf-2.0` 0.2.0.
+- Tests on real AI output: the three Claude workbooks for Use Case 2 run end to end as fixtures,
+  and 16 kinds of mistake are planted into each real answer and must be caught. A malformed file
+  in every input role must give an input error, never an internal error.
+
 ### Fixed
+
+- **A column headed "ID" dropped every row.** Any one- or two-letter header was read as a column
+  letter, so an analysis whose first column was headed "ID" had no rows and reported all 106
+  Subcategories missing. Only the template's own letters (A to S) count as letters now.
+- **Typographic dashes in outcome IDs.** `GV.OC–01` (en dash, as Word's AutoFormat writes it),
+  a non-breaking hyphen or a minus sign was read as the Category `GV.OC`. These dashes, and
+  invisible zero-width characters or a byte order mark, are normalized before the ID is read.
+- **A non-breaking space after the rating** (`Partial — ...` with U+00A0 before the dash) was
+  reported as an invalid prefix. Any whitespace now ends the prefix.
+- **Damaged source documents** (.docx, .pdf, .xlsx) stopped the run with an internal error. They
+  are now a one-line input error naming the file.
+- **Unreadable sources were silent.** A `.doc`, `.pptx` or image in the sources, or a scanned PDF
+  with no text, was read as empty, so every citation to it looked made up. The report now names
+  each such file in a note.
+- **CSV files from Excel in other locales.** Semicolon-separated CSV (Excel's default in much of
+  Europe and Latin America), tab-separated and UTF-16 "Unicode Text" files are read. A cell over
+  128 KiB no longer stops the run, and text in an unknown encoding is an input error naming the
+  file.
+- **An empty `--register`** was accepted, so every citation read as unregistered. It is now an
+  input error.
+- **A risk register after a cover sheet** was missed: only a workbook's first sheet was read.
+  The first sheet with an ID and a status column is used now.
+- A damaged workbook's error names the file (`... not a readable Excel workbook`).
+- Tests: the privacy test no longer fails when the account is named `root`, and a golden
+  workbook that differs now fails with a diff instead of `BadZipFile`.
 
 - **Fewer false alarms on real AI output (Use Case 2).** Tested on three real model answers to
   NIST's Use Case 2 full prompt on NIST's Halverston files, 36 of 37 findings were false alarms.
