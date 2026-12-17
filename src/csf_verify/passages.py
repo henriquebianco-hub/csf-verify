@@ -32,6 +32,45 @@ def documents_named(name: str, sources: list[Source]) -> list[Source]:
     return found
 
 
+def entry_documents(entry: RegisterEntry, sources: list[Source]) -> list[Source]:
+    """The source files a register entry names: by its path, else by the words of its title
+    (with any version number left out: "Handbook v1.0")."""
+    if entry.path:
+        found = [s for s in sources if s.path == entry.path.replace("\\", "/").split("/")[-1]]
+        if found:
+            return found
+    if not entry.title:
+        return []
+    return (
+        documents_named(entry.title, sources)
+        or documents_named(re.sub(r"\bv?[0-9]+(?:\.[0-9]+)*\b", "", entry.title), sources)
+        or _best_named(entry.title, sources)
+    )
+
+
+def _name_words(source: Source) -> set[str]:
+    """The words of a file name, without version numbers ("v1", "0")."""
+    return {w for w in words(source.path.rsplit(".", 1)[0]) if not re.fullmatch(r"v?[0-9]+", w)}
+
+
+def _best_named(text: str, sources: list[Source]) -> list[Source]:
+    """The one source whose file name's words ``text`` mostly contains (at least 60%, and more
+    than any other source's), for a register entry that describes its document in a sentence:
+    "Standard: Core Banking System Security Requirements Specification, sections 1-4"."""
+    given = words(text)
+    scores = sorted(
+        (
+            (len(_name_words(s) & given) / len(_name_words(s)), s.path)
+            for s in sources
+            if _name_words(s)
+        ),
+        reverse=True,
+    )
+    if not scores or scores[0][0] < 0.6 or (len(scores) > 1 and scores[1][0] == scores[0][0]):
+        return []
+    return [s for s in sources if s.path == scores[0][1]]
+
+
 def _clean_locator(locator: str) -> str:
     return locator.strip().lstrip("§").strip().rstrip(".")
 
@@ -134,12 +173,8 @@ def find_passage(
         for entry in register or []:
             if entry.id != citation.target_id:
                 continue
-            if entry.path and not docs:
-                docs = [s for s in sources if s.path == entry.path.split("/")[-1]]
-            if entry.title and not docs:
-                docs = documents_named(entry.title, sources) or documents_named(
-                    re.sub(r"\bv?[0-9]+(?:\.[0-9]+)*\b", "", entry.title), sources
-                )
+            if not docs:
+                docs = entry_documents(entry, sources)
             aliases += [t for t in _ID_TOKEN.findall(entry.title) if t != citation.target_id]
             titles |= words(entry.title)
     # For an alias, look first in the files whose names share words with the entry's title

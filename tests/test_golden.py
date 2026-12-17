@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 from pathlib import Path
@@ -127,8 +128,9 @@ def test_nist_input_is_labeled(tmp_path: Path) -> None:
 
 
 def _one_word_changed() -> RunInputs:
-    """The clean UC2 example with GV.SC-07 worded as one public CSF 2.0 catalog words it
-    ("identified" for "understood"), for csf-2.0.core.text-verbatim."""
+    """The clean UC2 example with two mistakes no example plants: GV.SC-07 worded as one public
+    CSF 2.0 catalog words it ("identified" for "understood"), for csf-2.0.core.text-verbatim,
+    and a section the Information Security Policy does not have, for cited-section-exists."""
     import io
 
     import openpyxl
@@ -138,9 +140,12 @@ def _one_word_changed() -> RunInputs:
     ws = wb["Current and Target Profile"]
     cell = next(r[1] for r in ws.iter_rows() if r[0].value == "GV.SC-07")
     cell.value = str(cell.value).replace("understood", "identified")
+    g = next(r[6] for r in ws.iter_rows() if r[0].value == "GV.OC-01")
+    assert "[POL-ISP §2.1]" in str(g.value)
+    g.value = str(g.value).replace("[POL-ISP §2.1]", "[POL-ISP §9.9]")
     buf = io.BytesIO()
     wb.save(buf)
-    return RunInputs(analysis=InputFile("one-word.xlsx", buf.getvalue()), use_case="uc2")
+    return dataclasses.replace(inputs, analysis=InputFile("planted.xlsx", buf.getvalue()))
 
 
 def test_every_rule_fires_on_the_examples() -> None:

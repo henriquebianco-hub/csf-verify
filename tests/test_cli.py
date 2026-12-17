@@ -91,6 +91,11 @@ def test_rules_without_their_inputs_are_reported_as_not_run(tmp_path: Path) -> N
     report = json.loads((tmp_path / "findings.json").read_text("utf-8"))
     assert report["run"]["not_run"] == [
         {
+            "missing": ["--sources"],
+            "partial": False,
+            "rule_id": "sp1353-ipd.uc2.cited-section-exists",
+        },
+        {
             "missing": ["--risk-register"],
             "partial": False,
             "rule_id": "sp1353-ipd.uc2.open-risk-not-control",

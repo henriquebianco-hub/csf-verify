@@ -69,3 +69,60 @@ def test_needs_sources() -> None:
     c = ctx(_analysis("R-01."), layout=LAYOUT, citations=CITES)
     assert run_check(c, "citation_in_sources", PARAMS) == []
     assert missing_inputs("citation_in_sources", c, PARAMS) == [Missing(input="--sources")]
+
+
+# --- register_kinds: keys from the analysis's own source register (Use Case 2) ---------------
+
+UC2 = load_profile("sp1353-ipd.uc2")
+UC2_SOURCES = load_sources(
+    [
+        InputFile(
+            "Bank_Policy_Handbook_v1.0.md", b"# Policy Handbook\n\n## Access Control\n\nText.\n"
+        ),
+        InputFile(
+            "Core_Banking_Requirements_v1.0.md", b"# Requirements\n\n## 3. Access\n\n3.1 Roles.\n"
+        ),
+    ]
+)
+UC2_PARAMS = {
+    "columns": ["G"],
+    "level": "subcategory",
+    "register_kinds": ["policy"],
+    "ids_in_sources": False,
+}
+
+
+def _uc2(g: str, register: dict[str, str]) -> list[str]:
+    from csf_verify.models import RegisterEntry
+    from tests.helpers import analysis, row
+
+    a = analysis([row("PR.AA-05", G=g)], register=None)
+    a = a.model_copy(
+        update={
+            "source_register": [
+                RegisterEntry(id=k, title=v, row=n) for n, (k, v) in enumerate(register.items(), 2)
+            ]
+        }
+    )
+    c = ctx(a, sources=UC2_SOURCES, citations=UC2.citations)
+    return [f.message for f in run_check(c, "citation_in_sources", UC2_PARAMS)]
+
+
+REG = {
+    "POL-01": "Policy: Bank Policy Handbook v1.0, all sections",
+    "POL-02": "Standard | Core Banking System Security Requirements Specification",
+    "POL-03": "Vendor contract (not supplied)",
+}
+
+
+def test_a_section_of_the_document_the_register_names_passes() -> None:
+    assert _uc2("Requirements set roles [POL-02 §3.1; POL-02 §3].", REG) == []
+
+
+def test_a_section_a_document_does_not_have_is_reported() -> None:
+    (message,) = _uc2("Handbook requires reviews [POL-01 §7].", REG)
+    assert "'POL-01 §7'" in message and "Bank_Policy_Handbook_v1.0.md" in message
+
+
+def test_keys_without_a_locator_or_a_known_document_are_not_checked() -> None:
+    assert _uc2("Handbook requires reviews [POL-01; POL-03 §2; POL-99 §1; INT-X].", REG) == []

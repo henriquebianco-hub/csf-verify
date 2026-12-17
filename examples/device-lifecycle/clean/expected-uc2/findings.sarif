@@ -197,7 +197,7 @@
             "id": "sp1353-ipd.uc2",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-            "version": "0.1.3"
+            "version": "0.1.4"
           }
         ],
         "promptVariant": "full",
@@ -435,6 +435,39 @@
               },
               "shortDescription": {
                 "text": "Every citation ID resolves to the source register (part 1)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A cited policy section exists in the document the source register names. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register); Style."
+              },
+              "help": {
+                "text": "A cited policy section exists in the document the source register names.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register); Style.\nQuote: \"POL-xx  policy / standard / procedure, cited to section granularity\"\nHow it is applied: Needs the source documents (--sources). For a citation such as \"POL-01 §7\", the analysis's own source register says which document POL-01 is (by file name or by the words of its title), and section 7 must be a numbered heading or paragraph of that document. This catches section numbers an AI made up for a document whose headings are not numbered, which the Style rules out: \"Source-grounded and traceable.\" A key whose document the register does not make clear is not checked; an unregistered key is citation-resolves' finding."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2cited-section-exists",
+              "id": "sp1353-ipd.uc2.cited-section-exists",
+              "name": "sp1353-ipd.uc2.cited-section-exists",
+              "properties": {
+                "check": "citation_in_sources",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 1 (Source register); Style",
+                  "quote": "POL-xx  policy / standard / procedure, cited to section granularity",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "A cited policy section exists in the document the source register names"
               }
             },
             {

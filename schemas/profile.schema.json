@@ -907,7 +907,7 @@
     },
     "params_citation_in_sources": {
       "additionalProperties": false,
-      "description": "``columns``: cells whose citations are checked. ``section_kinds``: citation kinds whose ID names a document and whose locator names a section in it (for example \"Policy \u00a73.2\"). Every other kind's ID must appear word for word in at least one source.",
+      "description": "``columns``: cells whose citations are checked. ``section_kinds``: citation kinds whose ID names a document and whose locator names a section in it (for example \"Policy \u00a73.2\"). ``register_kinds``: citation kinds whose ID is a key in the analysis's own source register (for example \"DOC-1 \u00a77\"); the register entry names the document, and a locator must be a section of it. A key whose document cannot be told from the register is not checked. ``ids_in_sources``: every other kind's ID must appear word for word in at least one source (off where the analysis makes up its own keys).",
       "properties": {
         "columns": {
           "items": {
@@ -916,10 +916,22 @@
           "title": "Columns",
           "type": "array"
         },
+        "ids_in_sources": {
+          "default": true,
+          "title": "Ids In Sources",
+          "type": "boolean"
+        },
         "level": {
           "default": "subcategory",
           "title": "Level",
           "type": "string"
+        },
+        "register_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Register Kinds",
+          "type": "array"
         },
         "section_kinds": {
           "items": {
@@ -930,8 +942,7 @@
         }
       },
       "required": [
-        "columns",
-        "section_kinds"
+        "columns"
       ],
       "title": "P",
       "type": "object"

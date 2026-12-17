@@ -12,6 +12,13 @@ versioning. Profiles carry their own versions, recorded in every report.
   'understood'"). A sweep of 34 public CSF 2.0 catalogs found one-word changes that alter an
   outcome and pass the 90% screen. NIST's template wording of GV.OC-04 is accepted. The
   `text-matches` warning now names the changed words too. Profile `csf-2.0` 0.2.0.
+- **`sp1353-ipd.uc2.cited-section-exists` (error).** For a policy citation with a section, such
+  as `POL-01 §7`, the analysis's own source register says which document `POL-01` is, and
+  section 7 must exist in it. Local models (qwen3.5:4b, gemma4:e4b) cited numbered sections of
+  NIST's Halverston Policy Handbook, whose headings are not numbered. The prompt asks for
+  policies "cited to section granularity" and for answers that are "Source-grounded and
+  traceable". It needs `--sources`; a key whose document the register does not make clear is
+  not checked. No false alarm on the three Claude answers. Profile `sp1353-ipd.uc2` 0.1.4.
 - Tests on real AI output: the three Claude workbooks for Use Case 2 run end to end as fixtures,
   and 16 kinds of mistake are planted into each real answer and must be caught. A malformed file
   in every input role must give an input error, never an internal error.
@@ -39,6 +46,9 @@ versioning. Profiles carry their own versions, recorded in every report.
   input error.
 - **A risk register after a cover sheet** was missed: only a workbook's first sheet was read.
   The first sheet with an ID and a status column is used now.
+- **Citation keys joined with "&"** (`INT-T&P`, from a local model) were read as their first
+  part (`INT-T`), so a finding named a key the model never wrote, and a register listing `INT-T`
+  hid an unregistered `INT-T&P`.
 - A damaged workbook's error names the file (`... not a readable Excel workbook`).
 - Tests: the privacy test no longer fails when the account is named `root`, and a golden
   workbook that differs now fails with a diff instead of `BadZipFile`.

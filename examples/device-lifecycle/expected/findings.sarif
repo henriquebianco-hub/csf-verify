@@ -197,7 +197,7 @@
             "id": "sp1353-ipd.uc2",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-            "version": "0.1.3"
+            "version": "0.1.4"
           }
         ],
         "promptVariant": "full",
@@ -240,7 +240,7 @@
             "sheet": "Source register"
           },
           "ruleId": "sp1353-ipd.uc2.register-matches-sources",
-          "ruleIndex": 15
+          "ruleIndex": 16
         },
         {
           "level": "error",
@@ -324,7 +324,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.scope-fence-terms",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "error",
@@ -408,7 +408,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.g-word-limit",
-          "ruleIndex": 7
+          "ruleIndex": 8
         },
         {
           "level": "warning",
@@ -492,7 +492,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.open-risk-not-control",
-          "ruleIndex": 13
+          "ruleIndex": 14
         },
         {
           "level": "warning",
@@ -534,7 +534,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.target-columns-empty",
-          "ruleIndex": 21
+          "ruleIndex": 22
         },
         {
           "level": "error",
@@ -618,7 +618,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 17
+          "ruleIndex": 18
         },
         {
           "level": "error",
@@ -660,7 +660,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 17
+          "ruleIndex": 18
         },
         {
           "level": "warning",
@@ -702,7 +702,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.not-observed-marker",
-          "ruleIndex": 12
+          "ruleIndex": 13
         },
         {
           "level": "warning",
@@ -744,7 +744,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.h-word-limit",
-          "ruleIndex": 10
+          "ruleIndex": 11
         },
         {
           "level": "error",
@@ -828,7 +828,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.strength-practice-source",
-          "ruleIndex": 20
+          "ruleIndex": 21
         },
         {
           "level": "error",
@@ -870,7 +870,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.strength-not-observed",
-          "ruleIndex": 19
+          "ruleIndex": 20
         },
         {
           "level": "warning",
@@ -912,7 +912,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.strength-practice-source",
-          "ruleIndex": 20
+          "ruleIndex": 21
         },
         {
           "level": "error",
@@ -996,7 +996,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.records-agree",
-          "ruleIndex": 14
+          "ruleIndex": 15
         },
         {
           "level": "warning",
@@ -1038,7 +1038,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.not-observed-marker",
-          "ruleIndex": 12
+          "ruleIndex": 13
         },
         {
           "level": "warning",
@@ -1080,7 +1080,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.strength-practice-source",
-          "ruleIndex": 20
+          "ruleIndex": 21
         },
         {
           "level": "warning",
@@ -1122,7 +1122,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.gap-vs-undetermined",
-          "ruleIndex": 8
+          "ruleIndex": 9
         },
         {
           "level": "error",
@@ -1206,7 +1206,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 17
+          "ruleIndex": 18
         },
         {
           "level": "error",
@@ -1248,7 +1248,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.h-prefix",
-          "ruleIndex": 9
+          "ruleIndex": 10
         },
         {
           "level": "error",
@@ -1329,7 +1329,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 17
+          "ruleIndex": 18
         },
         {
           "level": "error",
@@ -1371,7 +1371,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 17
+          "ruleIndex": 18
         },
         {
           "level": "warning",
@@ -1413,7 +1413,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.scope-fence-terms",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "error",
@@ -1455,7 +1455,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.no-blank",
-          "ruleIndex": 11
+          "ruleIndex": 12
         }
       ],
       "tool": {
@@ -1689,6 +1689,39 @@
               },
               "shortDescription": {
                 "text": "Every citation ID resolves to the source register (part 1)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A cited policy section exists in the document the source register names. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register); Style."
+              },
+              "help": {
+                "text": "A cited policy section exists in the document the source register names.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register); Style.\nQuote: \"POL-xx  policy / standard / procedure, cited to section granularity\"\nHow it is applied: Needs the source documents (--sources). For a citation such as \"POL-01 §7\", the analysis's own source register says which document POL-01 is (by file name or by the words of its title), and section 7 must be a numbered heading or paragraph of that document. This catches section numbers an AI made up for a document whose headings are not numbered, which the Style rules out: \"Source-grounded and traceable.\" A key whose document the register does not make clear is not checked; an unregistered key is citation-resolves' finding."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2cited-section-exists",
+              "id": "sp1353-ipd.uc2.cited-section-exists",
+              "name": "sp1353-ipd.uc2.cited-section-exists",
+              "properties": {
+                "check": "citation_in_sources",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 1 (Source register); Style",
+                  "quote": "POL-xx  policy / standard / procedure, cited to section granularity",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "A cited policy section exists in the document the source register names"
               }
             },
             {

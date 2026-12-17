@@ -34,7 +34,10 @@ DOC_TAG = re.compile(r"^(R\d+(?:, R\d+)*)\b")
 
 
 # Rules no example triggers, and the test that builds the input that does.
-FIXTURES = {"csf-2.0.core.text-verbatim": "tests/test_golden.py"}
+FIXTURES = {
+    "csf-2.0.core.text-verbatim": "tests/test_golden.py",
+    "sp1353-ipd.uc2.cited-section-exists": "tests/test_golden.py",
+}
 
 
 def _cell(text: str) -> str:

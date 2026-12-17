@@ -259,3 +259,19 @@ def test_a_mistake_planted_in_a_real_answer_is_caught(
 ) -> None:
     found = _found(_planted(model, edit))
     assert (rule, outcome) in found, f"{label}: {sorted(found - EXPECTED[model])}"
+
+
+# The Policy Handbook's headings are not numbered, so "§7" cannot point into it; the
+# Specification's are (§1 to §4). Local models (qwen3.5:4b, gemma4:e4b) made up such sections.
+HANDBOOK_KEY = {"opus": "POL-01", "sonnet": "POL-HB-AC", "haiku": "POL-01"}
+SPEC_KEY = {"opus": "POL-34", "sonnet": "POL-SPEC-DOC", "haiku": "POL-02"}
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_a_made_up_section_of_the_handbook_is_caught(model: str) -> None:
+    text = f"Handbook requires access reviews every quarter [{HANDBOOK_KEY[model]} §7]."
+    found = _found(_planted(model, _set("PR.AA-05", "G", text)))
+    assert ("sp1353-ipd.uc2.cited-section-exists", "PR.AA-05") in found
+    real = f"Specification requires role-based access [{SPEC_KEY[model]} §3.1]."
+    found = _found(_planted(model, _set("PR.AA-05", "G", real)))
+    assert ("sp1353-ipd.uc2.cited-section-exists", "PR.AA-05") not in found

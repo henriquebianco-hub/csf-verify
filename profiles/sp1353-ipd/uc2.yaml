@@ -4,7 +4,7 @@
 # Organization specifics (citation keys beyond the prompt's defaults, risk register columns,
 # record comparisons) belong in csf-verify.org.yaml, not here.
 id: sp1353-ipd.uc2
-version: 0.1.3
+version: 0.1.4
 title: "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)"
 layer: baseline
 use_case: uc2
@@ -53,11 +53,13 @@ layout:
 
 citations:
   # Default citation keys from the prompt's part 1. The named group "id" is the key that must
-  # resolve to the source register; "locator" is an optional section reference.
+  # resolve to the source register; "locator" is an optional section reference. A key may
+  # join parts with "&" ("INT-T&P"), as models name an interview with two groups; read whole,
+  # it is reported as written instead of as its first part.
   patterns:
-    policy: '(?P<id>\bPOL-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?:\s*§\s*(?P<locator>[0-9][0-9.]*[0-9a-z]?))?'
-    risk: '(?P<id>\bRR-[A-Z0-9]+)\b'
-    interview: '(?P<id>\bINT-[A-Z0-9]+(?:-[A-Z0-9]+)*)'
+    policy: '(?P<id>\bPOL-[A-Z0-9]+(?:[-&][A-Z0-9]+)*)(?:\s*§\s*(?P<locator>[0-9][0-9.]*[0-9a-z]?))?'
+    risk: '(?P<id>\bRR-[A-Z0-9]+(?:&[A-Z0-9]+)*)\b'
+    interview: '(?P<id>\bINT-[A-Z0-9]+(?:[-&][A-Z0-9]+)*)'
 
 rules:
   # --- Part 2: the profile table -----------------------------------------------------------
@@ -170,6 +172,27 @@ rules:
     source:
       locator: "Response, part 4 (Verification)"
       quote: "every citation ID resolves to the source register"
+
+  - id: sp1353-ipd.uc2.cited-section-exists
+    title: A cited policy section exists in the document the source register names
+    check: citation_in_sources
+    params:
+      columns: [G, H]
+      level: subcategory
+      register_kinds: [policy]
+      ids_in_sources: false
+    severity: error
+    source:
+      locator: "Response, part 1 (Source register); Style"
+      quote: "POL-xx  policy / standard / procedure, cited to section granularity"
+    notes: >-
+      Needs the source documents (--sources). For a citation such as "POL-01 §7", the
+      analysis's own source register says which document POL-01 is (by file name or by the
+      words of its title), and section 7 must be a numbered heading or paragraph of that
+      document. This catches section numbers an AI made up for a document whose headings are
+      not numbered, which the Style rules out: "Source-grounded and traceable." A key whose
+      document the register does not make clear is not checked; an unregistered key is
+      citation-resolves' finding.
 
   - id: sp1353-ipd.uc2.open-risk-not-control
     title: An open risk register entry is not evidence of a working control
