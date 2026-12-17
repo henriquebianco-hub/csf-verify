@@ -14,8 +14,9 @@ versioning. Profiles carry their own versions, recorded in every report.
   `text-matches` warning now names the changed words too. Profile `csf-2.0` 0.2.0.
 - **`sp1353-ipd.uc2.cited-section-exists` (error).** For a policy citation with a section, such
   as `POL-01 §7`, the analysis's own source register says which document `POL-01` is, and
-  section 7 must exist in it. Local models (qwen3.5:4b, gemma4:e4b) cited numbered sections of
-  NIST's Halverston Policy Handbook, whose headings are not numbered. The prompt asks for
+  section 7 must exist in it. Local models (qwen3.5:4b, gemma4:e4b) copied the prompt's example
+  locators ("POL-IS §2.1") into citations of NIST's Halverston Policy Handbook, whose headings
+  are not numbered. The prompt asks for
   policies "cited to section granularity" and for answers that are "Source-grounded and
   traceable". It needs `--sources`; a key whose document the register does not make clear is
   not checked. No false alarm on the three Claude answers. Profile `sp1353-ipd.uc2` 0.1.4.

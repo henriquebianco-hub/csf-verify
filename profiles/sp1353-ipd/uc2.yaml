@@ -189,10 +189,12 @@ rules:
       Needs the source documents (--sources). For a citation such as "POL-01 §7", the
       analysis's own source register says which document POL-01 is (by file name or by the
       words of its title), and section 7 must be a numbered heading or paragraph of that
-      document. This catches section numbers an AI made up for a document whose headings are
-      not numbered, which the Style rules out: "Source-grounded and traceable." A key whose
-      document the register does not make clear is not checked; an unregistered key is
-      citation-resolves' finding.
+      document. This catches section numbers that do not exist in the cited document, for
+      example when an analysis copies the prompt's example locators ("[POL-IS §2.1; POL-GOV §4]")
+      for a document whose headings are not numbered. The Style rules that out: "Source-grounded
+      and traceable." A key whose document the register does not make clear is not checked; an
+      unregistered key is citation-resolves'
+      finding.
 
   - id: sp1353-ipd.uc2.open-risk-not-control
     title: An open risk register entry is not evidence of a working control

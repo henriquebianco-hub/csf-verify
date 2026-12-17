@@ -262,7 +262,8 @@ def test_a_mistake_planted_in_a_real_answer_is_caught(
 
 
 # The Policy Handbook's headings are not numbered, so "§7" cannot point into it; the
-# Specification's are (§1 to §4). Local models (qwen3.5:4b, gemma4:e4b) made up such sections.
+# Specification's are (§1 to §4). Local models (qwen3.5:4b, gemma4:e4b) copied the prompt's
+# example locators ("POL-IS §2.1") into Handbook citations.
 HANDBOOK_KEY = {"opus": "POL-01", "sonnet": "POL-HB-AC", "haiku": "POL-01"}
 SPEC_KEY = {"opus": "POL-34", "sonnet": "POL-SPEC-DOC", "haiku": "POL-02"}
 
