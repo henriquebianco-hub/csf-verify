@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use csf-verify, please cite the version you used."
+title: "csf-verify: check AI-generated NIST CSF 2.0 analyses"
+type: software
+authors:
+  - given-names: Henrique Bernardino
+    family-names: Bianco
+version: 1.0.2
+date-released: 2026-12-12
+license: Apache-2.0
+repository-code: "https://github.com/henriquebianco-hub/csf-verify"
+url: "https://henriquebianco-hub.github.io/csf-verify/"
+abstract: >-
+  csf-verify checks an AI-generated NIST Cybersecurity Framework 2.0 analysis, made by any AI
+  tool following one of the three use cases in NIST SP 1353, against checks derived from that
+  use case's prompt, the official CSF 2.0 Core, and the organization's own sources and records.
+  It produces a report for the human reviewer. It does not generate analyses and does not
+  determine compliance.
+keywords:
+  - nist
+  - csf
+  - cybersecurity-framework
+  - sp-1353
+  - grc
+  - ai

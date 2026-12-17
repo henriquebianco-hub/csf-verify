@@ -1,42 +1,155 @@
 # csf-verify
 
-**Check AI-generated NIST CSF 2.0 analyses before you rely on them.**
+**Use any AI to write your NIST CSF 2.0 analysis. Then verify it with csf-verify before you rely
+on it.**
+
+[![PyPI](https://img.shields.io/pypi/v/csf-verify)](https://pypi.org/project/csf-verify/)
+[![Python](https://img.shields.io/pypi/pyversions/csf-verify)](https://pypi.org/project/csf-verify/)
+[![CI](https://github.com/henriquebianco-hub/csf-verify/actions/workflows/ci.yml/badge.svg)](https://github.com/henriquebianco-hub/csf-verify/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/henriquebianco-hub/csf-verify/blob/main/LICENSE)
+[![Try it in your browser](https://img.shields.io/badge/try_it-in_your_browser-0b4f8a)](https://henriquebianco-hub.github.io/csf-verify/app/)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/henriquebianco-hub/csf-verify/main/docs/images/report-dark.png">
+  <img alt="The csf-verify report on the example analysis: a result line saying 17 errors to resolve, summary tiles, and findings by CSF Function" src="https://raw.githubusercontent.com/henriquebianco-hub/csf-verify/main/docs/images/report-light.png" width="800">
+</picture>
+
+| 1. Any AI writes the analysis | 2. csf-verify checks it | 3. A person reviews the findings |
+| --- | --- | --- |
+| ChatGPT, Copilot, Claude, Gemini, a local model or a GRC tool, following one of NIST SP 1353's three use cases | Against the SP 1353 prompt, the official CSF 2.0 Core and your own records. No AI needed, same result every time | One report: every finding, the check behind it and the NIST text that check comes from |
+
+## Contents
+
+- [Why it exists](#why-it-exists)
+- [How it works](#how-it-works)
+- [AI is optional](#ai-is-optional)
+- [Measured results](#measured-results)
+- [Quick start](#quick-start)
+- [Features](#features)
+- [Data sources](#data-sources)
+- [Limitations](#limitations)
+- [Roadmap](#roadmap)
+- [Citing csf-verify](#citing-csf-verify)
+- [Privacy, security and contributing](#privacy-security-and-contributing)
+
+## Why it exists
 
 Organizations increasingly use AI to map their policies and evidence to the NIST Cybersecurity
 Framework 2.0. NIST's draft [SP 1353](https://csrc.nist.gov/pubs/sp/1353/ipd) shows how, with three
-use cases and example prompts, and says that AI-generated content "should always be reviewed by
-qualified personnel." csf-verify helps that reviewer. It runs checks derived from SP 1353's three
-use cases and the CSF 2.0 Core on an AI-generated analysis:
+use cases and example prompts:
 
-1. what the SP 1353 prompt for its use case asks for (rows, columns, statuses, citations),
-2. the official CSF 2.0 Core, and
-3. the organization's own sources and system of record,
+1. **Governance Review**: check the governance documents for consistency (a written report).
+2. **Current State Profile**: rate all 106 CSF Subcategories from the organization's evidence.
+3. **Target State Profile**: set target outcomes and priorities.
 
-and produces a report that lists every finding, the check behind it, and the NIST text that check
-is derived from. SP 1353 is a draft guide with example prompts, not a set of rules; csf-verify's
-checks are its own reading of those prompts, and each one quotes the passage it comes from.
+SP 1353 also says that AI-generated content "should always be reviewed by qualified personnel."
+That review is hard to do by hand: a Current State Profile has 106 rated rows, each with
+citations, and a model can invent a citation, use an outdated CSF 1.1 identifier, skip rows, or
+claim a control the risk register shows is still open.
 
-> **Status: v1.0.2.** Use Case 1 (Governance Review), Use Case 2 (Current State Profile) and
-> Use Case 3 (Target State Profile) work end to end, from the command line or a browser page, with
-> optional AI-assisted checks. Documentation: https://henriquebianco-hub.github.io/csf-verify/. Browser page, nothing to install:
-> https://henriquebianco-hub.github.io/csf-verify/app/. See the [product spec](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/product-spec.md) and
-> [technical design](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/technical-design.md).
+csf-verify is for that reviewer. It does not write the analysis and does not replace the
+reviewer's judgment. It checks what can be checked, so the reviewer can spend their time on what
+can't. It never says an organization is "compliant".
 
-New here? The [user guide](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/index.md) explains what csf-verify is for, how to install
-it, how to prepare your files and read the report, and what to do when something goes wrong.
-[How csf-verify is validated](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/validation.md) shows, for every rule, its NIST source, where it
-fires in the examples and the tests that cover it. To browse all of it as a website, run
-`uv run zensical serve` and open http://localhost:8000.
+**It works with any AI.** Most organizations already use an assistant or a vendor tool and will
+not change it to get a check. csf-verify reads the result: an XLSX or CSV on NIST's Organizational
+Profile template (Use Cases 2 and 3) or a Word or Markdown report (Use Case 1). An analysis made by
+a generator tool can be checked once it is in one of those formats.
+
+## How it works
+
+csf-verify runs three layers of checks and lists every finding with its source:
+
+| Layer | What it checks | Examples |
+| --- | --- | --- |
+| **The SP 1353 prompt** | What the prompt for the use case asks for | All 106 rows present and in order; a rating on every row; every claim cited; word limits; no remediation advice in a current-state analysis |
+| **The CSF 2.0 Core** | NIST's official outcomes, from the CSF 2.0 Reference Tool export | Identifiers that don't exist; CSF 1.1 identifiers, with where NIST moved them; outcome text that was changed |
+| **Your sources and records** | The documents and records you give it | Citations that point to a document or section that doesn't exist; an open risk item cited as a working control; claims that disagree with your inventory or requirements |
+
+SP 1353 is a draft guide with example prompts, not a set of rules. csf-verify's checks are its own
+reading of those prompts, kept in versioned YAML profiles, and each one quotes the NIST passage it
+comes from. [How csf-verify is validated](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/validation.md)
+lists every rule with its NIST source, where it fires in the examples and the tests that cover it.
+
+## AI is optional
+
+**Every check works without AI and gives the same result every time.** If you want, add `--ai` to
+have a model, local or hosted, judge one more thing: does each cited passage really support its
+claim? AI findings are labeled "AI-assisted, advisory" and never decide whether a check passes.
+
+| | What to know |
+| --- | --- |
+| **Benefit** | It catches citations that exist but say something else, such as a claim of "patches within 7 days" citing a procedure that says 30. Rule-based checks can't see this. |
+| **Benefit** | A small local model is enough, and answers are cached, so a rerun asks no new questions. |
+| **Risk: wrong answers** | A model can flag a sound citation or miss a bad one. That is why AI findings are advisory and quote the passage, so the reviewer can judge. |
+| **Risk: privacy** | A hosted model receives the cited passages and claims. A local model (Ollama, llama.cpp, LM Studio) keeps everything on your computer. Without `--ai`, nothing is sent anywhere. |
+| **Risk: repeatability** | The same file can get a different AI answer on another model or another day. Deterministic findings never change. |
+| **Risk: prompt injection** | Text inside a source document could try to steer the model. The model only labels support and can't change any other finding, which limits the harm. |
+
+The safeguards are built in: AI is off by default, its findings sit in their own layer, they never
+change or remove a deterministic finding or the exit status, and the report records the model
+and the prompt version. See [Optional AI-assisted checks](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/ai.md).
+
+## Measured results
+
+csf-verify is tested on real AI output, not only on examples with planted mistakes. Each model was
+given NIST's Use Case 2 full prompt, unmodified, with NIST's fictional Halverston Community Bank
+files as attachments, and its workbook was checked by csf-verify and then by hand.
+
+**Cloud models (Claude, December 16, 2026).** The workbooks are in
+[`tests/fixtures/real-model-output/`](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/fixtures/real-model-output/README.md),
+and every finding's hand check is in
+[`hand-check.csv`](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/fixtures/real-model-output/hand-check.csv).
+
+| Model | Findings, csf-verify 1.0.2 | Findings now (main) | Hand check |
+| --- | --- | --- | --- |
+| Claude Opus 5.5 | 16 | 1 | The 1 that remains is debatable and worth a look; the other 15 were false alarms |
+| Claude Sonnet 5.5 | 7 | 0 | All 7 were false alarms |
+| Claude Haiku 5.5 | 8 | 0 | All 8 were false alarms |
+
+- **False alarms.** csf-verify 1.0.2 raised 31 findings on the three answers, and 30 were false
+  alarms. The rules were fixed (see the [changelog](https://github.com/henriquebianco-hub/csf-verify/blob/main/CHANGELOG.md))
+  and the next release raises only the debatable one.
+- **Misses.** The hand check found 3 points csf-verify does not flag: one minor (ratings on
+  Category rows) and two debatable "Strength" ratings. These are judgment calls left to the
+  reviewer.
+- **Mistakes caught.** 16 kinds of mistake the prompt forbids, planted into each real answer
+  (48 in all), are all caught. A test runs this on every change.
+
+**Local models (Ollama, CPU only).** Runs are in progress, one model family at a time, starting
+with Qwen and Gemma. Results will be added here with the raw outputs when they are measured.
+
+| Model | Status |
+| --- | --- |
+| qwen3.5:4b, gemma4:e4b | Run; results not yet published |
+| qwen3.5:9b | Running |
+| More families (Google, OpenAI, IBM, Microsoft, Mistral) | Planned |
+
+**What these numbers don't show yet.** One person labeled the findings, on one fictional bank,
+for one use case. Each model ran once. More models, the other two use cases, repeat runs and a
+second reviewer are planned. Anyone can repeat the test: the prompt is in
+[`reference/nist-sp1353-ipd/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-sp1353-ipd)
+and the bank's files are in
+[`examples/nist-sp1353-halverston/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/examples/nist-sp1353-halverston).
 
 ## Quick start
 
-Install it from [PyPI](https://pypi.org/project/csf-verify/) with
+**No install:** open https://henriquebianco-hub.github.io/csf-verify/app/, pick your files and
+select **Run the checks**. The checks run inside the browser tab, so your files are not uploaded
+anywhere.
+
+**Command line:** install it from [PyPI](https://pypi.org/project/csf-verify/) with
 [uv](https://docs.astral.sh/uv/) (or `pipx install csf-verify`) and run the demo:
 
 ```bash
 uv tool install csf-verify
 csf-verify demo --out demo-report
 ```
+
+Open `demo-report/report.html` in any browser. The demo is an ordinary `csf-verify check` on
+example files it copies to `demo-report/example-files/`, and it prints the command so you can run
+it yourself. The fictional AI-generated analysis has
+[20 planted mistakes](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/README.md).
 
 To work from the source instead (Python 3.11 or newer):
 
@@ -46,26 +159,17 @@ uv sync
 uv run csf-verify demo --out demo-report
 ```
 
-Open `demo-report/report.html` in any browser. The demo is an ordinary `csf-verify check` on
-example files it copies to `demo-report/example-files/`, and it prints the command so you can run
-it yourself. The fictional AI-generated analysis has
-[20 planted mistakes](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/README.md).
-
-### Prefer a page to the command line?
-
-Open https://henriquebianco-hub.github.io/csf-verify/app/: nothing to install. Or double-click `csf-verify-ui.cmd` (Windows) or run `./csf-verify-ui.sh` (macOS, Linux), or
-`uv run csf-verify ui`. A page opens in your browser: pick your files, select **Run the checks**,
-and read or download the same reports. The checks run inside the browser tab, so your files are
-not uploaded anywhere. If Python is missing, the launcher links to the download page. See
+To open the browser page locally, double-click `csf-verify-ui.cmd` (Windows), run
+`./csf-verify-ui.sh` (macOS, Linux) or `uv run csf-verify ui`. See
 [Use the browser page](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/web.md).
 
-### Command line
+### Check your own analysis
 
-To check your own Use Case 2 analysis (an XLSX on NIST's Organizational Profile template, with
-"Source register" and "Assumptions & evidence gaps" sheets):
+A Use Case 2 analysis (an XLSX on NIST's Organizational Profile template, with "Source register"
+and "Assumptions & evidence gaps" sheets):
 
 ```bash
-uv run csf-verify check my-analysis.xlsx --use-case uc2 \
+csf-verify check my-analysis.xlsx --use-case uc2 \
   --sources my-sources/ --register my-register.csv \
   --risk-register my-risk-register.xlsx --out my-report
 ```
@@ -75,7 +179,7 @@ A Use Case 3 analysis cites your own document keys, so declare them under `citat
 `--records requirements.csv` (see the [Use Case 3 example](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc3/README.md)):
 
 ```bash
-uv run csf-verify check my-target-profile.xlsx --use-case uc3 \
+csf-verify check my-target-profile.xlsx --use-case uc3 \
   --org-config csf-verify.org.yaml --records requirements.csv --out my-report
 ```
 
@@ -84,7 +188,7 @@ documents it rests on and an org config that says how it cites them (see the
 [Use Case 1 example](https://github.com/henriquebianco-hub/csf-verify/blob/main/examples/device-lifecycle/uc1/README.md)):
 
 ```bash
-uv run csf-verify check my-governance-review.docx --use-case uc1 \
+csf-verify check my-governance-review.docx --use-case uc1 \
   --sources my-sources/ --org-config csf-verify.org.yaml --out my-report
 ```
 
@@ -92,62 +196,93 @@ If the analysis was made with NIST's shorter slide prompt rather than the full p
 `--prompt-variant abbreviated`: csf-verify then applies only the rules that prompt states.
 
 The command writes `report.html`, `report.md`, `findings.json`, `findings.sarif` and an
-annotated copy of the analysis (`<name>.annotated.xlsx`), and exits with status 1 when
-it finds errors, so it can gate a pipeline. Every rule is listed, with its NIST source, in the
-[rule reference](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/index.md); `csf-verify rules explain <rule-id>` shows one.
+annotated copy of the analysis (`<name>.annotated.xlsx`), and exits with status 1 when it finds
+errors, so it can gate a pipeline. Every rule is listed, with its NIST source, in the
+[rule reference](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/index.md);
+`csf-verify rules explain <rule-id>` shows one. The
+[user guide](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/index.md)
+covers installing, preparing your files, reading the report and what to do when something goes
+wrong. Documentation site: https://henriquebianco-hub.github.io/csf-verify/.
 
 ## Features
 
-- Reads the AI output as Excel or CSV on NIST's CSF 2.0 Organizational Profile template (Use
-  Cases 2 and 3), or as a Word or Markdown report (Use Case 1).
-- Checks identifiers and outcome text against the CSF 2.0 Core, built from NIST's CSF 2.0
-  Reference Tool export. An outdated CSF 1.1 identifier is reported with where NIST moved it.
-- Works with Target Profiles that start from 9 of NIST's 16 CSF 2.0 Community Profiles as they
-  are ([review and record](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/community-profiles.md)).
-- Baseline checks are derived from the SP 1353 prompts and the CSF 2.0 Core, kept in versioned
-  YAML profiles, each quoting the NIST passage it comes from.
-- Optional extension profiles for rules beyond NIST (none ships), off by default and always
-  labeled "Extension, not NIST guidance".
-- An interactive report for reviewers in a single HTML file: summary charts by CSF Function,
-  filterable and sortable findings, and a detail view for each finding with the rule, its NIST
-  source and the cell it refers to. It opens offline, makes no network requests, and can be filed
-  as audit evidence.
-- Also Markdown, machine-readable JSON, and SARIF 2.1.0 (`findings.sarif`) so findings show in
-  GitHub code scanning and other CI tools, and an annotated copy of your spreadsheet with each
-  finding written next to the cell it concerns (your original file is never changed).
-- Optional AI-assisted checks (`--ai`): does each cited passage really support its claim? Works
-  with a small local model through Ollama or llama.cpp (nothing leaves your computer) or your own
-  API key for a hosted provider. Off by default; every core check works without AI.
-- Runs on your own machine. Your documents are never uploaded anywhere.
+- **A report a reviewer can act on.** One self-contained HTML file opens with the result ("Do not
+  rely on this analysis yet: 17 errors to resolve"), then summary tiles, charts by CSF Function
+  with a table view, and filterable, sortable findings. Each finding shows the cell, its text,
+  the rule, and the NIST passage the rule comes from. It opens offline, makes no network
+  requests, follows your light or dark setting, prints cleanly, and records every input's SHA-256
+  so it can be filed as audit evidence.
+- **Your spreadsheet, annotated.** A copy of the analysis with each finding written next to the
+  cell it concerns. Your original file is never changed.
+- **For pipelines too.** Markdown, JSON, and SARIF 2.1.0 (`findings.sarif`) so findings show in
+  GitHub code scanning and other CI tools. Same inputs, byte-identical output.
+- **All three SP 1353 use cases**, with the full and the shorter slide prompts.
+- **The official CSF 2.0 Core**, from NIST's CSF 2.0 Reference Tool export. An outdated CSF 1.1
+  identifier is reported with where NIST moved it.
+- **Community Profiles.** Works with Target Profiles that start from 9 of NIST's 16 CSF 2.0
+  Community Profiles as they are ([review and record](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/community-profiles.md)).
+- **Optional AI-assisted checks** with a local model or your own API key for a hosted provider
+  (see [AI is optional](#ai-is-optional)).
+- **Your own rules.** Extension profiles add rules beyond NIST, off by default and always labeled
+  "Extension, not NIST guidance". None ships.
+- **Runs on your machine** or in your browser tab. Your documents are never uploaded anywhere.
 
-## Known limitations
+![One finding in the report: the cell, its text, the rule and the NIST passage it comes from](https://raw.githubusercontent.com/henriquebianco-hub/csf-verify/main/docs/images/report-finding.png)
 
-Some audit findings are still open: some uncited claims after "No ...", how the two Use Case 3
-profiles read Assumptions note (a), prompt requirements with no check, and places where the
-SP 1353 prompts and NIST's template disagree. [Known limitations](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/known-limitations.md)
+## Data sources
+
+Everything csf-verify checks against is public NIST material, pinned with SHA-256 so a report can
+be traced to the exact files it used.
+
+| Source | What it is used for | Where |
+| --- | --- | --- |
+| NIST CSF 2.0 Core, from the CSF 2.0 Reference Tool export | Outcome identifiers and text, CSF 1.1 to 2.0 moves | [`reference/nist-csf-2.0/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-csf-2.0) |
+| NIST SP 1353 (Initial Public Draft, August 19, 2026): the PDF's prompts and the full prompts from its supplemental files | The checks for each use case; every rule quotes its passage | [`reference/nist-sp1353-ipd/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-sp1353-ipd) |
+| NIST's CSF 2.0 Organizational Profile template (from SP 1353's supplemental files) | Column layout for Use Cases 2 and 3 | [`reference/nist-sp1353-ipd/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-sp1353-ipd) |
+| NIST's fictional Halverston Community Bank files | A second example, and the input for the measured results | [`examples/nist-sp1353-halverston/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/examples/nist-sp1353-halverston) |
+
+NIST's files are included unmodified, with credit, and are not covered by this project's license.
+`scripts/build_core.py` rebuilds the Core snapshot from NIST's export. The device-lifecycle
+example is fictional and written for this project.
+
+## Limitations
+
+- **A clean report is not proof the analysis is right.** It means the checks that ran found
+  nothing. Whether a rating is correct in substance is still the reviewer's call.
+- **Some prompt requirements have no check**, because they need judgment rather than a rule.
+  [Known limitations](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/known-limitations.md#f8-prompt-requirements-with-no-check)
+  lists them.
+- **Some uncited claims after "No ..." pass**, and some two-part absence statements are flagged.
+- **SP 1353's prompts and NIST's template disagree in places**, such as rows the template marks as
+  excluded. csf-verify follows the prompt.
+- **Checks against your records need your files.** Without `--sources`, `--register` or
+  `--records`, those checks don't run, and the report says so in a "Checks not run" box.
+
+[Known limitations](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/known-limitations.md)
 lists each one, what to do about it when you review a report, and the plan.
 
 ## Roadmap
 
 | Release | Scope |
 | --- | --- |
-| v0.1 | Use Case 2 (Current State Profile), CSF Core checks, interactive HTML report, JSON and Markdown reports, demo example |
-| v0.2 | Use Case 3 (Target State Profile), abbreviated-prompt profiles, annotated workbook, SARIF, dark theme |
-| v0.3 | User guide, privacy and security pages, validation showcase (every rule with examples and tests) |
-| v0.4 | Use Case 1 (Governance Review) |
-| v0.5 | Web interface: the same checks in a page that runs in your browser, with no install and no upload; also `csf-verify ui` to open it locally |
-| v0.6 | Optional AI-assisted checks, with any provider or a local model |
+| v0.1 to v0.6 | Use Cases 1 to 3, CSF Core checks, interactive HTML report, annotated workbook, SARIF, user guide, browser page, optional AI-assisted checks |
 | v1.0 | Core from NIST's CSF 2.0 Reference Tool export, CSF 1.1 identifier messages, community profiles review; public repository and documentation site |
 | v1.1 | Check that a Target Profile covers the outcomes its community profile selects (from NIST's Community Profile template) |
 | v1.2 | NIST Privacy Framework outcomes, for the Genomic Data community profile |
-| v1.3 | Easier reports for reviewers: a cleaner results page with the summary first, findings grouped by CSF Function and filtered by severity; a printer-friendly report to file as PDF, dated and stamped with the csf-verify version; charts of findings by Function and of CSF Core coverage |
+| v1.3 | Easier reports for reviewers: result line, summary tiles and chart tables (in progress), findings grouped by CSF Function, a printer-friendly report to file as PDF stamped with the date and version |
 | v1.4 | Informative references: each cited control (such as SP 800-53 AC-2) exists and maps to its outcome in NIST's published mappings |
-| Later | Official CSF 2.0 translations (with NIST's permission); CSA and CRI catalogs if their terms allow |
+| Later | Official CSF 2.0 translations; more measured results (models, use cases, repeat runs) |
+
+## Citing csf-verify
+
+If you use csf-verify in research or an audit methodology, please cite the version you used. The
+repository's [`CITATION.cff`](https://github.com/henriquebianco-hub/csf-verify/blob/main/CITATION.cff)
+has the details, and GitHub's "Cite this repository" button formats it for you.
 
 ## Privacy, security and contributing
 
 - [Reporting a problem](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/reporting-a-problem.md): found a wrong or missed finding, or an error? Run the check again with `--report-bug` for a summary to attach to an issue, with no text from your files.
-- [Privacy](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/PRIVACY.md): csf-verify runs on your computer and sends nothing anywhere.
+- [Privacy](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/PRIVACY.md): csf-verify runs on your computer and sends nothing anywhere unless you turn on `--ai` with a hosted provider.
 - [Security policy](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/SECURITY.md): how to report a vulnerability privately.
 - [Contributing](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/CONTRIBUTING.md) and [code of conduct](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/CODE_OF_CONDUCT.md).
 
