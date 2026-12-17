@@ -35,7 +35,7 @@ Folder by folder: [map/_shared/layout.md](map/_shared/layout.md).
 | checking what NIST's prompts ask per use case | [SP 1353 prompt rules](map/_shared/sp1353-prompt-rules.md) |
 | writing code, messages, docs or commits | [style](map/_shared/style.md) |
 | wondering whether something was already decided | [decisions](map/_shared/decisions.md) |
-| releasing | [RELEASING.md](RELEASING.md) (some steps cannot be undone) |
+| releasing | `RELEASING.md` at the repository root (some steps cannot be undone; not in the sdist) |
 | reading the product intent or design | [product spec](docs/product-spec.md), [technical design](docs/technical-design.md) |
 
 ## Done means
