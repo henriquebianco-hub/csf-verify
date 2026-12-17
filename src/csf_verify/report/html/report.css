@@ -17,10 +17,11 @@
   --fill-missing: #ffffff;
   color-scheme: light dark;
 }
-/* Dark theme follows the system setting (R15). Severity colors stay the same: their badges and
-   chart fills carry dark text, which meets AA on them in both themes. */
+/* Dark theme follows the system setting (R15), unless the reader picks one with the theme
+   button (data-theme on the root). Severity colors stay the same: their badges and chart fills
+   carry dark text, which meets AA on them in both themes. */
 @media screen and (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ink: #ececec;
     --muted: #b8b8b8;
     --line: #5a5a5a;
@@ -34,6 +35,24 @@
     --fill-none: #2e2e2e;
     --fill-missing: #161616;
   }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #ececec;
+    --muted: #b8b8b8;
+    --line: #5a5a5a;
+    --bg: #161616;
+    --panel: #242424;
+    --link: #8ab8ff;
+    --focus: #8ab8ff;
+    --error-tint: #3d2414;
+    --warning-tint: #3b2e10;
+    --info-tint: #14303f;
+    --fill-none: #2e2e2e;
+    --fill-missing: #161616;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
 }
 /* Chart colors that follow the theme (CSS overrides the SVG presentation attributes, which
    remain as the fallback). */
@@ -86,7 +105,17 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
 .tile.sev-error { border-left: 6px solid var(--error); }
 .tile.sev-warning { border-left: 6px solid var(--warning); }
 .tile.sev-info { border-left: 6px solid var(--info); }
+.tile.tile-attn { border-left: 6px solid var(--ink); }
 .layers { padding-left: 1.2rem; }
+.verdict { margin: 1.5rem 0 0; padding: 0.75rem 1rem; border: 1px solid var(--line); border-left: 8px solid var(--line); border-radius: 6px; background: var(--panel); }
+.verdict p { margin: 0.25rem 0; }
+.verdict-headline { font-size: 1.2rem; font-weight: 700; }
+.verdict-error { border-left-color: var(--error); background: var(--error-tint); }
+.verdict-warning { border-left-color: var(--warning); background: var(--warning-tint); }
+.verdict-clean { border-left-color: var(--ink); }
+.theme { margin: 0 0 0.5rem; }
+.as-table { margin: 0.5rem 0 0; max-width: 760px; }
+.as-table summary { cursor: pointer; color: var(--link); }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
 thead th { border-bottom: 2px solid var(--ink); white-space: nowrap; }

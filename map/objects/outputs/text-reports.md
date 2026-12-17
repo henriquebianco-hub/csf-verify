@@ -4,7 +4,7 @@ cluster: outputs
 universe: live
 status: verified
 verified: 2026-12-17
-commit: f0d670d
+commit: 497361d
 entity: src/csf_verify/outputs.py
 description: findings.sarif and report.md - the machine-readable and plain-text renderings of the findings report.
 ---
@@ -23,7 +23,7 @@ function of one report, so they never drift apart.
 
 - Formats and file names: `src/csf_verify/outputs.py:14`, `:17`
 - SARIF: `src/csf_verify/report/sarif.py:100`; rule docs links: `:20`
-- Markdown: `src/csf_verify/report/markdown.py:37`
+- Markdown: `src/csf_verify/report/markdown.py:39`
 
 ## Connected to
 

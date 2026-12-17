@@ -4,9 +4,16 @@
 
 This report lists findings against the rules named in each finding. It is an aid to the human reviewer, not a compliance determination.
 
+## Result
+
+**No errors or warnings from the checks that ran.**
+
+This does not show that every row is right, and it is not a compliance determination. A qualified reviewer still reads the analysis.
+
 ## Summary
 
 - Rows checked: 134 (sheet "Current and Target Profile")
+- Rows with an error: 0
 - Findings: 0
   - ✕ Error: 0
   - ! Warning: 0

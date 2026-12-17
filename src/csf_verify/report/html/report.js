@@ -7,6 +7,23 @@
   doc.documentElement.classList.remove("no-js");
   doc.documentElement.classList.add("js");
 
+  /* Theme button: system setting, light, dark. Not stored, so the file stays self-contained and
+     opening it again starts from the system setting. */
+  var themeButton = doc.getElementById("theme-toggle");
+  if (themeButton) {
+    var themes = ["system", "light", "dark"];
+    var themeIndex = 0;
+    themeButton.addEventListener("click", function () {
+      themeIndex = (themeIndex + 1) % themes.length;
+      if (themes[themeIndex] === "system") {
+        doc.documentElement.removeAttribute("data-theme");
+      } else {
+        doc.documentElement.setAttribute("data-theme", themes[themeIndex]);
+      }
+      themeButton.textContent = "Theme: " + themes[themeIndex];
+    });
+  }
+
   var form = doc.getElementById("controls");
   var table = doc.getElementById("findings-table");
   if (!form || !table) { return; }

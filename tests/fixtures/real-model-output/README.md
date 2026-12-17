@@ -17,7 +17,9 @@ material. The Halverston content they quote or summarize is NIST's
 | claude-sonnet-uc2.xlsx | `d5417d0fb786a2991bc361d74b032bb63bc660e1616b913118c5479fe8366f7c` |
 | claude-haiku-uc2.xlsx | `8acd78c9ef88d87c60700590ef267907e55cf814f750f12a5f6c4e1b2a468840` |
 
-Every finding csf-verify 1.0.2 raised on them was checked by hand; the ones that were false
+Every finding csf-verify 1.0.2 raised on them was checked by hand (`hand-check.csv`: one row per
+finding or group of findings, with the verdict and why, plus the points the hand check found that
+csf-verify did not flag); the ones that were false
 alarms were fixed in PR #47 (see `tests/regressions/test_real_model_output.py`).
 `tests/regressions/test_real_model_workbooks.py` runs the whole check on each workbook and
 plants a mistake of each kind the prompt forbids into the real text.

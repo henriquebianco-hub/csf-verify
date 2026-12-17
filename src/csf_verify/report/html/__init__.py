@@ -26,9 +26,13 @@ from csf_verify.report.view import (
     SEVERITY_SYMBOL,
     build_view,
     not_run_text,
+    rows_with_error,
+    verdict,
 )
 
 from . import charts
+
+VERDICT_SYMBOL = {"error": "✕", "warning": "!", "clean": "✓"}
 
 
 def _asset(name: str) -> str:
@@ -73,7 +77,11 @@ def render_html(report: FindingsReport, core: Core) -> str:
         {v.f.location.outcome_id for v in view.findings if v.f.location.outcome_id},
         key=lambda o: ({oid: i for i, oid in enumerate(core.ids())}.get(o, 10**6), o),
     )
+    result = verdict(report)
     return template.render(
+        verdict=result,
+        verdict_symbol=VERDICT_SYMBOL[result.kind],
+        error_rows=rows_with_error(report),
         run=report.run,
         summary=report.summary,
         view=view,

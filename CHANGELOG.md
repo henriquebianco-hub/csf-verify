@@ -13,6 +13,22 @@ versioning. Profiles carry their own versions, recorded in every report.
   its rules, commands, how-tos and decisions moved unchanged to `map/_shared/`. The how-to for a
   new rule no longer sends fixtures to `tests/fixtures/`, which holds only real model output.
   Built with the icm-architect method (MIT tooling in `map/_tools/`).
+- **A result line at the top of the report.** `report.html` and `report.md` open with one line
+  that answers the reviewer's first question: "Do not rely on this analysis yet: 17 errors to
+  resolve", "No errors. 3 warnings for the reviewer to look at", or "No errors or warnings from
+  the checks that ran", which says it is not a compliance determination. Only baseline and
+  extension findings decide it, as they decide the exit status; AI-assisted findings are
+  advisory. Checks that did not run are named in it.
+- **Report summary tiles a reviewer can act on:** rows (or Categories) with an error and checks
+  not run sit beside the counts by severity, and AI-assisted findings when `--ai` ran.
+- **"View as table" under the Function and rule charts**, for screen readers and for copying
+  into audit notes. Works without JavaScript.
+- **A theme button** (system, light, dark) in `report.html`. Dark still follows the system
+  setting by default (R15).
+- README: "use any AI, then verify" opening, screenshots, how it works, an "AI is optional"
+  section with its benefits and risks, measured results on real model output, data sources,
+  limitations and how to cite. `CITATION.cff` added. `scripts/make_screenshots.py` rewrites the
+  README screenshots from the example report.
 - **`csf-2.0.core.text-verbatim` (info).** Reports outcome text that is 90% or more similar to
   the Core text but not the same, and names the words that differ ("'identified' for
   'understood'"). A sweep of 34 public CSF 2.0 catalogs found one-word changes that alter an
@@ -29,6 +45,11 @@ versioning. Profiles carry their own versions, recorded in every report.
 - Tests on real AI output: the three Claude workbooks for Use Case 2 run end to end as fixtures,
   and 16 kinds of mistake are planted into each real answer and must be caught. A malformed file
   in every input role must give an input error, never an internal error.
+
+### Changed
+
+- `report.html`: the run table and input file hashes moved from the summary to their own
+  "Run and inputs" section after the finding details. They are unchanged and still printed.
 
 ### Fixed
 
@@ -61,7 +82,9 @@ versioning. Profiles carry their own versions, recorded in every report.
   workbook that differs now fails with a diff instead of `BadZipFile`.
 
 - **Fewer false alarms on real AI output (Use Case 2).** Tested on three real model answers to
-  NIST's Use Case 2 full prompt on NIST's Halverston files, 36 of 37 findings were false alarms.
+  NIST's Use Case 2 full prompt on NIST's Halverston files, 30 of csf-verify 1.0.2's 31 findings
+  were false alarms and one was debatable (hand check in
+  `tests/fixtures/real-model-output/hand-check.csv`).
   Profile `sp1353-ipd.uc2` 0.1.3 changes three rules:
   - `scope-fence-terms` looks for advice ("we recommend", "the bank should", "high priority"),
     not the bare words "remediation", "recommend" and "prioritize", which policies use too.
