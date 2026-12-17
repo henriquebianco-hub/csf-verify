@@ -93,7 +93,7 @@
             "id": "csf-2.0",
             "layer": "baseline",
             "title": "CSF 2.0 Core identifiers and outcome text",
-            "version": "0.1.0"
+            "version": "0.2.0"
           },
           {
             "id": "sp1353-ipd.uc1",
@@ -139,7 +139,7 @@
             "sheet": "1. Scope and evidence base"
           },
           "ruleId": "sp1353-ipd.uc1.scope-statements",
-          "ruleIndex": 14
+          "ruleIndex": 15
         },
         {
           "level": "warning",
@@ -174,7 +174,7 @@
             "sheet": "4. Governance breakdowns"
           },
           "ruleId": "sp1353-ipd.uc1.breakdown-topics",
-          "ruleIndex": 2
+          "ruleIndex": 3
         },
         {
           "level": "warning",
@@ -209,7 +209,7 @@
             "sheet": "6. Appendix: status matrix"
           },
           "ruleId": "sp1353-ipd.uc1.matrix-legend",
-          "ruleIndex": 10
+          "ruleIndex": 11
         },
         {
           "level": "warning",
@@ -244,7 +244,7 @@
             "sheet": "5. Governance risk implications"
           },
           "ruleId": "sp1353-ipd.uc1.no-remediation",
-          "ruleIndex": 12
+          "ruleIndex": 13
         },
         {
           "level": "error",
@@ -283,7 +283,7 @@
             "sheet": "3. GV evaluation"
           },
           "ruleId": "sp1353-ipd.uc1.citations-exist",
-          "ruleIndex": 5
+          "ruleIndex": 6
         },
         {
           "level": "error",
@@ -322,7 +322,7 @@
             "sheet": "3. GV evaluation"
           },
           "ruleId": "sp1353-ipd.uc1.citations-exist",
-          "ruleIndex": 5
+          "ruleIndex": 6
         },
         {
           "level": "warning",
@@ -361,7 +361,7 @@
             "sheet": "3. GV evaluation"
           },
           "ruleId": "sp1353-ipd.uc1.no-maturity",
-          "ruleIndex": 11
+          "ruleIndex": 12
         },
         {
           "level": "error",
@@ -400,7 +400,7 @@
             "sheet": "3. GV evaluation"
           },
           "ruleId": "sp1353-ipd.uc1.evidence-cited",
-          "ruleIndex": 6
+          "ruleIndex": 7
         },
         {
           "level": "error",
@@ -439,7 +439,7 @@
             "sheet": "3. GV evaluation"
           },
           "ruleId": "sp1353-ipd.uc1.category-set",
-          "ruleIndex": 3
+          "ruleIndex": 4
         },
         {
           "level": "error",
@@ -478,7 +478,7 @@
             "sheet": "3. GV evaluation"
           },
           "ruleId": "sp1353-ipd.uc1.status-vocabulary",
-          "ruleIndex": 22
+          "ruleIndex": 23
         },
         {
           "level": "error",
@@ -517,7 +517,7 @@
             "sheet": "3. GV evaluation"
           },
           "ruleId": "sp1353-ipd.uc1.not-addressed-uncited",
-          "ruleIndex": 13
+          "ruleIndex": 14
         },
         {
           "level": "error",
@@ -556,7 +556,7 @@
             "sheet": "6. Appendix: status matrix"
           },
           "ruleId": "sp1353-ipd.uc1.matrix-agrees",
-          "ruleIndex": 9
+          "ruleIndex": 10
         },
         {
           "level": "error",
@@ -595,7 +595,7 @@
             "sheet": "3. GV evaluation"
           },
           "ruleId": "sp1353-ipd.uc1.category-set",
-          "ruleIndex": 3
+          "ruleIndex": 4
         }
       ],
       "tool": {
@@ -643,7 +643,7 @@
                 "text": "Outcome text matches the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements."
               },
               "help": {
-                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text."
+                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text; csf-2.0.core.text-verbatim reports those smaller changes."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coretext-matches",
               "id": "csf-2.0.core.text-matches",
@@ -665,6 +665,38 @@
               },
               "shortDescription": {
                 "text": "Outcome text matches the CSF 2.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Outcome text is the CSF 2.0 Core text word for word. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements."
+              },
+              "help": {
+                "text": "Outcome text is the CSF 2.0 Core text word for word.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Reports outcome text that is at least 90% similar to the Core text but not the same, naming the words that differ, because one changed word can change what an outcome asks for (\"identified\" for \"understood\", \"tracking\" for \"analyzing\"). Real CSF 2.0 catalogs published online carry such changes. Texts are compared after lowercasing and collapsing whitespace, dashes and quotes, so punctuation and capitalization alone are not reported. Differences under 90% are csf-2.0.core.text-matches warnings instead. NIST's Organizational Profile Template v1.0 wording of GV.OC-04 is accepted as written."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coretext-verbatim",
+              "id": "csf-2.0.core.text-verbatim",
+              "name": "csf-2.0.core.text-verbatim",
+              "properties": {
+                "check": "core_text_matches",
+                "layer": "baseline",
+                "profile": "csf-2.0",
+                "source": {
+                  "document": "NIST Cybersecurity Framework (CSF) 2.0 Core",
+                  "locator": "CSF 2.0 Core: outcome statements",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.29"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome text is the CSF 2.0 Core text word for word"
               }
             },
             {

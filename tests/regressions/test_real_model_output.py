@@ -81,3 +81,22 @@ def test_named_register_keys_are_citations() -> None:
     pattern = PROFILE.citations.patterns["risk"]
     assert re.search(pattern, "the Register methodology treats negative risk only. [RR-METH]")
     assert re.search(pattern, "[RR-04; INT-SOC]")
+
+
+@pytest.mark.parametrize(
+    ("text", "key"),
+    [
+        ("Partial — Staff confirm it [INT-T&P].", "INT-T&P"),  # gemma4:e4b, Dec 2026
+        ("Partial — Register entry [RR-R&D].", "RR-R&D"),
+        ("Handbook requires it [POL-HB-A&B §3].", "POL-HB-A&B"),
+        ("Partial — Staff confirm it [INT-T].", "INT-T"),
+        ("Partial — Staff confirm it [INT-T & P].", "INT-T"),
+    ],
+)
+def test_a_key_joined_with_an_ampersand_is_read_whole(text: str, key: str) -> None:
+    """Gemma's "INT-T&P" was read as "INT-T", so a finding named a key the model never wrote
+    and a register listing INT-T hid an unregistered INT-T&P."""
+    found = [
+        m.group("id") for p in PROFILE.citations.patterns.values() for m in re.finditer(p, text)
+    ]
+    assert found == [key]

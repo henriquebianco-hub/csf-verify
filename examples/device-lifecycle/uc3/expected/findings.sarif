@@ -79,7 +79,7 @@
             "id": "csf-2.0",
             "layer": "baseline",
             "title": "CSF 2.0 Core identifiers and outcome text",
-            "version": "0.1.0"
+            "version": "0.2.0"
           },
           {
             "id": "sp1353-ipd.uc3",
@@ -125,7 +125,7 @@
             "sheet": "Assumptions & Evidence Gaps"
           },
           "ruleId": "sp1353-ipd.uc3.assumptions-sections",
-          "ruleIndex": 4
+          "ruleIndex": 5
         },
         {
           "level": "warning",
@@ -167,7 +167,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.untouched-columns",
-          "ruleIndex": 27
+          "ruleIndex": 28
         },
         {
           "level": "warning",
@@ -209,7 +209,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-imperative",
-          "ruleIndex": 14
+          "ruleIndex": 15
         },
         {
           "level": "error",
@@ -251,7 +251,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.c-values",
-          "ruleIndex": 6
+          "ruleIndex": 7
         },
         {
           "level": "error",
@@ -293,7 +293,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.q-citation-required",
-          "ruleIndex": 23
+          "ruleIndex": 24
         },
         {
           "level": "warning",
@@ -335,7 +335,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-word-limit",
-          "ruleIndex": 17
+          "ruleIndex": 18
         },
         {
           "level": "error",
@@ -377,7 +377,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-state",
-          "ruleIndex": 16
+          "ruleIndex": 17
         },
         {
           "level": "warning",
@@ -419,7 +419,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.p-role-titles",
-          "ruleIndex": 21
+          "ruleIndex": 22
         },
         {
           "level": "warning",
@@ -461,7 +461,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.p-role-titles",
-          "ruleIndex": 21
+          "ruleIndex": 22
         },
         {
           "level": "error",
@@ -500,7 +500,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.row-set",
-          "ruleIndex": 25
+          "ruleIndex": 26
         },
         {
           "level": "error",
@@ -542,7 +542,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-subcategory-blank",
-          "ruleIndex": 11
+          "ruleIndex": 12
         },
         {
           "level": "warning",
@@ -584,7 +584,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.q-citation-order",
-          "ruleIndex": 22
+          "ruleIndex": 23
         },
         {
           "level": "error",
@@ -626,7 +626,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.no-blank",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "error",
@@ -668,7 +668,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-no-citations",
-          "ruleIndex": 15
+          "ruleIndex": 16
         },
         {
           "level": "error",
@@ -710,7 +710,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.mandatory-floor",
-          "ruleIndex": 13
+          "ruleIndex": 14
         },
         {
           "level": "error",
@@ -752,7 +752,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.records-agree",
-          "ruleIndex": 24
+          "ruleIndex": 25
         },
         {
           "level": "warning",
@@ -794,7 +794,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.o-word-limit",
-          "ruleIndex": 20
+          "ruleIndex": 21
         },
         {
           "level": "error",
@@ -836,7 +836,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.d-when-excluded",
-          "ruleIndex": 8
+          "ruleIndex": 9
         },
         {
           "level": "error",
@@ -878,7 +878,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-values",
-          "ruleIndex": 12
+          "ruleIndex": 13
         },
         {
           "level": "error",
@@ -920,7 +920,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.not-addressed-best-practice",
-          "ruleIndex": 19
+          "ruleIndex": 20
         },
         {
           "level": "error",
@@ -962,7 +962,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.l-values",
-          "ruleIndex": 9
+          "ruleIndex": 10
         },
         {
           "level": "error",
@@ -1004,7 +1004,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-rollup-filled",
-          "ruleIndex": 10
+          "ruleIndex": 11
         },
         {
           "level": "warning",
@@ -1046,7 +1046,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.tone-terms",
-          "ruleIndex": 26
+          "ruleIndex": 27
         },
         {
           "level": "warning",
@@ -1088,7 +1088,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.best-practice-names-standard",
-          "ruleIndex": 5
+          "ruleIndex": 6
         },
         {
           "level": "error",
@@ -1130,7 +1130,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.assumptions-cover-not-addressed",
-          "ruleIndex": 2
+          "ruleIndex": 3
         }
       ],
       "tool": {
@@ -1178,7 +1178,7 @@
                 "text": "Outcome text matches the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements."
               },
               "help": {
-                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text."
+                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text; csf-2.0.core.text-verbatim reports those smaller changes."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coretext-matches",
               "id": "csf-2.0.core.text-matches",
@@ -1200,6 +1200,38 @@
               },
               "shortDescription": {
                 "text": "Outcome text matches the CSF 2.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Outcome text is the CSF 2.0 Core text word for word. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements."
+              },
+              "help": {
+                "text": "Outcome text is the CSF 2.0 Core text word for word.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Reports outcome text that is at least 90% similar to the Core text but not the same, naming the words that differ, because one changed word can change what an outcome asks for (\"identified\" for \"understood\", \"tracking\" for \"analyzing\"). Real CSF 2.0 catalogs published online carry such changes. Texts are compared after lowercasing and collapsing whitespace, dashes and quotes, so punctuation and capitalization alone are not reported. Differences under 90% are csf-2.0.core.text-matches warnings instead. NIST's Organizational Profile Template v1.0 wording of GV.OC-04 is accepted as written."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coretext-verbatim",
+              "id": "csf-2.0.core.text-verbatim",
+              "name": "csf-2.0.core.text-verbatim",
+              "properties": {
+                "check": "core_text_matches",
+                "layer": "baseline",
+                "profile": "csf-2.0",
+                "source": {
+                  "document": "NIST Cybersecurity Framework (CSF) 2.0 Core",
+                  "locator": "CSF 2.0 Core: outcome statements",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.29"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome text is the CSF 2.0 Core text word for word"
               }
             },
             {

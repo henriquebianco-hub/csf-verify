@@ -22,7 +22,7 @@ from csf_verify.loaders.analysis import load_analysis
 from csf_verify.loaders.document import load_document
 from csf_verify.loaders.records import load_records
 from csf_verify.loaders.register import load_register
-from csf_verify.loaders.sources import load_sources
+from csf_verify.loaders.sources import load_sources, unread_notices
 from csf_verify.models import (
     FUNCTION_ORDER,
     SEVERITY_RANK,
@@ -150,6 +150,7 @@ def run(inputs: RunInputs) -> RunResult:
             register_file=inputs.ai_register,
             assumptions_file=inputs.assumptions,
         )
+    sources = load_sources(inputs.sources) if inputs.sources is not None else None
     ctx = CheckContext(
         core=core,
         analysis=analysis,
@@ -157,7 +158,7 @@ def run(inputs: RunInputs) -> RunResult:
         citations=profile.citations,
         org=org,
         org_register=load_register(inputs.register) if inputs.register else None,
-        sources=load_sources(inputs.sources) if inputs.sources is not None else None,
+        sources=sources,
         records={f.stem: load_records(f) for f in inputs.records},
         risk_register=(
             load_records(
@@ -205,6 +206,7 @@ def run(inputs: RunInputs) -> RunResult:
     )
     known = _known_inputs()
     notices = sorted({known[i.sha256] for i in input_refs if i.sha256 in known})
+    notices += unread_notices(inputs.sources or [], sources or [])
 
     by_sev = Counter(f.severity for f in findings)
     by_layer = Counter(f.layer for f in findings)

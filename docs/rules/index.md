@@ -10,10 +10,10 @@ where possible, the exact words it comes from.
 | [AI-assisted checks, Use Case 1: cited passages support the claims](ai-advisory.uc1.md) | 0.1.0 | AI-assisted, advisory | 2 |
 | [AI-assisted checks, Use Case 2: cited passages support the claims](ai-advisory.uc2.md) | 0.1.0 | AI-assisted, advisory | 2 |
 | [AI-assisted checks, Use Case 3: cited passages support the claims](ai-advisory.uc3.md) | 0.1.0 | AI-assisted, advisory | 2 |
-| [CSF 2.0 Core identifiers and outcome text](csf-2.0.md) | 0.1.0 | Baseline: NIST as written | 2 |
+| [CSF 2.0 Core identifiers and outcome text](csf-2.0.md) | 0.2.0 | Baseline: NIST as written | 3 |
 | [SP 1353 IPD, Use Case 1: Governance Review (abbreviated slide prompt)](sp1353-ipd-abbreviated.uc1.md) | 0.1.0 | Baseline: NIST as written | 14 |
 | [SP 1353 IPD, Use Case 2: Current State Profile (abbreviated slide prompt)](sp1353-ipd-abbreviated.uc2.md) | 0.1.2 | Baseline: NIST as written | 9 |
 | [SP 1353 IPD, Use Case 3: Target State Profile (abbreviated slide prompt)](sp1353-ipd-abbreviated.uc3.md) | 0.1.1 | Baseline: NIST as written | 8 |
 | [SP 1353 IPD, Use Case 1: Governance Review (full prompt)](sp1353-ipd.uc1.md) | 0.1.0 | Baseline: NIST as written | 21 |
-| [SP 1353 IPD, Use Case 2: Current State Profile (full prompt)](sp1353-ipd.uc2.md) | 0.1.3 | Baseline: NIST as written | 20 |
+| [SP 1353 IPD, Use Case 2: Current State Profile (full prompt)](sp1353-ipd.uc2.md) | 0.1.4 | Baseline: NIST as written | 21 |
 | [SP 1353 IPD, Use Case 3: Target State Profile (full prompt)](sp1353-ipd.uc3.md) | 0.1.2 | Baseline: NIST as written | 26 |

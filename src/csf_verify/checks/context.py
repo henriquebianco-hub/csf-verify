@@ -156,6 +156,6 @@ def split_prefix(text: str, prefixes: list[str]) -> tuple[str | None, str]:
         if stripped[: len(prefix)].lower() != prefix.lower():
             continue
         rest = stripped[len(prefix) :]
-        if not rest or rest[0] in f" :{DASHES}\n":
+        if not rest or rest[0].isspace() or rest[0] in f":{DASHES}":
             return prefix, rest.strip().lstrip(f":{DASHES}").strip()
     return None, stripped

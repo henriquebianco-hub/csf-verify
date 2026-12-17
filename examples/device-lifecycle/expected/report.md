@@ -22,8 +22,8 @@ This report lists findings against the rules named in each finding. It is an aid
 | --- | --- |
 | Tool | csf-verify 1.0.2 |
 | Use case | uc2 (full prompt) |
-| Profile | csf-2.0 0.1.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc2 0.1.3 (Baseline (NIST as written)) |
+| Profile | csf-2.0 0.2.0 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc2 0.1.4 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |
@@ -63,7 +63,7 @@ Findings about the analysis as a whole (not one row): 1
 | 3 | GV.RM-01 | H10 | ! Warning | Baseline | `sp1353-ipd.uc2.scope-fence-terms` | Column H for GV.RM-01 reads like a maturity score ('maturity'), which this use case leaves out. |
 | 4 | GV.RR-02 | G19 | ✕ Error | Baseline | `sp1353-ipd.uc2.citation-required` | Column G for GV.RR-02 makes a claim with no citation ID. |
 | 5 | GV.PO-01 | G23 | ! Warning | Baseline | `sp1353-ipd.uc2.g-word-limit` | Column G for GV.PO-01 has 45 words; the limit is 40. |
-| 6 | ID.AM-01 | B42 | ! Warning | Baseline | `csf-2.0.core.text-matches` | Outcome text for ID.AM-01 differs from the CSF 2.0 Core text (similarity 58%). |
+| 6 | ID.AM-01 | B42 | ! Warning | Baseline | `csf-2.0.core.text-matches` | Outcome text for ID.AM-01 differs from the CSF 2.0 Core text (similarity 58%: 'physical devices and systems within' for 'inventories of hardware managed by'; 'inventoried' for 'maintained'). |
 | 7 | ID.RA-01 | H50 | ✕ Error | Baseline | `sp1353-ipd.uc2.open-risk-not-control` | ID.RA-01 is rated Strength citing RR-04, a risk entry with status 'Open'; an open risk corroborates a gap, not a control. |
 | 8 | ID.RA-01 | L50 | ! Warning | Baseline | `sp1353-ipd.uc2.target-columns-empty` | Column L (Target Priority) has content for ID.RA-01; this use case leaves it empty. |
 | 9 | PR.IP-12 | A60 | ✕ Error | Baseline | `csf-2.0.core.id-valid` | PR.IP-12 is a CSF 1.1 identifier that CSF 2.0 withdrew: incorporated into ID.RA-01, PR.PS-02 (NIST CSF 2.0 Reference Tool). |
@@ -155,7 +155,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > The Information Security Policy, approved by the CEO and published on the intranet, establishes cybersecurity policy covering governance, risk management, asset management, access control, monitoring, incident response and recovery, and is acknowledged by every employee and contractor at onboarding and every year after that [POL-ISP §1.3].
 
-### 6. ! Warning: Outcome text for ID.AM-01 differs from the CSF 2.0 Core text (similarity 58%).
+### 6. ! Warning: Outcome text for ID.AM-01 differs from the CSF 2.0 Core text (similarity 58%: 'physical devices and systems within' for 'inventories of hardware managed by'; 'inventoried' for 'maintained').
 
 - Finding ID: `60bb33ad38e2`
 - Layer: Baseline (NIST as written)

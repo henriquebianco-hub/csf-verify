@@ -33,6 +33,13 @@ CRITERION = re.compile(r"^\| (R\d+) \| (.+?) \| (.+?) \|$")
 DOC_TAG = re.compile(r"^(R\d+(?:, R\d+)*)\b")
 
 
+# Rules no example triggers, and the test that builds the input that does.
+FIXTURES = {
+    "csf-2.0.core.text-verbatim": "tests/test_golden.py",
+    "sp1353-ipd.uc2.cited-section-exists": "tests/test_golden.py",
+}
+
+
 def _cell(text: str) -> str:
     return " ".join(text.replace("|", "\\|").split())
 
@@ -112,7 +119,8 @@ def _rule_rows(p: Profile, hits: dict[str, list[str]]) -> list[str]:
             more = len(hits[r.id]) - len(first)
             caught = "; ".join(first) + (f"; and {more} more" if more else "")
         else:
-            caught = "Fixture in " + _link("tests/test_uc1.py", "test_uc1.py")
+            fixture = FIXTURES.get(r.id, "tests/test_uc1.py")
+            caught = "Fixture in " + _link(fixture, fixture.rsplit("/", 1)[-1])
         unit = f"tests/checks/test_{r.check}.py"
         tests = f"{_link(unit, f'{r.check} unit tests')}"
         rows.append(f"| {rule} | {r.severity} | {quote} | {_cell(caught)} | {tests} |")

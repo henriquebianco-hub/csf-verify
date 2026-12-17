@@ -29,9 +29,26 @@ csf-verify couldn't find the profile table. Check that:
 **`unsupported table format '.xls' (use .xlsx or .csv)`**
 Open the file in Excel or LibreOffice and save it as `.xlsx` (Excel Workbook) or `.csv`.
 
-**`cannot read workbook: ...`**
+**`not a readable Excel workbook (...)`**
 The file is damaged, password-protected, or not really an Excel file. Open it in Excel, remove any
 password, and save a fresh `.xlsx`.
+
+**`not a readable Word file`, `not a readable PDF file`** (for a source document)
+One of your source documents is damaged or is not what its extension says. Open it and save it
+again, or remove it from the sources folder.
+
+**`the text is neither UTF-8 nor Windows-1252`**
+Save the CSV again as "CSV UTF-8 (Comma delimited)". Semicolon-separated CSV files (Excel's
+default in many European and Latin American locales) and tab-separated "Unicode Text" files are
+read as they are.
+
+**`the source register is empty`**
+The `--register` file has no rows. Check that you passed the right file.
+
+**Note: "Source ... was not read" or "No text was found in source ..."**
+csf-verify reads `.md`, `.txt`, `.csv`, `.xlsx`, `.docx` and `.pdf` sources. A `.doc`, `.pptx` or
+image file, or a scanned PDF with no text layer, gives no text, so every citation found only in it
+is reported as missing. Save it as `.docx` or as a PDF with text (run OCR first), and run again.
 
 **`N formula cell(s) have no cached value`**
 The workbook contains formulas that the application that wrote it did not calculate. Open it in

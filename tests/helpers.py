@@ -145,4 +145,4 @@ def same_output(produced: Path, expected: Path) -> bool:
     ia, ib = za.infolist(), zb.infolist()
     return [(i.filename, i.date_time) for i in ia] == [
         (i.filename, i.date_time) for i in ib
-    ] and all(za.read(i) == zb.read(i) for i in ia)
+    ] and all(za.read(i.filename) == zb.read(i.filename) for i in ia)

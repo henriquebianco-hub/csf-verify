@@ -191,13 +191,13 @@
             "id": "csf-2.0",
             "layer": "baseline",
             "title": "CSF 2.0 Core identifiers and outcome text",
-            "version": "0.1.0"
+            "version": "0.2.0"
           },
           {
             "id": "sp1353-ipd.uc2",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-            "version": "0.1.3"
+            "version": "0.1.4"
           }
         ],
         "promptVariant": "full",
@@ -249,7 +249,7 @@
                 "text": "Outcome text matches the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements."
               },
               "help": {
-                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text."
+                "text": "Outcome text matches the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Texts are compared after lowercasing and collapsing whitespace, dashes and quotes; a similarity under 90% is reported. The vendored Core snapshot is built from NIST's CSF 2.0 CPRT export (reference/nist-csf-2.0/, scripts/build_core.py). NIST's Organizational Profile Template v1.0 words GV.OC-04 slightly differently (it omits \"external\"); that text is 97% similar, so analyses built on the template pass. A short outcome changed by a few words can also stay above 90%, so the threshold is a screen, not proof of verbatim text; csf-2.0.core.text-verbatim reports those smaller changes."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coretext-matches",
               "id": "csf-2.0.core.text-matches",
@@ -271,6 +271,38 @@
               },
               "shortDescription": {
                 "text": "Outcome text matches the CSF 2.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Outcome text is the CSF 2.0 Core text word for word. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements."
+              },
+              "help": {
+                "text": "Outcome text is the CSF 2.0 Core text word for word.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: outcome statements.\nHow it is applied: Reports outcome text that is at least 90% similar to the Core text but not the same, naming the words that differ, because one changed word can change what an outcome asks for (\"identified\" for \"understood\", \"tracking\" for \"analyzing\"). Real CSF 2.0 catalogs published online carry such changes. Texts are compared after lowercasing and collapsing whitespace, dashes and quotes, so punctuation and capitalization alone are not reported. Differences under 90% are csf-2.0.core.text-matches warnings instead. NIST's Organizational Profile Template v1.0 wording of GV.OC-04 is accepted as written."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coretext-verbatim",
+              "id": "csf-2.0.core.text-verbatim",
+              "name": "csf-2.0.core.text-verbatim",
+              "properties": {
+                "check": "core_text_matches",
+                "layer": "baseline",
+                "profile": "csf-2.0",
+                "source": {
+                  "document": "NIST Cybersecurity Framework (CSF) 2.0 Core",
+                  "locator": "CSF 2.0 Core: outcome statements",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.29"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome text is the CSF 2.0 Core text word for word"
               }
             },
             {
@@ -403,6 +435,39 @@
               },
               "shortDescription": {
                 "text": "Every citation ID resolves to the source register (part 1)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A cited policy section exists in the document the source register names. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register); Style."
+              },
+              "help": {
+                "text": "A cited policy section exists in the document the source register names.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register); Style.\nQuote: \"POL-xx  policy / standard / procedure, cited to section granularity\"\nHow it is applied: Needs the source documents (--sources). For a citation such as \"POL-01 §7\", the analysis's own source register says which document POL-01 is (by file name or by the words of its title), and section 7 must be a numbered heading or paragraph of that document. This catches section numbers that do not exist in the cited document, for example when an analysis copies the prompt's example locators (\"[POL-IS §2.1; POL-GOV §4]\") for a document whose headings are not numbered. The Style rules that out: \"Source-grounded and traceable.\" A key whose document the register does not make clear is not checked; an unregistered key is citation-resolves' finding."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2cited-section-exists",
+              "id": "sp1353-ipd.uc2.cited-section-exists",
+              "name": "sp1353-ipd.uc2.cited-section-exists",
+              "properties": {
+                "check": "citation_in_sources",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 1 (Source register); Style",
+                  "quote": "POL-xx  policy / standard / procedure, cited to section granularity",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "A cited policy section exists in the document the source register names"
               }
             },
             {

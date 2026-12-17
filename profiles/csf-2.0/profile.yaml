@@ -1,7 +1,7 @@
 # Always-on checks against the CSF 2.0 Core. The Core snapshot and its SHA256 are recorded in
 # every report (run.core).
 id: csf-2.0
-version: 0.1.0
+version: 0.2.0
 title: CSF 2.0 Core identifiers and outcome text
 layer: baseline
 source:
@@ -28,4 +28,27 @@ rules:
       Profile Template v1.0 words GV.OC-04 slightly differently (it omits "external"); that
       text is 97% similar, so analyses built on the template pass. A short outcome changed by
       a few words can also stay above 90%, so the threshold is a screen, not proof of
-      verbatim text.
+      verbatim text; csf-2.0.core.text-verbatim reports those smaller changes.
+  - id: csf-2.0.core.text-verbatim
+    title: Outcome text is the CSF 2.0 Core text word for word
+    check: core_text_matches
+    params:
+      column: B
+      threshold: 100
+      floor: 90
+      accepted:
+        # NIST's CSF 2.0 Organizational Profile Template v1.0, sheet "Current and Target
+        # Profile", row GV.OC-04, omits "external".
+        GV.OC-04:
+          - "Critical objectives, capabilities, and services that stakeholders depend on or expect from the organization are understood and communicated"
+    severity: info
+    source:
+      locator: "CSF 2.0 Core: outcome statements"
+    notes: >-
+      Reports outcome text that is at least 90% similar to the Core text but not the same,
+      naming the words that differ, because one changed word can change what an outcome asks
+      for ("identified" for "understood", "tracking" for "analyzing"). Real CSF 2.0 catalogs
+      published online carry such changes. Texts are compared after lowercasing and collapsing
+      whitespace, dashes and quotes, so punctuation and capitalization alone are not reported.
+      Differences under 90% are csf-2.0.core.text-matches warnings instead. NIST's
+      Organizational Profile Template v1.0 wording of GV.OC-04 is accepted as written.

@@ -9,13 +9,13 @@ report.
 
 ## At a glance
 
-- **106 rules** in 10 profiles. 100 quote a pinned NIST
+- **108 rules** in 10 profiles. 101 quote a pinned NIST
   prompt file, and a test checks each of those quotes word for word against that file
   (`test_every_quote_appears_in_the_reference_file` in
   [test_profiles.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_profiles.py)), whose SHA-256 values are also
   checked; the test confirms the quote is in the file, not that it sits at the stated
   locator. 4 quote the SP 1353 PDF, which is not pinned, so their quotes are not
-  machine-checked. 2 (the CSF Core ID and text checks) have no quote, because
+  machine-checked. 3 (the CSF Core ID and text checks) have no quote, because
   they compare against the Core itself.
 - **4 rules are labeled extension** (Extension, not NIST guidance): their method
   is csf-verify's own, though they sit in a baseline profile.
@@ -85,12 +85,13 @@ Profile `ai-advisory.uc3` 0.1.0.
 
 ### CSF 2.0 Core identifiers and outcome text
 
-Profile `csf-2.0` 0.1.0.
+Profile `csf-2.0` 0.2.0.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
 | [`csf-2.0.core.id-valid`](rules/csf-2.0.md#csf-20coreid-valid)<br>Outcome ID exists in the CSF 2.0 Core | error | CSF 2.0 Core: Functions, Categories and Subcategories: “” | UC2 example, PR.IP-12; UC2 example, DE.CM-04 | [core_id_valid unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_core_id_valid.py) |
 | [`csf-2.0.core.text-matches`](rules/csf-2.0.md#csf-20coretext-matches)<br>Outcome text matches the CSF 2.0 Core | warning | CSF 2.0 Core: outcome statements: “” | UC2 example, ID.AM-01 | [core_text_matches unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_core_text_matches.py) |
+| [`csf-2.0.core.text-verbatim`](rules/csf-2.0.md#csf-20coretext-verbatim)<br>Outcome text is the CSF 2.0 Core text word for word | info | CSF 2.0 Core: outcome statements: “” | Fixture in [test_golden.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_golden.py) | [core_text_matches unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_core_text_matches.py) |
 
 ### SP 1353 IPD, Use Case 1: Governance Review (full prompt)
 
@@ -122,7 +123,7 @@ Profile `sp1353-ipd.uc1` 0.1.0.
 
 ### SP 1353 IPD, Use Case 2: Current State Profile (full prompt)
 
-Profile `sp1353-ipd.uc2` 0.1.3.
+Profile `sp1353-ipd.uc2` 0.1.4.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
@@ -133,6 +134,7 @@ Profile `sp1353-ipd.uc2` 0.1.3.
 | [`sp1353-ipd.uc2.h-word-limit`](rules/sp1353-ipd.uc2.md#sp1353-ipduc2h-word-limit)<br>Column H is at most 40 words after the prefix | warning | Response, part 2 (Column H): “Format: "<Prefix> — <1–2 sentences, ≤40 words>" with citations.” | UC2 example, PR.AA-05 | [word_limit unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_word_limit.py) |
 | [`sp1353-ipd.uc2.citation-required`](rules/sp1353-ipd.uc2.md#sp1353-ipduc2citation-required)<br>Every claim in G and H carries a citation ID | error | Context (Evidence rules); Style: “An uncited assertion is a fabrication.” | UC2 example, GV.RR-02; UC2 example, PR.AT-01 | [citation_required unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_required.py) |
 | [`sp1353-ipd.uc2.citation-resolves`](rules/sp1353-ipd.uc2.md#sp1353-ipduc2citation-resolves)<br>Every citation ID resolves to the source register (part 1) | error | Response, part 4 (Verification): “every citation ID resolves to the source register” | UC2 example, GV.OC-03 | [citation_resolves unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_resolves.py) |
+| [`sp1353-ipd.uc2.cited-section-exists`](rules/sp1353-ipd.uc2.md#sp1353-ipduc2cited-section-exists)<br>A cited policy section exists in the document the source register names | error | Response, part 1 (Source register); Style: “POL-xx policy / standard / procedure, cited to section granularity” | Fixture in [test_golden.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_golden.py) | [citation_in_sources unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_citation_in_sources.py) |
 | [`sp1353-ipd.uc2.open-risk-not-control`](rules/sp1353-ipd.uc2.md#sp1353-ipduc2open-risk-not-control)<br>An open risk register entry is not evidence of a working control | error | Context (Evidence rules): “An open risk item corroborates a gap, not a control.” | UC2 example, ID.RA-01 | [risk_entry_as_evidence unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_risk_entry_as_evidence.py) |
 | [`sp1353-ipd.uc2.strength-not-observed`](rules/sp1353-ipd.uc2.md#sp1353-ipduc2strength-not-observed)<br>A Strength rating rests on corroborated practice, not documented process alone | error | Response, part 2 (Column H, Prefixes): “Strength policy establishes the outcome AND practice is corroborated” | UC2 example, PR.DS-11 | [prefix_constraint unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_prefix_constraint.py) |
 | [`sp1353-ipd.uc2.strength-practice-source`](rules/sp1353-ipd.uc2.md#sp1353-ipduc2strength-practice-source)<br>A Strength rating cites an interview or risk response | warning | Response, part 2 (Column H): “How the outcome is actually performed, per interviews and risk responses.” | UC2 example, PR.AT-01; UC2 example, PR.DS-11; and 1 more | [prefix_constraint unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_prefix_constraint.py) |
