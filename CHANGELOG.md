@@ -47,9 +47,9 @@ versioning. Profiles carry their own versions, recorded in every report.
   input error.
 - **A risk register after a cover sheet** was missed: only a workbook's first sheet was read.
   The first sheet with an ID and a status column is used now.
-- **Citation keys joined with "&"** (`INT-T&P`, from a local model) were read as their first
-  part (`INT-T`), so a finding named a key the model never wrote, and a register listing `INT-T`
-  hid an unregistered `INT-T&P`.
+- **Citation keys joined with "&" or in mixed case** (`INT-T&P`, `POL-Procurement`, from local
+  models) were read as their first part (`INT-T`, `POL-P`), so a finding named a key the model
+  never wrote, and a register listing `INT-T` hid an unregistered `INT-T&P`.
 - A damaged workbook's error names the file (`... not a readable Excel workbook`).
 - Tests: the privacy test no longer fails when the account is named `root`, and a golden
   workbook that differs now fails with a diff instead of `BadZipFile`.

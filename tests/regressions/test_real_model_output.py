@@ -91,12 +91,25 @@ def test_named_register_keys_are_citations() -> None:
         ("Handbook requires it [POL-HB-A&B §3].", "POL-HB-A&B"),
         ("Partial — Staff confirm it [INT-T].", "INT-T"),
         ("Partial — Staff confirm it [INT-T & P].", "INT-T"),
+        ("Handbook requires it [POL-Procurement §35].", "POL-Procurement"),  # qwen3.5:9b
+        ("Partial — Staff confirm it [INT-Ops-Lead].", "INT-Ops-Lead"),
     ],
 )
-def test_a_key_joined_with_an_ampersand_is_read_whole(text: str, key: str) -> None:
-    """Gemma's "INT-T&P" was read as "INT-T", so a finding named a key the model never wrote
-    and a register listing INT-T hid an unregistered INT-T&P."""
+def test_a_key_with_an_ampersand_or_lower_case_is_read_whole(text: str, key: str) -> None:
+    """Gemma's "INT-T&P" was read as "INT-T" and qwen's "POL-Procurement" as "POL-P", so a
+    finding named a key the model never wrote, and a register listing INT-T hid an
+    unregistered INT-T&P."""
     found = [
         m.group("id") for p in PROFILE.citations.patterns.values() for m in re.finditer(p, text)
     ]
     assert found == [key]
+
+
+def test_a_register_key_written_with_its_section_is_registered_under_the_key() -> None:
+    """qwen3.5:9b's register lists "POL-IS §2.1 | Handbook, Section 2.1"; the key is POL-IS and
+    the section is checked against the document like any cited section."""
+    from csf_verify.loaders.analysis import parse_register
+
+    grid = [["Citation ID", "Source"], ["POL-IS §2.1", "Handbook, Section 2.1"]]
+    (entry,) = parse_register(grid, PROFILE.citations)
+    assert entry.id == "POL-IS"
