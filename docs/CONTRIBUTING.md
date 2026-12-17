@@ -2,7 +2,7 @@
 
 Thank you for helping. csf-verify is used to review security analyses, so accuracy and
 traceability matter more than speed. This page covers what you need to know; the
-[technical design](technical-design.md) and [CLAUDE.md](https://github.com/henriquebianco-hub/csf-verify/blob/main/CLAUDE.md) have the full detail.
+[technical design](technical-design.md) and [AGENTS.md](https://github.com/henriquebianco-hub/csf-verify/blob/main/AGENTS.md) have the full detail.
 
 ## Ground rules
 

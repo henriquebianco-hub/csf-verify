@@ -23,8 +23,9 @@ def test_version_matches_the_package() -> None:
 
 def test_sdist_includes_everything_the_docs_link_to() -> None:
     include = _pyproject()["tool"]["hatch"]["build"]["targets"]["sdist"]["include"]
-    # CONTRIBUTING.md links to CLAUDE.md; it must be in the sdist for tests/test_docs_links.py.
-    assert "CLAUDE.md" in include
+    # CONTRIBUTING.md links to AGENTS.md, which links into map/; CLAUDE.md points to AGENTS.md.
+    # All must be in the sdist for tests/test_docs_links.py.
+    assert {"AGENTS.md", "CLAUDE.md", "map"} <= set(include)
     assert "tests" in include
     assert "reference" in include
 

@@ -63,7 +63,9 @@ csf-verify/
   docs/                 # docs site (Zensical): user guide, rule reference and validation page
                         # (generated), privacy, security, contributing, code of conduct
   zensical.toml         # docs site configuration
-  CLAUDE.md  README.md  LICENSE  NOTICE  CHANGELOG.md  pyproject.toml
+  map/                  # system map for contributors and agents: what each part is, what a
+                        # change hits; rules, commands and decisions in map/_shared/
+  AGENTS.md  CLAUDE.md  README.md  LICENSE  NOTICE  CHANGELOG.md  pyproject.toml
 ```
 
 The rule reference in `docs/rules/` is generated from the profiles, so the documentation can never

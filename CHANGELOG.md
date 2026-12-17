@@ -7,6 +7,12 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Added
 
+- **A system map for contributors and agents (`map/`).** One card per noun (profiles, rules,
+  check types, inputs, outputs, the AI judge, the examples), each citing the code and saying what
+  a change to it hits. `AGENTS.md` is the new short entry file; `CLAUDE.md` now points to it, and
+  its rules, commands, how-tos and decisions moved unchanged to `map/_shared/`. The how-to for a
+  new rule no longer sends fixtures to `tests/fixtures/`, which holds only real model output.
+  Built with the icm-architect method (MIT tooling in `map/_tools/`).
 - **`csf-2.0.core.text-verbatim` (info).** Reports outcome text that is 90% or more similar to
   the Core text but not the same, and names the words that differ ("'identified' for
   'understood'"). A sweep of 34 public CSF 2.0 catalogs found one-word changes that alter an
