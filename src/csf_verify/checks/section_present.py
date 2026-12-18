@@ -31,12 +31,14 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                 f"The analysis has no {p.label} (looked for a {kind} named '{section.sheet}').",
             )
         ]
-    if ctx.analysis.format != "workbook" and not section.text.strip():
+    if not section.text.strip():
+        # An empty sheet used to count as present, so a run that never wrote part 4 but still
+        # had a "Verification" sheet passed (seen in a split-by-Function run, Dec 18).
+        what = (
+            "sheet is empty" if ctx.analysis.format == "workbook" else "has a heading but no text"
+        )
         return [
-            ctx.finding(
-                Location(sheet=section.sheet),
-                f"The {p.label} ('{section.sheet}') has a heading but no text.",
-            )
+            ctx.finding(Location(sheet=section.sheet), f"The {p.label} ('{section.sheet}') {what}.")
         ]
     entries: list[object] | None = {
         "register": ctx.analysis.source_register,
