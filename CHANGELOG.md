@@ -5,6 +5,16 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Changed
+
+- **A friendlier browser page.** The three SP 1353 use cases are now cards that say what each
+  analysis is and what file it comes in, with a note that they are kinds of analysis, not demos.
+  Step 2 says plainly that it takes your own files: the analysis has a large drop box, each
+  optional file says which checks it turns on, and every picked file is listed with a button to
+  take it out. The example files sit in their own box marked as a demo. A line beside **Run the
+  checks** says what will be checked, the HTML report is the first download, and **Check another
+  analysis** starts again. Same checks, same outputs.
+
 ### Added
 
 - **The system map now covers movements and change impact.** `map/processes/` has a card each
