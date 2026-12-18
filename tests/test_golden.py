@@ -130,7 +130,8 @@ def test_nist_input_is_labeled(tmp_path: Path) -> None:
 def _one_word_changed() -> RunInputs:
     """The clean UC2 example with two mistakes no example plants: GV.SC-07 worded as one public
     CSF 2.0 catalog words it ("identified" for "understood"), for csf-2.0.core.text-verbatim,
-    and a section the Information Security Policy does not have, for cited-section-exists."""
+    a section the Information Security Policy does not have, for cited-section-exists, and a
+    bare register key ("SPEC", as a local model wrote one), for citation-scheme."""
     import io
 
     import openpyxl
@@ -143,6 +144,10 @@ def _one_word_changed() -> RunInputs:
     g = next(r[6] for r in ws.iter_rows() if r[0].value == "GV.OC-01")
     assert "[POL-ISP §2.1]" in str(g.value)
     g.value = str(g.value).replace("[POL-ISP §2.1]", "[POL-ISP §9.9]")
+    wb["Source register"].append(["SPEC", "Customer security requirements", "standard"])
+    g2 = next(r[6] for r in ws.iter_rows() if r[0].value == "GV.OC-02")
+    g2.value = str(g2.value).replace("[POL-CUS §2]", "[SPEC]")
+    assert "[SPEC]" in str(g2.value)
     buf = io.BytesIO()
     wb.save(buf)
     return dataclasses.replace(inputs, analysis=InputFile("planted.xlsx", buf.getvalue()))

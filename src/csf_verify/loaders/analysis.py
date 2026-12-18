@@ -107,8 +107,17 @@ def _compiled(citations: CitationsSpec) -> list[re.Pattern[str]]:
     return [re.compile(p) for _, p in sorted(citations.patterns.items())]
 
 
+# A key the analysis made up outside the citation patterns: capitals first ("SPEC", "RR",
+# "HB-IR"), optionally followed by a section ("SPEC §2.3").
+_OTHER_KEY = re.compile(r"(?P<id>[A-Z][A-Z0-9]*(?:[-&][A-Za-z0-9]+)*)(?:\s*§\s*\S+)?")
+# Header words that look like a key ("ID" over a column of keys).
+_HEADER_KEYS = {"ID", "IDS", "KEY", "REF", "NO", "NR", "TYPE", "SOURCE"}
+
+
 def parse_register(grid: Grid, citations: CitationsSpec) -> list[RegisterEntry]:
-    """Rows whose first non-empty cell starts with a citation ID become register entries."""
+    """Rows whose first non-empty cell starts with a citation ID become register entries. With
+    ``citations.register_keys``, a row whose first cell is another key ("SPEC", "RR") followed
+    by a description becomes one too."""
     patterns = _compiled(citations)
     entries: list[RegisterEntry] = []
     for n, grid_row in enumerate(grid, start=1):
@@ -123,6 +132,11 @@ def parse_register(grid: Grid, citations: CitationsSpec) -> list[RegisterEntry]:
                 title = " ".join([rest, *values[1:]]).strip()
                 entries.append(RegisterEntry(id=m.group("id"), title=title, row=n))
                 break
+        else:
+            m = _OTHER_KEY.fullmatch(first) if citations.register_keys is not None else None
+            if m and len(values) >= 2 and m.group("id") not in _HEADER_KEYS:
+                title = " ".join(values[1:]).strip()
+                entries.append(RegisterEntry(id=m.group("id"), title=title, row=n))
     return entries
 
 

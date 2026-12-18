@@ -85,8 +85,19 @@ class LayoutSpec(_Strict):
     status_label: str = "Status"
 
 
+class RegisterKeysSpec(_Strict):
+    """Citation keys an analysis defines in its own source register outside ``patterns`` (a
+    bare "SPEC" or "RR"). Each counts as a citation where it appears in brackets. Its kind is
+    the first kind in ``kind_words`` with a word that the register entry's text contains (for
+    example "interview"), else ``other_kind``."""
+
+    kind_words: dict[str, list[str]] = Field(default_factory=dict)
+    other_kind: str = "other"
+
+
 class CitationsSpec(_Strict):
     patterns: dict[str, str] = Field(default_factory=dict)
+    register_keys: RegisterKeysSpec | None = None
 
     @field_validator("patterns")
     @classmethod
@@ -192,6 +203,7 @@ def resolve(profile_ids: list[str]) -> RunProfile:
 def merge(profiles: list[Profile]) -> RunProfile:
     layout: LayoutSpec | None = None
     patterns: dict[str, str] = {}
+    register_keys: RegisterKeysSpec | None = None
     rules: dict[str, ResolvedRule] = {}
     use_case = ""
     prompt_variant = ""
@@ -200,6 +212,7 @@ def merge(profiles: list[Profile]) -> RunProfile:
             layout = profile.layout
         if profile.citations is not None:
             patterns.update(profile.citations.patterns)
+            register_keys = profile.citations.register_keys or register_keys
         use_case = profile.use_case or use_case
         prompt_variant = profile.prompt_variant or prompt_variant
         for rule_id in profile.disable:
@@ -219,7 +232,7 @@ def merge(profiles: list[Profile]) -> RunProfile:
     return RunProfile(
         profiles=profiles,
         layout=layout,
-        citations=CitationsSpec(patterns=patterns),
+        citations=CitationsSpec(patterns=patterns, register_keys=register_keys),
         rules=list(rules.values()),
         use_case=use_case,
         prompt_variant=prompt_variant or "full",
@@ -232,4 +245,5 @@ def with_citation_overrides(run: RunProfile, patterns: dict[str, str]) -> RunPro
         return run
     merged = dict(run.citations.patterns)
     merged.update(patterns)
-    return run.model_copy(update={"citations": CitationsSpec(patterns=merged)})
+    citations = run.citations.model_copy(update={"patterns": merged})
+    return run.model_copy(update={"citations": citations})
