@@ -1,8 +1,9 @@
 # Third-party components
 
-csf-verify is Apache-2.0. It uses the components below; none is copied into this repository or
-into generated reports, so each one's license travels with its own package. The one exception is
-the browser page's bundle (below), which carries those licenses with it. NIST material is listed
+csf-verify is Apache-2.0. It uses the components below; none is copied into generated reports, and
+only the files under "Copied into this repository" are copied into the repository itself, so each
+other one's license travels with its own package. The browser page's bundle (below) carries the
+licenses of what it contains. NIST material is listed
 separately in [NOTICE](NOTICE).
 
 ## Runtime dependencies
@@ -51,6 +52,14 @@ own license and terms, which you accept with its provider.
 | axe-playwright-python | MIT (license file checked in the 0.1.10 wheel, Dec 3, 2026); bundles axe-core 4.14.1 (MPL-2.0) | https://github.com/pamelafox/axe-playwright-python |
 | RapidFuzz | MIT | https://github.com/rapidfuzz/RapidFuzz (tests compare csf-verify's own similarity scores with it) |
 | pytest, pytest-cov, ruff, mypy, jsonschema | MIT / Apache-2.0 | Tests, lint, types, schema validation | PyPI |
+
+## Copied into this repository
+
+Contributor tooling for the [system map](map/AGENTS.md); not part of the package or any report.
+
+| Component | License | Files | Project |
+| --- | --- | --- | --- |
+| icm-architect (commit 8bc2f56) | MIT, text in [map/_tools/LICENSE-icm-architect.txt](map/_tools/LICENSE-icm-architect.txt) | `map/_tools/index.py`, `map/_tools/links.py`, `map/_templates/object.md`, `map/_templates/process.md` (unmodified) | https://github.com/RinDig/icm-architect |
 
 ## Design references
 

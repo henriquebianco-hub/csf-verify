@@ -70,7 +70,7 @@ packages = ["src/csf_verify"]
 "examples/device-lifecycle" = "csf_verify/_data/examples/device-lifecycle"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "profiles", "csf-verify-ui.sh", "csf-verify-ui.cmd", "schemas", "examples", "reference", "tests", "scripts", "docs", "LICENSE", "NOTICE", "README.md", "THIRD_PARTY.md", "CHANGELOG.md", "CITATION.cff", "CLAUDE.md", ".github/ISSUE_TEMPLATE"]
+include = ["src", "profiles", "csf-verify-ui.sh", "csf-verify-ui.cmd", "schemas", "examples", "reference", "tests", "scripts", "docs", "LICENSE", "NOTICE", "README.md", "THIRD_PARTY.md", "CHANGELOG.md", "CITATION.cff", "AGENTS.md", "CLAUDE.md", "map", ".github/ISSUE_TEMPLATE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -82,6 +82,8 @@ addopts = "-m 'not browser'"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Copied unmodified from the icm-architect skill (MIT); see THIRD_PARTY.md.
+extend-exclude = ["map/_tools"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]

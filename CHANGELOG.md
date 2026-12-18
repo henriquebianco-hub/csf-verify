@@ -7,6 +7,12 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Added
 
+- **A system map for contributors and agents (`map/`).** One card per noun (profiles, rules,
+  check types, inputs, outputs, the AI judge, the examples), each citing the code and saying what
+  a change to it hits. `AGENTS.md` is the new short entry file; `CLAUDE.md` now points to it, and
+  its rules, commands, how-tos and decisions moved unchanged to `map/_shared/`. The how-to for a
+  new rule no longer sends fixtures to `tests/fixtures/`, which holds only real model output.
+  Built with the icm-architect method (MIT tooling in `map/_tools/`).
 - **A result line at the top of the report.** `report.html` and `report.md` open with one line
   that answers the reviewer's first question: "Do not rely on this analysis yet: 17 errors to
   resolve", "No errors. 3 warnings for the reviewer to look at", or "No errors or warnings from

@@ -1,7 +1,8 @@
 """Anthropic's Messages API, with the user's own API key.
 
-Raw HTTPS rather than the Anthropic SDK, so that no provider SDK is a dependency (CLAUDE.md, "No
-provider lock-in"). The answer is constrained to the verdict schema with structured outputs.
+Raw HTTPS rather than the Anthropic SDK, so that no provider SDK is a dependency
+(map/_shared/rules.md, "No provider lock-in"). The answer is constrained to the verdict schema
+with structured outputs.
 """
 
 from __future__ import annotations

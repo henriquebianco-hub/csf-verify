@@ -15,7 +15,7 @@ from csf_verify.cli import app
 from tests.conftest import EXAMPLE
 
 SRC = Path(__file__).resolve().parents[1] / "src" / "csf_verify"
-# Only AI provider adapters may talk to a network (CLAUDE.md, "No provider lock-in").
+# Only AI provider adapters may talk to a network (map/_shared/rules.md, "No provider lock-in").
 NETWORK_ALLOWED = SRC / "ai" / "adapters"
 # The browser page's server for `csf-verify ui`: listens on this computer only, connects nowhere.
 LOCAL_SERVER = SRC / "web" / "server.py"
