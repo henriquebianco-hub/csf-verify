@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from pydantic import Field
@@ -34,7 +35,7 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                 ctx.finding(
                     ctx.at(row, p.column),
                     f"{ctx.where(p.column)} for {row.outcome_id} does not start with one of: "
-                    f"{', '.join(allowed)}.",
+                    f"{', '.join(allowed)}." + _label_hint(text, allowed),
                     evidence=text,
                 )
             )
@@ -48,3 +49,18 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
                 )
             )
     return out
+
+
+_LABEL = re.compile(r"\s*([A-Z]{1,2})\s*:\s*")
+
+
+def _label_hint(text: str, allowed: list[str]) -> str:
+    """A model that copies a prompt's example ("H: Partial — ...") writes the column label into
+    the cell; say so, since the rating after it is otherwise fine."""
+    m = _LABEL.match(text)
+    if m is None:
+        return ""
+    after, _ = split_prefix(text[m.end() :], allowed)
+    if after is None:
+        return ""
+    return f" It starts with the label '{m.group(1)}:' before '{after}'."

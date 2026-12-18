@@ -44,3 +44,21 @@ def test_bare_rating_word_is_reported_when_text_is_required() -> None:
     }
     found = run_check(ctx(analysis(rows)), "allowed_prefix", params)
     assert [f.location.outcome_id for f in found] == ["GV.OC-01", "GV.OC-02"]
+
+
+def test_a_copied_column_label_is_named() -> None:
+    """Qwen (one call per Function) copied the prompt's example and wrote "H: Partial — ..."."""
+    from tests.helpers import analysis, ctx, row, run_check
+
+    params = {"column": "H", "values": ["Strength", "Partial", "Gap"], "level": "subcategory"}
+    c = ctx(
+        analysis(
+            [
+                row("PR.AA-01", H="H: Partial — Staff confirm it [INT-X]."),
+                row("PR.AA-02", 3, H="Good — x"),
+            ]
+        )
+    )
+    found = run_check(c, "allowed_prefix", params)
+    assert "label 'H:' before 'Partial'" in found[0].message
+    assert "label" not in found[1].message

@@ -16,6 +16,8 @@ versioning. Profiles carry their own versions, recorded in every report.
   `citation-scheme` reports each such key once, at its first use, since part 1 of the prompt
   gives the POL-xx, RR-xx and INT-xx scheme. New check type `citation_scheme`; citation
   patterns take an optional `register_keys` block.
+- A rating preceded by a column label ("H: Partial — ...", copied from the prompt's example
+  shape by a local model) is still reported, and the message now names the label.
 
 - **A system map for contributors and agents (`map/`).** One card per noun (profiles, rules,
   check types, inputs, outputs, the AI judge, the examples), each citing the code and saying what
