@@ -1,7 +1,7 @@
 # csf-verify
 
-**Use any AI to write your NIST CSF 2.0 analysis. Then verify it with csf-verify before you rely
-on it.**
+**Made a NIST CSF 2.0 analysis with AI, using one of NIST SP 1353's three use-case prompts? Verify
+it with csf-verify before you rely on it.**
 
 [![PyPI](https://img.shields.io/pypi/v/csf-verify)](https://pypi.org/project/csf-verify/)
 [![Python](https://img.shields.io/pypi/pyversions/csf-verify)](https://pypi.org/project/csf-verify/)
@@ -51,7 +51,7 @@ csf-verify is for that reviewer. It does not write the analysis and does not rep
 reviewer's judgment. It checks what can be checked, so the reviewer can spend their time on what
 can't. It never says an organization is "compliant".
 
-**It works with any AI.** Most organizations already use an assistant or a vendor tool and will
+**It works with any AI, for the three SP 1353 use cases.** Most organizations already use an assistant or a vendor tool and will
 not change it to get a check. csf-verify reads the result: an XLSX or CSV on NIST's Organizational
 Profile template (Use Cases 2 and 3) or a Word or Markdown report (Use Case 1). An analysis made by
 a generator tool can be checked once it is in one of those formats.
@@ -142,8 +142,8 @@ and the bank's files are in
 
 ## Quick start
 
-**No install:** open https://henriquebianco-hub.github.io/csf-verify/app/, pick your files and
-select **Run the checks**. The checks run inside the browser tab, so your files are not uploaded
+**No install:** open https://henriquebianco-hub.github.io/csf-verify/app/, choose the SP 1353 use
+case your analysis follows, pick your own files and select **Run the checks**. The checks run inside the browser tab, so your files are not uploaded
 anywhere.
 
 **Command line:** install it from [PyPI](https://pypi.org/project/csf-verify/) with
@@ -255,6 +255,10 @@ example is fictional and written for this project.
 
 ## Limitations
 
+- **It reads SP 1353 analyses only.** csf-verify checks the three outputs SP 1353 describes: a
+  Use Case 1 governance report and Use Case 2 or 3 profiles on NIST's Organizational Profile
+  template. Other CSF work, such as a free-form gap analysis, an implementation plan or another
+  vendor's template, is not supported yet.
 - **A clean report is not proof the analysis is right.** It means the checks that ran found
   nothing. Whether a rating is correct in substance is still the reviewer's call.
 - **Some prompt requirements have no check**, because they need judgment rather than a rule.
