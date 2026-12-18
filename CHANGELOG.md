@@ -5,6 +5,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Fixed
 
 - **An empty sheet no longer counts as a part of the answer.** A workbook with an empty
@@ -15,12 +17,19 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Added
 
+- **Measured results page** (`docs/measured-results.md`): every run on real AI output so far,
+  with the hand check of each finding. Three Claude models; qwen3.5:4b, qwen3.5:9b and
+  gemma4:e4b through Ollama; Qwen4-35B-A3B with NIST's single prompt and with the prompt split
+  by CSF Function (labelled as a variant, not NIST's method). The README's local-model table
+  now has the numbers.
+
 - **Runs of a split prompt are labelled as a variant.** When the analysis workbook has a
   "Prompt variant" sheet (`Variant | split-by-function`, as a runner writes when it sends NIST's
   prompt once per CSF Function so a small local model can finish), every output says so: a note
   at the top of the HTML and Markdown reports and the annotated workbook, a "Prompt variant" line
   in the run details, `run.analysis_variant` in `findings.json` and `analysisVariant` in SARIF.
-  The checks don't change. Runs without the sheet give byte-identical JSON as before.
+  The note says plainly that this is not NIST's method: SP 1353 gives one prompt for the whole
+  answer. The checks don't change. Runs without the sheet give byte-identical JSON as before.
 
 - **Citation keys outside POL-xx, RR-xx and INT-xx** (Profile `sp1353-ipd.uc2` 0.1.5). A
   local model's source register defined bare keys ("SPEC", "RR") and cited them as
@@ -73,6 +82,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Changed
 
+- The roadmap moves up one minor version: the community profile coverage check is now v1.2,
+  Privacy Framework outcomes v1.3, the reviewer report v1.4 and informative references v1.5.
 - `report.html`: the run table and input file hashes moved from the summary to their own
   "Run and inputs" section after the finding details. They are unchanged and still printed.
 

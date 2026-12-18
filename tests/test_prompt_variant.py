@@ -42,6 +42,7 @@ def test_a_split_run_is_labelled_in_every_report() -> None:
     assert report.run.analysis_variant == SPLIT_BY_FUNCTION
     assert "split by CSF Function" in report.run.notices[0]
     assert "not the single prompt as published" in report.run.notices[0]
+    assert "not NIST's method" in report.run.notices[0]
     core = load_core()
     assert "split by CSF Function" in render_markdown(report, core)
     assert "| Prompt variant | split-by-function" in render_markdown(report, core)

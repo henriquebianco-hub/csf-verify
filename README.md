@@ -101,7 +101,7 @@ files as attachments, and its workbook was checked by csf-verify and then by han
 and every finding's hand check is in
 [`hand-check.csv`](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/fixtures/real-model-output/hand-check.csv).
 
-| Model | Findings, csf-verify 1.0.2 | Findings now (main) | Hand check |
+| Model | Findings, csf-verify 1.0.2 | Findings, csf-verify 1.1.0 | Hand check |
 | --- | --- | --- | --- |
 | Claude Opus 5.5 | 16 | 1 | The 1 that remains is debatable and worth a look; the other 15 were false alarms |
 | Claude Sonnet 5.5 | 7 | 0 | All 7 were false alarms |
@@ -109,21 +109,29 @@ and every finding's hand check is in
 
 - **False alarms.** csf-verify 1.0.2 raised 31 findings on the three answers, and 30 were false
   alarms. The rules were fixed (see the [changelog](https://github.com/henriquebianco-hub/csf-verify/blob/main/CHANGELOG.md))
-  and the next release raises only the debatable one.
+  and 1.1.0 raises only the debatable one.
 - **Misses.** The hand check found 3 points csf-verify does not flag: one minor (ratings on
   Category rows) and two debatable "Strength" ratings. These are judgment calls left to the
   reviewer.
 - **Mistakes caught.** 16 kinds of mistake the prompt forbids, planted into each real answer
   (48 in all), are all caught. A test runs this on every change.
 
-**Local models (Ollama, CPU only).** Runs are in progress, one model family at a time, starting
-with Qwen and Gemma. Results will be added here with the raw outputs when they are measured.
+**Local models (CPU only, December 17 and 18, 2026).** Same prompt and files, on a 32 GB desktop.
 
-| Model | Status |
-| --- | --- |
-| qwen3.5:4b, gemma4:e4b | Run; results not yet published |
-| qwen3.5:9b | Running |
-| More families (Google, OpenAI, IBM, Microsoft, Mistral) | Planned |
+| Model | Rows (of 106) | Findings | Hand check |
+| --- | --- | --- | --- |
+| qwen3.5:4b, thinking on | 106 | 108 | All true |
+| qwen3.5:4b, thinking off | 105 (one skipped) | 106 | All true |
+| gemma4:e4b | 87 (cut off) | 25 | All true |
+| qwen3.5:9b | 84 (cut off) | 56 | 54 true, 2 debatable |
+| Qwen4-35B-A3B | 95 (cut off) | 24 | 19 true, 5 false alarms (fixed in 1.1.0) |
+| Qwen4-35B-A3B, prompt split by Function (a variant, not NIST's method) | 106 | 34 | 32 true, 2 false alarms (fixed in 1.1.0) |
+
+These are the first errors csf-verify caught in real AI output that nobody planted: a missing
+rating scale, citations to keys the answer's own register lacks, a self-check that claimed every
+citation resolves when two did not, and rows lost when the answer was cut off. The small models
+were checked before 1.1.0, at commit `189061e`. Every run, what was caught and what was missed is
+on the [measured results](https://henriquebianco-hub.github.io/csf-verify/measured-results/) page.
 
 **What these numbers don't show yet.** One person labeled the findings, on one fictional bank,
 for one use case. Each model ran once. More models, the other two use cases, repeat runs and a
@@ -267,10 +275,11 @@ lists each one, what to do about it when you review a report, and the plan.
 | --- | --- |
 | v0.1 to v0.6 | Use Cases 1 to 3, CSF Core checks, interactive HTML report, annotated workbook, SARIF, user guide, browser page, optional AI-assisted checks |
 | v1.0 | Core from NIST's CSF 2.0 Reference Tool export, CSF 1.1 identifier messages, community profiles review; public repository and documentation site |
-| v1.1 | Check that a Target Profile covers the outcomes its community profile selects (from NIST's Community Profile template) |
-| v1.2 | NIST Privacy Framework outcomes, for the Genomic Data community profile |
-| v1.3 | Easier reports for reviewers: result line, summary tiles and chart tables (in progress), findings grouped by CSF Function, a printer-friendly report to file as PDF stamped with the date and version |
-| v1.4 | Informative references: each cited control (such as SP 800-53 AC-2) exists and maps to its outcome in NIST's published mappings |
+| v1.1 | Hardening on real AI output from Claude and local models: fewer false alarms, a check that cited policy sections exist, citation keys from the answer's own register, the split-by-Function prompt variant labelled in every report (not NIST's method), and a result line, summary tiles and chart tables in the report |
+| v1.2 | Check that a Target Profile covers the outcomes its community profile selects (from NIST's Community Profile template) |
+| v1.3 | NIST Privacy Framework outcomes, for the Genomic Data community profile |
+| v1.4 | Easier reports for reviewers: findings grouped by CSF Function, a printer-friendly report to file as PDF stamped with the date and version |
+| v1.5 | Informative references: each cited control (such as SP 800-53 AC-2) exists and maps to its outcome in NIST's published mappings |
 | Later | Official CSF 2.0 translations; more measured results (models, use cases, repeat runs) |
 
 ## Citing csf-verify

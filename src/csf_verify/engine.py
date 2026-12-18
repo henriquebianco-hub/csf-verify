@@ -136,8 +136,9 @@ def variant_notice(variant: str) -> str:
         return (
             "This analysis was made with the prompt split by CSF Function: the same prompt and "
             "attachments were sent once per Function (GV, ID, PR, DE, RS, RC) and the answers "
-            "merged. It is a variant for models whose context cannot hold the whole answer, not "
-            "the single prompt as published. The checks are the same; compare its results with "
+            "merged. This is not NIST's method: SP 1353 gives one prompt for the whole answer. It "
+            "is a variant for models whose context cannot hold the whole answer, not the single "
+            "prompt as published. The checks are the same; compare its results with "
             "single-prompt runs with care."
         )
     return (
