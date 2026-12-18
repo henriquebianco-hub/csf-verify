@@ -83,7 +83,7 @@ addopts = "-m 'not browser'"
 line-length = 100
 target-version = "py311"
 # Copied unmodified from the icm-architect skill (MIT); see THIRD_PARTY.md.
-extend-exclude = ["map/_tools"]
+extend-exclude = ["map/_tools/index.py", "map/_tools/links.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]

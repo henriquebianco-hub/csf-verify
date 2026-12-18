@@ -3,8 +3,8 @@ type: object
 cluster: outputs
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/models.py
 description: One problem a rule found at one place in the analysis, with a stable ID, severity and layer.
 ---
@@ -23,8 +23,8 @@ time; and the layer keeps NIST-derived, csf-verify's own and AI-advisory results
 ## Shape
 
 - `id`, `rule_id`, `severity`, `layer`, `location`, `message`, `evidence`, `rule_source`:
-  `src/csf_verify/models.py:121`; `Location`: `:101`
-- Stable ID: `src/csf_verify/models.py:132`; built by `CheckContext.finding`: `src/csf_verify/checks/context.py:71`
+  `src/csf_verify/models.py:126`; `Location`: `:106`
+- Stable ID: `src/csf_verify/models.py:137`; built by `CheckContext.finding`: `src/csf_verify/checks/context.py:71`
 - Sorted by Function, row, Core order, severity, rule: `src/csf_verify/engine.py:84`; duplicates
   dropped: `:105`
 

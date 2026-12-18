@@ -3,8 +3,8 @@ type: object
 cluster: ai
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/ai/judge.py
 description: The optional model that answers one question - does this passage support this claim - with --ai only.
 ---
@@ -24,7 +24,7 @@ provider lock-in and nothing more of a document leaves the machine than needed.
 
 - Protocol: `src/csf_verify/ai/judge.py:34`; prompt version: `:14`; prompt file: `src/csf_verify/ai/prompts/support-v1.txt`
 - Adapters (the only modules that talk to a provider): `src/csf_verify/ai/adapters/openai_compat.py:16`,
-  `src/csf_verify/ai/adapters/anthropic.py:37`, HTTP helper `src/csf_verify/ai/adapters/_http.py:16`
+  `src/csf_verify/ai/adapters/anthropic.py:38`, HTTP helper `src/csf_verify/ai/adapters/_http.py:16`
 - Settings and factory: `src/csf_verify/ai/config.py:57`, `:101`; cache: `src/csf_verify/ai/cache.py:19`
 - Used by the `citation_support` check type in `profiles/ai-advisory/`; recorded as `run.ai`:
   `src/csf_verify/engine.py:116`

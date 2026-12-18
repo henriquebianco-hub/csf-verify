@@ -3,8 +3,8 @@ type: object
 cluster: inputs
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/loaders/records.py
 description: A system-of-record row (inventory, requirements, risk register) that claims are compared against.
 ---
@@ -22,9 +22,9 @@ csf-verify's own, so those findings are labeled extension.
 
 ## Shape
 
-- `set`, `fields`, `row`: `src/csf_verify/models.py:93`; loader: `src/csf_verify/loaders/records.py:33`
+- `set`, `fields`, `row`: `src/csf_verify/models.py:98`; loader: `src/csf_verify/loaders/records.py:33`
 - Records keyed by file stem; risk register loaded with its ID and status columns:
-  `src/csf_verify/engine.py:162`
+  `src/csf_verify/engine.py:183`
 - Comparisons: `RecordCheck`, `src/csf_verify/config.py:31`
 
 ## Connected to

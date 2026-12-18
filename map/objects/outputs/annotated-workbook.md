@@ -3,8 +3,8 @@ type: object
 cluster: outputs
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/report/xlsx_annotate.py
 description: A new copy of the analysis workbook with findings marked on their cells and listed on an added sheet.
 ---

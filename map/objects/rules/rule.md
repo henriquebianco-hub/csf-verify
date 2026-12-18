@@ -3,8 +3,8 @@ type: object
 cluster: rules
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/profiles/__init__.py
 description: One entry in a profile - a check type plus parameters, a severity and a cited NIST source.
 ---
@@ -26,9 +26,9 @@ feeds finding IDs and docs anchors.
   `src/csf_verify/profiles/__init__.py:36`
 - ID format enforced: `src/csf_verify/profiles/__init__.py:50`
 - `layer` on the rule overrides its profile's (used by `records-agree`, `layer: extension`):
-  `src/csf_verify/profiles/__init__.py:215`, `profiles/sp1353-ipd/uc2.yaml:399`
+  `src/csf_verify/profiles/__init__.py:228`, `profiles/sp1353-ipd/uc2.yaml:426`
 - Resolved source: rule locator and quote plus the profile's document and URL:
-  `src/csf_verify/profiles/__init__.py:208`
+  `src/csf_verify/profiles/__init__.py:221`
 
 ## Connected to
 

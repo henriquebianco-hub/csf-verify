@@ -5,6 +5,15 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Added
+
+- **The system map now covers movements and change impact.** `map/processes/` has a card each
+  for a check run, the browser run, the AI pass, regenerating generated files and a release.
+  `map/effects/CONTEXT.md` lists which cards to open for each kind of change, and what outside
+  the repository depends on it (PyPI, the docs site, SARIF readers, users' CI).
+  `map/_tools/cites.py` lists every card citation with the line it points at today. All 21
+  object cards were re-checked against 1.1.0.
+
 ## [1.1.0] - 2026-12-18
 
 ### Fixed

@@ -3,8 +3,8 @@ type: object
 cluster: examples
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: scripts/update_golden.py
 description: The expected/ reports for each example; tests require byte-identical output, rewritten only on deliberate change.
 ---
@@ -22,7 +22,7 @@ visible in a diff, and the rewrite script makes that change a deliberate, explai
 ## Shape
 
 - Rewritten by `scripts/update_golden.py` (deliberate changes only; unsets `SOURCE_DATE_EPOCH`)
-- Compared by `tests/test_golden.py:31` (UC2), `:182` (UC3); byte-identical reruns: `:40`
+- Compared by `tests/test_golden.py:31` (UC2), `:187` (UC3); byte-identical reruns: `:40`
 
 ## Connected to
 

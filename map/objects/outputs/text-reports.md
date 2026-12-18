@@ -3,8 +3,8 @@ type: object
 cluster: outputs
 universe: live
 status: verified
-verified: 2026-12-17
-commit: 497361d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/outputs.py
 description: findings.sarif and report.md - the machine-readable and plain-text renderings of the findings report.
 ---

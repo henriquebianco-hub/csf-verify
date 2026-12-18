@@ -3,8 +3,8 @@ type: object
 cluster: rules
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/config.py
 description: csf-verify.org.yaml - one organization's citation keys, risk register columns and record comparisons.
 ---
@@ -45,7 +45,7 @@ lets the baseline stay "NIST as written" and lets each user describe their own d
 | Surface | Role |
 |---|---|
 | users | write it |
-| engine | reads it first: `src/csf_verify/engine.py:132` |
+| engine | reads it first: `src/csf_verify/engine.py:153` |
 
 ## See
 

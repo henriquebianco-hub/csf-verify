@@ -3,8 +3,8 @@ type: object
 cluster: inputs
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/models.py
 description: The AI-generated analysis under review - a workbook (UC2, UC3) or a Word or Markdown report (UC1) - as rows.
 ---
@@ -23,8 +23,8 @@ go through the same checks. Rows keep sheet, row and column so every finding poi
 
 - `Analysis`: rows, optional source register, assumptions, sections, format, status matrix:
   `src/csf_verify/models.py:60`; `Row`: `:22`; `Section`: `:51`
-- Workbook loader: `src/csf_verify/loaders/analysis.py:147`; document loader (docx, md):
-  `src/csf_verify/loaders/document.py:331`; picked by the profile layout: `src/csf_verify/engine.py:143`
+- Workbook loader: `src/csf_verify/loaders/analysis.py:179`; document loader (docx, md):
+  `src/csf_verify/loaders/document.py:331`; picked by the profile layout: `src/csf_verify/engine.py:164`
 - Where columns are comes from the [profile](../rules/profile.md)'s `layout`, not code.
 - `variant`: set from an optional "Prompt variant" sheet (`Variant | split-by-function`), which
   a runner adds when it split NIST's prompt by CSF Function. No check reads it; the engine turns

@@ -3,10 +3,10 @@ type: object
 cluster: rules
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/checks/registry.py
-description: A generic, pure Python check (27 of them) that rules call by name with parameters.
+description: A generic, pure Python check (28 at v1.1.0) that rules call by name with parameters.
 ---
 
 # Check type
@@ -22,9 +22,9 @@ Pyodide.
 
 ## Shape
 
-- The 27 modules: `src/csf_verify/checks/registry.py:43`; registry keyed by module name: `:73`
+- The modules: `src/csf_verify/checks/registry.py:44`; registry keyed by module name: `:75`
 - An optional `needs(ctx, params)` says which inputs were missing, so the report lists the rule
-  as not run (or run in part): `src/csf_verify/checks/registry.py:82`
+  as not run (or run in part): `src/csf_verify/checks/registry.py:84`
 - What a check can read: `CheckContext`, `src/csf_verify/checks/context.py:53`; findings are
   built with `ctx.finding()`: `:71`
 
@@ -45,7 +45,7 @@ Pyodide.
 
 | Surface | Role |
 |---|---|
-| engine | calls each rule's check: `src/csf_verify/engine.py:176` |
+| engine | calls each rule's check: `src/csf_verify/engine.py:197` |
 | browser page | the same code under Pyodide, so no compiled dependencies |
 
 ## See

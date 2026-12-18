@@ -3,8 +3,8 @@ type: object
 cluster: outputs
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/models.py
 description: findings.json - the run block, counts, rules and findings that every other report is rendered from.
 ---
@@ -22,9 +22,9 @@ findings stay free of timestamps.
 
 ## Shape
 
-- `schema_version`, `run`, `summary`, `rules`, `findings`: `src/csf_verify/models.py:229`;
-  `RunInfo`: `:196`
-- Built at the end of `engine.run`: `src/csf_verify/engine.py:213`
+- `schema_version`, `run`, `summary`, `rules`, `findings`: `src/csf_verify/models.py:237`;
+  `RunInfo`: `:201`
+- Built at the end of `engine.run`: `src/csf_verify/engine.py:236`
 - Serialized with sorted keys; the `ai` block is dropped when absent: `src/csf_verify/report/json.py:11`
 - Schema: `schemas/findings.schema.json` (`scripts/gen_schemas.py`)
 
