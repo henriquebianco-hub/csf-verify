@@ -57,6 +57,7 @@ EXAMPLE_FILES: dict[str, dict[str, tuple[str, ...]]] = {
     "uc3": {
         "analysis": ("uc3/analysis-uc3.xlsx",),
         "records": ("uc3/requirements.csv", "inventory.csv"),
+        "community_profile": ("uc3/community-profile.xlsx",),
         "org_config": ("uc3/csf-verify.org.yaml",),
     },
 }
@@ -71,6 +72,7 @@ OPTION = {
     "sources": "--sources",
     "records": "--records",
     "risk_register": "--risk-register",
+    "community_profile": "--community-profile",
     "org_config": "--org-config",
 }
 
@@ -122,6 +124,7 @@ def example_inputs(
         sources=load("sources") or None,
         records=load("records"),
         risk_register=one("risk_register"),
+        community_profile=one("community_profile"),
         org_config=one("org_config"),
         source_date_epoch=source_date_epoch,
     )

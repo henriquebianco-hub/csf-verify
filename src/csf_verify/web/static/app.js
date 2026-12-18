@@ -5,7 +5,7 @@ const $ = (sel) => document.querySelector(sel);
 const status = $("#status");
 const runButton = $("#run");
 const exampleButton = $("#example");
-const SINGLE = ["analysis", "register", "risk_register", "org_config", "ai_register", "assumptions"];
+const SINGLE = ["analysis", "register", "risk_register", "community_profile", "org_config", "ai_register", "assumptions"];
 const MULTI = ["sources", "records"];
 const LABEL = {
   "report.html": "Report (HTML)",

@@ -10,5 +10,9 @@ Third-party material, not covered by the Apache License grant:
   Using Artificial Intelligence (AI) for CSF Analysis and Reporting", National Institute of
   Standards and Technology, August 19, 2026, https://csrc.nist.gov/pubs/sp/1353/ipd.
   Included unmodified, with credit to NIST. Inclusion does not imply NIST endorsement.
+- reference/nist-csf-2.0-community-profile/ contains NIST's draft CSF 2.0 Community Profile
+  template, a supplemental resource to NIST CSWP 32, "NIST Cybersecurity Framework 2.0: A Guide
+  to Creating Community Profiles", https://www.nist.gov/cyberframework/csf-20-profiles.
+  Included unmodified, with credit to NIST. Inclusion does not imply NIST endorsement.
 
 csf-verify is an independent project. It is not affiliated with or endorsed by NIST.

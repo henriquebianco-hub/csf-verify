@@ -65,6 +65,11 @@
         <label for="risk_register">Risk register</label>
         <input type="file" id="risk_register" name="risk_register" accept=".csv,.xlsx">
       </div>
+      <div class="file" data-uc="uc3">
+        <label for="community_profile">Community profile</label>
+        <input type="file" id="community_profile" name="community_profile" accept=".csv,.xlsx" aria-describedby="community-hint">
+        <p class="hint" id="community-hint">NIST's CSF 2.0 Community Profile template, filled in: every outcome it selects should be in the Target Profile.</p>
+      </div>
       <div class="file" data-uc="uc2 uc3">
         <label for="records">System of record (inventory, requirements)</label>
         <input type="file" id="records" name="records" accept=".csv,.xlsx" multiple>

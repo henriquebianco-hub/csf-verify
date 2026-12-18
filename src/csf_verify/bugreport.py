@@ -296,6 +296,7 @@ def _input_list(inputs: RunInputs) -> list[dict[str, Any]]:
     for role, f in (
         ("source-register", inputs.register),
         ("risk-register", inputs.risk_register),
+        ("community-profile", inputs.community_profile),
         ("org-config", inputs.org_config),
         ("ai-register", inputs.ai_register),
         ("assumptions", inputs.assumptions),

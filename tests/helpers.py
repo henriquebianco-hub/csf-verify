@@ -11,6 +11,7 @@ from csf_verify.checks import registry
 from csf_verify.checks.context import CheckContext
 from csf_verify.config import OrgConfig
 from csf_verify.core import load_core
+from csf_verify.loaders import InputFile
 from csf_verify.models import (
     Analysis,
     AssumptionEntry,
@@ -94,6 +95,7 @@ def ctx(
     sources: list[Source] | None = None,
     records: dict[str, list[Record]] | None = None,
     risk_register: list[Record] | None = None,
+    community_profile: InputFile | None = None,
     layout: LayoutSpec | None = None,
     citations: CitationsSpec | None = None,
     judge: Any = None,
@@ -108,6 +110,7 @@ def ctx(
         sources=sources,
         records=records or {},
         risk_register=risk_register,
+        community_profile=community_profile,
         judge=judge,
     )
 

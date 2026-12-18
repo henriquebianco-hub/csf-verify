@@ -127,6 +127,20 @@
       },
       "title": "The organization's citation keys are declared"
     },
+    "sp1353-ipd.uc3.community-coverage": {
+      "check": "selection_covered",
+      "layer": "extension",
+      "notes": "Extension, not NIST guidance: NIST's prompts do not mention community profiles, and the template does not say how a Target Profile must use one. The comparison is csf-verify's: it reads a community profile on NIST's draft template (--community-profile) and reports each outcome it selects that the Target Profile leaves out (no row, or column C not yes). An outcome is selected when its Priority is filled and is not \"No\" (the template's Yes/No example) or \"Not included\" (the Included/Not Included schema in NIST CSWP 32 ipd); when no row has a Priority, the file is read as a plain list and every outcome on it is selected. Outcome IDs that are not CSF 2.0 outcomes (for example Privacy Framework IDs) are named in one finding and not checked. A warning, because an organization may leave out a community outcome on purpose; column D should then say why. Nothing runs without --community-profile.",
+      "profile": "sp1353-ipd.uc3",
+      "severity": "warning",
+      "source": {
+        "document": "NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx",
+        "locator": "Column Descriptions sheet, Priority",
+        "quote": "Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…).",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Every outcome the community profile selects is in the Target Profile (column C yes)"
+    },
     "sp1353-ipd.uc3.d-when-excluded": {
       "check": "text_pattern",
       "layer": "baseline",
@@ -559,7 +573,12 @@
       {
         "name": "analysis-uc3-clean.xlsx",
         "role": "analysis",
-        "sha256": "1567a03386915eeebb7c48c8d580f3080b76bf14cd53daebf76c3898ff2efa05"
+        "sha256": "ce9bac320af594b5bbf4c88439e18c1249054e734c91adcbf7fe50747751ff6e"
+      },
+      {
+        "name": "community-profile.xlsx",
+        "role": "community-profile",
+        "sha256": "3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c"
       },
       {
         "name": "csf-verify.org.yaml",
@@ -590,7 +609,7 @@
         "id": "sp1353-ipd.uc3",
         "layer": "baseline",
         "title": "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)",
-        "version": "0.1.2"
+        "version": "0.2.0"
       }
     ],
     "prompt_variant": "full",

@@ -32,6 +32,7 @@ from csf_verify.checks import (
     row_set,
     section_mentions,
     section_present,
+    selection_covered,
     text_pattern,
     word_limit,
 )
@@ -68,6 +69,7 @@ _MODULES = (
     row_set,
     section_mentions,
     section_present,
+    selection_covered,
     text_pattern,
     word_limit,
 )

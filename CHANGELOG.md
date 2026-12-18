@@ -7,6 +7,18 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Added
 
+- **Target Profiles checked against their community profile (`--community-profile`).** A new
+  Use Case 3 rule, `community-coverage` (in both the full and abbreviated profiles, now 0.2.0),
+  reads a community profile on NIST's draft CSF 2.0 Community Profile template, or a CSV with the
+  same headers, and warns for each outcome it selects that the Target Profile leaves out (no row,
+  or column C not yes), naming the community priority. An outcome is selected when its Priority is
+  filled and is not "No" or "Not included"; a file with no priorities is read as a plain list.
+  Outcome IDs from other catalogs are named in one finding and not checked. The rule is labeled
+  "Extension, not NIST guidance". New generic check type `selection_covered`. The template is
+  pinned with its SHA256 in `reference/nist-csf-2.0-community-profile/`. The browser page has a
+  "Community profile" file picker for Use Case 3, and the UC3 example has a fictional community
+  profile and one more planted mistake (`DE.CM-06` excluded although the community selects it).
+
 - **The system map now covers movements and change impact.** `map/processes/` has a card each
   for a check run, the browser run, the AI pass, regenerating generated files and a release.
   `map/effects/CONTEXT.md` lists which cards to open for each kind of change, and what outside

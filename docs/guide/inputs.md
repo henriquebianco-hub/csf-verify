@@ -11,6 +11,7 @@ have.
 | Your source register | `--register <file>` | Whether every source the analysis lists is one of your documents |
 | Your source documents | `--sources <folder or file>` (repeatable) | With `--register`: whether every document in your register was actually supplied. In Use Case 1: whether every cited section, control and risk exists |
 | Your risk register | `--risk-register <file>` | Whether an open risk is being used as evidence of a working control |
+| A community profile (Use Case 3) | `--community-profile <file>` | Whether the Target Profile includes every outcome the community profile selects |
 | System of record (inventory, requirements) | `--records <file>` (repeatable) | Whether claims agree with your records; in Use Case 3, the Mandatory priority floor |
 | Organization config | `--org-config <file>` | Your own citation keys (needed for Use Cases 1 and 3, and for Use Case 2 when your documents are not cited as `POL-`, `RR-` and `INT-` IDs), the assessment date, record comparisons. Without declared keys, the citation checks are listed under **Checks not run** |
 
@@ -102,6 +103,24 @@ risk_register:
   id_columns: ["Risk Ref"]
   status_columns: ["Current Status"]
 ```
+
+## Community profile
+
+Option: `--community-profile`. Use Case 3 only.
+
+A [CSF 2.0 Community Profile](community-profiles.md) your Target Profile starts from, on NIST's
+[draft Community Profile template](https://www.nist.gov/cyberframework/csf-20-profiles) (Excel),
+or a CSV with the same column headers. csf-verify reads the "Community Profile" sheet (or the first
+sheet with a "CSF 2.0 Core" column) and its "Priority" column:
+
+- When any row has a Priority, an outcome is selected when its Priority is filled and is not "No"
+  or "Not included". Any other value (High, 1, Yes, Implement later) selects it.
+- When no row has a Priority, the file is a plain list: every outcome on it is selected. A CSV with
+  one "CSF 2.0 Core" column of outcome IDs works this way.
+
+Each selected outcome that the Target Profile leaves out (no row, or column C not "yes") is a
+warning labeled "Extension, not NIST guidance". See
+[community profiles](community-profiles.md#checking-a-target-profile-against-its-community-profile).
 
 ## System of record
 

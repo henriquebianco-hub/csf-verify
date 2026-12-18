@@ -8,6 +8,10 @@ planted mistake is listed in PLANTED and in the example's README.
 With --clean it writes examples/device-lifecycle/clean/analysis-uc3-clean.xlsx instead: the same
 analysis with every planted mistake corrected, which must give zero findings.
 
+Either way it also writes examples/device-lifecycle/uc3/community-profile.xlsx: a fictional
+community profile on NIST's draft CSF 2.0 Community Profile template (the copy pinned in
+reference/nist-csf-2.0-community-profile/), which both analyses are checked against.
+
 Usage: uv run python scripts/make_device_lifecycle_uc3.py [--clean]
 """
 
@@ -28,6 +32,13 @@ from csf_verify.profiles import load_profile
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "examples" / "device-lifecycle" / "uc3" / "analysis-uc3.xlsx"
 CLEAN_OUT = ROOT / "examples" / "device-lifecycle" / "clean" / "analysis-uc3-clean.xlsx"
+COMMUNITY_OUT = ROOT / "examples" / "device-lifecycle" / "uc3" / "community-profile.xlsx"
+COMMUNITY_TEMPLATE = (
+    ROOT
+    / "reference"
+    / "nist-csf-2.0-community-profile"
+    / "CSF_2-0_community_profile_template_draft.xlsx"
+)
 MANDATORY = {"FSR-GV-01", "FSR-AC-01", "FSR-DT-01", "FSR-VM-01", "FSR-IR-01"}
 PRIORITY_ORDER = ["Mandatory", "High", "Medium", "Low"]
 KEY = re.compile(r"\bFSR-[A-Z]{2,3}-\d{2}\b|\bISP \d+\.\d+|\bR-\d{2}\b")
@@ -71,6 +82,10 @@ ROWS: dict[str, dict[str, str]] = {
         "L": "Medium",
     },
     "GV.OC-04": {"C": "Partly"},
+    "DE.CM-06": {
+        "C": "no",
+        "D": "Larkspur runs its own fleet monitoring; no external provider is involved.",
+    },
     "GV.RM-02": {
         "N": "Addressed — Keep every customer-facing service outage under four hours, as the "
         "approved risk appetite states.",
@@ -334,12 +349,14 @@ PLANTED = {
     "PR.PS-02 claims all devices run supported firmware; 5 LX-200 gateways do not": (
         "records-agree"
     ),
+    "DE.CM-06 excluded (C = no), but the community profile selects it": "community-coverage",
 }
 
 
 # The clean variant: each planted mistake corrected (cells that replace those in ROWS; an empty
 # string clears a cell the planted version filled).
 CLEAN_ROWS: dict[str, dict[str, str]] = {
+    "DE.CM-06": {"C": "yes", "D": ""},
     "GV.OC-01": {"H": ""},
     "GV.OC-02": {
         "N": "Partially addressed — Send the security report to each transit authority every "
@@ -506,12 +523,71 @@ def build(clean: bool = False) -> openpyxl.Workbook:
     return wb
 
 
+# The fictional community profile: outcome ID -> (priority, rationale). "Not included" marks an
+# outcome the community considered and left out; outcomes not listed keep a blank priority.
+COMMUNITY_NAME = "Connected Transit Fleet Community Profile (fictional)"
+COMMUNITY: dict[str, tuple[str, str]] = {
+    "GV.OC-03": ("High", "Transit contracts and state rules set security obligations."),
+    "GV.SC-05": ("High", "Device makers and carriers must meet contract security terms."),
+    "GV.SC-07": ("Moderate", "Supplier risk changes as device models age."),
+    "ID.AM-01": ("High", "Every on-board device must be known to be managed."),
+    "ID.AM-08": ("High", "Devices stay in service for many years and must be retired safely."),
+    "ID.RA-01": ("High", "Unpatched firmware is the community's main exposure."),
+    "ID.RA-08": ("Moderate", "Device makers receive vulnerability reports from researchers."),
+    "PR.AA-01": ("High", "Shared depot accounts are a known weakness."),
+    "PR.AA-03": ("High", "Remote device access must be authenticated."),
+    "PR.DS-02": ("High", "Passenger and location data cross public networks."),
+    "PR.PS-02": ("High", "Firmware must stay on supported versions."),
+    "PR.PS-03": ("Moderate", "Gateways and cameras wear out in vehicles."),
+    "PR.IR-01": ("High", "Vehicle networks must be kept apart from passenger Wi-Fi."),
+    "PR.IR-02": ("Not included", "Members host in commercial data centers they do not run."),
+    "DE.CM-01": ("High", "Cellular links are the main path for attacks."),
+    "DE.CM-06": ("High", "Most members rely on outside providers for fleet telematics."),
+    "DE.CM-09": ("Moderate", "On-board devices should report tampering."),
+    "RS.MA-01": ("High", "Service outages strand riders; response must be fast."),
+    "RS.CO-02": ("Moderate", "Transit authorities must hear of incidents promptly."),
+    "RC.RP-01": ("High", "Fleets must return to service quickly after an incident."),
+}
+
+
+def build_community_profile() -> openpyxl.Workbook:
+    """NIST's draft Community Profile template, filled in for the fictional community."""
+    wb = openpyxl.load_workbook(COMMUNITY_TEMPLATE)
+    meta = wb["Profile Metadata"]
+    values = {
+        "Community Profile Name": COMMUNITY_NAME,
+        "Community Profile Version": "1.0",
+        "Summary": "CSF 2.0 outcomes that operators of connected transit fleets prioritize.",
+        "Target Audience (Community)": "Fictional operators of connected transit fleets.",
+        "Community Profile Developer": "csf-verify example generator (synthetic)",
+    }
+    for row in meta.iter_rows(min_row=2):
+        label = str(row[0].value or "").strip()
+        if label in values:
+            row[2].value = values[label]
+    sheet = wb["Community Profile"]
+    seen = set()
+    for row in sheet.iter_rows(min_row=2):
+        oid = str(row[0].value or "").strip()
+        if oid in COMMUNITY:
+            row[2].value, row[3].value = COMMUNITY[oid]
+            seen.add(oid)
+    assert seen == set(COMMUNITY), set(COMMUNITY) - seen
+    fixed = dt.datetime(2026, 11, 16, 9, 0, 0)
+    wb.properties.creator = "csf-verify example generator (synthetic community profile)"
+    wb.properties.created = fixed
+    wb.properties.modified = fixed
+    return wb
+
+
 def main() -> None:
     clean = "--clean" in sys.argv[1:]
     out = CLEAN_OUT if clean else OUT
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(deterministic_bytes(build(clean)))
     print(f"wrote {out.relative_to(ROOT)}")
+    COMMUNITY_OUT.write_bytes(deterministic_bytes(build_community_profile()))
+    print(f"wrote {COMMUNITY_OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
