@@ -138,7 +138,7 @@ def test_cli_checks_any_file_and_refuses_other_inputs(tmp_path: Path) -> None:
     assert r.exit_code == 2
     # Typer's error box may be colored and wrapped (it is on CI): compare the plain words.
     plain = re.sub(r"\x1b\[[0-9;]*m", "", r.output)
-    plain = " ".join(re.sub(r"[│╭╮╰╯─]", " ", plain).split())
+    plain = " ".join(re.sub(r"[\u2500-\u257f]", " ", plain).split())
     assert "it does not use --sources" in plain
 
 
