@@ -66,7 +66,7 @@ def analysis(
     sections: dict[str, bool] | None = None,
 ) -> Analysis:
     secs = {
-        name: Section(name=name, sheet=name.title(), present=present)
+        name: Section(name=name, sheet=name.title(), present=present, text=name if present else "")
         for name, present in (sections or {}).items()
     }
     return Analysis(

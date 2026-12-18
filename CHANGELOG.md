@@ -5,6 +5,14 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Fixed
+
+- **An empty sheet no longer counts as a part of the answer.** A workbook with an empty
+  "Verification" sheet (or an empty source register or assumptions sheet) passed the
+  `section_present` check, so a run that never wrote part 4 looked complete. The check now
+  reports "The verification (part 4) ('Verification') sheet is empty", as it already did for an
+  empty heading in a Word or Markdown report. Seen in a split-by-Function Qwen4 run.
+
 ### Added
 
 - **Citation keys outside POL-xx, RR-xx and INT-xx** (Profile `sp1353-ipd.uc2` 0.1.5). A
