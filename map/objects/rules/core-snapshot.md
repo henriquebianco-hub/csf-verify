@@ -3,8 +3,8 @@ type: object
 cluster: rules
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/core/data/csf-2.0.json
 description: The vendored CSF 2.0 Core (6 Functions, 22 Categories, 106 Subcategories, plus withdrawn CSF 1.1 IDs), built from NIST's CPRT export.
 ---

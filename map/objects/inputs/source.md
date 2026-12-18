@@ -3,8 +3,8 @@ type: object
 cluster: inputs
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/loaders/sources.py
 description: One organization document passed with --sources, read to plain text for citation checks.
 ---
@@ -21,7 +21,7 @@ can't be read become a notice in the report, not a crash.
 
 ## Shape
 
-- `id`, `title`, `path`, `text`: `src/csf_verify/models.py:86`
+- `id`, `title`, `path`, `text`: `src/csf_verify/models.py:91`
 - Readable kinds (md, txt, csv, xlsx, docx, pdf): `src/csf_verify/loaders/sources.py:11`; loader: `:82`; unread notices: `:34`
 - Finding the cited passage: `src/csf_verify/passages.py:153`
 

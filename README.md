@@ -282,6 +282,8 @@ lists each one, what to do about it when you review a report, and the plan.
 | v1.5 | Informative references: each cited control (such as SP 800-53 AC-2) exists and maps to its outcome in NIST's published mappings |
 | Later | Official CSF 2.0 translations; more measured results (models, use cases, repeat runs) |
 
+What each release must ship, item by item: the [release checklist](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/release-checklist.md).
+
 ## Citing csf-verify
 
 If you use csf-verify in research or an audit methodology, please cite the version you used. The

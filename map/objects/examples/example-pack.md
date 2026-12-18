@@ -3,8 +3,8 @@ type: object
 cluster: examples
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/examples.py
 description: The synthetic device-lifecycle organization - sources, register, records and one AI analysis per use case with planted mistakes.
 ---

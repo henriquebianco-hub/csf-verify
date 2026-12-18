@@ -8,13 +8,13 @@ this shape, and what a change to it hits first.
 
 - **Live** (build and cite against these): the `csf-2.0`, `sp1353-ipd` and
   `sp1353-ipd-abbreviated` profiles for UC1-UC3, the `ai-advisory` profiles (only with `--ai`),
-  the 27 check types, all loaders, every report format, the browser page.
+  the check types (28 at v1.1.0), all loaders, every report format, the browser page.
 - **Leftover:** none found on 2026-12-17.
 - **Ghost** (named, not shipped; do not build as if it existed): extension profiles. The engine
-  merges any profile passed with `--profile` (`src/csf_verify/engine.py:133`) and labels its
+  merges any profile passed with `--profile` (`src/csf_verify/engine.py:154`) and labels its
   findings `layer: extension`, but no extension profile ships; the public-comment profile was
   dropped in v0.2. The one live use of `layer: extension` is a rule-level flag, on the
-  `records-agree` rules (`profiles/sp1353-ipd/uc2.yaml:399`).
+  `records-agree` rules (`profiles/sp1353-ipd/uc2.yaml:426`).
 
 ## Names that mean two things
 

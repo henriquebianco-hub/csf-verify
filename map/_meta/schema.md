@@ -4,15 +4,16 @@
 
 - **object** (a noun): a model, file kind or artifact. Copied from `_templates/object.md`. Lives in
   `objects/<cluster>/`.
-- **process** (a verb): a movement that actually runs. Copied from `_templates/process.md`. Not
-  written yet.
+- **process** (a verb): a movement that actually runs. Copied from `_templates/process.md`. Lives
+  in `processes/`; `consumes:` and `produces:` list the object cards it reads and writes.
 
 ## Frontmatter
 
 | Field | Values |
 |---|---|
 | `type` | `object` or `process` |
-| `cluster` | `rules`, `inputs`, `outputs`, `ai`, `examples` |
+| `cluster` | objects only: `rules`, `inputs`, `outputs`, `ai`, `examples` |
+| `consumes`, `produces` | processes only: relative paths to object cards |
 | `universe` | `live`, `leftover`, `ghost` (see [CONTEXT.md](../CONTEXT.md#live-leftover-ghost)) |
 | `status` | `stub`, `verified`, `stale` |
 | `verified` | date checked, `YYYY-MM-DD`; required with `status: verified` |

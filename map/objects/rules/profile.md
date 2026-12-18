@@ -3,8 +3,8 @@ type: object
 cluster: rules
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/profiles/__init__.py
 description: A YAML file of rules under profiles/; the run merges csf-2.0, one use-case profile and any extras.
 ---
@@ -23,12 +23,12 @@ means a new NIST draft is a new folder, not an edit.
 ## Shape
 
 - Fields: `id`, `version`, `title`, `layer`, `use_case`, `prompt_variant`, `extends`,
-  `source`, `layout`, `citations`, `rules`, `disable`: `src/csf_verify/profiles/__init__.py:109`
+  `source`, `layout`, `citations`, `rules`, `disable`: `src/csf_verify/profiles/__init__.py:120`
 - Run order: `csf-2.0`, then `baseline_profile_id(use_case, variant)`, then `--profile` extras,
-  then `ai-advisory.<uc>` with `--ai`: `src/csf_verify/engine.py:133`
+  then `ai-advisory.<uc>` with `--ai`: `src/csf_verify/engine.py:154`
 - Merge: later profiles add, replace (same rule ID) or `disable` rules; exactly one must define
-  the table layout: `src/csf_verify/profiles/__init__.py:192`
-- Organization citation patterns override the profile's: `src/csf_verify/profiles/__init__.py:229`
+  the table layout: `src/csf_verify/profiles/__init__.py:203`
+- Organization citation patterns override the profile's: `src/csf_verify/profiles/__init__.py:242`
 - Folders: `profiles/csf-2.0/`, `profiles/sp1353-ipd/`, `profiles/sp1353-ipd-abbreviated/`,
   `profiles/ai-advisory/`; each profile carries its own version, recorded in every report.
 

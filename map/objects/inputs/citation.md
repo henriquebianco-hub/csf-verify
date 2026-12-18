@@ -4,7 +4,7 @@ cluster: inputs
 universe: live
 status: verified
 verified: 2026-12-18
-commit: 18a2a6b
+commit: 33731f9
 entity: src/csf_verify/checks/context.py
 description: A reference to a source found in a cell, such as "POL-01 §7", parsed with the profile's patterns.
 ---
@@ -24,11 +24,11 @@ are data (profile plus org overrides), so new citation keys need no code.
 
 ## Shape
 
-- Fields: `raw`, `kind`, `target_id`, `locator`, `column`, `row`, `in_scheme`: `src/csf_verify/models.py:77`
+- Fields: `raw`, `kind`, `target_id`, `locator`, `column`, `row`, `in_scheme`: `src/csf_verify/models.py:80`
 - Register keys outside the patterns: `RegisterKeysSpec` in `src/csf_verify/profiles/__init__.py`,
   read by `parse_register` (`src/csf_verify/loaders/analysis.py`) and `CheckContext._register_key_citations`
 - Parsed on demand by `CheckContext.citations_in`, in text order: `src/csf_verify/checks/context.py:112`
-- A pattern needs a named group `id`: `src/csf_verify/profiles/__init__.py:88`
+- A pattern needs a named group `id`: `src/csf_verify/profiles/__init__.py:98`
 
 ## Connected to
 

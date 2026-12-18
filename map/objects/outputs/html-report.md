@@ -3,8 +3,8 @@ type: object
 cluster: outputs
 universe: live
 status: verified
-verified: 2026-12-17
-commit: 497361d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/report/html/__init__.py
 description: report.html - one offline, self-contained file for the reviewer, readable with JavaScript off.
 ---

@@ -3,8 +3,8 @@ type: object
 cluster: examples
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: examples/nist-sp1353-halverston/NOTICE.md
 description: NIST's own SP 1353 example files for a fictional bank, shipped unmodified and never presented as csf-verify's work.
 ---
@@ -24,7 +24,7 @@ input is NIST's.
 
 - Files and credit: `examples/nist-sp1353-halverston/NOTICE.md`
 - Reports name NIST's inputs by SHA256: `src/csf_verify/report/known_inputs.json`, read at
-  `src/csf_verify/engine.py:75`, `:207`
+  `src/csf_verify/engine.py:75`, `:228`
 
 ## Connected to
 

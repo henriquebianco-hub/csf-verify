@@ -3,8 +3,8 @@ type: object
 cluster: inputs
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: src/csf_verify/models.py
 description: One row of the analysis's Assumptions table, naming an outcome the AI could not settle.
 ---
@@ -21,7 +21,7 @@ uncertainty the AI hid.
 
 ## Shape
 
-- `outcome_id`, `text`, `row`: `src/csf_verify/models.py:45`; parsed: `src/csf_verify/loaders/analysis.py:129`
+- `outcome_id`, `text`, `row`: `src/csf_verify/models.py:45`; parsed: `src/csf_verify/loaders/analysis.py:161`
 
 ## Connected to
 

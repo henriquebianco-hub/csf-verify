@@ -3,8 +3,8 @@ type: object
 cluster: ai
 universe: live
 status: verified
-verified: 2026-12-17
-commit: f0d670d
+verified: 2026-12-18
+commit: 33731f9
 entity: examples/device-lifecycle/ai-eval/cases.yaml
 description: Labeled claim and passage pairs for measuring a model before trusting it with --ai.
 ---
