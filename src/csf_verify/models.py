@@ -81,6 +81,8 @@ class Citation(_Frozen):
     locator: str = ""
     column: str
     row: int
+    # False for a key the analysis defined in its own register outside the citation patterns.
+    in_scheme: bool = True
 
 
 class Source(_Frozen):

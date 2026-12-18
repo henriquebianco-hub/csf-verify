@@ -4,7 +4,7 @@
 # Organization specifics (citation keys beyond the prompt's defaults, risk register columns,
 # record comparisons) belong in csf-verify.org.yaml, not here.
 id: sp1353-ipd.uc2
-version: 0.1.4
+version: 0.1.5
 title: "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)"
 layer: baseline
 use_case: uc2
@@ -54,12 +54,21 @@ layout:
 citations:
   # Default citation keys from the prompt's part 1. The named group "id" is the key that must
   # resolve to the source register; "locator" is an optional section reference. A key may
-  # join parts with "&" ("INT-T&P"), as models name an interview with two groups; read whole,
-  # it is reported as written instead of as its first part.
+  # join parts with "&" ("INT-T&P") or go on in lower case ("POL-Procurement"), as models
+  # write them; read whole, it is reported as written instead of as its first letters.
   patterns:
-    policy: '(?P<id>\bPOL-[A-Z0-9]+(?:[-&][A-Z0-9]+)*)(?:\s*§\s*(?P<locator>[0-9][0-9.]*[0-9a-z]?))?'
-    risk: '(?P<id>\bRR-[A-Z0-9]+(?:&[A-Z0-9]+)*)\b'
-    interview: '(?P<id>\bINT-[A-Z0-9]+(?:[-&][A-Z0-9]+)*)'
+    policy: '(?P<id>\bPOL-[A-Z0-9][A-Za-z0-9]*(?:[-&][A-Za-z0-9]+)*)(?:\s*§\s*(?P<locator>[0-9][0-9.]*[0-9a-z]?))?'
+    risk: '(?P<id>\bRR-[A-Z0-9][A-Za-z0-9]*(?:&[A-Za-z0-9]+)*)\b'
+    interview: '(?P<id>\bINT-[A-Z0-9][A-Za-z0-9]*(?:[-&][A-Za-z0-9]+)*)'
+  # A key the answer's own source register defines outside these shapes (a bare "SPEC" or
+  # "RR") still counts as a citation where it appears in brackets, so a cited claim is not
+  # reported as uncited; citation-scheme reports the key itself. Its kind comes from the words
+  # part 1 uses for each kind of source, found in the register entry.
+  register_keys:
+    kind_words:
+      policy: [policy, standard, procedure]
+      risk: [risk register, risk response]
+      interview: [interview]
 
 rules:
   # --- Part 2: the profile table -----------------------------------------------------------
@@ -172,6 +181,24 @@ rules:
     source:
       locator: "Response, part 4 (Verification)"
       quote: "every citation ID resolves to the source register"
+
+  - id: sp1353-ipd.uc2.citation-scheme
+    title: Citation IDs follow the POL-xx, RR-xx and INT-xx scheme of part 1
+    check: citation_scheme
+    params:
+      columns: [G, H]
+      level: subcategory
+      scheme: "POL-xx, RR-xx or INT-xx"
+    severity: warning
+    source:
+      locator: "Response, part 1 (Source register)"
+      quote: "List every source with a short citation ID:"
+    notes: >-
+      Part 1 gives the citation IDs as POL-xx (policy / standard / procedure), RR-xx (risk
+      register entry) and INT-xx (interview). A key the source register defines in another
+      shape (a bare "SPEC" or "RR") is read as a citation, so the claim it supports is not
+      reported as uncited, and is reported here once, at its first use. Its kind (policy, risk
+      or interview) comes from the words of its register entry.
 
   - id: sp1353-ipd.uc2.cited-section-exists
     title: A cited policy section exists in the document the source register names

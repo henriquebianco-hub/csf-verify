@@ -127,7 +127,69 @@ class CheckContext:
                         ),
                     )
                 )
+        found += self._register_key_citations(text, column, row, found)
         return [c for _, c in sorted(found, key=lambda t: (t[0], t[1].target_id))]
+
+    @cached_property
+    def _other_keys(self) -> list[tuple[re.Pattern[str], str, str]]:
+        """Keys the analysis's register defines outside the citation patterns, longest first,
+        each with its kind (see ``RegisterKeysSpec``)."""
+        spec = self.citations.register_keys
+        if spec is None or not self.analysis.source_register:
+            return []
+        out: list[tuple[re.Pattern[str], str, str]] = []
+        seen: set[str] = set()
+        for entry in sorted(self.analysis.source_register, key=lambda e: -len(e.id)):
+            if entry.id in seen or any(rx.fullmatch(entry.id) for _, rx in self._patterns):
+                continue
+            seen.add(entry.id)
+            text = f" {entry.title.lower()} "
+            kind = next(
+                (
+                    k
+                    for k, ws in spec.kind_words.items()
+                    if any(re.search(rf"\b{re.escape(w.lower())}\b", text) for w in ws)
+                ),
+                spec.other_kind,
+            )
+            rx = re.compile(
+                rf"(?<![\w&-]){re.escape(entry.id)}(?![\w&-])"
+                r"(?:\s*§\s*(?P<locator>[0-9][0-9.]*[0-9a-z]?))?"
+            )
+            out.append((rx, kind, entry.id))
+        return out
+
+    def _register_key_citations(
+        self, text: str, column: str, row: int, found: list[tuple[int, Citation]]
+    ) -> list[tuple[int, Citation]]:
+        """Register keys outside the patterns, where they appear inside square brackets and not
+        inside a citation the patterns already found."""
+        if not self._other_keys:
+            return []
+        taken = [(start, start + len(c.raw)) for start, c in found]
+        out: list[tuple[int, Citation]] = []
+        for bracket in re.finditer(r"\[[^\]]*\]", text):
+            for rx, kind, key in self._other_keys:
+                for m in rx.finditer(text, bracket.start(), bracket.end()):
+                    span = (m.start(), m.end())
+                    if any(a < span[1] and span[0] < b for a, b in taken):
+                        continue
+                    taken.append(span)
+                    out.append(
+                        (
+                            m.start(),
+                            Citation(
+                                raw=m.group(0),
+                                kind=kind,
+                                target_id=key,
+                                locator=m.group("locator") or "",
+                                column=column,
+                                row=row,
+                                in_scheme=False,
+                            ),
+                        )
+                    )
+        return out
 
     def register_ids(self) -> set[str] | None:
         if self.analysis.source_register is None:

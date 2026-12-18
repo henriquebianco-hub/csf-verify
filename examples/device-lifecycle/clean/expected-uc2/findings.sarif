@@ -197,7 +197,7 @@
             "id": "sp1353-ipd.uc2",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-            "version": "0.1.4"
+            "version": "0.1.5"
           }
         ],
         "promptVariant": "full",
@@ -435,6 +435,39 @@
               },
               "shortDescription": {
                 "text": "Every citation ID resolves to the source register (part 1)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Citation IDs follow the POL-xx, RR-xx and INT-xx scheme of part 1. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register)."
+              },
+              "help": {
+                "text": "Citation IDs follow the POL-xx, RR-xx and INT-xx scheme of part 1.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register).\nQuote: \"List every source with a short citation ID:\"\nHow it is applied: Part 1 gives the citation IDs as POL-xx (policy / standard / procedure), RR-xx (risk register entry) and INT-xx (interview). A key the source register defines in another shape (a bare \"SPEC\" or \"RR\") is read as a citation, so the claim it supports is not reported as uncited, and is reported here once, at its first use. Its kind (policy, risk or interview) comes from the words of its register entry."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2citation-scheme",
+              "id": "sp1353-ipd.uc2.citation-scheme",
+              "name": "sp1353-ipd.uc2.citation-scheme",
+              "properties": {
+                "check": "citation_scheme",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 1 (Source register)",
+                  "quote": "List every source with a short citation ID:",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Citation IDs follow the POL-xx, RR-xx and INT-xx scheme of part 1"
               }
             },
             {

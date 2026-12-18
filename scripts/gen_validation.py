@@ -37,6 +37,7 @@ DOC_TAG = re.compile(r"^(R\d+(?:, R\d+)*)\b")
 FIXTURES = {
     "csf-2.0.core.text-verbatim": "tests/test_golden.py",
     "sp1353-ipd.uc2.cited-section-exists": "tests/test_golden.py",
+    "sp1353-ipd.uc2.citation-scheme": "tests/test_golden.py",
 }
 
 

@@ -7,6 +7,16 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Added
 
+- **Citation keys outside POL-xx, RR-xx and INT-xx** (Profile `sp1353-ipd.uc2` 0.1.5). A
+  local model's source register defined bare keys ("SPEC", "RR") and cited them as
+  `[SPEC §2.3]` and `[RR]`; those cells were reported as uncited assertions, and a Strength
+  citing `[RR]` as lacking a practitioner source. A key the analysis's own register defines now
+  counts as a citation where it appears in square brackets, of the kind its register entry
+  names (policy, standard or procedure; risk register; interview). The new warning
+  `citation-scheme` reports each such key once, at its first use, since part 1 of the prompt
+  gives the POL-xx, RR-xx and INT-xx scheme. New check type `citation_scheme`; citation
+  patterns take an optional `register_keys` block.
+
 - **A system map for contributors and agents (`map/`).** One card per noun (profiles, rules,
   check types, inputs, outputs, the AI judge, the examples), each citing the code and saying what
   a change to it hits. `AGENTS.md` is the new short entry file; `CLAUDE.md` now points to it, and
@@ -74,9 +84,9 @@ versioning. Profiles carry their own versions, recorded in every report.
   input error.
 - **A risk register after a cover sheet** was missed: only a workbook's first sheet was read.
   The first sheet with an ID and a status column is used now.
-- **Citation keys joined with "&"** (`INT-T&P`, from a local model) were read as their first
-  part (`INT-T`), so a finding named a key the model never wrote, and a register listing `INT-T`
-  hid an unregistered `INT-T&P`.
+- **Citation keys joined with "&" or in mixed case** (`INT-T&P`, `POL-Procurement`, from local
+  models) were read as their first part (`INT-T`, `POL-P`), so a finding named a key the model
+  never wrote, and a register listing `INT-T` hid an unregistered `INT-T&P`.
 - A damaged workbook's error names the file (`... not a readable Excel workbook`).
 - Tests: the privacy test no longer fails when the account is named `root`, and a golden
   workbook that differs now fails with a diff instead of `BadZipFile`.

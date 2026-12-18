@@ -197,7 +197,7 @@
             "id": "sp1353-ipd.uc2",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-            "version": "0.1.4"
+            "version": "0.1.5"
           }
         ],
         "promptVariant": "full",
@@ -240,7 +240,7 @@
             "sheet": "Source register"
           },
           "ruleId": "sp1353-ipd.uc2.register-matches-sources",
-          "ruleIndex": 16
+          "ruleIndex": 17
         },
         {
           "level": "error",
@@ -324,7 +324,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.scope-fence-terms",
-          "ruleIndex": 19
+          "ruleIndex": 20
         },
         {
           "level": "error",
@@ -408,7 +408,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.g-word-limit",
-          "ruleIndex": 8
+          "ruleIndex": 9
         },
         {
           "level": "warning",
@@ -492,7 +492,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.open-risk-not-control",
-          "ruleIndex": 14
+          "ruleIndex": 15
         },
         {
           "level": "warning",
@@ -534,7 +534,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.target-columns-empty",
-          "ruleIndex": 22
+          "ruleIndex": 23
         },
         {
           "level": "error",
@@ -618,7 +618,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "error",
@@ -660,7 +660,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "warning",
@@ -702,7 +702,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.not-observed-marker",
-          "ruleIndex": 13
+          "ruleIndex": 14
         },
         {
           "level": "warning",
@@ -744,7 +744,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.h-word-limit",
-          "ruleIndex": 11
+          "ruleIndex": 12
         },
         {
           "level": "error",
@@ -828,7 +828,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.strength-practice-source",
-          "ruleIndex": 21
+          "ruleIndex": 22
         },
         {
           "level": "error",
@@ -870,7 +870,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.strength-not-observed",
-          "ruleIndex": 20
+          "ruleIndex": 21
         },
         {
           "level": "warning",
@@ -912,7 +912,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.strength-practice-source",
-          "ruleIndex": 21
+          "ruleIndex": 22
         },
         {
           "level": "error",
@@ -996,7 +996,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.records-agree",
-          "ruleIndex": 15
+          "ruleIndex": 16
         },
         {
           "level": "warning",
@@ -1038,7 +1038,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.not-observed-marker",
-          "ruleIndex": 13
+          "ruleIndex": 14
         },
         {
           "level": "warning",
@@ -1080,7 +1080,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.strength-practice-source",
-          "ruleIndex": 21
+          "ruleIndex": 22
         },
         {
           "level": "warning",
@@ -1122,7 +1122,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.gap-vs-undetermined",
-          "ruleIndex": 9
+          "ruleIndex": 10
         },
         {
           "level": "error",
@@ -1206,7 +1206,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "error",
@@ -1248,7 +1248,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.h-prefix",
-          "ruleIndex": 10
+          "ruleIndex": 11
         },
         {
           "level": "error",
@@ -1329,7 +1329,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "error",
@@ -1371,7 +1371,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.row-set",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "warning",
@@ -1413,7 +1413,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.scope-fence-terms",
-          "ruleIndex": 19
+          "ruleIndex": 20
         },
         {
           "level": "error",
@@ -1455,7 +1455,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc2.no-blank",
-          "ruleIndex": 12
+          "ruleIndex": 13
         }
       ],
       "tool": {
@@ -1689,6 +1689,39 @@
               },
               "shortDescription": {
                 "text": "Every citation ID resolves to the source register (part 1)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Citation IDs follow the POL-xx, RR-xx and INT-xx scheme of part 1. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register)."
+              },
+              "help": {
+                "text": "Citation IDs follow the POL-xx, RR-xx and INT-xx scheme of part 1.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 1 (Source register).\nQuote: \"List every source with a short citation ID:\"\nHow it is applied: Part 1 gives the citation IDs as POL-xx (policy / standard / procedure), RR-xx (risk register entry) and INT-xx (interview). A key the source register defines in another shape (a bare \"SPEC\" or \"RR\") is read as a citation, so the claim it supports is not reported as uncited, and is reported here once, at its first use. Its kind (policy, risk or interview) comes from the words of its register entry."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2citation-scheme",
+              "id": "sp1353-ipd.uc2.citation-scheme",
+              "name": "sp1353-ipd.uc2.citation-scheme",
+              "properties": {
+                "check": "citation_scheme",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 1 (Source register)",
+                  "quote": "List every source with a short citation ID:",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Citation IDs follow the POL-xx, RR-xx and INT-xx scheme of part 1"
               }
             },
             {

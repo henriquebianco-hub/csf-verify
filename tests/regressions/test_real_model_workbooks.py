@@ -276,3 +276,36 @@ def test_a_made_up_section_of_the_handbook_is_caught(model: str) -> None:
     real = f"Specification requires role-based access [{SPEC_KEY[model]} §3.1]."
     found = _found(_planted(model, _set("PR.AA-05", "G", real)))
     assert ("sp1353-ipd.uc2.cited-section-exists", "PR.AA-05") not in found
+
+
+# --- keys outside the POL/RR/INT scheme (Qwen3.5 35B, Dec 18, 2026) --------------------------
+# Its register defined bare keys: "[SPEC §2.3]", "[RR]". Those cells were reported as uncited
+# and a Strength citing [RR] as lacking a practitioner source.
+
+
+def _bare_keys(ws: Worksheet) -> None:
+    reg = ws.parent["Source register"]
+    reg.append(["SPEC", "Standard", "Core Banking System Security Requirements Specification"])
+    reg.append(["RR", "Risk register", "Enterprise cybersecurity risk register, all entries"])
+    cells = {
+        ("GV.OC-05", "G"): "Specification requires inherited controls be documented [SPEC §3.1].",
+        ("ID.RA-04", "H"): "Strength — Register rates likelihood and impact of each risk [RR].",
+        ("PR.PS-06", "G"): "Specification requires secure development practices [SPEC §12].",
+    }
+    for (outcome, col), text in cells.items():
+        ws[f"{col}{_row(ws, outcome)}"] = text
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_bare_register_keys_count_as_citations_and_are_flagged_once(model: str) -> None:
+    report = run(_planted(model, _bare_keys)).report
+    new = {
+        (f.rule_id, f.location.outcome_id)
+        for f in report.findings
+        if (f.rule_id, f.location.outcome_id) not in EXPECTED[model]
+    }
+    assert new == {
+        ("sp1353-ipd.uc2.citation-scheme", "GV.OC-05"),  # SPEC, first use
+        ("sp1353-ipd.uc2.citation-scheme", "ID.RA-04"),  # RR, first use
+        ("sp1353-ipd.uc2.cited-section-exists", "PR.PS-06"),  # the Specification has no §12
+    }

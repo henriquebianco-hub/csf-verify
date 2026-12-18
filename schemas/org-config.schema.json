@@ -9,6 +9,17 @@
           },
           "title": "Patterns",
           "type": "object"
+        },
+        "register_keys": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RegisterKeysSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "title": "CitationsSpec",
@@ -102,6 +113,29 @@
         "value"
       ],
       "title": "RecordCheck",
+      "type": "object"
+    },
+    "RegisterKeysSpec": {
+      "additionalProperties": false,
+      "description": "Citation keys an analysis defines in its own source register outside ``patterns`` (a\nbare \"SPEC\" or \"RR\"). Each counts as a citation where it appears in brackets. Its kind is\nthe first kind in ``kind_words`` with a word that the register entry's text contains (for\nexample \"interview\"), else ``other_kind``.",
+      "properties": {
+        "kind_words": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Kind Words",
+          "type": "object"
+        },
+        "other_kind": {
+          "default": "other",
+          "title": "Other Kind",
+          "type": "string"
+        }
+      },
+      "title": "RegisterKeysSpec",
       "type": "object"
     },
     "RiskRegisterSpec": {
