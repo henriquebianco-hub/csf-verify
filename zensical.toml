@@ -49,6 +49,7 @@ nav = [
   { "Project" = [
     { "Product spec" = "product-spec.md" },
     { "Technical design" = "technical-design.md" },
+    { "Release checklist" = "release-checklist.md" },
   ] },
 ]
 

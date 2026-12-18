@@ -15,8 +15,8 @@ browser page, then a hand-started PyPI publish. Some steps cannot be undone.
 
 ## Input → Movement → Output
 
-A release PR sets `pyproject.toml` and `src/csf_verify/__init__.py` to the new version and dates
-the changelog. Publishing the GitHub release triggers the Pages workflow. The PyPI workflow is
+A release PR sets `pyproject.toml` and `src/csf_verify/__init__.py` to the new version, dates
+the changelog and ticks what shipped in the release checklist. Publishing the GitHub release triggers the Pages workflow. The PyPI workflow is
 started by hand with the tag and refuses a tag that doesn't match the version.
 
 ## Why this shape
@@ -26,19 +26,18 @@ is a separate, deliberate action after green CI.
 
 ## Steps
 
-1. Checklist: `RELEASING.md` (written for 1.0; its PyPI and NIST steps are marked irreversible).
+1. Checklist: `docs/release-checklist.md`, "Every release" (planned scope per version is there too);
+   one-time setup and the 1.0 steps stay in `RELEASING.md`.
 2. CI on the release PR, including the sdist's own test suite: `.github/workflows/ci.yml:63`
 3. GitHub release triggers the docs site and `/app/` build: `.github/workflows/pages.yml:10`
 4. PyPI publish by hand, tag checked against the version: `.github/workflows/publish.yml:9`, `:29`
 
 ## If you change this
 
-- **Hits:** `tests/regressions/test_release_metadata.py` (version and sdist contents), the Pages
+- **Hits:** `docs/release-checklist.md` and the README roadmap (tick what shipped),
+  `tests/regressions/test_release_metadata.py` (version and sdist contents), the Pages
   site, PyPI users.
 - **Does not hit:** reports or rules.
-
-Note: `publish.yml`'s header comment points to `docs/release-checklist.md`, which does not exist;
-the checklist is `RELEASING.md`.
 
 ## Surfaces
 
