@@ -43,7 +43,7 @@ The report appears below the form, with links to download it as HTML or Markdown
 JSON or SARIF, and for a workbook the annotated copy. They are the same files the command line
 writes. If a result looks wrong, or the check stops with an error, **Download a bug report** under
 the status line gives a summary to attach to an issue, with no text from your files (see
-[Reporting a problem](reporting-a-problem.md)). To see what a result looks like first, select **Load the example files for this use case**: it puts the fictional example's files in
+[Reporting a problem](reporting-a-problem.md)). To see what a result looks like first, select **Load the example files for this use case (a demo)**: it puts the fictional example's files in
 the file boxes, so you can see what goes where, and **Run the checks** then checks them like
 any other files.
 

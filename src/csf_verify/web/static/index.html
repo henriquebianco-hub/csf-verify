@@ -12,8 +12,8 @@
 <a class="skip" href="#main">Skip to the form</a>
 <header>
   <p class="eyebrow">csf-verify <span id="version"></span></p>
-  <h1>Check an AI-generated CSF 2.0 analysis</h1>
-  <p class="lede">Choose the analysis and your own documents, then select <strong>Run the checks</strong>.
+  <h1>Check an AI-generated CSF 2.0 analysis made with an SP 1353 prompt</h1>
+  <p class="lede">Choose the SP 1353 use case your analysis follows, pick your own files, then select <strong>Run the checks</strong>.
     Everything runs inside this browser tab: <strong>your files are not uploaded anywhere.</strong></p>
 </header>
 
@@ -25,7 +25,8 @@
 
   <form id="form" novalidate>
     <fieldset>
-      <legend>1. Which SP 1353 use case?</legend>
+      <legend>1. Which SP 1353 use case does your analysis follow?</legend>
+      <p class="hint">csf-verify reads the three outputs NIST's draft SP 1353 describes. Other CSF formats, such as a free-form gap analysis, are not supported yet.</p>
       <div class="choices">
         <label><input type="radio" name="use_case" value="uc1"> <span><strong>Use Case 1</strong>: Governance Review (a Word or Markdown report)</span></label>
         <label><input type="radio" name="use_case" value="uc2" checked> <span><strong>Use Case 2</strong>: Current State Profile (a workbook)</span></label>
@@ -40,7 +41,7 @@
 
     <fieldset>
       <legend>2. Your files</legend>
-      <p class="hint">Only the analysis is required. Each extra file turns on more checks; the report lists any check that could not run.</p>
+      <p class="hint">Pick your own files here. Only the analysis is required. Each extra file turns on more checks; the report lists any check that could not run.</p>
       <div class="file">
         <label for="analysis">AI-generated analysis <span class="req">(required)</span></label>
         <input type="file" id="analysis" name="analysis" accept=".xlsx,.xlsm,.csv,.docx,.md,.markdown,.txt" aria-describedby="analysis-hint" required>
@@ -84,7 +85,7 @@
 
     <div class="actions">
       <button type="submit" id="run" disabled>Run the checks</button>
-      <button type="button" id="example" class="secondary" disabled>Load the example files for this use case</button>
+      <button type="button" id="example" class="secondary" disabled>Load the example files for this use case (a demo)</button>
     </div>
   </form>
 
