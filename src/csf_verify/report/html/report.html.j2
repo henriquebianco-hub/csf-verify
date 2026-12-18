@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#findings">Skip to findings</a>
 <header class="page-header">
-  <p class="eyebrow">csf-verify {{ run.tool_version }} · Use case {{ run.use_case | upper }} · {{ run.prompt_variant }} prompt</p>
+  <p class="eyebrow">csf-verify {{ run.tool_version }} · Use case {{ run.use_case | upper }} · {{ run.prompt_variant }} prompt{% if run.analysis_variant %} · variant: {{ run.analysis_variant }}{% endif %}</p>
   <h1>Review report: {{ analysis_name }}</h1>
   <p class="theme js-only" hidden><button type="button" id="theme-toggle" aria-describedby="theme-hint">Theme: system</button> <span id="theme-hint" class="hint">Switches between the system setting, light and dark.</span></p>
   {% for notice in run.notices %}
@@ -215,6 +215,9 @@
     <tbody>
       <tr><th scope="row">Tool</th><td>{{ run.tool }} {{ run.tool_version }}</td></tr>
       <tr><th scope="row">Use case</th><td>{{ run.use_case | upper }} ({{ run.prompt_variant }} prompt)</td></tr>
+      {%- if run.analysis_variant %}
+      <tr><th scope="row">Prompt variant</th><td>{{ run.analysis_variant }} (not the published prompt)</td></tr>
+      {%- endif %}
       {% for p in run.profiles %}
       <tr><th scope="row">Profile</th><td><code>{{ p.id }}</code> {{ p.version }}: {{ p.title }} ({{ layer_labels[p.layer] }})</td></tr>
       {% endfor %}

@@ -29,3 +29,7 @@ Append new decisions with their date.
   that credits them as NIST's official SP 1353 IPD example material and links to
   https://csrc.nist.gov/pubs/sp/1353/ipd. They are not covered by the Apache-2.0 grant; never edit
   them or present them as this project's work. Generated reports on them must say the input is NIST's.
+- Dec 18: splitting NIST's prompt by CSF Function (one call per Function, merged) is offered only
+  as an opt-in workaround for local models whose context can't hold the whole answer. It is not
+  NIST's method, so csf-verify never splits anything itself (it doesn't generate analyses) and
+  labels any workbook with a "Prompt variant" sheet as a variant in every output.

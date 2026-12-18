@@ -176,3 +176,19 @@ By default csf-verify applies the rules of NIST's full prompts (the "Use Case N 
 Prompt.txt" files). If the analysis was made with the shorter slide prompt printed in the SP 1353
 PDF, add `--prompt-variant abbreviated`; otherwise you'll get findings for rules that prompt
 never asked for.
+
+## Made with the prompt split by CSF Function
+
+A local model with a short context window can run out of room before it finishes the whole Use
+Case 2 answer (one run stopped at 95 of 106 rows). A prompt runner can then send the same prompt
+and attachments once per CSF Function (GV, ID, PR, DE, RS, RC), each time asking for that
+Function's rows only, and merge the answers. This is a workaround, **not NIST's method**: SP 1353
+gives one prompt for the whole answer.
+
+A workbook made this way should carry a sheet named **Prompt variant** with a row
+`Variant | split-by-function`. csf-verify reads it and labels the run in every output: a note at
+the top of `report.html` and `report.md`, a "Prompt variant" line in the run details, the
+annotated workbook's notes, `run.analysis_variant` in `findings.json` and `analysisVariant` in
+the SARIF run properties. The checks themselves are the same, so the findings are comparable
+cell by cell; the label is there so nobody reads a split run as NIST's prompt run as written.
+Any other value, or the sheet without a `Variant` row, is labelled as an unnamed variant.

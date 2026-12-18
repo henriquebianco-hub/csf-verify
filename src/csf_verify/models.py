@@ -72,6 +72,9 @@ class Analysis(_Frozen):
     format: AnalysisFormat = "workbook"
     matrix: list[Row] | None = None  # rows of a summary status table, when the report has one
     matrix_sheet: str | None = None
+    # Set when the workbook says it came from a variant of the published prompt (its
+    # "Prompt variant" sheet), such as "split-by-function".
+    variant: str | None = None
 
 
 class Citation(_Frozen):
@@ -208,6 +211,9 @@ class RunInfo(_Frozen):
     not_run: list[RuleNotRun] = Field(default_factory=list)
     source_date_epoch: int | None = None
     ai: AIRunInfo | None = None
+    # The variant of the published prompt the analysis says it came from ("split-by-function"),
+    # or None for the prompt as published. Read from the workbook; it changes no check.
+    analysis_variant: str | None = None
 
 
 class Counts(_Frozen):

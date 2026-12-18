@@ -30,6 +30,24 @@ def find_sheet(grids: dict[str, Grid], names: Iterable[str]) -> str | None:
     return None
 
 
+# A sheet a prompt runner adds to say the analysis came from a variant of the published prompt
+# (csf-verify's own convention, not NIST's): rows of "key | value", such as
+# "Variant | split-by-function". The checks ignore it; the report states the variant.
+VARIANT_SHEET = "Prompt variant"
+
+
+def read_variant(grids: dict[str, Grid]) -> str | None:
+    """The "Variant" value of the workbook's "Prompt variant" sheet, if it has one."""
+    for title, grid in grids.items():
+        if _norm(title) != _norm(VARIANT_SHEET):
+            continue
+        for row in grid:
+            if len(row) >= 2 and _norm(row[0]) == "variant" and row[1].strip():
+                return row[1].strip()
+        return "unnamed"  # the sheet is there, so the run is a variant, even without its name
+    return None
+
+
 def _header_map(header: list[str], layout: LayoutSpec) -> dict[int, str]:
     """Map grid column index -> template column letter.
 
@@ -229,4 +247,5 @@ def load_analysis(
         assumptions=assumptions,
         assumptions_sheet=assumptions_sheet,
         sections=sections,
+        variant=read_variant(grids),
     )
