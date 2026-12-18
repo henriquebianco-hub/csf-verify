@@ -5,8 +5,8 @@ type: software
 authors:
   - given-names: Henrique Bernardino
     family-names: Bianco
-version: 1.0.2
-date-released: 2026-12-12
+version: 1.1.0
+date-released: 2026-12-18
 license: Apache-2.0
 repository-code: "https://github.com/henriquebianco-hub/csf-verify"
 url: "https://henriquebianco-hub.github.io/csf-verify/"

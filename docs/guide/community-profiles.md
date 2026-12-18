@@ -8,7 +8,7 @@ the same outcome text, and add sector guidance next to each one.
 
 So an analysis built from one of them is checked like any other: csf-verify's Core checks (valid
 IDs, matching outcome text) apply unchanged. csf-verify does not yet check that a Target Profile
-covers the outcomes a community profile selects; that is planned for v1.1 (see the roadmap below).
+covers the outcomes a community profile selects; that is planned for v1.2 (see the roadmap below).
 
 ## Record of the review (2026-12-11)
 
@@ -88,8 +88,8 @@ cover more of the community profiles, so they are on the roadmap:
 | Version | Planned | Profiles it helps |
 | --- | --- | --- |
 | v1.0 | Core built from NIST's CSF 2.0 Reference Tool export; CSF 1.1 identifiers reported with where NIST moved them; this page and its dated record | The 9 profiles that use only the CSF Core work as they are |
-| v1.1 | A check that a Target Profile covers every outcome a community profile selects, from a list of outcome IDs (with an optional priority) that the user supplies | All 16, for their CSF outcomes |
-| v1.2 | NIST Privacy Framework outcomes, bundled and checked like the CSF Core | Genomic Data (when IR 8467 is final) |
+| v1.2 | A check that a Target Profile covers every outcome a community profile selects, from a list of outcome IDs (with an optional priority) that the user supplies | All 16, for their CSF outcomes |
+| v1.3 | NIST Privacy Framework outcomes, bundled and checked like the CSF Core | Genomic Data (when IR 8467 is final) |
 | Later | CSA Cloud Controls Matrix v4 and CRI diagnostic statements, if their terms of use allow redistribution; otherwise ID checks against a list the user supplies | CSA Cloud, CRI Profile, CRI Cloud Profile |
 
 The Telecom and Internet Routing profiles will be reviewed if a readable copy becomes available.
