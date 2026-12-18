@@ -7,6 +7,13 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Added
 
+- **Runs of a split prompt are labelled as a variant.** When the analysis workbook has a
+  "Prompt variant" sheet (`Variant | split-by-function`, as a runner writes when it sends NIST's
+  prompt once per CSF Function so a small local model can finish), every output says so: a note
+  at the top of the HTML and Markdown reports and the annotated workbook, a "Prompt variant" line
+  in the run details, `run.analysis_variant` in `findings.json` and `analysisVariant` in SARIF.
+  The checks don't change. Runs without the sheet give byte-identical JSON as before.
+
 - **Citation keys outside POL-xx, RR-xx and INT-xx** (Profile `sp1353-ipd.uc2` 0.1.5). A
   local model's source register defined bare keys ("SPEC", "RR") and cited them as
   `[SPEC §2.3]` and `[RR]`; those cells were reported as uncited assertions, and a Strength

@@ -127,6 +127,26 @@ def _ai_info(inputs: RunInputs) -> AIRunInfo | None:
     )
 
 
+SPLIT_BY_FUNCTION = "split-by-function"
+
+
+def variant_notice(variant: str) -> str:
+    """The report's note for an analysis made with a variant of the published prompt."""
+    if variant == SPLIT_BY_FUNCTION:
+        return (
+            "This analysis was made with the prompt split by CSF Function: the same prompt and "
+            "attachments were sent once per Function (GV, ID, PR, DE, RS, RC) and the answers "
+            "merged. It is a variant for models whose context cannot hold the whole answer, not "
+            "the single prompt as published. The checks are the same; compare its results with "
+            "single-prompt runs with care."
+        )
+    return (
+        f"The analysis workbook says it was made with a variant of the published prompt "
+        f'("{variant}"), not the prompt as published. The checks are the same; compare its '
+        f"results with runs of the published prompt with care."
+    )
+
+
 def run(inputs: RunInputs) -> RunResult:
     core = load_core()
     org = load_org_config_bytes(inputs.org_config.data) if inputs.org_config else OrgConfig()
@@ -207,6 +227,8 @@ def run(inputs: RunInputs) -> RunResult:
     known = _known_inputs()
     notices = sorted({known[i.sha256] for i in input_refs if i.sha256 in known})
     notices += unread_notices(inputs.sources or [], sources or [])
+    if analysis.variant:
+        notices.insert(0, variant_notice(analysis.variant))
 
     by_sev = Counter(f.severity for f in findings)
     by_layer = Counter(f.layer for f in findings)
@@ -228,6 +250,7 @@ def run(inputs: RunInputs) -> RunResult:
             not_run=sorted(not_run, key=lambda r: r.rule_id),
             source_date_epoch=inputs.source_date_epoch,
             ai=_ai_info(inputs),
+            analysis_variant=analysis.variant,
         ),
         summary=Counts(
             by_severity={s: by_sev.get(s, 0) for s in ("error", "warning", "info")},

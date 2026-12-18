@@ -429,6 +429,18 @@
         "analysis": {
           "$ref": "#/$defs/AnalysisSummary"
         },
+        "analysis_variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Analysis Variant"
+        },
         "core": {
           "$ref": "#/$defs/CoreRef"
         },

@@ -75,6 +75,8 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
     out += ["", "## Run", "", "| Item | Value |", "| --- | --- |"]
     out.append(f"| Tool | {run.tool} {run.tool_version} |")
     out.append(f"| Use case | {run.use_case} ({run.prompt_variant} prompt) |")
+    if run.analysis_variant:
+        out.append(f"| Prompt variant | {_cell(run.analysis_variant)} (not the published prompt) |")
     for p in run.profiles:
         out.append(f"| Profile | {p.id} {p.version} ({LAYER_LABEL[p.layer]}) |")
     if run.ai is not None:

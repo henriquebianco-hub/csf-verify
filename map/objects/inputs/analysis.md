@@ -26,6 +26,10 @@ go through the same checks. Rows keep sheet, row and column so every finding poi
 - Workbook loader: `src/csf_verify/loaders/analysis.py:147`; document loader (docx, md):
   `src/csf_verify/loaders/document.py:331`; picked by the profile layout: `src/csf_verify/engine.py:143`
 - Where columns are comes from the [profile](../rules/profile.md)'s `layout`, not code.
+- `variant`: set from an optional "Prompt variant" sheet (`Variant | split-by-function`), which
+  a runner adds when it split NIST's prompt by CSF Function. No check reads it; the engine turns
+  it into a report notice and `RunInfo.analysis_variant`: `src/csf_verify/loaders/analysis.py`
+  (`read_variant`), `src/csf_verify/engine.py` (`variant_notice`).
 
 ## Connected to
 
