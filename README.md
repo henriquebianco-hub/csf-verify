@@ -116,14 +116,22 @@ and every finding's hand check is in
 - **Mistakes caught.** 16 kinds of mistake the prompt forbids, planted into each real answer
   (48 in all), are all caught. A test runs this on every change.
 
-**Local models (Ollama, CPU only).** Runs are in progress, one model family at a time, starting
-with Qwen and Gemma. Results will be added here with the raw outputs when they are measured.
+**Local models (CPU only, December 17 and 18, 2026).** Same prompt and files, on a 32 GB desktop.
 
-| Model | Status |
-| --- | --- |
-| qwen3.5:4b, gemma4:e4b | Run; results not yet published |
-| qwen3.5:9b | Running |
-| More families (Google, OpenAI, IBM, Microsoft, Mistral) | Planned |
+| Model | Rows (of 106) | Findings | Hand check |
+| --- | --- | --- | --- |
+| qwen3.5:4b, thinking on | 106 | 108 | All true |
+| qwen3.5:4b, thinking off | 105 (one skipped) | 106 | All true |
+| gemma4:e4b | 87 (cut off) | 25 | All true |
+| qwen3.5:9b | 84 (cut off) | 56 | 54 true, 2 debatable |
+| Qwen4-35B-A3B | 95 (cut off) | 24 | 19 true, 5 false alarms (fixed in 1.1.0) |
+| Qwen4-35B-A3B, prompt split by Function (a variant, not NIST's method) | 106 | 34 | 32 true, 2 false alarms (fixed in 1.1.0) |
+
+These are the first errors csf-verify caught in real AI output that nobody planted: a missing
+rating scale, citations to keys the answer's own register lacks, a self-check that claimed every
+citation resolves when two did not, and rows lost when the answer was cut off. The small models
+were checked before 1.1.0, at commit `189061e`. Every run, what was caught and what was missed is
+on the [measured results](https://henriquebianco-hub.github.io/csf-verify/measured-results/) page.
 
 **What these numbers don't show yet.** One person labeled the findings, on one fictional bank,
 for one use case. Each model ran once. More models, the other two use cases, repeat runs and a

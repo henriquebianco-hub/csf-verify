@@ -17,6 +17,12 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Added
 
+- **Measured results page** (`docs/measured-results.md`): every run on real AI output so far,
+  with the hand check of each finding. Three Claude models; qwen3.5:4b, qwen3.5:9b and
+  gemma4:e4b through Ollama; Qwen4-35B-A3B with NIST's single prompt and with the prompt split
+  by CSF Function (labelled as a variant, not NIST's method). The README's local-model table
+  now has the numbers.
+
 - **Runs of a split prompt are labelled as a variant.** When the analysis workbook has a
   "Prompt variant" sheet (`Variant | split-by-function`, as a runner writes when it sends NIST's
   prompt once per CSF Function so a small local model can finish), every output says so: a note

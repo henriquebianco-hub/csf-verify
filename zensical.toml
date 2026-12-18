@@ -26,6 +26,7 @@ nav = [
     "guide/faq.md",
   ] },
   { "Validation" = "validation.md" },
+  { "Measured results" = "measured-results.md" },
   { "Rule reference" = [
     "rules/index.md",
     "rules/csf-2.0.md",
