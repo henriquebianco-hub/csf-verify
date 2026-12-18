@@ -9,7 +9,7 @@ report.
 
 ## At a glance
 
-- **109 rules** in 10 profiles. 102 quote a pinned NIST
+- **109 rules** in 11 profiles. 102 quote a pinned NIST
   prompt file, and a test checks each of those quotes word for word against that file
   (`test_every_quote_appears_in_the_reference_file` in
   [test_profiles.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_profiles.py)), whose SHA-256 values are also
@@ -92,6 +92,13 @@ Profile `csf-2.0` 0.2.0.
 | [`csf-2.0.core.id-valid`](rules/csf-2.0.md#csf-20coreid-valid)<br>Outcome ID exists in the CSF 2.0 Core | error | CSF 2.0 Core: Functions, Categories and Subcategories: “” | UC2 example, PR.IP-12; UC2 example, DE.CM-04 | [core_id_valid unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_core_id_valid.py) |
 | [`csf-2.0.core.text-matches`](rules/csf-2.0.md#csf-20coretext-matches)<br>Outcome text matches the CSF 2.0 Core | warning | CSF 2.0 Core: outcome statements: “” | UC2 example, ID.AM-01 | [core_text_matches unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_core_text_matches.py) |
 | [`csf-2.0.core.text-verbatim`](rules/csf-2.0.md#csf-20coretext-verbatim)<br>Outcome text is the CSF 2.0 Core text word for word | info | CSF 2.0 Core: outcome statements: “” | Fixture in [test_golden.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_golden.py) | [core_text_matches unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_core_text_matches.py) |
+
+### CSF identifiers only (any file)
+
+Profile `csf-ids.any` 0.1.0.
+
+| Rule | Severity | Source and quote | Where it fires | Tests |
+| --- | --- | --- | --- | --- |
 
 ### SP 1353 IPD, Use Case 1: Governance Review (full prompt)
 

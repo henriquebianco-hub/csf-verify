@@ -12,9 +12,11 @@ from csf_verify.models import (
     SEVERITY_RANK,
     Finding,
     FindingsReport,
+    Location,
     RuleInfo,
     RuleNotRun,
 )
+from csf_verify.profiles import IDS_ONLY
 
 SEVERITIES = ("error", "warning", "info")
 SEVERITY_SYMBOL = {"error": "✕", "warning": "!", "info": "i"}
@@ -35,6 +37,19 @@ DISCLAIMER = (
 ANALYSIS_LEVEL = "Analysis"
 # Columns of a written report's per-category rows (see loaders/document.py).
 DOCUMENT_COLUMNS = {"S": "Status", "E": "Evidence", "B": "Category"}
+# A text line or Word paragraph of a "CSF identifiers only" run (loaders/scan.py).
+SCAN_TEXT_COLUMN = "text"
+
+
+def _doc_parts(loc: Location, doc_format: str) -> list[str]:
+    """Part and position of a finding in a written document."""
+    if loc.column == SCAN_TEXT_COLUMN:
+        unit = "line" if doc_format == "markdown" else "paragraph"
+        return [f"{unit} {loc.row}" if loc.row else ""]
+    return [
+        DOCUMENT_COLUMNS.get(loc.column, loc.column) if loc.column else "",
+        f"line {loc.row}" if loc.row and doc_format == "markdown" else "",
+    ]
 
 
 @dataclass(frozen=True)
@@ -58,8 +73,7 @@ class FindingView:
         loc = self.f.location
         parts = [
             f"Section {open_q}{loc.sheet}{close_q}" if loc.sheet else "",
-            DOCUMENT_COLUMNS.get(loc.column, loc.column) if loc.column else "",
-            f"line {loc.row}" if loc.row and self.doc_format == "markdown" else "",
+            *_doc_parts(loc, self.doc_format),
         ]
         return ", ".join(p for p in parts if p) or "Whole analysis"
 
@@ -87,10 +101,7 @@ class FindingView:
     def cell(self) -> str:
         loc = self.f.location
         if self.document:
-            parts = [
-                DOCUMENT_COLUMNS.get(loc.column, loc.column) if loc.column else "",
-                f"line {loc.row}" if loc.row and self.doc_format == "markdown" else "",
-            ]
+            parts = _doc_parts(loc, self.doc_format)
             return ", ".join(p for p in parts if p) or "—"
         if loc.cell:
             return loc.cell
@@ -161,6 +172,10 @@ class ReportView:
         return self.report.run.analysis.format != "workbook"
 
     @property
+    def ids_only(self) -> bool:
+        return self.report.run.use_case == IDS_ONLY
+
+    @property
     def cell_label(self) -> str:
         return "Where" if self.document else "Cell"
 
@@ -211,13 +226,16 @@ def verdict(report: FindingsReport) -> Verdict:
     errors = [f for f in decided if f.severity == "error"]
     warnings = sum(1 for f in decided if f.severity == "warning")
     document = report.run.analysis.format != "workbook"
-    unit = "Category" if document else "row"
-    units = "Categories" if document else "rows"
+    ids_only = report.run.use_case == IDS_ONLY
+    unit = "identifier mention" if ids_only else "Category" if document else "row"
+    units = "identifier mentions" if ids_only else "Categories" if document else "rows"
     details: list[str] = []
     if errors:
         kind = "error"
         headline = f"Do not rely on this analysis yet: {_n(len(errors), 'error')} to resolve."
         with_error = len({f.location.outcome_id for f in errors if f.location.outcome_id})
+        if ids_only:  # each finding is one mention of an identifier
+            with_error = len(errors)
         if with_error:
             details.append(
                 f"{with_error} of {report.run.analysis.rows_checked} {units} checked have an "
@@ -235,6 +253,8 @@ def verdict(report: FindingsReport) -> Verdict:
     else:
         kind = "clean"
         headline = "No errors or warnings from the checks that ran."
+        if ids_only and report.run.analysis.rows_checked == 0:
+            headline = "Nothing was checked: no CSF outcome identifier was found in the file."
         details.append(
             f"This does not show that every {unit} is right, and it is not a compliance "
             "determination. A qualified reviewer still reads the analysis."

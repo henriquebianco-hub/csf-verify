@@ -227,6 +227,10 @@ wrong. Documentation site: https://henriquebianco-hub.github.io/csf-verify/.
 - **All three SP 1353 use cases**, with the full and the shorter slide prompts.
 - **The official CSF 2.0 Core**, from NIST's CSF 2.0 Reference Tool export. An outdated CSF 1.1
   identifier is reported with where NIST moved it.
+- **CSF identifiers in any file.** `--use-case ids` checks only the CSF outcome identifiers in a
+  file that did not come from an SP 1353 prompt, such as a gap analysis or implementation plan
+  (.xlsx, .csv, .docx, .md, .txt, .json): made-up IDs, CSF 1.1 IDs and IDs from other catalogs
+  ([guide](https://henriquebianco-hub.github.io/csf-verify/guide/identifiers-only/)).
 - **Community Profiles.** Works with Target Profiles that start from 9 of NIST's 16 CSF 2.0
   Community Profiles as they are ([review and record](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/community-profiles.md)).
 - **Optional AI-assisted checks** with a local model or your own API key for a hosted provider
@@ -255,10 +259,11 @@ example is fictional and written for this project.
 
 ## Limitations
 
-- **It reads SP 1353 analyses only.** csf-verify checks the three outputs SP 1353 describes: a
-  Use Case 1 governance report and Use Case 2 or 3 profiles on NIST's Organizational Profile
-  template. Other CSF work, such as a free-form gap analysis, an implementation plan or another
-  vendor's template, is not supported yet.
+- **Its full checks need an SP 1353 analysis.** csf-verify fully checks the three outputs SP
+  1353 describes: a Use Case 1 governance report and Use Case 2 or 3 profiles on NIST's
+  Organizational Profile template. For other CSF work, such as a free-form gap analysis, an
+  implementation plan or another vendor's template, `--use-case ids` checks only that every CSF
+  identifier in the file is real in CSF 2.0; nothing else in the file is checked.
 - **A clean report is not proof the analysis is right.** It means the checks that ran found
   nothing. Whether a rating is correct in substance is still the reviewer's call.
 - **Some prompt requirements have no check**, because they need judgment rather than a rule.

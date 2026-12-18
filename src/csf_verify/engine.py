@@ -22,6 +22,7 @@ from csf_verify.loaders.analysis import load_analysis
 from csf_verify.loaders.document import load_document
 from csf_verify.loaders.records import load_records
 from csf_verify.loaders.register import load_register
+from csf_verify.loaders.scan import load_scan
 from csf_verify.loaders.sources import load_sources, unread_notices
 from csf_verify.models import (
     FUNCTION_ORDER,
@@ -148,6 +149,25 @@ def variant_notice(variant: str) -> str:
     )
 
 
+def ids_only_notice(found: int) -> str:
+    """The report's note for a "CSF identifiers only" run."""
+    if found == 0:
+        return (
+            "CSF identifiers only: no CSF outcome identifier was found in the file, so nothing "
+            "was checked. A clean result here says nothing about the file."
+        )
+    mentions = (
+        "1 mention of a CSF outcome identifier was"
+        if found == 1
+        else (f"{found} mentions of CSF outcome identifiers were")
+    )
+    return (
+        f"CSF identifiers only: {mentions} found in the file and checked against the CSF 2.0 "
+        "Core. Nothing else was checked: not ratings, citations or outcome text, and no SP 1353 "
+        "prompt rules, because the file did not come from an SP 1353 prompt."
+    )
+
+
 def run(inputs: RunInputs) -> RunResult:
     core = load_core()
     org = load_org_config_bytes(inputs.org_config.data) if inputs.org_config else OrgConfig()
@@ -161,7 +181,9 @@ def run(inputs: RunInputs) -> RunResult:
     if org.citations is not None:
         profile = with_citation_overrides(profile, org.citations.patterns)
 
-    if profile.layout.format == "document":
+    if profile.layout.format == "scan":
+        analysis = load_scan(inputs.analysis, profile.layout)
+    elif profile.layout.format == "document":
         analysis = load_document(inputs.analysis, profile.layout)
     else:
         analysis = load_analysis(
@@ -230,6 +252,8 @@ def run(inputs: RunInputs) -> RunResult:
     notices += unread_notices(inputs.sources or [], sources or [])
     if analysis.variant:
         notices.insert(0, variant_notice(analysis.variant))
+    if profile.layout.format == "scan":
+        notices.insert(0, ids_only_notice(len(analysis.rows)))
 
     by_sev = Counter(f.severity for f in findings)
     by_layer = Counter(f.layer for f in findings)
