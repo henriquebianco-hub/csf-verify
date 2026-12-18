@@ -107,7 +107,8 @@ def _get(url: str) -> tuple[int, Message, bytes]:
 def test_server_listens_on_this_computer_only(server: str) -> None:
     assert server.startswith("http://127.0.0.1:")
     status, headers, body = _get(server + "/")
-    assert status == 200 and b"Check an AI-generated CSF 2.0 analysis" in body
+    assert status == 200
+    assert b"Check an AI-generated CSF 2.0 analysis made with an SP 1353 prompt" in body
     assert headers["Cache-Control"] == "no-store"
     assert headers["Referrer-Policy"] == "no-referrer"
 

@@ -1,12 +1,14 @@
 # csf-verify
 
-**Check AI-generated NIST CSF 2.0 analyses before you rely on them.**
+**Check AI-generated NIST CSF 2.0 analyses made with NIST SP 1353's use-case prompts before you rely on them.**
 
 NIST's draft [SP 1353](https://csrc.nist.gov/pubs/sp/1353/ipd) shows how to use AI to build
 Cybersecurity Framework 2.0 analyses, and says the results "should always be reviewed by qualified
 personnel." csf-verify helps that reviewer. It runs checks derived from SP 1353's three use cases
 and the CSF 2.0 Core, plus checks against your own records, and produces a report that shows every
-problem, the check behind it and the NIST text that check is derived from.
+problem, the check behind it and the NIST text that check is derived from. It reads the three
+outputs SP 1353 describes (a governance report, and current and target profiles on NIST's
+Organizational Profile template); other CSF formats are not supported yet.
 
 It runs on your computer, needs no AI or internet connection, and never uploads your documents.
 
