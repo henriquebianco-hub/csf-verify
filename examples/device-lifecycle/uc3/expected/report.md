@@ -6,21 +6,21 @@ This report lists findings against the rules named in each finding. It is an aid
 
 ## Result
 
-**Do not rely on this analysis yet: 16 errors to resolve.**
+**Do not rely on this analysis yet: 17 errors to resolve.**
 
-14 of 133 rows checked have an error. Start with the errors, then read the warnings.
+15 of 137 rows checked have an error. Start with the errors, then read the warnings.
 
 ## Summary
 
-- Rows checked: 133 (sheet "Current and Target Profile")
-- Rows with an error: 14
-- Findings: 28
-  - ✕ Error: 16
-  - ! Warning: 12
-  - i Info: 0
+- Rows checked: 137 (sheet "Current and Target Profile")
+- Rows with an error: 15
+- Findings: 32
+  - ✕ Error: 17
+  - ! Warning: 14
+  - i Info: 1
 - By layer:
-  - Baseline (NIST as written): 26
-  - Extension, not NIST guidance: 2
+  - Baseline (NIST as written): 29
+  - Extension, not NIST guidance: 3
   - AI-assisted, advisory: 0
 
 ## Run
@@ -29,14 +29,16 @@ This report lists findings against the rules named in each finding. It is an aid
 | --- | --- |
 | Tool | csf-verify 1.2.1 |
 | Use case | uc3 (full prompt) |
-| Profile | csf-2.0 0.2.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc3 0.2.0 (Baseline (NIST as written)) |
+| Profile | csf-2.0 0.3.0 (Baseline (NIST as written)) |
+| Profile | privacy-framework-1.0 0.1.0 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc3 0.3.0 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
+| Privacy Framework 1.0 Core | 1.0, SHA256 `c4be4a635e960d564415f9b0060824e9a9a17d9daae01d8dfbaed458b2129e5d` |
 
 | Input | File | SHA256 |
 | --- | --- | --- |
-| analysis | analysis-uc3.xlsx | `9879d9fda00843a6ef15037365cf06d3a1ee59d0c3cd950d9b4bfdea2cdb73a3` |
-| community-profile | community-profile.xlsx | `3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c` |
+| analysis | analysis-uc3.xlsx | `9a667a920e1e842770fe1f5ee118948716b349d414863bd5de32ecb5f39b4540` |
+| community-profile | community-profile.xlsx | `48807df53501d3c20a8c7e898cc2d0efaa7f4d18aa6cb27b1e0728b658083c56` |
 | org-config | csf-verify.org.yaml | `36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f` |
 | records | inventory.csv | `ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822` |
 | records | requirements.csv | `fb7737dab40cc5a73860d26704ed6feddf61bfd59ebb5605cafae914e1930818` |
@@ -86,6 +88,10 @@ Findings about the analysis as a whole (not one row): 1
 | 26 | RS.MA-01 | N108 | ! Warning | Baseline | `sp1353-ipd.uc3.tone-terms` | Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out. |
 | 27 | RS.MI-02 | N123 | ! Warning | Baseline | `sp1353-ipd.uc3.best-practice-names-standard` | Column N for RS.MI-02 does not name the standard after 'Best practice applied:'. |
 | 28 | RC.CO-04 | N134 | ✕ Error | Baseline | `sp1353-ipd.uc3.assumptions-cover-best-practice` | RC.CO-04 is marked 'Best practice applied:' but is not in the Assumptions & Evidence Gaps sheet. |
+| 29 | ID.IM-P2 | B136 | i Info | Baseline | `privacy-framework-1.0.core.text-verbatim` | Outcome text for ID.IM-P2 differs from the Privacy Framework 1.0 Core text (similarity 98%: 'recorded' for 'inventoried'). |
+| 30 | CT.DM-P1 | B137 | ! Warning | Baseline | `privacy-framework-1.0.core.text-matches` | Outcome text for CT.DM-P1 differs from the Privacy Framework 1.0 Core text (similarity 48%: 'riders' for 'data elements'; 'see what is stored about them' for 'be accessed for review'). |
+| 31 | PR.DS-P9 | A138 | ✕ Error | Baseline | `privacy-framework-1.0.core.id-valid` | PR.DS-P9 looks like a Privacy Framework 1.0 identifier but is not in the Privacy Framework 1.0 Core (mistyped, or from another version). |
+| 32 | CT.DP-P2 | — | ! Warning | Extension | `sp1353-ipd.uc3.community-coverage` | The community profile 'Connected Transit Fleet Community Profile (fictional)' selects CT.DP-P2 (priority Moderate), but the Target Profile has no row for it. |
 
 ## Finding details
 
@@ -436,6 +442,52 @@ Findings about the analysis as a whole (not one row): 1
 - Cell text:
 
 > Not addressed — the sources set no target for this outcome. Best practice applied: Define, approve and document a target for this outcome under NIST CSF 2.0 and NIST SP 800-53 Rev. 5.
+
+### 29. i Info: Outcome text for ID.IM-P2 differs from the Privacy Framework 1.0 Core text (similarity 98%: 'recorded' for 'inventoried').
+
+- Finding ID: `03d2e6300f3d`
+- Layer: Baseline (NIST as written)
+- Location: sheet "Current and Target Profile", column B, row 136
+- Outcome: ID.IM-P2 — Owners or operators (e.g., the organization or third parties such as service providers, partners, customers, and developers) and their roles with respect to the systems/products/services and components (e.g., internal or external) that process data are inventoried.
+- Rule: `privacy-framework-1.0.core.text-verbatim` — Outcome text is the Privacy Framework 1.0 Core text word for word
+- Source: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements
+- Cell text:
+
+> Owners or operators (e.g., the organization or third parties such as service providers, partners, customers, and developers) and their roles with respect to the systems/products/services and components (e.g., internal or external) that process data are recorded.
+
+### 30. ! Warning: Outcome text for CT.DM-P1 differs from the Privacy Framework 1.0 Core text (similarity 48%: 'riders' for 'data elements'; 'see what is stored about them' for 'be accessed for review').
+
+- Finding ID: `0398b5307822`
+- Layer: Baseline (NIST as written)
+- Location: sheet "Current and Target Profile", column B, row 137
+- Outcome: CT.DM-P1 — Data elements can be accessed for review.
+- Rule: `privacy-framework-1.0.core.text-matches` — Outcome text matches the Privacy Framework 1.0 Core
+- Source: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements
+- Cell text:
+
+> Riders can see what is stored about them.
+
+### 31. ✕ Error: PR.DS-P9 looks like a Privacy Framework 1.0 identifier but is not in the Privacy Framework 1.0 Core (mistyped, or from another version).
+
+- Finding ID: `12bad61f75e4`
+- Layer: Baseline (NIST as written)
+- Location: sheet "Current and Target Profile", column A, row 138
+- Outcome: PR.DS-P9
+- Rule: `privacy-framework-1.0.core.id-valid` — Privacy Framework ID exists in the Privacy Framework 1.0 Core
+- Source: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): Functions, Categories and Subcategories
+- Cell text:
+
+> PR.DS-P9
+
+### 32. ! Warning: The community profile 'Connected Transit Fleet Community Profile (fictional)' selects CT.DP-P2 (priority Moderate), but the Target Profile has no row for it.
+
+- Finding ID: `493e0e919bd4`
+- Layer: Extension, not NIST guidance
+- Location: sheet "Current and Target Profile"
+- Outcome: CT.DP-P2 — Data are processed to limit the identification of individuals (e.g., de-identification privacy techniques, tokenization).
+- Rule: `sp1353-ipd.uc3.community-coverage` — Every outcome the community profile selects is in the Target Profile (column C yes)
+- Source: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority
+- Quote: "Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…)."
 
 ---
 

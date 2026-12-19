@@ -98,6 +98,8 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
             "advisory |"
         )
     out.append(f"| CSF Core | {run.core.version}, SHA256 `{run.core.sha256}` |")
+    for c in view.catalogs:
+        out.append(f"| {c.name} Core | {c.version}, SHA256 `{c.sha256}` |")
     out += ["", "| Input | File | SHA256 |", "| --- | --- | --- |"]
     for i in run.inputs:
         out.append(f"| {i.role} | {_cell(i.name)} | `{i.sha256}` |")

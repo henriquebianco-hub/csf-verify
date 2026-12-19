@@ -10,7 +10,9 @@ analysis with every planted mistake corrected, which must give zero findings.
 
 Either way it also writes examples/device-lifecycle/uc3/community-profile.xlsx: a fictional
 community profile on NIST's draft CSF 2.0 Community Profile template (the copy pinned in
-reference/nist-csf-2.0-community-profile/), which both analyses are checked against.
+reference/nist-csf-2.0-community-profile/), which both analyses are checked against. Like NIST's
+Genomic Data profile, it also selects a few NIST Privacy Framework 1.0 outcomes (rows added after
+the template's 134 CSF rows), and the analyses carry rows for them after the CSF rows.
 
 Usage: uv run python scripts/make_device_lifecycle_uc3.py [--clean]
 """
@@ -26,7 +28,7 @@ import openpyxl
 from make_device_lifecycle_analysis import deterministic_bytes
 from openpyxl.styles import Alignment, Font
 
-from csf_verify.core import load_core
+from csf_verify.core import load_catalog, load_core
 from csf_verify.profiles import load_profile
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -337,6 +339,31 @@ DROPPED = {"ID.IM"}  # Category row left out
 ROLLUP_TIER = {"DE": "Tier 3", "RS.MA": ""}  # planted; other roll-ups get 3 (Function) or 2
 LEFT_OUT_OF_ASSUMPTIONS = {"RC.CO-04"}
 
+# Privacy Framework 1.0 rows after the CSF rows: outcome ID -> outcome text as written (None:
+# the Privacy Framework Core text). The planted version changes one word of ID.IM-P2, paraphrases
+# CT.DM-P1, writes PR.DS-P1 as PR.DS-P9 (not in the Privacy Framework 1.0 Core) and leaves out
+# CT.DP-P2, which the community profile selects.
+PRIVACY_N = (
+    "Not addressed — the sources set no target for this outcome. Best practice applied: Define, "
+    "approve and document a target for this outcome under the NIST Privacy Framework 1.0."
+)
+PRIVACY_ROWS: dict[str, str | None] = {
+    "ID.IM-P1": None,
+    "ID.IM-P2": "Owners or operators (e.g., the organization or third parties such as service "
+    "providers, partners, customers, and developers) and their roles with respect to the "
+    "systems/products/services and components (e.g., internal or external) that process data "
+    "are recorded.",
+    "CT.DM-P1": "Riders can see what is stored about them.",
+    "PR.DS-P9": "PR.DS-P1",  # the text of PR.DS-P1
+}
+CLEAN_PRIVACY_ROWS: dict[str, str | None] = {
+    "ID.IM-P1": None,
+    "ID.IM-P2": None,
+    "CT.DM-P1": None,
+    "PR.DS-P1": None,
+    "CT.DP-P2": None,
+}
+
 # Each planted mistake and the rule expected to catch it (also in the example's README).
 PLANTED = {
     "Category row ID.IM dropped": "row-set",
@@ -371,6 +398,13 @@ PLANTED = {
     "PR.DS-11 column Q separates FSR-BK-01 and ISP 7.2 with a comma": "q-citation-separator",
     "GV.OC-01 targets Medium on a policy citation alone, with no reason in column S": (
         "l-low-when-unsourced"
+    ),
+    # Privacy Framework 1.0 rows (rules privacy-framework-1.0.core.*, and community-coverage).
+    "PR.DS-P9 is not in the Privacy Framework 1.0 Core": "id-valid",
+    "CT.DM-P1 outcome text paraphrased": "text-matches",
+    "ID.IM-P2 outcome text has one word changed ('recorded' for 'inventoried')": "text-verbatim",
+    "CT.DP-P2 selected by the community profile, but the Target Profile has no row for it": (
+        "community-coverage"
     ),
 }
 
@@ -505,6 +539,13 @@ def build(clean: bool = False) -> openpyxl.Workbook:
             continue
         cells = {"A": e.id, "B": e.text, **cells_by_id[e.id]}
         ws.append([cells.get(c, "") for c in letters])
+    privacy = load_catalog("privacy-framework-1.0")
+    privacy_rows = CLEAN_PRIVACY_ROWS if clean else PRIVACY_ROWS
+    for oid, text in privacy_rows.items():
+        element = privacy.get(text or oid)
+        written = element.text if element is not None else text
+        cells = {"A": oid, "B": written, "C": "yes", **DEFAULT, "N": PRIVACY_N}
+        ws.append([cells.get(c, "") for c in letters])
     for col, width in (("A", 12), ("B", 48), ("N", 60), ("O", 50), ("P", 30), ("Q", 30)):
         ws.column_dimensions[col].width = width
     for row in ws.iter_rows(min_row=2):
@@ -520,6 +561,8 @@ def build(clean: bool = False) -> openpyxl.Workbook:
             continue
         standard = "NIST CSF 2.0" if e.level != "subcategory" else "named in column N"
         asm.append(["(a)", e.id, f"Best practice applied; standard {standard}."])
+    for oid in privacy_rows:
+        asm.append(["(a)", oid, "Best practice applied; standard named in column N."])
     asm.append(["(b) Cost, tooling, staffing not confirmed", "", ""])
     asm.append(
         [
@@ -573,6 +616,14 @@ COMMUNITY: dict[str, tuple[str, str]] = {
     "RS.CO-02": ("Moderate", "Transit authorities must hear of incidents promptly."),
     "RC.RP-01": ("High", "Fleets must return to service quickly after an incident."),
 }
+# Privacy Framework 1.0 outcomes the community also selects, as NIST's Genomic Data profile
+# does: outcome ID -> (priority, rationale). Added as rows after the template's CSF rows.
+COMMUNITY_PRIVACY: dict[str, tuple[str, str]] = {
+    "ID.IM-P1": ("High", "Members must know which systems handle rider and location data."),
+    "ID.IM-P2": ("High", "Device makers and carriers process rider data for members."),
+    "CT.DM-P1": ("Moderate", "Riders ask transit authorities what data are kept about them."),
+    "CT.DP-P2": ("Moderate", "Ridership analytics should not need to identify riders."),
+}
 
 
 def build_community_profile() -> openpyxl.Workbook:
@@ -598,6 +649,11 @@ def build_community_profile() -> openpyxl.Workbook:
             row[2].value, row[3].value = COMMUNITY[oid]
             seen.add(oid)
     assert seen == set(COMMUNITY), set(COMMUNITY) - seen
+    privacy = load_catalog("privacy-framework-1.0")
+    for oid, (priority, rationale) in COMMUNITY_PRIVACY.items():
+        element = privacy.get(oid)
+        assert element is not None, oid
+        sheet.append([oid, element.text, priority, rationale])
     fixed = dt.datetime(2026, 11, 16, 9, 0, 0)
     wb.properties.creator = "csf-verify example generator (synthetic community profile)"
     wb.properties.created = fixed

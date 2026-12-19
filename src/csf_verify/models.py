@@ -205,6 +205,8 @@ class RunInfo(_Frozen):
     prompt_variant: str
     profiles: list[ProfileRef]
     core: CoreRef
+    # Other catalogs the run's rules check outcomes against (the Privacy Framework 1.0 Core).
+    catalogs: list[CoreRef] = Field(default_factory=list)
     inputs: list[InputRef]
     analysis: AnalysisSummary
     notices: list[str] = Field(default_factory=list)

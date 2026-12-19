@@ -1,0 +1,52 @@
+# Always-on checks for NIST Privacy Framework 1.0 outcomes (such as ID.IM-P1) that a CSF profile
+# selects beside CSF outcomes. NIST's Genomic Data Profile (NIST IR 8467, second public draft) is
+# a CSF 2.0 Community Profile that selects all 100 Privacy Framework 1.0 Subcategories. Rows whose
+# ID has the Privacy Framework shape ("ID-P", "ID.IM-P", "ID.IM-P1") are checked here against the
+# Privacy Framework 1.0 Core instead of the CSF 2.0 Core. The snapshot and its SHA256 are recorded
+# in every report (run.catalogs).
+id: privacy-framework-1.0
+version: 0.1.0
+title: Privacy Framework 1.0 identifiers and outcome text
+layer: baseline
+source:
+  document: "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0"
+  url: "https://doi.org/10.6028/NIST.CSWP.01162020"
+rules:
+  - id: privacy-framework-1.0.core.id-valid
+    title: Privacy Framework ID exists in the Privacy Framework 1.0 Core
+    check: core_id_valid
+    params: {catalog: privacy-framework-1.0}
+    severity: error
+    source:
+      locator: "Privacy Framework Core (Appendix A): Functions, Categories and Subcategories"
+    notes: >-
+      Only IDs with the Privacy Framework shape (a Function code with "-P", such as "ID-P", a
+      Category such as "ID.IM-P", or a Subcategory such as "ID.IM-P1") are checked here; every
+      other ID is checked against the CSF 2.0 Core by csf-2.0.core.id-valid. The vendored
+      snapshot (5 Functions, 18 Categories, 100 Subcategories) is built from NIST's Privacy
+      Framework 1.0 CPRT export (reference/nist-privacy-framework-1.0/,
+      scripts/build_privacy_framework.py). Privacy Framework rows are not CSF outcomes, so the
+      SP 1353 prompt rules that apply to Function, Category or Subcategory rows skip them; rules
+      that apply to every row (such as the Use Case 3 blank-cell check) still apply.
+  - id: privacy-framework-1.0.core.text-matches
+    title: Outcome text matches the Privacy Framework 1.0 Core
+    check: core_text_matches
+    params: {catalog: privacy-framework-1.0, column: B, threshold: 90}
+    severity: warning
+    source:
+      locator: "Privacy Framework Core (Appendix A): outcome statements"
+    notes: >-
+      The same comparison as csf-2.0.core.text-matches, against the Privacy Framework 1.0 Core
+      text: texts are compared after lowercasing and collapsing whitespace, dashes and quotes,
+      and a similarity under 90% is reported.
+  - id: privacy-framework-1.0.core.text-verbatim
+    title: Outcome text is the Privacy Framework 1.0 Core text word for word
+    check: core_text_matches
+    params: {catalog: privacy-framework-1.0, column: B, threshold: 100, floor: 90}
+    severity: info
+    source:
+      locator: "Privacy Framework Core (Appendix A): outcome statements"
+    notes: >-
+      The same comparison as csf-2.0.core.text-verbatim, against the Privacy Framework 1.0 Core
+      text: outcome text at least 90% similar but not the same is reported, naming the words
+      that differ.

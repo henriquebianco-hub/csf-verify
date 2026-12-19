@@ -1,4 +1,5 @@
-"""The outcome text in the table matches the official CSF Core text."""
+"""The outcome text in the table matches the official CSF Core text (or, with ``catalog``, the
+text of another catalog's outcomes, such as the Privacy Framework 1.0 Core)."""
 
 from __future__ import annotations
 
@@ -10,6 +11,7 @@ from pydantic import Field
 
 from csf_verify import fuzzy
 from csf_verify.checks.context import CheckContext, Params
+from csf_verify.core import CSF
 from csf_verify.models import Finding
 
 
@@ -18,8 +20,10 @@ class P(Params):
     (0-100) between the normalized texts is under ``threshold`` and at least ``floor``, so one
     rule can screen for large differences and another for any word changed. ``accepted``: other
     wordings of an outcome that count as a match (for example a NIST template's own wording),
-    keyed by outcome ID."""
+    keyed by outcome ID. ``catalog``: the catalog whose outcomes are compared (``csf-2.0`` by
+    default); rows whose ID is not in it are left alone."""
 
+    catalog: str = CSF
     column: str = "B"
     threshold: int = 90
     floor: int = 0
@@ -56,9 +60,10 @@ def word_changes(given: str, official: str, limit: int = 3) -> str:
 
 def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
     p = P.model_validate(params)
+    catalog = ctx.catalog(p.catalog)
     out: list[Finding] = []
     for row in ctx.analysis.rows:
-        element = ctx.core.get(row.outcome_id)
+        element = catalog.get(row.outcome_id)
         text = row.cell(p.column)
         if element is None or not text:
             continue
@@ -71,9 +76,8 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
             out.append(
                 ctx.finding(
                     ctx.at(row, p.column),
-                    f"Outcome text for {row.outcome_id} differs from the CSF {ctx.core.version} "
-                    f"Core text (similarity {round(score)}%"
-                    + (f": {changes})." if changes else ")."),
+                    f"Outcome text for {row.outcome_id} differs from the {catalog.name} Core "
+                    f"text (similarity {round(score)}%" + (f": {changes})." if changes else ")."),
                     evidence=text,
                 )
             )

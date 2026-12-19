@@ -1,4 +1,8 @@
-"""CSF 2.0 Core: identifiers, levels and outcome text from the vendored snapshot."""
+"""CSF 2.0 Core: identifiers, levels and outcome text from the vendored snapshot.
+
+Other NIST catalogs whose outcomes a CSF profile may select (the Privacy Framework 1.0 Core,
+for the Genomic Data community profile) are loaded the same way with ``load_catalog``.
+"""
 
 from __future__ import annotations
 
@@ -15,7 +19,8 @@ from importlib import resources
 # outcome) is kept whole, so the Core ID check reports it instead of reading it as "ID.IM". A full
 # stop ends the ID unless a digit follows it ("GV.OC-01.The mission" is GV.OC-01; "GV.OC-01.1" is
 # not a CSF ID). The group is atomic, so a rejected ID is never shortened to a shorter valid one.
-OUTCOME_ID_RE = re.compile(r"^\s*(?>([A-Z]{2}(?:\.[A-Z]{2}(?:-[A-Za-z0-9]+)?)?))(?![\w-]|\.\d)")
+# A Privacy Framework Function ("ID-P") is read like a CSF Function code with "-P" after it.
+OUTCOME_ID_RE = re.compile(r"^\s*(?>([A-Z]{2}(?:-P|\.[A-Z]{2}(?:-[A-Za-z0-9]+)?)?))(?![\w-]|\.\d)")
 CSF11_SUBCATEGORY_RE = re.compile(r"([A-Z]{2}\.[A-Z]{2})-(\d)")
 
 
@@ -64,6 +69,20 @@ class Core:
     source: str
     elements: tuple[Element, ...]
     withdrawn: tuple[Withdrawn, ...] = ()
+    # How messages name the catalog ("CSF 2.0", "Privacy Framework 1.0") and, for a catalog
+    # other than the CSF, the shape of its identifiers (from the snapshot), so a mistyped one
+    # is recognized as meant for it.
+    label: str = ""
+    id_pattern: str = ""
+
+    @property
+    def name(self) -> str:
+        return self.label or f"CSF {self.version}"
+
+    def claims(self, outcome_id: str) -> bool:
+        """Whether ``outcome_id`` has this catalog's identifier shape (only for catalogs whose
+        snapshot gives one)."""
+        return bool(self.id_pattern) and re.fullmatch(self.id_pattern, outcome_id) is not None
 
     @property
     def by_id(self) -> dict[str, Element]:
@@ -146,10 +165,25 @@ def load_core_bytes(data: bytes) -> Core:
         source=str(raw["source"]["document"]),
         elements=elements,
         withdrawn=withdrawn,
+        label=str(raw.get("label", "")),
+        id_pattern=str(raw.get("id_pattern", "")),
     )
 
 
+CSF = "csf-2.0"
+# Catalogs a profile can name in a rule's params, by snapshot file name (core/data/<name>.json).
+CATALOGS = (CSF, "privacy-framework-1.0")
+
+
 @cache
-def load_core() -> Core:
-    data = resources.files("csf_verify.core").joinpath("data/csf-2.0.json").read_bytes()
+def load_catalog(name: str) -> Core:
+    """A packaged catalog snapshot by name: ``csf-2.0`` (the CSF Core) or
+    ``privacy-framework-1.0``."""
+    if name not in CATALOGS:
+        raise ValueError(f"unknown catalog {name!r}; available: {', '.join(CATALOGS)}")
+    data = resources.files("csf_verify.core").joinpath(f"data/{name}.json").read_bytes()
     return load_core_bytes(data)
+
+
+def load_core() -> Core:
+    return load_catalog(CSF)

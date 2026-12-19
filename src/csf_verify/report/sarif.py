@@ -154,6 +154,7 @@ def to_sarif(report: FindingsReport) -> str:
                     "promptVariant": run_info.prompt_variant,
                     "profiles": [p.model_dump(mode="json") for p in run_info.profiles],
                     "core": run_info.core.model_dump(mode="json"),
+                    "catalogs": [c.model_dump(mode="json") for c in run_info.catalogs],
                     "notices": run_info.notices,
                     **(
                         {"analysisVariant": run_info.analysis_variant}

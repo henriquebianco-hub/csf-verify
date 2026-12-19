@@ -14,5 +14,9 @@ Third-party material, not covered by the Apache License grant:
   template, a supplemental resource to NIST CSWP 32, "NIST Cybersecurity Framework 2.0: A Guide
   to Creating Community Profiles", https://www.nist.gov/cyberframework/csf-20-profiles.
   Included unmodified, with credit to NIST. Inclusion does not imply NIST endorsement.
+- reference/nist-csf-2.0/ and reference/nist-privacy-framework-1.0/ contain NIST's JSON exports
+  of the CSF 2.0 and Privacy Framework 1.0 datasets from the Cybersecurity and Privacy Reference
+  Tool, https://csrc.nist.gov/projects/cprt. Included unmodified, with credit to NIST. Inclusion
+  does not imply NIST endorsement.
 
 csf-verify is an independent project. It is not affiliated with or endorsed by NIST.

@@ -38,6 +38,7 @@ from csf_verify.loaders import InputFile
 from csf_verify.loaders.tabular import read_grids
 from csf_verify.models import Analysis, Row
 from csf_verify.profiles import (
+    ALWAYS_ON,
     LayoutSpec,
     RunProfile,
     available_profiles,
@@ -337,7 +338,7 @@ def _profile_for(inputs: RunInputs, result: RunResult | None) -> RunProfile | No
     if result is not None:
         return result.profile
     try:
-        return resolve(["csf-2.0", baseline_profile_id(inputs.use_case, inputs.prompt_variant)])
+        return resolve([*ALWAYS_ON, baseline_profile_id(inputs.use_case, inputs.prompt_variant)])
     except Exception:
         return None
 

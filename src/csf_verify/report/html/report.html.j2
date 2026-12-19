@@ -181,7 +181,7 @@
       <dd>{% if v.document %}{{ v.place() }}{% else %}{% if loc.sheet %}Sheet “{{ loc.sheet }}”{% endif %}{% if loc.column %}, column {{ loc.column }}{% endif %}{% if loc.row %}, row {{ loc.row }}{% endif %}{% if loc.cell %} (cell {{ loc.cell }}){% endif %}{% if not loc.sheet and not loc.row %}Whole analysis{% endif %}{% endif %}</dd>
       {% if loc.outcome_id %}
       <dt>Outcome</dt>
-      <dd><strong>{{ loc.outcome_id }}</strong>{% if v.outcome_text %}: {{ v.outcome_text }}{% else %} (not in the CSF {{ run.core.version }} Core){% endif %}</dd>
+      <dd><strong>{{ loc.outcome_id }}</strong>{% if v.outcome_text %}: {{ v.outcome_text }}{% else %} (not in the {{ v.catalog }} Core){% endif %}</dd>
       {% endif %}
       {% if v.f.evidence %}
       <dt>{{ view.text_label }}</dt>
@@ -225,6 +225,9 @@
       <tr><th scope="row">AI model</th><td>{{ run.ai.model }} ({{ run.ai.provider }}), prompt {{ run.ai.prompt_version }}: {{ run.ai.calls }} questions asked, {{ run.ai.cached }} answers from the cache{% if run.ai.limit_reached %}; the question limit was reached, so some citations were not checked{% endif %}. Its findings are advisory.</td></tr>
       {%- endif %}
       <tr><th scope="row">CSF Core</th><td>{{ run.core.version }} ({{ run.core.source }}), SHA256 <code class="hash">{{ run.core.sha256 }}</code></td></tr>
+      {%- for c in view.catalogs %}
+      <tr><th scope="row">{{ c.name }} Core</th><td>{{ c.version }} ({{ c.source }}), SHA256 <code class="hash">{{ c.sha256 }}</code></td></tr>
+      {%- endfor %}
       <tr><th scope="row">{{ view.table_label }}</th><td>{{ view.table_value }}</td></tr>
     </tbody>
   </table>

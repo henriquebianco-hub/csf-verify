@@ -5,7 +5,7 @@
       "artifacts": [
         {
           "hashes": {
-            "sha-256": "023e78c3d9f228c6be072899fc56951efdcee295d6c18707f3d41639f6c505f9"
+            "sha-256": "afaff74dda063e874d11b94bc058f474eb8cab0e8230ec306fad7ef70054788c"
           },
           "location": {
             "uri": "analysis-uc3-clean.xlsx"
@@ -19,7 +19,7 @@
         },
         {
           "hashes": {
-            "sha-256": "3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c"
+            "sha-256": "48807df53501d3c20a8c7e898cc2d0efaa7f4d18aa6cb27b1e0728b658083c56"
           },
           "location": {
             "uri": "community-profile.xlsx"
@@ -82,6 +82,13 @@
         }
       ],
       "properties": {
+        "catalogs": [
+          {
+            "sha256": "c4be4a635e960d564415f9b0060824e9a9a17d9daae01d8dfbaed458b2129e5d",
+            "source": "NIST Privacy Framework Reference Tool (CPRT) export of PF_1_0_0",
+            "version": "1.0"
+          }
+        ],
         "core": {
           "sha256": "ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f",
           "source": "NIST CSF 2.0 Reference Tool (CPRT) export of CSF_2_0_0",
@@ -93,13 +100,19 @@
             "id": "csf-2.0",
             "layer": "baseline",
             "title": "CSF 2.0 Core identifiers and outcome text",
-            "version": "0.2.0"
+            "version": "0.3.0"
+          },
+          {
+            "id": "privacy-framework-1.0",
+            "layer": "baseline",
+            "title": "Privacy Framework 1.0 identifiers and outcome text",
+            "version": "0.1.0"
           },
           {
             "id": "sp1353-ipd.uc3",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)",
-            "version": "0.2.0"
+            "version": "0.3.0"
           }
         ],
         "promptVariant": "full",
@@ -119,7 +132,7 @@
                 "text": "Outcome ID exists in the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories."
               },
               "help": {
-                "text": "Outcome ID exists in the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories."
+                "text": "Outcome ID exists in the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories.\nHow it is applied: An ID with the NIST Privacy Framework shape (\"ID-P\", \"ID.IM-P\", \"ID.IM-P1\") is left to privacy-framework-1.0.core.id-valid, which checks it against the Privacy Framework 1.0 Core, so a community profile that selects Privacy Framework outcomes (the Genomic Data profile) does not get a CSF Core error for each of them. A CSF 1.1 identifier is reported with where NIST moved it, from the withdrawal records in the CSF 2.0 Reference Tool."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coreid-valid",
               "id": "csf-2.0.core.id-valid",
@@ -205,6 +218,105 @@
               },
               "shortDescription": {
                 "text": "Outcome text is the CSF 2.0 Core text word for word"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Privacy Framework ID exists in the Privacy Framework 1.0 Core. Source: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): Functions, Categories and Subcategories."
+              },
+              "help": {
+                "text": "Privacy Framework ID exists in the Privacy Framework 1.0 Core.\nSource: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): Functions, Categories and Subcategories.\nHow it is applied: Only IDs with the Privacy Framework shape (a Function code with \"-P\", such as \"ID-P\", a Category such as \"ID.IM-P\", or a Subcategory such as \"ID.IM-P1\") are checked here; every other ID is checked against the CSF 2.0 Core by csf-2.0.core.id-valid. The vendored snapshot (5 Functions, 18 Categories, 100 Subcategories) is built from NIST's Privacy Framework 1.0 CPRT export (reference/nist-privacy-framework-1.0/, scripts/build_privacy_framework.py). Privacy Framework rows are not CSF outcomes, so the SP 1353 prompt rules that apply to Function, Category or Subcategory rows skip them; rules that apply to every row (such as the Use Case 3 blank-cell check) still apply."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/privacy-framework-1.0.md#privacy-framework-10coreid-valid",
+              "id": "privacy-framework-1.0.core.id-valid",
+              "name": "privacy-framework-1.0.core.id-valid",
+              "properties": {
+                "check": "core_id_valid",
+                "layer": "baseline",
+                "profile": "privacy-framework-1.0",
+                "source": {
+                  "document": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0",
+                  "locator": "Privacy Framework Core (Appendix A): Functions, Categories and Subcategories",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.01162020"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "privacy-framework-1.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Privacy Framework ID exists in the Privacy Framework 1.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Outcome text matches the Privacy Framework 1.0 Core. Source: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements."
+              },
+              "help": {
+                "text": "Outcome text matches the Privacy Framework 1.0 Core.\nSource: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements.\nHow it is applied: The same comparison as csf-2.0.core.text-matches, against the Privacy Framework 1.0 Core text: texts are compared after lowercasing and collapsing whitespace, dashes and quotes, and a similarity under 90% is reported."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/privacy-framework-1.0.md#privacy-framework-10coretext-matches",
+              "id": "privacy-framework-1.0.core.text-matches",
+              "name": "privacy-framework-1.0.core.text-matches",
+              "properties": {
+                "check": "core_text_matches",
+                "layer": "baseline",
+                "profile": "privacy-framework-1.0",
+                "source": {
+                  "document": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0",
+                  "locator": "Privacy Framework Core (Appendix A): outcome statements",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.01162020"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "privacy-framework-1.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome text matches the Privacy Framework 1.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Outcome text is the Privacy Framework 1.0 Core text word for word. Source: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements."
+              },
+              "help": {
+                "text": "Outcome text is the Privacy Framework 1.0 Core text word for word.\nSource: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements.\nHow it is applied: The same comparison as csf-2.0.core.text-verbatim, against the Privacy Framework 1.0 Core text: outcome text at least 90% similar but not the same is reported, naming the words that differ."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/privacy-framework-1.0.md#privacy-framework-10coretext-verbatim",
+              "id": "privacy-framework-1.0.core.text-verbatim",
+              "name": "privacy-framework-1.0.core.text-verbatim",
+              "properties": {
+                "check": "core_text_matches",
+                "layer": "baseline",
+                "profile": "privacy-framework-1.0",
+                "source": {
+                  "document": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0",
+                  "locator": "Privacy Framework Core (Appendix A): outcome statements",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.01162020"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "privacy-framework-1.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome text is the Privacy Framework 1.0 Core text word for word"
               }
             },
             {
@@ -413,7 +525,7 @@
                 "text": "[Extension, not NIST guidance] Every outcome the community profile selects is in the Target Profile (column C yes). Source: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority."
               },
               "help": {
-                "text": "Every outcome the community profile selects is in the Target Profile (column C yes).\nSource: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority.\nQuote: \"Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…).\"\nHow it is applied: Extension, not NIST guidance: NIST's prompts do not mention community profiles, and the template does not say how a Target Profile must use one. The comparison is csf-verify's: it reads a community profile on NIST's draft template (--community-profile) and reports each outcome it selects that the Target Profile leaves out (no row, or column C not yes). An outcome is selected when its Priority is filled and is not \"No\" (the template's Yes/No example) or \"Not included\" (the Included/Not Included schema in NIST CSWP 32 ipd); when no row has a Priority, the file is read as a plain list and every outcome on it is selected. Outcome IDs that are not CSF 2.0 outcomes (for example Privacy Framework IDs) are named in one finding and not checked. A warning, because an organization may leave out a community outcome on purpose; column D should then say why. Nothing runs without --community-profile."
+                "text": "Every outcome the community profile selects is in the Target Profile (column C yes).\nSource: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority.\nQuote: \"Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…).\"\nHow it is applied: Extension, not NIST guidance: NIST's prompts do not mention community profiles, and the template does not say how a Target Profile must use one. The comparison is csf-verify's: it reads a community profile on NIST's draft template (--community-profile) and reports each outcome it selects that the Target Profile leaves out (no row, or column C not yes). An outcome is selected when its Priority is filled and is not \"No\" (the template's Yes/No example) or \"Not included\" (the Included/Not Included schema in NIST CSWP 32 ipd); when no row has a Priority, the file is read as a plain list and every outcome on it is selected. NIST Privacy Framework 1.0 outcomes (such as ID.IM-P1, which the Genomic Data profile selects) are checked the same way. Outcome IDs in neither catalog (such as CSF 1.1 IDs) are named in one finding and not checked. A warning, because an organization may leave out a community outcome on purpose; column D should then say why. Nothing runs without --community-profile."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3community-coverage",
               "id": "sp1353-ipd.uc3.community-coverage",

@@ -6,7 +6,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
-from csf_verify.core import Core, level_of
+from csf_verify.core import CATALOGS, CSF, Core, level_of, load_catalog
 from csf_verify.models import (
     FUNCTION_ORDER,
     SEVERITY_RANK,
@@ -63,6 +63,7 @@ class FindingView:
     rule: RuleInfo | None
     anchor: str
     doc_format: str = "workbook"
+    catalog: str = ""  # the catalog the outcome ID belongs to, as messages name it ("CSF 2.0")
 
     @property
     def document(self) -> bool:
@@ -166,6 +167,7 @@ class ReportView:
     rules: list[tuple[str, str]]
     analysis_level: int
     layer_counts: dict[str, int] = field(default_factory=dict)
+    catalogs: list[Core] = field(default_factory=list)  # other catalogs, from run.catalogs
 
     @property
     def document(self) -> bool:
@@ -289,24 +291,39 @@ def _worst(severities: list[str]) -> str | None:
     return min(severities, key=lambda s: SEVERITY_RANK[s]) if severities else None
 
 
+def run_catalogs(report: FindingsReport) -> list[Core]:
+    """The catalogs other than the CSF Core that the run checked against (``run.catalogs``),
+    matched to the packaged snapshots by SHA256."""
+    used = {c.sha256 for c in report.run.catalogs}
+    others = (load_catalog(name) for name in CATALOGS if name != CSF)
+    return [c for c in others if c.sha256 in used]
+
+
 def build_view(report: FindingsReport, core: Core) -> ReportView:
     names = {e.id: e.name for e in core.elements if e.level == "function"}
+    others = run_catalogs(report)
     views: list[FindingView] = []
     for n, f in enumerate(report.findings, start=1):
         oid = f.location.outcome_id or ""
         fn = oid[:2] if oid[:2] in FUNCTION_ORDER else ""
-        element = core.get(oid)
+        fn_name = names.get(fn, "Whole analysis" if not oid else "Unknown")
+        catalog = next((c for c in others if c.claims(oid)), core)
+        if catalog is not core:
+            # Outcomes of another catalog (Privacy Framework rows) form their own group.
+            fn, fn_name = catalog.name, "outcomes"
+        element = catalog.get(oid)
         views.append(
             FindingView(
                 f=f,
                 number=n,
                 function=fn or ANALYSIS_LEVEL,
-                function_name=names.get(fn, "Whole analysis" if not oid else "Unknown"),
+                function_name=fn_name,
                 category=oid[:5] if level_of(oid) in ("category", "subcategory") else "",
                 outcome_text=element.text if element else "",
                 rule=report.rules.get(f.rule_id),
                 anchor=f"finding-{f.id}",
                 doc_format=report.run.analysis.format,
+                catalog=catalog.name,
             )
         )
 
@@ -377,6 +394,7 @@ def build_view(report: FindingsReport, core: Core) -> ReportView:
     functions = [(fn, names.get(fn, fn)) for fn in FUNCTION_ORDER]
     if any(v.function == ANALYSIS_LEVEL for v in views):
         functions = [(ANALYSIS_LEVEL, "Whole analysis"), *functions]
+    functions += [(c.name, "outcomes") for c in others if any(v.function == c.name for v in views)]
     categories = sorted(
         {v.category for v in views if v.category}, key=lambda c: core_order.get(c, 10**6)
     )
@@ -392,4 +410,5 @@ def build_view(report: FindingsReport, core: Core) -> ReportView:
         rules=rules,
         analysis_level=sum(1 for v in views if v.function == ANALYSIS_LEVEL),
         layer_counts=dict(report.summary.by_layer),
+        catalogs=others,
     )

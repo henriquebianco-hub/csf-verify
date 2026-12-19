@@ -29,9 +29,11 @@ This does not show that every row is right, and it is not a compliance determina
 | --- | --- |
 | Tool | csf-verify 1.2.1 |
 | Use case | uc2 (full prompt) |
-| Profile | csf-2.0 0.2.0 (Baseline (NIST as written)) |
+| Profile | csf-2.0 0.3.0 (Baseline (NIST as written)) |
+| Profile | privacy-framework-1.0 0.1.0 (Baseline (NIST as written)) |
 | Profile | sp1353-ipd.uc2 0.2.0 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
+| Privacy Framework 1.0 Core | 1.0, SHA256 `c4be4a635e960d564415f9b0060824e9a9a17d9daae01d8dfbaed458b2129e5d` |
 
 | Input | File | SHA256 |
 | --- | --- | --- |

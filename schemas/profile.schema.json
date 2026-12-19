@@ -1386,14 +1386,27 @@
     },
     "params_core_id_valid": {
       "additionalProperties": false,
-      "description": "No parameters.",
-      "properties": {},
+      "description": "``catalog``: the catalog the IDs are checked against (``csf-2.0`` by default). For any other catalog, only IDs with that catalog's identifier shape are checked, so a CSF ID is never reported against it. ``leave_to``: other catalogs whose IDs (by their identifier shape) this rule leaves to their own rule.",
+      "properties": {
+        "catalog": {
+          "default": "csf-2.0",
+          "title": "Catalog",
+          "type": "string"
+        },
+        "leave_to": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Leave To",
+          "type": "array"
+        }
+      },
       "title": "P",
       "type": "object"
     },
     "params_core_text_matches": {
       "additionalProperties": false,
-      "description": "``column``: the column holding outcome text. A row is reported when the similarity (0-100) between the normalized texts is under ``threshold`` and at least ``floor``, so one rule can screen for large differences and another for any word changed. ``accepted``: other wordings of an outcome that count as a match (for example a NIST template's own wording), keyed by outcome ID.",
+      "description": "``column``: the column holding outcome text. A row is reported when the similarity (0-100) between the normalized texts is under ``threshold`` and at least ``floor``, so one rule can screen for large differences and another for any word changed. ``accepted``: other wordings of an outcome that count as a match (for example a NIST template's own wording), keyed by outcome ID. ``catalog``: the catalog whose outcomes are compared (``csf-2.0`` by default); rows whose ID is not in it are left alone.",
       "properties": {
         "accepted": {
           "additionalProperties": {
@@ -1404,6 +1417,11 @@
           },
           "title": "Accepted",
           "type": "object"
+        },
+        "catalog": {
+          "default": "csf-2.0",
+          "title": "Catalog",
+          "type": "string"
         },
         "column": {
           "default": "B",
@@ -1932,8 +1950,15 @@
     },
     "params_selection_covered": {
       "additionalProperties": false,
-      "description": "``column`` and ``values``: the analysis column, and the values one of which it must start with, for an outcome to count as included. ``id_headers``, ``priority_headers``, ``rationale_headers``, ``sheet``, ``not_selected`` and ``name_*``: where to read the selection file (see ``SelectionLayout``). ``label``: what messages call the selection file; ``target``: what they call the analysis. ``input``: the option that supplies the file, named when it is missing. ``max_listed``: how many unknown outcome IDs a message names.",
+      "description": "``column`` and ``values``: the analysis column, and the values one of which it must start with, for an outcome to count as included. ``id_headers``, ``priority_headers``, ``rationale_headers``, ``sheet``, ``not_selected`` and ``name_*``: where to read the selection file (see ``SelectionLayout``). ``label``: what messages call the selection file; ``target``: what they call the analysis. ``input``: the option that supplies the file, named when it is missing. ``max_listed``: how many unknown outcome IDs a message names. ``catalogs``: other catalogs (beside the CSF Core) whose outcomes the selection may hold and that are checked the same way, such as ``privacy-framework-1.0``.",
       "properties": {
+        "catalogs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Catalogs",
+          "type": "array"
+        },
         "column": {
           "title": "Column",
           "type": "string"

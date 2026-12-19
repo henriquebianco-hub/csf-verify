@@ -23,7 +23,9 @@ class P(Params):
     ``rationale_headers``, ``sheet``, ``not_selected`` and ``name_*``: where to read the selection
     file (see ``SelectionLayout``). ``label``: what messages call the selection file;
     ``target``: what they call the analysis. ``input``: the option that supplies the file, named
-    when it is missing. ``max_listed``: how many unknown outcome IDs a message names."""
+    when it is missing. ``max_listed``: how many unknown outcome IDs a message names.
+    ``catalogs``: other catalogs (beside the CSF Core) whose outcomes the selection may hold
+    and that are checked the same way, such as ``privacy-framework-1.0``."""
 
     column: str
     values: list[str]
@@ -39,6 +41,7 @@ class P(Params):
     target: str = "the analysis"
     input: str = "--community-profile"
     max_listed: int = 10
+    catalogs: list[str] = Field(default_factory=list)
 
 
 def _layout(p: P) -> SelectionLayout:
@@ -63,7 +66,8 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
     if ctx.community_profile is None:
         return []
     sel = read_selection(ctx.community_profile, _layout(p))
-    known = set(ctx.core.ids("all"))
+    catalogs = [ctx.core, *(ctx.catalog(name) for name in p.catalogs)]
+    known = {oid for c in catalogs for oid in c.ids("all")}
     rows: dict[str, Row] = {}
     for r in ctx.analysis.rows:
         rows.setdefault(r.outcome_id, r)
@@ -104,8 +108,9 @@ def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
         out.append(
             ctx.finding(
                 Location(sheet=ctx.analysis.sheet),
-                f"{len(unknown)} outcome ID(s) that {who} selects are not CSF "
-                f"{ctx.core.version} outcomes, so their coverage was not checked: "
+                f"{len(unknown)} outcome ID(s) that {who} selects are not "
+                f"{' or '.join(c.name for c in catalogs)} outcomes, so their coverage was not "
+                "checked: "
                 f"{listed}{more}.",
                 discriminator="unknown-ids",
             )

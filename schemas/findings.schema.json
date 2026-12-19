@@ -441,6 +441,13 @@
           "default": null,
           "title": "Analysis Variant"
         },
+        "catalogs": {
+          "items": {
+            "$ref": "#/$defs/CoreRef"
+          },
+          "title": "Catalogs",
+          "type": "array"
+        },
         "core": {
           "$ref": "#/$defs/CoreRef"
         },

@@ -12,7 +12,7 @@ This does not show that every row is right, and it is not a compliance determina
 
 ## Summary
 
-- Rows checked: 134 (sheet "Current and Target Profile")
+- Rows checked: 139 (sheet "Current and Target Profile")
 - Rows with an error: 0
 - Findings: 0
   - ✕ Error: 0
@@ -29,14 +29,16 @@ This does not show that every row is right, and it is not a compliance determina
 | --- | --- |
 | Tool | csf-verify 1.2.1 |
 | Use case | uc3 (full prompt) |
-| Profile | csf-2.0 0.2.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc3 0.2.0 (Baseline (NIST as written)) |
+| Profile | csf-2.0 0.3.0 (Baseline (NIST as written)) |
+| Profile | privacy-framework-1.0 0.1.0 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc3 0.3.0 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
+| Privacy Framework 1.0 Core | 1.0, SHA256 `c4be4a635e960d564415f9b0060824e9a9a17d9daae01d8dfbaed458b2129e5d` |
 
 | Input | File | SHA256 |
 | --- | --- | --- |
-| analysis | analysis-uc3-clean.xlsx | `023e78c3d9f228c6be072899fc56951efdcee295d6c18707f3d41639f6c505f9` |
-| community-profile | community-profile.xlsx | `3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c` |
+| analysis | analysis-uc3-clean.xlsx | `afaff74dda063e874d11b94bc058f474eb8cab0e8230ec306fad7ef70054788c` |
+| community-profile | community-profile.xlsx | `48807df53501d3c20a8c7e898cc2d0efaa7f4d18aa6cb27b1e0728b658083c56` |
 | org-config | csf-verify.org.yaml | `36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f` |
 | records | inventory.csv | `ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822` |
 | records | requirements.csv | `fb7737dab40cc5a73860d26704ed6feddf61bfd59ebb5605cafae914e1930818` |

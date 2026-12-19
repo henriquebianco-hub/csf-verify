@@ -60,6 +60,7 @@ def test_variant_selects_only_the_abbreviated_rules(use_case: str) -> None:
     assert result.report.run.prompt_variant == "abbreviated"
     assert [p.id for p in result.report.run.profiles] == [
         "csf-2.0",
+        "privacy-framework-1.0",
         f"sp1353-ipd-abbreviated.{use_case}",
     ]
     assert not any(f.rule_id.startswith("sp1353-ipd.") for f in result.report.findings)

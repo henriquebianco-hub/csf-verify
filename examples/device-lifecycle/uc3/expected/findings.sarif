@@ -5,7 +5,7 @@
       "artifacts": [
         {
           "hashes": {
-            "sha-256": "9879d9fda00843a6ef15037365cf06d3a1ee59d0c3cd950d9b4bfdea2cdb73a3"
+            "sha-256": "9a667a920e1e842770fe1f5ee118948716b349d414863bd5de32ecb5f39b4540"
           },
           "location": {
             "uri": "analysis-uc3.xlsx"
@@ -19,7 +19,7 @@
         },
         {
           "hashes": {
-            "sha-256": "3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c"
+            "sha-256": "48807df53501d3c20a8c7e898cc2d0efaa7f4d18aa6cb27b1e0728b658083c56"
           },
           "location": {
             "uri": "community-profile.xlsx"
@@ -82,6 +82,13 @@
         }
       ],
       "properties": {
+        "catalogs": [
+          {
+            "sha256": "c4be4a635e960d564415f9b0060824e9a9a17d9daae01d8dfbaed458b2129e5d",
+            "source": "NIST Privacy Framework Reference Tool (CPRT) export of PF_1_0_0",
+            "version": "1.0"
+          }
+        ],
         "core": {
           "sha256": "ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f",
           "source": "NIST CSF 2.0 Reference Tool (CPRT) export of CSF_2_0_0",
@@ -93,13 +100,19 @@
             "id": "csf-2.0",
             "layer": "baseline",
             "title": "CSF 2.0 Core identifiers and outcome text",
-            "version": "0.2.0"
+            "version": "0.3.0"
+          },
+          {
+            "id": "privacy-framework-1.0",
+            "layer": "baseline",
+            "title": "Privacy Framework 1.0 identifiers and outcome text",
+            "version": "0.1.0"
           },
           {
             "id": "sp1353-ipd.uc3",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)",
-            "version": "0.2.0"
+            "version": "0.3.0"
           }
         ],
         "promptVariant": "full",
@@ -139,7 +152,7 @@
             "sheet": "Assumptions & Evidence Gaps"
           },
           "ruleId": "sp1353-ipd.uc3.assumptions-sections",
-          "ruleIndex": 5
+          "ruleIndex": 8
         },
         {
           "level": "warning",
@@ -181,7 +194,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.l-low-when-unsourced",
-          "ruleIndex": 11
+          "ruleIndex": 14
         },
         {
           "level": "warning",
@@ -223,7 +236,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.untouched-columns",
-          "ruleIndex": 31
+          "ruleIndex": 34
         },
         {
           "level": "warning",
@@ -265,7 +278,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-imperative",
-          "ruleIndex": 17
+          "ruleIndex": 20
         },
         {
           "level": "error",
@@ -307,7 +320,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.c-values",
-          "ruleIndex": 7
+          "ruleIndex": 10
         },
         {
           "level": "error",
@@ -349,7 +362,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.q-citation-required",
-          "ruleIndex": 26
+          "ruleIndex": 29
         },
         {
           "level": "warning",
@@ -391,7 +404,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-word-limit",
-          "ruleIndex": 20
+          "ruleIndex": 23
         },
         {
           "level": "error",
@@ -433,7 +446,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-state",
-          "ruleIndex": 19
+          "ruleIndex": 22
         },
         {
           "level": "warning",
@@ -475,7 +488,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.p-role-titles",
-          "ruleIndex": 24
+          "ruleIndex": 27
         },
         {
           "level": "warning",
@@ -517,7 +530,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.p-role-titles",
-          "ruleIndex": 24
+          "ruleIndex": 27
         },
         {
           "level": "error",
@@ -556,7 +569,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.row-set",
-          "ruleIndex": 29
+          "ruleIndex": 32
         },
         {
           "level": "error",
@@ -598,7 +611,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-subcategory-blank",
-          "ruleIndex": 14
+          "ruleIndex": 17
         },
         {
           "level": "warning",
@@ -640,7 +653,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.q-citation-order",
-          "ruleIndex": 25
+          "ruleIndex": 28
         },
         {
           "level": "error",
@@ -682,7 +695,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.no-blank",
-          "ruleIndex": 21
+          "ruleIndex": 24
         },
         {
           "level": "error",
@@ -724,7 +737,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-no-citations",
-          "ruleIndex": 18
+          "ruleIndex": 21
         },
         {
           "level": "warning",
@@ -766,7 +779,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.q-citation-separator",
-          "ruleIndex": 27
+          "ruleIndex": 30
         },
         {
           "level": "error",
@@ -808,7 +821,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.mandatory-floor",
-          "ruleIndex": 16
+          "ruleIndex": 19
         },
         {
           "level": "error",
@@ -850,7 +863,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.records-agree",
-          "ruleIndex": 28
+          "ruleIndex": 31
         },
         {
           "level": "warning",
@@ -892,7 +905,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.o-word-limit",
-          "ruleIndex": 23
+          "ruleIndex": 26
         },
         {
           "level": "error",
@@ -934,7 +947,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.d-when-excluded",
-          "ruleIndex": 10
+          "ruleIndex": 13
         },
         {
           "level": "error",
@@ -976,7 +989,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-values",
-          "ruleIndex": 15
+          "ruleIndex": 18
         },
         {
           "level": "error",
@@ -1018,7 +1031,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.not-addressed-best-practice",
-          "ruleIndex": 22
+          "ruleIndex": 25
         },
         {
           "level": "warning",
@@ -1060,7 +1073,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.community-coverage",
-          "ruleIndex": 9
+          "ruleIndex": 12
         },
         {
           "level": "error",
@@ -1102,7 +1115,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.l-values",
-          "ruleIndex": 12
+          "ruleIndex": 15
         },
         {
           "level": "error",
@@ -1144,7 +1157,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-rollup-filled",
-          "ruleIndex": 13
+          "ruleIndex": 16
         },
         {
           "level": "warning",
@@ -1186,7 +1199,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.tone-terms",
-          "ruleIndex": 30
+          "ruleIndex": 33
         },
         {
           "level": "warning",
@@ -1228,7 +1241,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.best-practice-names-standard",
-          "ruleIndex": 6
+          "ruleIndex": 9
         },
         {
           "level": "error",
@@ -1270,7 +1283,172 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.assumptions-cover-best-practice",
+          "ruleIndex": 6
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "kind": "csfOutcome",
+                  "name": "ID.IM-P2"
+                },
+                {
+                  "kind": "cell",
+                  "name": "Current and Target Profile!B136"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "analysis-uc3.xlsx"
+                },
+                "region": {
+                  "startLine": 136
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Outcome text for ID.IM-P2 differs from the Privacy Framework 1.0 Core text (similarity 98%: 'recorded' for 'inventoried')."
+          },
+          "partialFingerprints": {
+            "csfVerifyFindingId/v1": "03d2e6300f3d"
+          },
+          "properties": {
+            "cell": "B136",
+            "evidence": "Owners or operators (e.g., the organization or third parties such as service providers, partners, customers, and developers) and their roles with respect to the systems/products/services and components (e.g., internal or external) that process data are recorded.",
+            "findingId": "03d2e6300f3d",
+            "layer": "baseline",
+            "outcomeId": "ID.IM-P2",
+            "sheet": "Current and Target Profile"
+          },
+          "ruleId": "privacy-framework-1.0.core.text-verbatim",
+          "ruleIndex": 5
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "kind": "csfOutcome",
+                  "name": "CT.DM-P1"
+                },
+                {
+                  "kind": "cell",
+                  "name": "Current and Target Profile!B137"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "analysis-uc3.xlsx"
+                },
+                "region": {
+                  "startLine": 137
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Outcome text for CT.DM-P1 differs from the Privacy Framework 1.0 Core text (similarity 48%: 'riders' for 'data elements'; 'see what is stored about them' for 'be accessed for review')."
+          },
+          "partialFingerprints": {
+            "csfVerifyFindingId/v1": "0398b5307822"
+          },
+          "properties": {
+            "cell": "B137",
+            "evidence": "Riders can see what is stored about them.",
+            "findingId": "0398b5307822",
+            "layer": "baseline",
+            "outcomeId": "CT.DM-P1",
+            "sheet": "Current and Target Profile"
+          },
+          "ruleId": "privacy-framework-1.0.core.text-matches",
+          "ruleIndex": 4
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "kind": "csfOutcome",
+                  "name": "PR.DS-P9"
+                },
+                {
+                  "kind": "cell",
+                  "name": "Current and Target Profile!A138"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "analysis-uc3.xlsx"
+                },
+                "region": {
+                  "startLine": 138
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "PR.DS-P9 looks like a Privacy Framework 1.0 identifier but is not in the Privacy Framework 1.0 Core (mistyped, or from another version)."
+          },
+          "partialFingerprints": {
+            "csfVerifyFindingId/v1": "12bad61f75e4"
+          },
+          "properties": {
+            "cell": "A138",
+            "evidence": "PR.DS-P9",
+            "findingId": "12bad61f75e4",
+            "layer": "baseline",
+            "outcomeId": "PR.DS-P9",
+            "sheet": "Current and Target Profile"
+          },
+          "ruleId": "privacy-framework-1.0.core.id-valid",
           "ruleIndex": 3
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "kind": "csfOutcome",
+                  "name": "CT.DP-P2"
+                },
+                {
+                  "kind": "sheet",
+                  "name": "Current and Target Profile"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "analysis-uc3.xlsx"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "[Extension, not NIST guidance] The community profile 'Connected Transit Fleet Community Profile (fictional)' selects CT.DP-P2 (priority Moderate), but the Target Profile has no row for it."
+          },
+          "partialFingerprints": {
+            "csfVerifyFindingId/v1": "493e0e919bd4"
+          },
+          "properties": {
+            "cell": null,
+            "evidence": "",
+            "findingId": "493e0e919bd4",
+            "layer": "extension",
+            "outcomeId": "CT.DP-P2",
+            "sheet": "Current and Target Profile"
+          },
+          "ruleId": "sp1353-ipd.uc3.community-coverage",
+          "ruleIndex": 12
         }
       ],
       "tool": {
@@ -1286,7 +1464,7 @@
                 "text": "Outcome ID exists in the CSF 2.0 Core. Source: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories."
               },
               "help": {
-                "text": "Outcome ID exists in the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories."
+                "text": "Outcome ID exists in the CSF 2.0 Core.\nSource: NIST Cybersecurity Framework (CSF) 2.0 Core, CSF 2.0 Core: Functions, Categories and Subcategories.\nHow it is applied: An ID with the NIST Privacy Framework shape (\"ID-P\", \"ID.IM-P\", \"ID.IM-P1\") is left to privacy-framework-1.0.core.id-valid, which checks it against the Privacy Framework 1.0 Core, so a community profile that selects Privacy Framework outcomes (the Genomic Data profile) does not get a CSF Core error for each of them. A CSF 1.1 identifier is reported with where NIST moved it, from the withdrawal records in the CSF 2.0 Reference Tool."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/csf-2.0.md#csf-20coreid-valid",
               "id": "csf-2.0.core.id-valid",
@@ -1372,6 +1550,105 @@
               },
               "shortDescription": {
                 "text": "Outcome text is the CSF 2.0 Core text word for word"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Privacy Framework ID exists in the Privacy Framework 1.0 Core. Source: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): Functions, Categories and Subcategories."
+              },
+              "help": {
+                "text": "Privacy Framework ID exists in the Privacy Framework 1.0 Core.\nSource: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): Functions, Categories and Subcategories.\nHow it is applied: Only IDs with the Privacy Framework shape (a Function code with \"-P\", such as \"ID-P\", a Category such as \"ID.IM-P\", or a Subcategory such as \"ID.IM-P1\") are checked here; every other ID is checked against the CSF 2.0 Core by csf-2.0.core.id-valid. The vendored snapshot (5 Functions, 18 Categories, 100 Subcategories) is built from NIST's Privacy Framework 1.0 CPRT export (reference/nist-privacy-framework-1.0/, scripts/build_privacy_framework.py). Privacy Framework rows are not CSF outcomes, so the SP 1353 prompt rules that apply to Function, Category or Subcategory rows skip them; rules that apply to every row (such as the Use Case 3 blank-cell check) still apply."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/privacy-framework-1.0.md#privacy-framework-10coreid-valid",
+              "id": "privacy-framework-1.0.core.id-valid",
+              "name": "privacy-framework-1.0.core.id-valid",
+              "properties": {
+                "check": "core_id_valid",
+                "layer": "baseline",
+                "profile": "privacy-framework-1.0",
+                "source": {
+                  "document": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0",
+                  "locator": "Privacy Framework Core (Appendix A): Functions, Categories and Subcategories",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.01162020"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "privacy-framework-1.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Privacy Framework ID exists in the Privacy Framework 1.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Outcome text matches the Privacy Framework 1.0 Core. Source: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements."
+              },
+              "help": {
+                "text": "Outcome text matches the Privacy Framework 1.0 Core.\nSource: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements.\nHow it is applied: The same comparison as csf-2.0.core.text-matches, against the Privacy Framework 1.0 Core text: texts are compared after lowercasing and collapsing whitespace, dashes and quotes, and a similarity under 90% is reported."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/privacy-framework-1.0.md#privacy-framework-10coretext-matches",
+              "id": "privacy-framework-1.0.core.text-matches",
+              "name": "privacy-framework-1.0.core.text-matches",
+              "properties": {
+                "check": "core_text_matches",
+                "layer": "baseline",
+                "profile": "privacy-framework-1.0",
+                "source": {
+                  "document": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0",
+                  "locator": "Privacy Framework Core (Appendix A): outcome statements",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.01162020"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "privacy-framework-1.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome text matches the Privacy Framework 1.0 Core"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Outcome text is the Privacy Framework 1.0 Core text word for word. Source: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements."
+              },
+              "help": {
+                "text": "Outcome text is the Privacy Framework 1.0 Core text word for word.\nSource: NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0, Privacy Framework Core (Appendix A): outcome statements.\nHow it is applied: The same comparison as csf-2.0.core.text-verbatim, against the Privacy Framework 1.0 Core text: outcome text at least 90% similar but not the same is reported, naming the words that differ."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/privacy-framework-1.0.md#privacy-framework-10coretext-verbatim",
+              "id": "privacy-framework-1.0.core.text-verbatim",
+              "name": "privacy-framework-1.0.core.text-verbatim",
+              "properties": {
+                "check": "core_text_matches",
+                "layer": "baseline",
+                "profile": "privacy-framework-1.0",
+                "source": {
+                  "document": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0",
+                  "locator": "Privacy Framework Core (Appendix A): outcome statements",
+                  "quote": "",
+                  "url": "https://doi.org/10.6028/NIST.CSWP.01162020"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "privacy-framework-1.0"
+                ]
+              },
+              "shortDescription": {
+                "text": "Outcome text is the Privacy Framework 1.0 Core text word for word"
               }
             },
             {
@@ -1580,7 +1857,7 @@
                 "text": "[Extension, not NIST guidance] Every outcome the community profile selects is in the Target Profile (column C yes). Source: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority."
               },
               "help": {
-                "text": "Every outcome the community profile selects is in the Target Profile (column C yes).\nSource: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority.\nQuote: \"Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…).\"\nHow it is applied: Extension, not NIST guidance: NIST's prompts do not mention community profiles, and the template does not say how a Target Profile must use one. The comparison is csf-verify's: it reads a community profile on NIST's draft template (--community-profile) and reports each outcome it selects that the Target Profile leaves out (no row, or column C not yes). An outcome is selected when its Priority is filled and is not \"No\" (the template's Yes/No example) or \"Not included\" (the Included/Not Included schema in NIST CSWP 32 ipd); when no row has a Priority, the file is read as a plain list and every outcome on it is selected. Outcome IDs that are not CSF 2.0 outcomes (for example Privacy Framework IDs) are named in one finding and not checked. A warning, because an organization may leave out a community outcome on purpose; column D should then say why. Nothing runs without --community-profile."
+                "text": "Every outcome the community profile selects is in the Target Profile (column C yes).\nSource: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority.\nQuote: \"Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…).\"\nHow it is applied: Extension, not NIST guidance: NIST's prompts do not mention community profiles, and the template does not say how a Target Profile must use one. The comparison is csf-verify's: it reads a community profile on NIST's draft template (--community-profile) and reports each outcome it selects that the Target Profile leaves out (no row, or column C not yes). An outcome is selected when its Priority is filled and is not \"No\" (the template's Yes/No example) or \"Not included\" (the Included/Not Included schema in NIST CSWP 32 ipd); when no row has a Priority, the file is read as a plain list and every outcome on it is selected. NIST Privacy Framework 1.0 outcomes (such as ID.IM-P1, which the Genomic Data profile selects) are checked the same way. Outcome IDs in neither catalog (such as CSF 1.1 IDs) are named in one finding and not checked. A warning, because an organization may leave out a community outcome on purpose; column D should then say why. Nothing runs without --community-profile."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3community-coverage",
               "id": "sp1353-ipd.uc3.community-coverage",

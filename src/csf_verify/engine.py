@@ -16,7 +16,7 @@ from csf_verify.ai.judge import PROMPT_VERSION, Judge
 from csf_verify.checks import registry
 from csf_verify.checks.context import CheckContext
 from csf_verify.config import OrgConfig, load_org_config_bytes
-from csf_verify.core import Core, load_core
+from csf_verify.core import CSF, Core, load_catalog, load_core
 from csf_verify.loaders import InputFile
 from csf_verify.loaders.analysis import load_analysis
 from csf_verify.loaders.document import load_document
@@ -40,6 +40,7 @@ from csf_verify.models import (
     RunInfo,
 )
 from csf_verify.profiles import (
+    ALWAYS_ON,
     RunProfile,
     baseline_profile_id,
     resolve,
@@ -83,12 +84,19 @@ def _known_inputs() -> dict[str, str]:
 SortKey = tuple[int, int, int, int, str, str, str]
 
 
-def sort_key(core: Core) -> Callable[[Finding], SortKey]:
+def sort_key(core: Core, others: tuple[Core, ...] = ()) -> Callable[[Finding], SortKey]:
+    """Findings in table order: by CSF Function, row, Core order. Outcomes of other catalogs
+    (Privacy Framework rows) come after the six CSF Functions, in their catalog's order."""
     order = {oid: i for i, oid in enumerate(core.ids())}
+    for other in others:
+        for oid in other.ids():
+            order.setdefault(oid, len(order))
 
     def key(f: Finding) -> SortKey:
         oid = f.location.outcome_id or ""
         fn = FUNCTION_ORDER.index(oid[:2]) if oid[:2] in FUNCTION_ORDER else -1
+        if any(o.claims(oid) for o in others):
+            fn = len(FUNCTION_ORDER)
         if not oid:
             fn = -1
         return (
@@ -150,8 +158,20 @@ def variant_notice(variant: str) -> str:
     )
 
 
-def ids_only_notice(found: int) -> str:
-    """The report's note for a "CSF identifiers only" run."""
+def catalogs_used(profile: RunProfile) -> tuple[Core, ...]:
+    """The catalogs other than the CSF Core that the run's rules name in their params."""
+    names: set[str] = set()
+    for rule in profile.rules:
+        params = rule.spec.params
+        for key in ("catalog", "catalogs", "leave_to"):
+            value = params.get(key)
+            names.update([value] if isinstance(value, str) else value or [])
+    return tuple(load_catalog(n) for n in sorted(names - {CSF}))
+
+
+def ids_only_notice(found: int, also: tuple[Core, ...] = ()) -> str:
+    """The report's note for a "CSF identifiers only" run. ``also``: other catalogs that some
+    of the identifiers found belong to (the Privacy Framework 1.0 Core)."""
     if found == 0:
         return (
             "CSF identifiers only: no CSF outcome identifier was found in the file, so nothing "
@@ -164,7 +184,8 @@ def ids_only_notice(found: int) -> str:
     )
     return (
         f"CSF identifiers only: {mentions} found in the file and checked against the CSF 2.0 "
-        "Core. Nothing else was checked: not ratings, citations or outcome text, and no SP 1353 "
+        f"Core{''.join(f' (and {c.name} identifiers against the {c.name} Core)' for c in also)}. "
+        "Nothing else was checked: not ratings, citations or outcome text, and no SP 1353 "
         "prompt rules, because the file did not come from an SP 1353 prompt."
     )
 
@@ -173,12 +194,13 @@ def run(inputs: RunInputs) -> RunResult:
     core = load_core()
     org = load_org_config_bytes(inputs.org_config.data) if inputs.org_config else OrgConfig()
     profile_ids = [
-        "csf-2.0",
+        *ALWAYS_ON,
         baseline_profile_id(inputs.use_case, inputs.prompt_variant),
         *inputs.extra_profiles,
         *([f"ai-advisory.{inputs.use_case}"] if inputs.judge is not None else []),
     ]
     profile = resolve(profile_ids)
+    others = catalogs_used(profile)
     if org.citations is not None:
         profile = with_citation_overrides(profile, org.citations.patterns)
 
@@ -231,7 +253,7 @@ def run(inputs: RunInputs) -> RunResult:
                     partial=all(m.partial for m in missing),
                 )
             )
-    findings = _unique(sorted(findings, key=sort_key(core)))
+    findings = _unique(sorted(findings, key=sort_key(core, others)))
 
     files: list[tuple[str, InputFile]] = [("analysis", inputs.analysis)]
     for role, f in (
@@ -256,7 +278,8 @@ def run(inputs: RunInputs) -> RunResult:
     if analysis.variant:
         notices.insert(0, variant_notice(analysis.variant))
     if profile.layout.format == "scan":
-        notices.insert(0, ids_only_notice(len(analysis.rows)))
+        also = tuple(c for c in others if any(c.claims(r.outcome_id) for r in analysis.rows))
+        notices.insert(0, ids_only_notice(len(analysis.rows), also))
 
     by_sev = Counter(f.severity for f in findings)
     by_layer = Counter(f.layer for f in findings)
@@ -267,6 +290,7 @@ def run(inputs: RunInputs) -> RunResult:
             prompt_variant=profile.prompt_variant,
             profiles=[p.ref() for p in profile.profiles],
             core=CoreRef(version=core.version, sha256=core.sha256, source=core.source),
+            catalogs=[CoreRef(version=c.version, sha256=c.sha256, source=c.source) for c in others],
             inputs=input_refs,
             analysis=AnalysisSummary(
                 sheet=analysis.sheet,

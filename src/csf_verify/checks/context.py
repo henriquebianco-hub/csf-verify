@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict
 
 from csf_verify.ai.judge import Judge
 from csf_verify.config import OrgConfig
-from csf_verify.core import Core, level_of
+from csf_verify.core import CSF, Core, level_of, load_catalog
 from csf_verify.loaders import InputFile
 from csf_verify.models import (
     Analysis,
@@ -67,6 +67,11 @@ class CheckContext:
 
     def for_rule(self, rule: ResolvedRule) -> CheckContext:
         return replace(self, rule=rule)
+
+    def catalog(self, name: str) -> Core:
+        """The catalog a rule names: the run's CSF Core for ``csf-2.0``, else a packaged
+        snapshot (``privacy-framework-1.0``)."""
+        return self.core if name == CSF else load_catalog(name)
 
     # --- helpers for checks ---------------------------------------------------------------
 

@@ -101,12 +101,37 @@ def test_a_list_without_priorities_selects_every_outcome() -> None:
 
 
 def test_ids_outside_the_core_are_named_once() -> None:
-    cp = _csv("CSF 2.0 Core,Priority\nID.IM-P1,High\nGV.OC-01,High\nPR.AC-01,High\n")
+    cp = _csv("CSF 2.0 Core,Priority\nID.IM-P99,High\nGV.OC-01,High\nPR.AC-01,High\n")
     found = _run(cp)
     assert len(found) == 1
     assert found[0].location.outcome_id is None
     assert "2 outcome ID(s)" in found[0].message
-    assert "ID.IM-P1, PR.AC-01" in found[0].message
+    assert "not CSF 2.0 or Privacy Framework 1.0 outcomes" in found[0].message
+    assert "ID.IM-P99, PR.AC-01" in found[0].message
+
+
+def test_privacy_framework_outcomes_are_checked_like_csf_outcomes() -> None:
+    """v1.3 (known limitation F14): the Genomic Data profile selects Privacy Framework 1.0
+    outcomes; the Target Profile must include them like CSF outcomes."""
+    target = analysis(
+        [
+            row("GV.OC-01", 4, C="yes"),
+            row("ID.IM-P1", 140, C="yes"),
+            row("ID.IM-P2", 141, C="no"),
+        ]
+    )
+    cp = _csv("CSF 2.0 Core,Priority\nGV.OC-01,High\nID.IM-P1,High\nID.IM-P2,High\nCT.DM-P1,Low\n")
+    found = run_check(ctx(target, community_profile=cp), "selection_covered", PARAMS)
+    assert [f.location.outcome_id for f in found] == ["ID.IM-P2", "CT.DM-P1"]
+    assert "Column C says 'no'" in found[0].message
+    assert "has no row for it" in found[1].message
+
+
+def test_without_the_catalog_privacy_framework_ids_are_unknown() -> None:
+    params = {k: v for k, v in PARAMS.items() if k != "catalogs"}
+    cp = _csv("CSF 2.0 Core,Priority\nID.IM-P1,High\nGV.OC-01,High\n")
+    found = run_check(ctx(TARGET, community_profile=cp), "selection_covered", params)
+    assert len(found) == 1 and "ID.IM-P1" in found[0].message
 
 
 def test_header_names_match_at_the_start_ignoring_case_and_spacing() -> None:

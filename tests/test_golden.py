@@ -14,7 +14,7 @@ from csf_verify.cli import FORMATS, app, write_reports
 from csf_verify.engine import RunInputs, run
 from csf_verify.examples import clean_example_inputs, demo_inputs
 from csf_verify.loaders import InputFile
-from csf_verify.profiles import resolve
+from csf_verify.profiles import load_profile, resolve
 from tests.conftest import EXAMPLE, HALVERSTON, NIST_TEMPLATE
 from tests.helpers import same_output
 
@@ -206,7 +206,8 @@ def test_uc3_report_names_the_run_and_avoids_verdicts() -> None:
     data = json.loads((UC3_EXPECTED / "findings.json").read_text("utf-8"))
     html = (UC3_EXPECTED / "report.html").read_text("utf-8")
     assert data["run"]["use_case"] == "uc3"
-    assert data["run"]["analysis"]["rows_checked"] == 133  # one Category row is planted missing
+    # 134 CSF rows with one Category row planted missing, and 4 Privacy Framework rows.
+    assert data["run"]["analysis"]["rows_checked"] == 137
     for p in data["run"]["profiles"]:
         assert p["id"] in html and p["version"] in html
     for i in data["run"]["inputs"]:
@@ -229,6 +230,12 @@ def test_every_uc3_rule_fires_on_the_examples() -> None:
         r.spec.id for r in resolve(["csf-2.0", "sp1353-ipd.uc3"]).rules if ".uc3." in r.spec.id
     }
     assert rules - fired == set()
+
+
+def test_every_privacy_framework_rule_fires_on_the_uc3_example() -> None:
+    fired = {f.rule_id for f in run(demo_inputs(use_case="uc3")).report.findings}
+    rules = {r.id for r in load_profile("privacy-framework-1.0").rules}
+    assert rules and rules - fired == set()
 
 
 UC3_PLANTED = [
@@ -259,6 +266,11 @@ UC3_PLANTED = [
     ("DE.CM-06", "community-coverage"),
     ("PR.DS-11", "q-citation-separator"),
     ("GV.OC-01", "l-low-when-unsourced"),
+    # Privacy Framework 1.0 rows (v1.3), after the CSF rows.
+    ("PR.DS-P9", "privacy-framework-1.0.core.id-valid"),
+    ("CT.DM-P1", "privacy-framework-1.0.core.text-matches"),
+    ("ID.IM-P2", "privacy-framework-1.0.core.text-verbatim"),
+    ("CT.DP-P2", "community-coverage"),
 ]
 
 
@@ -283,7 +295,8 @@ def test_clean_examples_have_zero_findings_and_match_expected(
     report = run(inputs).report
     assert report.findings == []
     assert report.run.not_run == []
-    assert report.run.analysis.rows_checked == 134
+    # The UC3 example adds 5 Privacy Framework 1.0 rows that its community profile selects.
+    assert report.run.analysis.rows_checked == {"uc2": 134, "uc3": 139}[use_case]
     written = write_reports(report, tmp_path, list(FORMATS), inputs.analysis)
     expected = CLEAN / f"expected-{use_case}"
     for path in written:

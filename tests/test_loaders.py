@@ -97,6 +97,10 @@ def test_id_from_another_catalog_is_not_read_as_a_csf_id() -> None:
     # Privacy Framework outcomes start like CSF Categories; they must be kept whole.
     assert parse_outcome_id("ID.IM-P1") == "ID.IM-P1"
     assert parse_outcome_id("GV.RM-P2: Risk tolerance") == "GV.RM-P2"
+    # Privacy Framework Functions and Categories too.
+    assert parse_outcome_id("ID-P: Identify-P") == "ID-P"
+    assert parse_outcome_id("ID.IM-P Inventory and Mapping") == "ID.IM-P"
+    assert parse_outcome_id("ID-Protect") == "ID-Protect"
     assert parse_outcome_id("PR.AA-99") == "PR.AA-99"
     assert parse_outcome_id("PR.AA-1") == "PR.AA-1"
     assert parse_outcome_id("GV.OC-01 Organizational context") == "GV.OC-01"
@@ -107,16 +111,25 @@ def test_id_from_another_catalog_is_not_read_as_a_csf_id() -> None:
     assert parse_outcome_id("GV.OC-01x") == "GV.OC-01x"
 
 
-def test_privacy_framework_row_is_reported_as_not_a_csf_id() -> None:
+def test_privacy_framework_row_is_left_to_the_privacy_framework_catalog() -> None:
     from tests.helpers import ctx, run_check
 
     data = (
         "A,G,H\n"
         "GV.OC-01,Policy [POL-A §1].,Strength — ok [INT-X].\n"
         "ID.IM-P1,Policy [POL-A §1].,Strength — ok [INT-X].\n"
+        "ID.IM-P9,Policy [POL-A §1].,Strength — ok [INT-X].\n"
     ).encode()
     a = load_analysis(InputFile("out.csv", data), LAYOUT, CITATIONS)
-    assert [r.outcome_id for r in a.rows] == ["GV.OC-01", "ID.IM-P1"]
+    assert [r.outcome_id for r in a.rows] == ["GV.OC-01", "ID.IM-P1", "ID.IM-P9"]
+    # Against the CSF Core alone, both are reported as not CSF identifiers.
     found = run_check(ctx(a), "core_id_valid")
-    assert len(found) == 1 and found[0].location.outcome_id == "ID.IM-P1"
+    assert [f.location.outcome_id for f in found] == ["ID.IM-P1", "ID.IM-P9"]
     assert "not a CSF outcome identifier" in found[0].message
+    # As the profiles run it: the CSF rule leaves them to the Privacy Framework rule, which
+    # accepts ID.IM-P1 and reports ID.IM-P9.
+    pf = "privacy-framework-1.0"
+    assert run_check(ctx(a), "core_id_valid", {"leave_to": [pf]}) == []
+    found = run_check(ctx(a), "core_id_valid", {"catalog": pf})
+    assert [f.location.outcome_id for f in found] == ["ID.IM-P9"]
+    assert "not in the Privacy Framework 1.0 Core" in found[0].message

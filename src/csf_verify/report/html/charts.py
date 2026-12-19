@@ -190,15 +190,18 @@ def top_rules(bars: list[RuleBar]) -> Markup:
         y = 10 + i * row_h
         title = b.title if len(b.title) <= 60 else b.title[:57] + "…"
         noun = "finding" if b.count == 1 else "findings"
+        # The accessible name holds the visible text (title, symbol, count): the info symbol "i"
+        # is a letter, so leaving it out fails axe's label-content-name-mismatch.
+        symbol = SEVERITY_SYMBOL[b.severity]
         w = max(round(width * b.count / top), 2)
         parts.append(
             f'<g class="bar" data-filter-key="rule" data-filter-value="{_t(b.rule_id)}" '
-            f'aria-label="{_t(title)} {b.count} {noun}, rule {_t(b.rule_id)}">'
+            f'aria-label="{_t(title)} {symbol} {b.count} {noun}, rule {_t(b.rule_id)}">'
             f'<text x="0" y="{y + 17}" font-size="12" fill="{INK}" class="ink">{_t(title)}</text>'
             f'<rect x="{left}" y="{y + 4}" width="{w}" height="18" fill="{FILL[b.severity]}" '
             f'stroke="{MUTED}" stroke-width="0.5" class="line"/>'
             f'<text x="{left + w + 8}" y="{y + 17}" font-size="12" fill="{INK}" class="ink">'
-            f"{SEVERITY_SYMBOL[b.severity]} {b.count}</text></g>"
+            f"{symbol} {b.count}</text></g>"
         )
     parts.append("</svg>")
     return Markup("".join(parts))
