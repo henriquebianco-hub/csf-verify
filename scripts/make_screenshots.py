@@ -5,7 +5,9 @@
 
 Writes docs/images/report-light.png, report-dark.png and report-finding.png from the example
 report, and app-check.png and app-report.png from the browser page as it opens and after
-checking the Use Case 2 example. Network access is blocked, as in the browser tests, so the
+checking the Use Case 2 example, then docs/images/screenshots.json, which records what they
+were taken from (a test fails when the version, the page or the example report has changed
+since). Network access is blocked, as in the browser tests, so the
 images show exactly what a reviewer sees.
 
 The page is the one ``csf-verify ui`` builds. Only its worker is replaced, by one that answers
@@ -23,6 +25,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import Browser, expect, sync_playwright
+from screenshot_stamp import write as write_stamp
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = (ROOT / "examples" / "device-lifecycle" / "expected" / "report.html").resolve()
@@ -146,6 +149,8 @@ def main() -> None:
         browser.close()
     for name in IMAGES:
         print(f"wrote {(OUT / name).relative_to(ROOT)}")
+    write_stamp()
+    print("wrote docs/images/screenshots.json")
 
 
 if __name__ == "__main__":

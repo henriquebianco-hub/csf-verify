@@ -1,6 +1,6 @@
 [project]
 name = "csf-verify"
-version = "1.2.1"
+dynamic = ["version"]
 description = "Check AI-generated NIST CSF 2.0 analyses with checks derived from NIST SP 1353's use cases, the CSF 2.0 Core and your own records."
 readme = "README.md"
 license = "Apache-2.0"
@@ -60,6 +60,15 @@ dev = [
 [build-system]
 requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
+
+[tool.hatch.version]
+# The one place the version is written: src/csf_verify/__init__.py. Change it with
+# scripts/bump_version.py, which also updates the other files that name the release.
+path = "src/csf_verify/__init__.py"
+
+[tool.uv]
+# Reinstall the editable package when the version changes, so its metadata follows.
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/csf_verify/__init__.py" }]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/csf_verify"]

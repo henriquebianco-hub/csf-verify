@@ -57,7 +57,7 @@ body:
     attributes:
       label: csf-verify version
       description: "`csf-verify --version`, or the version at the top of the browser page. Also in bug-report.json."
-      placeholder: "1.2.1"
+      placeholder: "X.Y.Z"
   - type: checkboxes
     id: privacy
     attributes:

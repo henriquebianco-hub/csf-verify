@@ -47,12 +47,17 @@ is the summary; this page is the working list. Tick an item in the PR that ships
 
 Steps that cannot be undone are marked **(irreversible)**.
 
-1. [ ] Release PR: version in `pyproject.toml` and `src/csf_verify/__init__.py`, the CHANGELOG
-   section dated, the README roadmap and this page updated.
+1. [ ] Release PR: `uv run python scripts/bump_version.py X.Y.Z`. It sets the version (written
+   only in `src/csf_verify/__init__.py`), dates the CHANGELOG section, updates `CITATION.cff` and
+   the milestone row in the technical design, and regenerates the golden files and screenshots.
+   Then update the README roadmap and this page by hand. CI fails if any of these still names
+   the previous release (`tests/regressions/test_release_metadata.py`).
 2. [ ] CI green on the release PR: Linux on Python 3.11 to 3.13, macOS, Windows, browser, docs,
    and the release job (wheel smoke test and the sdist's own tests).
 3. [ ] Merge, then `gh release create vX.Y.Z --notes-file <notes>` from the CHANGELOG section.
-   This publishes the documentation site and the browser page (`/app/`).
+   This publishes the documentation site and the browser page (`/app/`) from the tag; the
+   **Docs site** run fails if the tag is not the package's version, or if the live page does not
+   report the new version within 15 minutes.
 4. [ ] Open the site and `/app/`; run the demo in the page.
 5. [ ] **(irreversible)** Actions > Publish to PyPI > Run workflow with the tag. It checks the tag
    against the version, runs the tests, builds and uploads. A version number can never be reused.

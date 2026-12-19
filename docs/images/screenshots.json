@@ -1,0 +1,11 @@
+{
+  "version": "1.2.1",
+  "inputs": [
+    "src/csf_verify/web/static/index.html",
+    "src/csf_verify/web/static/app.css",
+    "src/csf_verify/web/static/app.js",
+    "examples/device-lifecycle/expected/report.html",
+    "scripts/make_screenshots.py"
+  ],
+  "sha256": "48de9c9847d42c2b78850f0d78118c07fa0551d622cdb56c4b33e8be77547583"
+}

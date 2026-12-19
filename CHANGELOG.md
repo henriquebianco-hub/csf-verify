@@ -30,6 +30,15 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Changed
 
+- **Releases can no longer leave the docs site, page or docs on an older version.** The version
+  is written in one place, `src/csf_verify/__init__.py` (`pyproject.toml` reads it).
+  `scripts/bump_version.py X.Y.Z` dates the changelog, updates `CITATION.cff` and the milestone
+  row, and regenerates the golden files and the screenshots. A test fails while any of these, the
+  README roadmap or the release checklist still names an older release, and while the
+  screenshots were taken from another version, page or example report
+  (`docs/images/screenshots.json`). The docs site is built from the release tag (by hand: the
+  latest release, never main), stops if the tag is not the package version, and after deploying
+  checks that the live page reports it.
 - `csf-2.0.core.id-valid` (profile `csf-2.0`, now 0.3.0) leaves IDs with the Privacy Framework
   shape to `privacy-framework-1.0.core.id-valid`. Rows from any other catalog (an organization's
   own, CSA CCM, CRI) are still CSF Core ID errors.
