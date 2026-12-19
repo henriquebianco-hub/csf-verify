@@ -30,22 +30,28 @@ while the launcher installs csf-verify into a `.venv-ui` folder inside the csf-v
 
 ## Check your analysis
 
-1. Choose the use case (Governance Review, Current State Profile or Target State Profile) and the
-   NIST prompt the analysis was made with.
-2. Choose the AI-generated analysis. This is the only required file.
-3. Add your other files: source documents, organization config, source register, risk register
-   and records. The page shows only the fields that apply to the use case you chose. Each file
-   you add turns on more checks; the report lists any check that could not run and which file it
-   needed. [Prepare your inputs](inputs.md) describes each one.
-4. Select **Run the checks**.
+1. **Pick the SP 1353 use case** your analysis follows: Governance Review (Use Case 1),
+   Current State Profile (Use Case 2) or Target State Profile (Use Case 3). Each card says what
+   kind of file the analysis is. Below the cards, choose the NIST prompt the AI was given (keep
+   the full prompt if you are not sure).
+2. **Add your own files.** Drop the AI-generated analysis on the large box, or select
+   **choose a file**. It is the only required file. Under **Optional: more files, more checks**,
+   each row says which checks a file turns on; select **Add file** or drop the file on the row.
+   The page shows only the rows that apply to the use case you chose, and lists the files you
+   picked, each with a button to take it out again. The report lists any check that could not
+   run and which file it needed. [Prepare your inputs](inputs.md) describes each one.
+3. Select **Run the checks**. The line beside the button says what will be checked.
 
-The report appears below the form, with links to download it as HTML or Markdown, the findings as
-JSON or SARIF, and for a workbook the annotated copy. They are the same files the command line
-writes. If a result looks wrong, or the check stops with an error, **Download a bug report** under
-the status line gives a summary to attach to an issue, with no text from your files (see
-[Reporting a problem](reporting-a-problem.md)). To see what a result looks like first, select **Load the example files for this use case (a demo)**: it puts the fictional example's files in
-the file boxes, so you can see what goes where, and **Run the checks** then checks them like
-any other files.
+The report appears below the form, with buttons to download it as HTML or Markdown, the findings
+as JSON or SARIF, and for a workbook the annotated copy. They are the same files the command line
+writes. **Check another analysis** clears the files and takes you back to step 1. If a result
+looks wrong, or the check stops with an error, **Download a bug report** under the status line
+gives a summary to attach to an issue, with no text from your files (see
+[Reporting a problem](reporting-a-problem.md)).
+
+**No files at hand?** In step 2, **Fill in example files** puts the fictional example's files for
+the chosen use case in the boxes, so you can see what goes where. It is only a demo: **Run the
+checks** then checks them like any other files.
 
 ## Good to know
 

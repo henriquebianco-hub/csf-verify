@@ -10,95 +10,192 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the form</a>
-<header>
-  <p class="eyebrow">csf-verify <span id="version"></span></p>
+
+<div class="topbar">
+  <p class="brand">csf-verify <span id="version"></span></p>
+  <p class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z" fill="currentColor"/></svg>
+    Your files never leave this browser tab</p>
+</div>
+
+<header class="hero">
   <h1>Check an AI-generated CSF 2.0 analysis made with an SP 1353 prompt</h1>
-  <p class="lede">Choose the SP 1353 use case your analysis follows, pick your own files, then select <strong>Run the checks</strong>.
-    Everything runs inside this browser tab: <strong>your files are not uploaded anywhere.</strong></p>
+  <p class="lede">Did an AI write a CSF 2.0 analysis for you with one of the prompts in NIST SP 1353?
+    Check it here against those prompts, the CSF 2.0 Core and your own documents, and get a report
+    for the person who reviews it. Nothing is uploaded: the checks run inside this tab.</p>
+  <ol class="howto" aria-label="How it works">
+    <li><span class="num" aria-hidden="true">1</span> Pick the SP 1353 use case</li>
+    <li><span class="num" aria-hidden="true">2</span> Add your own files</li>
+    <li><span class="num" aria-hidden="true">3</span> Run the checks and read the report</li>
+  </ol>
 </header>
 
 <main id="main">
-  <div id="status" class="status" role="status" aria-live="polite">Loading the checker (Python in your browser). The first time takes about half a minute.</div>
+  <div id="status" class="status loading" role="status" aria-live="polite">Loading the checker (Python in your browser). The first time takes about half a minute.</div>
   <p id="bug" class="bug" hidden>Think csf-verify got this wrong? <a id="bug-link" href="#" download="bug-report.json">Download a bug report</a>
     (it holds the rule IDs, cells and shape of your files, never their text: open it to check)
     and attach it to an issue as described under "Reporting a problem" in the csf-verify user guide.</p>
 
   <form id="form" novalidate>
-    <fieldset>
-      <legend>1. Which SP 1353 use case does your analysis follow?</legend>
-      <p class="hint">csf-verify reads the three outputs NIST's draft SP 1353 describes. Other CSF formats, such as a free-form gap analysis, are not supported yet.</p>
-      <div class="choices">
-        <label><input type="radio" name="use_case" value="uc1"> <span><strong>Use Case 1</strong>: Governance Review (a Word or Markdown report)</span></label>
-        <label><input type="radio" name="use_case" value="uc2" checked> <span><strong>Use Case 2</strong>: Current State Profile (a workbook)</span></label>
-        <label><input type="radio" name="use_case" value="uc3"> <span><strong>Use Case 3</strong>: Target State Profile (a workbook)</span></label>
+    <section class="step" aria-labelledby="step1-h">
+      <h2 id="step1-h"><span class="num" aria-hidden="true">1</span> Which SP 1353 use case does your analysis follow?</h2>
+      <p class="hint">These are the three kinds of analysis NIST's draft SP 1353 describes, not demos:
+        you add your own files in step 2. Other CSF formats, such as a free-form gap analysis, are
+        not supported yet.</p>
+      <fieldset class="cards">
+        <legend class="sr-only">SP 1353 use case</legend>
+        <label class="card">
+          <input type="radio" name="use_case" value="uc1">
+          <span class="card-tag">Use Case 1</span>
+          <span class="card-title">Governance Review</span>
+          <span class="card-text">A written review of how your governance (the CSF GV Function) holds up, with a status per Category.</span>
+          <span class="card-format">Word or Markdown report</span>
+        </label>
+        <label class="card">
+          <input type="radio" name="use_case" value="uc2" checked>
+          <span class="card-tag">Use Case 2</span>
+          <span class="card-title">Current State Profile</span>
+          <span class="card-text">Where your organization stands today on each CSF 2.0 outcome, with evidence.</span>
+          <span class="card-format">Workbook on NIST's Profile template</span>
+        </label>
+        <label class="card">
+          <input type="radio" name="use_case" value="uc3">
+          <span class="card-tag">Use Case 3</span>
+          <span class="card-title">Target State Profile</span>
+          <span class="card-text">The outcomes your organization aims for, with priorities and the requirements behind them.</span>
+          <span class="card-format">Workbook on NIST's Profile template</span>
+        </label>
+      </fieldset>
+      <div class="variant">
+        <label for="prompt_variant">Prompt the AI was given</label>
+        <select id="prompt_variant" name="prompt_variant" aria-describedby="variant-hint">
+          <option value="full" selected>NIST's full prompt (the "Full Prompt.txt" files)</option>
+          <option value="abbreviated">The short slide prompt printed in the SP 1353 PDF</option>
+        </select>
+        <p class="hint" id="variant-hint">Not sure? Keep the full prompt; it is the one in NIST's download files.</p>
       </div>
-      <label class="inline" for="prompt_variant">Made with NIST's</label>
-      <select id="prompt_variant" name="prompt_variant">
-        <option value="full" selected>full prompt (the "Full Prompt.txt" files)</option>
-        <option value="abbreviated">short slide prompt from the SP 1353 PDF</option>
-      </select>
-    </fieldset>
+    </section>
 
-    <fieldset>
-      <legend>2. Your files</legend>
-      <p class="hint">Pick your own files here. Only the analysis is required. Each extra file turns on more checks; the report lists any check that could not run.</p>
-      <div class="file">
-        <label for="analysis">AI-generated analysis <span class="req">(required)</span></label>
-        <input type="file" id="analysis" name="analysis" accept=".xlsx,.xlsm,.csv,.docx,.md,.markdown,.txt" aria-describedby="analysis-hint" required>
-        <p class="hint" id="analysis-hint" data-uc="uc1">Use Case 1: the report as .docx or .md.</p>
-        <p class="hint" id="analysis-hint-table" data-uc="uc2 uc3">An .xlsx (or .csv) on NIST's Organizational Profile template.</p>
+    <section class="step" aria-labelledby="step2-h">
+      <div class="step-head">
+        <div>
+          <h2 id="step2-h"><span class="num" aria-hidden="true">2</span> Add your files</h2>
+          <p class="hint">Pick your own files here. Only the analysis is required. Your files are opened in this browser tab and never uploaded.</p>
+        </div>
+        <div class="demo">
+          <p>No files at hand? See how it works first.</p>
+          <button type="button" id="example" class="secondary" disabled>Fill in example files</button>
+          <p class="demo-note">A fictional analysis with mistakes planted on purpose, for the use case picked above.</p>
+        </div>
       </div>
-      <div class="file">
-        <label for="sources">Source documents</label>
-        <input type="file" id="sources" name="sources" multiple aria-describedby="sources-hint">
-        <p class="hint" id="sources-hint">Policies, standards, risk register and so on (Markdown, text, CSV, Excel, Word, PDF). Select several at once.</p>
+
+      <div class="drop main-drop" data-role="analysis">
+        <input type="file" id="analysis" name="analysis" class="sr-only" accept=".xlsx,.xlsm,.csv,.docx,.md,.markdown,.txt" aria-describedby="analysis-hint analysis-hint-table analysis-chosen" required>
+        <label for="analysis" class="drop-label">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 13h8v2H8v-2zm0 4h8v2H8v-2z" fill="currentColor"/></svg>
+          <span class="drop-title">The AI-generated analysis <span class="req">(required)</span></span>
+          <span class="drop-cta">Drop the file here, or <span class="fake-link">choose a file</span></span>
+          <span class="hint" id="analysis-hint" data-uc="uc1">Use Case 1: the report as .docx or .md.</span>
+          <span class="hint" id="analysis-hint-table" data-uc="uc2 uc3">An .xlsx (or .csv) on NIST's Organizational Profile template.</span>
+        </label>
+        <ul class="chosen" id="analysis-chosen" aria-live="polite"></ul>
       </div>
-      <div class="file">
-        <label for="org_config">Organization config (csf-verify.org.yaml)</label>
-        <input type="file" id="org_config" name="org_config" accept=".yaml,.yml" aria-describedby="org-hint">
-        <p class="hint" id="org-hint">Your citation keys (needed for Use Cases 1 and 3), assessment date and record comparisons.</p>
-      </div>
-      <div class="file" data-uc="uc2">
-        <label for="register">Your source register</label>
-        <input type="file" id="register" name="register" accept=".csv,.xlsx">
-      </div>
-      <div class="file" data-uc="uc2">
-        <label for="risk_register">Risk register</label>
-        <input type="file" id="risk_register" name="risk_register" accept=".csv,.xlsx">
-      </div>
-      <div class="file" data-uc="uc2 uc3">
-        <label for="records">System of record (inventory, requirements)</label>
-        <input type="file" id="records" name="records" accept=".csv,.xlsx" multiple>
-      </div>
+
+      <h3 class="opt-h">Optional: more files, more checks</h3>
+      <p class="hint">Each file you add turns on more checks. Leave any out: the report lists the checks that could not run and the file each one needs.</p>
+      <ul class="opts">
+        <li class="drop opt" data-role="sources">
+          <div class="opt-text">
+            <label for="sources" class="opt-name">Source documents</label>
+            <p class="hint" id="sources-hint">Policies, standards, risk register and so on (Markdown, text, CSV, Excel, Word, PDF). Select several at once.
+              Checks that the documents you list were supplied and, in Use Case 1, that every cited section, control and risk exists.</p>
+            <ul class="chosen" id="sources-chosen" aria-live="polite"></ul>
+          </div>
+          <input type="file" id="sources" name="sources" class="sr-only" multiple aria-describedby="sources-hint">
+          <label for="sources" class="add" aria-hidden="true">Add files</label>
+        </li>
+        <li class="drop opt" data-role="org_config">
+          <div class="opt-text">
+            <label for="org_config" class="opt-name">Organization config (csf-verify.org.yaml)</label>
+            <p class="hint" id="org-hint">Your citation keys (needed for Use Cases 1 and 3), assessment date and record comparisons.</p>
+            <ul class="chosen" id="org_config-chosen" aria-live="polite"></ul>
+          </div>
+          <input type="file" id="org_config" name="org_config" class="sr-only" accept=".yaml,.yml" aria-describedby="org-hint">
+          <label for="org_config" class="add" aria-hidden="true">Add file</label>
+        </li>
+        <li class="drop opt" data-uc="uc2" data-role="register">
+          <div class="opt-text">
+            <label for="register" class="opt-name">Your source register</label>
+            <p class="hint" id="register-hint">Your list of sources (CSV). Checks that every source the analysis lists is one of your documents.</p>
+            <ul class="chosen" id="register-chosen" aria-live="polite"></ul>
+          </div>
+          <input type="file" id="register" name="register" class="sr-only" accept=".csv,.xlsx" aria-describedby="register-hint">
+          <label for="register" class="add" aria-hidden="true">Add file</label>
+        </li>
+        <li class="drop opt" data-uc="uc2" data-role="risk_register">
+          <div class="opt-text">
+            <label for="risk_register" class="opt-name">Risk register</label>
+            <p class="hint" id="risk-hint">Checks that an open risk is not used as evidence of a working control.</p>
+            <ul class="chosen" id="risk_register-chosen" aria-live="polite"></ul>
+          </div>
+          <input type="file" id="risk_register" name="risk_register" class="sr-only" accept=".csv,.xlsx" aria-describedby="risk-hint">
+          <label for="risk_register" class="add" aria-hidden="true">Add file</label>
+        </li>
+        <li class="drop opt" data-uc="uc2 uc3" data-role="records">
+          <div class="opt-text">
+            <label for="records" class="opt-name">System of record (inventory, requirements)</label>
+            <p class="hint" id="records-hint">Checks that claims agree with your records and, in Use Case 3, the Mandatory priority floor.</p>
+            <ul class="chosen" id="records-chosen" aria-live="polite"></ul>
+          </div>
+          <input type="file" id="records" name="records" class="sr-only" accept=".csv,.xlsx" multiple aria-describedby="records-hint">
+          <label for="records" class="add" aria-hidden="true">Add files</label>
+        </li>
+      </ul>
       <details data-uc="uc2 uc3">
-        <summary>Parts of the response in separate files</summary>
-        <div class="file">
-          <label for="ai_register">The AI's source register</label>
-          <input type="file" id="ai_register" name="ai_register" accept=".csv,.xlsx">
-        </div>
-        <div class="file">
-          <label for="assumptions">The AI's assumptions table</label>
-          <input type="file" id="assumptions" name="assumptions" accept=".csv,.xlsx">
-        </div>
+        <summary>The AI put parts of its answer in separate files</summary>
+        <p class="hint">Only needed when the source register or assumptions table is not a sheet in the analysis workbook.</p>
+        <ul class="opts">
+          <li class="drop opt" data-role="ai_register">
+            <div class="opt-text">
+              <label for="ai_register" class="opt-name">The AI's source register</label>
+              <ul class="chosen" id="ai_register-chosen" aria-live="polite"></ul>
+            </div>
+            <input type="file" id="ai_register" name="ai_register" class="sr-only" accept=".csv,.xlsx">
+            <label for="ai_register" class="add" aria-hidden="true">Add file</label>
+          </li>
+          <li class="drop opt" data-role="assumptions">
+            <div class="opt-text">
+              <label for="assumptions" class="opt-name">The AI's assumptions table</label>
+              <ul class="chosen" id="assumptions-chosen" aria-live="polite"></ul>
+            </div>
+            <input type="file" id="assumptions" name="assumptions" class="sr-only" accept=".csv,.xlsx">
+            <label for="assumptions" class="add" aria-hidden="true">Add file</label>
+          </li>
+        </ul>
       </details>
-    </fieldset>
+    </section>
 
-    <div class="actions">
-      <button type="submit" id="run" disabled>Run the checks</button>
-      <button type="button" id="example" class="secondary" disabled>Load the example files for this use case (a demo)</button>
-    </div>
+    <section class="step run-step" aria-labelledby="step3-h">
+      <h2 id="step3-h"><span class="num" aria-hidden="true">3</span> Run the checks</h2>
+      <div class="actions">
+        <button type="submit" id="run" disabled>Run the checks</button>
+        <button type="button" id="clear" class="link">Clear all files</button>
+        <p id="ready" class="ready" aria-live="polite">Loading the checker…</p>
+      </div>
+    </section>
   </form>
 
-  <section id="results" aria-labelledby="results-h" hidden>
+  <section id="results" class="step" aria-labelledby="results-h" hidden>
     <h2 id="results-h" tabindex="-1">Results</h2>
-    <p id="summary"></p>
+    <p id="summary" class="summary"></p>
     <ul id="downloads" class="downloads" aria-label="Download the reports"></ul>
     <iframe id="report" title="Review report" sandbox="allow-scripts"></iframe>
+    <p><button type="button" id="again" class="secondary">Check another analysis</button></p>
   </section>
 </main>
 
 <footer>
   <p>csf-verify is an independent open-source project (Apache-2.0), not affiliated with or endorsed by NIST.
+    It checks analyses; it does not write them or declare anyone compliant.
     The page loads Pyodide, the Python runtime for browsers, from its download site; your files are never sent.
     <a href="licenses/">Licenses of the bundled components</a>.</p>
 </footer>
