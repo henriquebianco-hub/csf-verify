@@ -16,6 +16,7 @@ const LABEL = {
 let urls = [];
 let bugUrl = null;
 let busy = false;
+let ready = false;
 
 const worker = new Worker("worker.js", { type: "module" });
 
@@ -33,6 +34,61 @@ function showRelevant() {
   for (const el of document.querySelectorAll("[data-uc]")) {
     el.hidden = !el.dataset.uc.split(" ").includes(uc);
   }
+  exampleButton.textContent = `Fill in example files for Use Case ${uc.slice(2)}`;
+  updateReady();
+}
+
+function setFiles(input, files) {
+  const transfer = new DataTransfer();
+  for (const f of files) transfer.items.add(f);
+  input.files = transfer.files;
+  showChosen(input);
+}
+
+function showChosen(input) {
+  // The names of the chosen files under each box, each with a button that takes it out again.
+  const list = document.getElementById(input.id + "-chosen");
+  const box = input.closest(".drop");
+  if (box) box.classList.toggle("has-file", input.files.length > 0);
+  if (list) {
+    list.replaceChildren();
+    [...input.files].forEach((f, i) => {
+      const li = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = f.name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "\u2715";
+      remove.setAttribute("aria-label", `Remove ${f.name}`);
+      remove.addEventListener("click", () => {
+        setFiles(input, [...input.files].filter((_, j) => j !== i));
+        input.focus();
+      });
+      li.append(name, remove);
+      list.append(li);
+    });
+  }
+  updateReady();
+}
+
+function updateReady() {
+  const note = $("#ready");
+  if (!ready) {
+    note.textContent = "Loading the checker…";
+    return;
+  }
+  const analysis = $("#analysis").files[0];
+  if (!analysis) {
+    note.textContent = "Add the AI-generated analysis in step 2 to run the checks.";
+    return;
+  }
+  let extra = 0;
+  for (const role of [...SINGLE, ...MULTI]) {
+    const input = document.getElementById(role);
+    if (role !== "analysis" && input && !input.closest("[hidden]")) extra += input.files.length;
+  }
+  note.textContent = `Ready to check ${analysis.name}` +
+    (extra ? ` with ${plural(extra, "more file")}.` : " on its own (add more files for more checks).");
 }
 
 async function readFiles() {
@@ -96,6 +152,8 @@ function showResult(result, files) {
     li.append(a);
     list.append(li);
   }
+  const htmlItem = [...list.children].find((li) => li.firstChild.href === html);
+  if (htmlItem) list.prepend(htmlItem); // the HTML report first: it is the one to read
   if (html) $("#report").src = html;
   $("#results").hidden = false;
   $("#results-h").focus();
@@ -107,7 +165,9 @@ worker.onmessage = (event) => {
   else if (msg.type === "ready") {
     $("#version").textContent = msg.version;
     setStatus("Ready. Your files stay in this browser tab.", "ok");
+    ready = true;
     setBusy(false);
+    updateReady();
   } else if (msg.type === "result") {
     setBusy(false);
     offerBugReport(msg.bug);
@@ -124,7 +184,7 @@ worker.onmessage = (event) => {
     const names = msg.files.map((f) => f.name).join(", ");
     setStatus(
       `The example's files (fictional, with mistakes planted on purpose) are now in the boxes ` +
-        `above: ${names}. Select "Run the checks" to check them like any other files.`,
+        `in step 2: ${names}. Select "Run the checks" to check them like any other files.`,
       "ok",
     );
     runButton.focus();
@@ -136,6 +196,38 @@ worker.onmessage = (event) => {
 
 $("#form").addEventListener("change", (e) => {
   if (e.target.name === "use_case") showRelevant();
+  else if (e.target.type === "file") showChosen(e.target);
+});
+
+// Dropping files on a box puts them in that box's file picker.
+for (const box of document.querySelectorAll(".drop[data-role]")) {
+  const input = document.getElementById(box.dataset.role);
+  box.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    box.classList.add("dragging");
+  });
+  box.addEventListener("dragleave", () => box.classList.remove("dragging"));
+  box.addEventListener("drop", (e) => {
+    e.preventDefault();
+    box.classList.remove("dragging");
+    const dropped = [...e.dataTransfer.files];
+    if (!dropped.length) return;
+    setFiles(input, input.multiple ? [...input.files, ...dropped] : dropped.slice(0, 1));
+  });
+}
+// A file dropped beside the boxes must not replace the page.
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("drop", (e) => e.preventDefault());
+
+$("#clear").addEventListener("click", () => {
+  for (const role of [...SINGLE, ...MULTI]) setFiles(document.getElementById(role), []);
+});
+
+$("#again").addEventListener("click", () => {
+  for (const role of [...SINGLE, ...MULTI]) setFiles(document.getElementById(role), []);
+  $("#results").hidden = true;
+  $("#step1-h").scrollIntoView({ behavior: "smooth" });
+  document.querySelector('input[name="use_case"]:checked').focus();
 });
 
 $("#form").addEventListener("submit", async (e) => {
@@ -147,7 +239,7 @@ $("#form").addEventListener("submit", async (e) => {
     return;
   }
   setBusy(true);
-  setStatus("Checking…");
+  setStatus("Checking… This usually takes a few seconds.");
   const request = {
     use_case: useCase(),
     prompt_variant: $("#prompt_variant").value,
@@ -168,6 +260,7 @@ function fillPickers(files) {
       transfer.items.add(new File([f.data], f.name));
     }
     input.files = transfer.files;
+    showChosen(input);
   }
 }
 

@@ -1,3 +1,3 @@
-"""csf-verify: check AI-generated NIST CSF 2.0 analyses."""
+"""csf-verify: check AI-generated NIST CSF 2.0 analyses made with NIST SP 1353 prompts."""
 
 __version__ = "1.1.0"

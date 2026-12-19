@@ -130,6 +130,21 @@ def test_fields_follow_the_use_case(page: Page) -> None:
     expect(page.locator("#sources")).to_be_visible()
 
 
+def test_chosen_files_are_listed_and_can_be_taken_out(page: Page) -> None:
+    expect(page.locator("#ready")).to_contain_text("Add the AI-generated analysis")
+    page.set_input_files("#analysis", EXAMPLE / "analysis-uc2.xlsx")
+    page.set_input_files("#records", [EXAMPLE / "inventory.csv", EXAMPLE / "register.csv"])
+    expect(page.locator("#ready")).to_have_text(
+        "Ready to check analysis-uc2.xlsx with 2 more files."
+    )
+    page.get_by_role("button", name="Remove register.csv").click()
+    names = page.eval_on_selector("#records", "el => [...el.files].map(f => f.name)")
+    assert names == ["inventory.csv"]
+    page.click("#clear")
+    expect(page.locator("#analysis-chosen li")).to_have_count(0)
+    expect(page.locator("#ready")).to_contain_text("Add the AI-generated analysis")
+
+
 def test_accessibility_scan(browser: Browser, url: str) -> None:
     """axe-core finds no WCAG 2.1 A/AA violations on the form and the results."""
     from axe_playwright_python.sync_playwright import Axe

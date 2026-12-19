@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use csf-verify, please cite the version you used."
-title: "csf-verify: check AI-generated NIST CSF 2.0 analyses"
+title: "csf-verify: check AI-generated NIST CSF 2.0 analyses made with NIST SP 1353 prompts"
 type: software
 authors:
   - given-names: Henrique Bernardino
