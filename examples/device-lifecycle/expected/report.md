@@ -27,7 +27,7 @@ This report lists findings against the rules named in each finding. It is an aid
 
 | Item | Value |
 | --- | --- |
-| Tool | csf-verify 1.2.1 |
+| Tool | csf-verify 1.3.0 |
 | Use case | uc2 (full prompt) |
 | Profile | csf-2.0 0.3.0 (Baseline (NIST as written)) |
 | Profile | privacy-framework-1.0 0.1.0 (Baseline (NIST as written)) |

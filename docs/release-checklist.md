@@ -17,7 +17,7 @@ is the summary; this page is the working list. Tick an item in the PR that ships
   (one reading of note (a)) and [F8](guide/known-limitations.md#f8-prompt-requirements-with-no-check)
   (sentence count, Column Q separator, Low priority; policy sections stay with the reviewer).
 
-### v1.3: NIST Privacy Framework outcomes
+### v1.3: NIST Privacy Framework outcomes (1.3.0)
 
 - [x] Accept Privacy Framework outcomes (such as `ID.IM-P1`) for the Genomic Data community
   profile, so they are no longer Core ID errors.

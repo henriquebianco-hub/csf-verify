@@ -5,6 +5,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-19
+
 ### Added
 
 - **NIST Privacy Framework 1.0 outcomes (known limitation F14).** CSF 2.0 Community Profiles can
