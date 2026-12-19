@@ -14,8 +14,9 @@ It reads `.xlsx`, `.csv`, `.docx`, `.md`, `.txt` and `.json` files and reports:
 - **Identifiers that don't exist**, such as `GV.XX-01` or `PR.DS-99`.
 - **CSF 1.1 identifiers**, with where NIST moved them in CSF 2.0. `PR.AC-1`, for example, is
   reported as withdrawn and incorporated into `PR.AA-01` and `PR.AA-05`.
-- **Identifiers from another catalog** that look like CSF ones, such as `ID.IM-P1` from the
-  Privacy Framework.
+- **Privacy Framework identifiers that don't exist.** NIST Privacy Framework 1.0 identifiers,
+  such as `ID.IM-P1` or `CT.DM-P3`, are checked against the Privacy Framework 1.0 Core (since
+  1.3): `ID.IM-P1` passes, `PR.DS-P9` is reported.
 
 Each finding names the cell (spreadsheets), the line (text files) or the paragraph (Word) where
 the identifier was written, and the section heading above it when there is one.

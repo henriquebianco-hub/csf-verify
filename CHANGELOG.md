@@ -5,6 +5,37 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Added
+
+- **NIST Privacy Framework 1.0 outcomes (known limitation F14).** CSF 2.0 Community Profiles can
+  select Privacy Framework outcomes beside CSF outcomes: NIST's Genomic Data profile (IR 8467,
+  second public draft) selects all 100 Privacy Framework 1.0 Subcategories, such as `ID.IM-P1`.
+  Those rows were CSF Core ID errors, so a Target Profile built from that profile failed
+  `--fail-on error`. csf-verify now bundles the Privacy Framework 1.0 Core (5 Functions, 18
+  Categories, 100 Subcategories), built by `scripts/build_privacy_framework.py` from NIST's export
+  in the Cybersecurity and Privacy Reference Tool, pinned with its SHA256 in
+  `reference/nist-privacy-framework-1.0/`. A new always-on profile, `privacy-framework-1.0`
+  (0.1.0), checks every row whose ID has the Privacy Framework shape (`ID-P`, `ID.IM-P`,
+  `ID.IM-P1`): the ID exists (error), and the text matches (warning) and is word for word (info),
+  as for CSF outcomes. The Use Case 3 `community-coverage` rule (both profiles, now 0.3.0) checks a
+  community profile's Privacy Framework outcomes like its CSF ones. "CSF identifiers only" mode
+  (`csf-ids.any`, now 0.2.0) also finds Privacy Framework IDs starting `CT.` and `CM.`. Reports
+  name the snapshot and its SHA256 (`run.catalogs` in the JSON and SARIF, a line in the HTML and
+  Markdown reports), show a Privacy Framework outcome's text, and group its findings as "Privacy
+  Framework 1.0 outcomes".
+- The UC3 example's community profile selects four Privacy Framework outcomes, and its Target
+  Profile has rows for them, with four planted mistakes: an ID not in the Privacy Framework 1.0
+  Core (`PR.DS-P9`), a paraphrased outcome text (`CT.DM-P1`), one changed word (`ID.IM-P2`) and a
+  selected outcome with no row (`CT.DP-P2`). The clean UC3 example has all five rows, correct.
+
+### Changed
+
+- `csf-2.0.core.id-valid` (profile `csf-2.0`, now 0.3.0) leaves IDs with the Privacy Framework
+  shape to `privacy-framework-1.0.core.id-valid`. Rows from any other catalog (an organization's
+  own, CSA CCM, CRI) are still CSF Core ID errors.
+- Every report lists the `privacy-framework-1.0` profile, so all golden files changed; findings on
+  CSF rows are unchanged.
+
 ## [1.2.1] - 2026-12-19
 
 ### Fixed

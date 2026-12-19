@@ -251,6 +251,7 @@ be traced to the exact files it used.
 | Source | What it is used for | Where |
 | --- | --- | --- |
 | NIST CSF 2.0 Core, from the CSF 2.0 Reference Tool export | Outcome identifiers and text, CSF 1.1 to 2.0 moves | [`reference/nist-csf-2.0/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-csf-2.0) |
+| NIST Privacy Framework 1.0 Core, from the Cybersecurity and Privacy Reference Tool export | Privacy Framework outcome identifiers and text, for community profiles that select them (Genomic Data) | [`reference/nist-privacy-framework-1.0/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-privacy-framework-1.0) |
 | NIST SP 1353 (Initial Public Draft, August 19, 2026): the PDF's prompts and the full prompts from its supplemental files | The checks for each use case; every rule quotes its passage | [`reference/nist-sp1353-ipd/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-sp1353-ipd) |
 | NIST's CSF 2.0 Organizational Profile template (from SP 1353's supplemental files) | Column layout for Use Cases 2 and 3 | [`reference/nist-sp1353-ipd/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-sp1353-ipd) |
 | NIST's fictional Halverston Community Bank files | A second example, and the input for the measured results | [`examples/nist-sp1353-halverston/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/examples/nist-sp1353-halverston) |

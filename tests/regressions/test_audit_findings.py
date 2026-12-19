@@ -10,6 +10,7 @@ from __future__ import annotations
 import dataclasses
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -276,8 +277,12 @@ def test_f12_informative_reference_in_q_is_an_error(tmp_path: Path) -> None:
 
 # --- F13: non-CSF IDs that start with a CSF ID ----------------------------------------------
 
+PF_IM_P1 = "Systems/products/services that process data are inventoried."
+
 
 def test_f13_privacy_framework_id_is_read_whole(tmp_path: Path) -> None:
+    """F13, and since v1.3 F14: ID.IM-P1 is read whole, as a Privacy Framework 1.0 outcome,
+    not as the CSF Category ID.IM, and its row is checked against the Privacy Framework Core."""
     p = clean_analysis("uc2", tmp_path)
     wb, ws = sheet(p)
     for outcome, r in list(row_map(ws).items()):
@@ -293,35 +298,53 @@ def test_f13_privacy_framework_id_is_read_whole(tmp_path: Path) -> None:
     wb.save(p)
 
     findings = run_analysis("uc2", p).report.findings
-    assert [f.rule_id for f in findings] == ["csf-2.0.core.id-valid"]
+    assert [f.rule_id for f in findings] == ["privacy-framework-1.0.core.text-matches"]
     assert findings[0].location.outcome_id == "ID.IM-P1"
-    assert "not a CSF outcome identifier" in findings[0].message
+    assert "differs from the Privacy Framework 1.0 Core text" in findings[0].message
 
 
-# --- F14: organization-specific Subcategories (documented decision) --------------------------
+# --- F14: outcomes from other catalogs ----------------------------------------------------
 
 
-def test_f14_extra_subcategories_are_errors(tmp_path: Path) -> None:
-    """F14: non-CSF rows are errors, as the community-profiles guide now says."""
+def _target_row(ws: Any, outcome: str, text: str) -> None:
+    add_row(
+        ws,
+        A=outcome,
+        B=text,
+        C="yes",
+        L="Low",
+        N=f"Addressed — Maintain the outcome {outcome}.",
+        O="The outcome is reviewed every year.",
+        P="CISO",
+        Q="None — sector guidance",
+    )
+
+
+def test_f14_privacy_framework_rows_are_accepted(tmp_path: Path) -> None:
+    """F14, fixed in v1.3: a Target Profile row for a Privacy Framework 1.0 outcome (the
+    Genomic Data community profile selects them) is not a CSF Core ID error."""
     p = clean_analysis("uc3", tmp_path)
     wb, ws = sheet(p)
-    for outcome in ("PR.AA-99", "ORG-01"):
-        add_row(
-            ws,
-            A=outcome,
-            B="Sector-specific outcome.",
-            C="yes",
-            L="Low",
-            N=f"Addressed — Maintain the outcome {outcome}.",
-            O="The outcome is reviewed every year.",
-            P="CISO",
-            Q="None — sector guidance",
-        )
+    _target_row(ws, "ID.IM-P1", PF_IM_P1)
+    _target_row(ws, "CT.DM-P1", "Data elements can be accessed for review.")
+    wb.save(p)
+
+    assert run_analysis("uc3", p).report.findings == []
+
+
+def test_f14_mistyped_privacy_framework_ids_and_other_rows_are_errors(tmp_path: Path) -> None:
+    """Rows from no catalog csf-verify knows (an organization's own) are still errors, and a
+    Privacy Framework ID that is not in the Privacy Framework 1.0 Core is reported by its rule."""
+    p = clean_analysis("uc3", tmp_path)
+    wb, ws = sheet(p)
+    for outcome in ("PR.AA-99", "ORG-01", "ID.IM-P9"):
+        _target_row(ws, outcome, "Sector-specific outcome.")
     wb.save(p)
 
     counts = Counter(f.rule_id for f in run_analysis("uc3", p).report.findings)
     assert counts == {
         "csf-2.0.core.id-valid": 2,
+        "privacy-framework-1.0.core.id-valid": 1,
         "sp1353-ipd.uc3.row-set": 1,
     }
 

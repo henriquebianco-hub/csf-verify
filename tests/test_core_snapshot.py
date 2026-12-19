@@ -6,7 +6,7 @@ import hashlib
 import json
 from collections import Counter
 
-from csf_verify.core import load_core
+from csf_verify.core import load_catalog, load_core
 from tests.conftest import ROOT
 
 SNAPSHOT = ROOT / "src" / "csf_verify" / "core" / "data" / "csf-2.0.json"
@@ -57,3 +57,46 @@ def test_withdrawn_elements_carry_a_reason() -> None:
     withdrawn = _snapshot()["withdrawn"]
     assert all(item["id"] and item["reason"] for item in withdrawn)
     assert {item["level"] for item in withdrawn} <= {"category", "subcategory"}
+
+
+# --- Privacy Framework 1.0 (v1.3) ------------------------------------------------------------
+
+PF_SNAPSHOT = ROOT / "src" / "csf_verify" / "core" / "data" / "privacy-framework-1.0.json"
+PF_EXPORT = ROOT / "reference" / "nist-privacy-framework-1.0" / "pf-1.0-cprt-export.json"
+
+
+def test_privacy_framework_snapshot_is_pinned_to_the_export_bytes() -> None:
+    snapshot = json.loads(PF_SNAPSHOT.read_text("utf-8"))
+    assert snapshot["source"]["file"] == PF_EXPORT.name
+    assert snapshot["source"]["sha256"] == hashlib.sha256(PF_EXPORT.read_bytes()).hexdigest()
+    readme = (PF_EXPORT.parent / "README.md").read_text("utf-8")
+    assert snapshot["source"]["sha256"] in readme
+
+
+def test_privacy_framework_counts_order_and_text_match_the_export() -> None:
+    pf = load_catalog("privacy-framework-1.0")
+    assert Counter(e.level for e in pf.elements) == {
+        "function": 5,
+        "category": 18,
+        "subcategory": 100,
+    }
+    assert [e.id for e in pf.elements if e.level == "function"] == [
+        "ID-P",
+        "GV-P",
+        "CT-P",
+        "CM-P",
+        "PR-P",
+    ]
+    raw = json.loads(PF_EXPORT.read_text("utf-8"))["response"]["elements"]
+    texts = {e["element_identifier"]: " ".join(e["text"].split()) for e in raw["elements"]}
+    assert all(texts[e.id] == e.text for e in pf.elements)
+    assert pf.name == "Privacy Framework 1.0"
+    assert pf.get("ID.IM-P1") is not None
+
+
+def test_privacy_framework_ids_have_its_shape_and_no_csf_id_does() -> None:
+    pf = load_catalog("privacy-framework-1.0")
+    assert all(pf.claims(e.id) for e in pf.elements)
+    assert not any(pf.claims(oid) for oid in load_core().ids())
+    assert pf.claims("PR.DS-P9") and not pf.claims("PR.DS-09")
+    assert not load_core().claims("GV.OC-01")  # the CSF snapshot has no other-catalog shape

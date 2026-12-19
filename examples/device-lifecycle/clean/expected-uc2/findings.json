@@ -4,7 +4,7 @@
     "csf-2.0.core.id-valid": {
       "check": "core_id_valid",
       "layer": "baseline",
-      "notes": "",
+      "notes": "An ID with the NIST Privacy Framework shape (\"ID-P\", \"ID.IM-P\", \"ID.IM-P1\") is left to privacy-framework-1.0.core.id-valid, which checks it against the Privacy Framework 1.0 Core, so a community profile that selects Privacy Framework outcomes (the Genomic Data profile) does not get a CSF Core error for each of them. A CSF 1.1 identifier is reported with where NIST moved it, from the withdrawal records in the CSF 2.0 Reference Tool.",
       "profile": "csf-2.0",
       "severity": "error",
       "source": {
@@ -42,6 +42,48 @@
         "url": "https://doi.org/10.6028/NIST.CSWP.29"
       },
       "title": "Outcome text is the CSF 2.0 Core text word for word"
+    },
+    "privacy-framework-1.0.core.id-valid": {
+      "check": "core_id_valid",
+      "layer": "baseline",
+      "notes": "Only IDs with the Privacy Framework shape (a Function code with \"-P\", such as \"ID-P\", a Category such as \"ID.IM-P\", or a Subcategory such as \"ID.IM-P1\") are checked here; every other ID is checked against the CSF 2.0 Core by csf-2.0.core.id-valid. The vendored snapshot (5 Functions, 18 Categories, 100 Subcategories) is built from NIST's Privacy Framework 1.0 CPRT export (reference/nist-privacy-framework-1.0/, scripts/build_privacy_framework.py). Privacy Framework rows are not CSF outcomes, so the SP 1353 prompt rules that apply to Function, Category or Subcategory rows skip them; rules that apply to every row (such as the Use Case 3 blank-cell check) still apply.",
+      "profile": "privacy-framework-1.0",
+      "severity": "error",
+      "source": {
+        "document": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0",
+        "locator": "Privacy Framework Core (Appendix A): Functions, Categories and Subcategories",
+        "quote": "",
+        "url": "https://doi.org/10.6028/NIST.CSWP.01162020"
+      },
+      "title": "Privacy Framework ID exists in the Privacy Framework 1.0 Core"
+    },
+    "privacy-framework-1.0.core.text-matches": {
+      "check": "core_text_matches",
+      "layer": "baseline",
+      "notes": "The same comparison as csf-2.0.core.text-matches, against the Privacy Framework 1.0 Core text: texts are compared after lowercasing and collapsing whitespace, dashes and quotes, and a similarity under 90% is reported.",
+      "profile": "privacy-framework-1.0",
+      "severity": "warning",
+      "source": {
+        "document": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0",
+        "locator": "Privacy Framework Core (Appendix A): outcome statements",
+        "quote": "",
+        "url": "https://doi.org/10.6028/NIST.CSWP.01162020"
+      },
+      "title": "Outcome text matches the Privacy Framework 1.0 Core"
+    },
+    "privacy-framework-1.0.core.text-verbatim": {
+      "check": "core_text_matches",
+      "layer": "baseline",
+      "notes": "The same comparison as csf-2.0.core.text-verbatim, against the Privacy Framework 1.0 Core text: outcome text at least 90% similar but not the same is reported, naming the words that differ.",
+      "profile": "privacy-framework-1.0",
+      "severity": "info",
+      "source": {
+        "document": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0",
+        "locator": "Privacy Framework Core (Appendix A): outcome statements",
+        "quote": "",
+        "url": "https://doi.org/10.6028/NIST.CSWP.01162020"
+      },
+      "title": "Outcome text is the Privacy Framework 1.0 Core text word for word"
     },
     "sp1353-ipd.uc2.absence-with-claim": {
       "check": "citation_required",
@@ -522,6 +564,13 @@
       "rows_checked": 134,
       "sheet": "Current and Target Profile"
     },
+    "catalogs": [
+      {
+        "sha256": "c4be4a635e960d564415f9b0060824e9a9a17d9daae01d8dfbaed458b2129e5d",
+        "source": "NIST Privacy Framework Reference Tool (CPRT) export of PF_1_0_0",
+        "version": "1.0"
+      }
+    ],
     "core": {
       "sha256": "ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f",
       "source": "NIST CSF 2.0 Reference Tool (CPRT) export of CSF_2_0_0",
@@ -596,7 +645,13 @@
         "id": "csf-2.0",
         "layer": "baseline",
         "title": "CSF 2.0 Core identifiers and outcome text",
-        "version": "0.2.0"
+        "version": "0.3.0"
+      },
+      {
+        "id": "privacy-framework-1.0",
+        "layer": "baseline",
+        "title": "Privacy Framework 1.0 identifiers and outcome text",
+        "version": "0.1.0"
       },
       {
         "id": "sp1353-ipd.uc2",

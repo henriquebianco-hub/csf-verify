@@ -1,8 +1,9 @@
 """Profile loading, validation and merging.
 
 A profile is a YAML file under ``profiles/``. Rules are check types plus parameters; every rule
-cites its source. The run profile is the always-on ``csf-2.0`` profile followed by the selected
-use-case profile and any extension profiles, merged in that order.
+cites its source. The run profile is the always-on ``csf-2.0`` and ``privacy-framework-1.0``
+profiles followed by the selected use-case profile and any extension profiles, merged in that
+order.
 """
 
 from __future__ import annotations
@@ -206,6 +207,9 @@ def load_profile(profile_id: str) -> Profile:
 
 
 IDS_ONLY = "ids"
+# Profiles every run starts with: the CSF 2.0 Core checks, and the Privacy Framework 1.0 Core
+# checks for Privacy Framework outcomes a profile selects.
+ALWAYS_ON: tuple[str, ...] = ("csf-2.0", "privacy-framework-1.0")
 
 
 def baseline_profile_id(use_case: str, prompt_variant: str = "full") -> str:

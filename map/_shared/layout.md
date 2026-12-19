@@ -12,7 +12,7 @@ src/csf_verify/
   web/              browser page: static/ (index.html, app.js, worker.js, app.css), build_site,
                     bundle zip, server.py for `csf-verify ui` (127.0.0.1 only)
   models.py         Pydantic models: Analysis, Row, Citation, Source, Record, Finding
-  core/             CSF 2.0 Core loader + vendored CPRT JSON snapshot (with SHA256 + export date)
+  core/             Core loader + vendored CPRT JSON snapshots (CSF 2.0, Privacy Framework 1.0)
   loaders/          xlsx/csv tables, UC1 reports (document.py: docx/md into sections and Category
                     rows), sources (md/txt/csv/xlsx/docx/pdf), source register, system of record
   checks/           one module per check type; registered by name in checks/registry.py
@@ -20,8 +20,8 @@ src/csf_verify/
   ai/               Judge protocol, adapters/ (openai_compat, anthropic), cache, prompts/
   report/           json, sarif, markdown, html, xlsx_annotate
     html/           report.html.j2, report.css, report.js, charts.py (SVG); inlined at render
-profiles/           csf-2.0/, sp1353-ipd/, sp1353-ipd-abbreviated/
-reference/          pinned copies of source documents (NIST prompts, template, CSF 2.0 export) with SHA256
+profiles/           csf-2.0/, privacy-framework-1.0/, sp1353-ipd/, sp1353-ipd-abbreviated/
+reference/          pinned NIST source files (prompts, templates, CSF 2.0 and PF 1.0 exports), SHA256
 schemas/            profile.schema.json, findings.schema.json
 examples/device-lifecycle/   synthetic org, sources, register, inventory, AI analysis, expected/
   uc1/                       UC1 report (.docx), org config (citation keys), expected/

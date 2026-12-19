@@ -36,8 +36,12 @@ How csf-verify reads it:
   (Included in Profile?) says yes. Each one that is not is a warning, with the community priority:
   "The community profile 'Connected Transit Fleet Community Profile (fictional)' selects DE.CM-06
   (priority High), but Column C says 'no', so the Target Profile does not include it."
-- **Other catalogs.** Outcome IDs that are not CSF 2.0 outcomes (the Genomic Data profile's Privacy
-  Framework IDs, or CSF 1.1 IDs) are named in one finding and not checked.
+- **Privacy Framework outcomes** (since 1.3). NIST Privacy Framework 1.0 outcomes that a
+  community profile selects, such as the Genomic Data profile's `ID.IM-P1`, are checked the same
+  way: the Target Profile needs a row for each, with column C yes. See
+  [Privacy Framework outcomes](#privacy-framework-outcomes) below.
+- **Other catalogs.** Outcome IDs in neither the CSF 2.0 Core nor the Privacy Framework 1.0 Core
+  (CSF 1.1 IDs, an organization's own) are named in one finding and not checked.
 - **The name** comes from the template's Profile Metadata sheet ("Community Profile Name"), else
   the file name.
 
@@ -51,7 +55,36 @@ spreadsheets (see the review below); to check against one, copy its selected out
 priorities) into the template or into a CSV with "CSF 2.0 Core" and "Priority" columns.
 
 The UC3 example (`csf-verify demo --use-case uc3`) includes a fictional community profile made from
-the template, and the planted mistake `DE.CM-06` shows the finding.
+the template, and the planted mistake `DE.CM-06` shows the finding. Like the Genomic Data profile,
+that community profile also selects four Privacy Framework outcomes, and the planted mistake
+`CT.DP-P2` (no row in the Target Profile) shows the same finding for one of them.
+
+## Privacy Framework outcomes
+
+Since 1.3, csf-verify bundles the [NIST Privacy Framework 1.0](https://doi.org/10.6028/NIST.CSWP.01162020)
+Core next to the CSF 2.0 Core: 5 Functions, 18 Categories and 100 Subcategories with their text,
+built from NIST's export in the Cybersecurity and Privacy Reference Tool and pinned with its SHA256
+in [`reference/nist-privacy-framework-1.0/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-privacy-framework-1.0).
+Every report names the snapshot and its SHA256.
+
+A row whose ID has the Privacy Framework shape (`ID-P`, `ID.IM-P`, `ID.IM-P1`) is checked against
+the Privacy Framework Core instead of the CSF Core, by the always-on
+[`privacy-framework-1.0`](../rules/privacy-framework-1.0.md) rules:
+
+- **The ID exists** (error). `ID.IM-P1` passes; `PR.DS-P9` is reported as not in the Privacy
+  Framework 1.0 Core. It is no longer a CSF Core ID error.
+- **The outcome text matches** (warning under 90% similar) and **is word for word** (info),
+  the same comparison as for CSF outcomes.
+- **Community coverage.** A Privacy Framework outcome the community profile selects must be in the
+  Target Profile, like a CSF outcome.
+
+Privacy Framework rows are not CSF outcomes, so the SP 1353 prompt rules for Function, Category or
+Subcategory rows skip them, and the per-Function bars and outcome map in the report count CSF rows
+only. Rules for every row, such as the Use Case 3 blank-cell check, still apply. In the report,
+their findings are grouped as "Privacy Framework 1.0 outcomes".
+
+csf-verify follows Privacy Framework 1.0, the version the Genomic Data profile (second public
+draft) uses. The draft Privacy Framework 1.1 (NIST CSWP 40, initial public draft) is not bundled.
 
 ## Record of the review (2026-12-11)
 
@@ -73,7 +106,7 @@ means the profile covers the whole Core.
 | [Incident Response](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (NIST SP 800-61 Rev. 3) | Final, Apr 2025 | [PDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf), `e5593d6bb85d` | 106 | None | Yes |
 | [Semiconductor Manufacturing](https://csrc.nist.gov/pubs/ir/8546/2pd) (NIST IR 8546) | Second public draft, Dec 2026 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8546.2pd.pdf), `3bc77d21b1f3` | 106 | None | Yes |
 | [Ransomware](https://csrc.nist.gov/pubs/ir/8374/r1/final) (NIST IR 8374 Rev. 1) | Final, Jun 2026 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8374r1.pdf), `f32db66cfa00` | 43 | None | Yes |
-| [Genomic Data](https://csrc.nist.gov/pubs/ir/8467/2pd) (NIST IR 8467) | Second public draft, Dec 2024 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8467.2pd.pdf), `573191dee67b` | 106 | 100 Privacy Framework 1.0 IDs | The CSF outcomes, yes. Each of the 100 Privacy Framework rows is reported as an error (not a CSF outcome identifier), so a full profile fails `--fail-on error` |
+| [Genomic Data](https://csrc.nist.gov/pubs/ir/8467/2pd) (NIST IR 8467) | Second public draft, Dec 2024 | [PDF](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8467.2pd.pdf), `573191dee67b` | 106 | 100 Privacy Framework 1.0 IDs | Yes, since 1.3: its Privacy Framework rows are checked against the bundled Privacy Framework 1.0 Core. Before 1.3, each of them was reported as an error (not a CSF outcome identifier) |
 
 Reviewed from the publisher's page only, without the profile file:
 
@@ -102,7 +135,7 @@ by the profile's authors:
 
 | Catalog | Used by | Outcome IDs | Availability |
 | --- | --- | --- | --- |
-| [NIST Privacy Framework 1.0](https://www.nist.gov/privacy-framework) | Genomic Data | Their own (for example `ID.IM-P1`) | Free, NIST |
+| [NIST Privacy Framework 1.0](https://www.nist.gov/privacy-framework) | Genomic Data | Their own (for example `ID.IM-P1`) | Free, NIST. Bundled and checked since 1.3 |
 | CSA Cloud Controls Matrix v4 | CSA Cloud | CCM control IDs, in an addendum column | Free download from CSA, under CSA's terms |
 | CRI diagnostic statements | CRI Profile, CRI Cloud Profile | CRI's own, chosen by an impact tier | Free behind a registration form, under CRI's terms |
 
@@ -114,14 +147,14 @@ its IDs, its text and its version, with a pinned source. The trade-off:
 - **What it costs:** each catalog is another document to pin, update when it changes, and test.
   CCM and CRI come with their own terms of use, which must allow redistribution before any of their
   text goes into csf-verify; without that, csf-verify could check only the IDs a user supplies.
-- **What happens today:** rows with IDs from those catalogs are reported by the Core ID check as
-  not CSF outcome identifiers, so they are visible, not silently accepted. These are errors, so a
-  profile with such rows fails the default `--fail-on error`; read them as expected findings. An
-  ID that starts like a CSF one (`ID.IM-P1`) is read whole and reported the same way (since
-  v1.0.1; before that it was read as the CSF Category `ID.IM`).
+- **What happens today:** the Privacy Framework is bundled (since 1.3; see
+  [above](#privacy-framework-outcomes)). Rows with IDs from CCM, CRI or any other catalog are
+  reported by the Core ID check as not CSF outcome identifiers, so they are visible, not silently
+  accepted. These are errors, so a profile with such rows fails the default `--fail-on error`;
+  read them as expected findings.
 
-The NIST Privacy Framework is the natural first candidate if this is taken on: it is free, it comes
-from NIST, and it uses the same Function, Category and Subcategory structure as the CSF.
+The NIST Privacy Framework was the natural first candidate: it is free, it comes from NIST, and it
+uses the same Function, Category and Subcategory structure as the CSF.
 
 ## Roadmap
 
@@ -132,7 +165,7 @@ cover more of the community profiles, so they are on the roadmap:
 | --- | --- | --- |
 | v1.0 | Core built from NIST's CSF 2.0 Reference Tool export; CSF 1.1 identifiers reported with where NIST moved them; this page and its dated record | The 9 profiles that use only the CSF Core work as they are |
 | v1.2 | A check that a Target Profile covers every outcome a community profile selects, read from NIST's Community Profile template or a list of outcome IDs (with an optional priority) that the user supplies; [above](#checking-a-target-profile-against-its-community-profile) | All 16, for their CSF outcomes |
-| v1.3 | NIST Privacy Framework outcomes, bundled and checked like the CSF Core | Genomic Data (when IR 8467 is final) |
+| v1.3 (done) | NIST Privacy Framework 1.0 outcomes, bundled and checked like the CSF Core; [above](#privacy-framework-outcomes) | Genomic Data (second public draft; rechecked when IR 8467 is final) |
 | Later | CSA Cloud Controls Matrix v4 and CRI diagnostic statements, if their terms of use allow redistribution; otherwise ID checks against a list the user supplies | CSA Cloud, CRI Profile, CRI Cloud Profile |
 
 The Telecom and Internet Routing profiles will be reviewed if a readable copy becomes available.

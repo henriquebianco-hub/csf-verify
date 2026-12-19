@@ -1,7 +1,7 @@
 # Always-on checks against the CSF 2.0 Core. The Core snapshot and its SHA256 are recorded in
 # every report (run.core).
 id: csf-2.0
-version: 0.2.0
+version: 0.3.0
 title: CSF 2.0 Core identifiers and outcome text
 layer: baseline
 source:
@@ -11,9 +11,18 @@ rules:
   - id: csf-2.0.core.id-valid
     title: Outcome ID exists in the CSF 2.0 Core
     check: core_id_valid
+    params:
+      # Privacy Framework IDs ("ID.IM-P1") are checked by privacy-framework-1.0.core.id-valid.
+      leave_to: [privacy-framework-1.0]
     severity: error
     source:
       locator: "CSF 2.0 Core: Functions, Categories and Subcategories"
+    notes: >-
+      An ID with the NIST Privacy Framework shape ("ID-P", "ID.IM-P", "ID.IM-P1") is left to
+      privacy-framework-1.0.core.id-valid, which checks it against the Privacy Framework 1.0
+      Core, so a community profile that selects Privacy Framework outcomes (the Genomic Data
+      profile) does not get a CSF Core error for each of them. A CSF 1.1 identifier is reported
+      with where NIST moved it, from the withdrawal records in the CSF 2.0 Reference Tool.
   - id: csf-2.0.core.text-matches
     title: Outcome text matches the CSF 2.0 Core
     check: core_text_matches

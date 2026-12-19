@@ -31,6 +31,7 @@ nav = [
   { "Rule reference" = [
     "rules/index.md",
     "rules/csf-2.0.md",
+    "rules/privacy-framework-1.0.md",
     "rules/csf-ids.any.md",
     "rules/sp1353-ipd.uc1.md",
     "rules/sp1353-ipd.uc2.md",

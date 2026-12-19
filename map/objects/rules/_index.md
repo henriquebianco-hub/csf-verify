@@ -2,7 +2,7 @@
 # Rules
 
 - [Check type](check-type.md) - A generic, pure Python check (28 at v1.1.0) that rules call by name with parameters. (verified)
-- [Core snapshot](core-snapshot.md) - The vendored CSF 2.0 Core (6 Functions, 22 Categories, 106 Subcategories, plus withdrawn CSF 1.1 IDs), built from NIST's CPRT export. (verified)
+- [Core snapshot](core-snapshot.md) - The vendored CSF 2.0 Core (6 Functions, 22 Categories, 106 Subcategories, plus withdrawn CSF 1.1 IDs) and Privacy Framework 1.0 Core, built from NIST's CPRT exports. (verified)
 - [Org config](org-config.md) - csf-verify.org.yaml - one organization's citation keys, risk register columns and record comparisons. (verified)
 - [Profile](profile.md) - A YAML file of rules under profiles/; the run merges csf-2.0, one use-case profile and any extras. (verified)
 - [Rule](rule.md) - One entry in a profile - a check type plus parameters, a severity and a cited NIST source. (verified)

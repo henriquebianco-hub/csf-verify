@@ -19,9 +19,9 @@ is the summary; this page is the working list. Tick an item in the PR that ships
 
 ### v1.3: NIST Privacy Framework outcomes
 
-- [ ] Accept Privacy Framework outcomes (such as `ID.IM-P1`) for the Genomic Data community
+- [x] Accept Privacy Framework outcomes (such as `ID.IM-P1`) for the Genomic Data community
   profile, so they are no longer Core ID errors.
-- [ ] Close [F14](guide/known-limitations.md#f14-outcomes-from-other-catalogs-are-errors) in the
+- [x] Close [F14](guide/known-limitations.md#f14-outcomes-from-other-catalogs-are-errors) in the
   known limitations.
 
 ### v1.4: Easier reports for reviewers

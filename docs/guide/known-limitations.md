@@ -20,7 +20,7 @@ Each item keeps the audit's number (F1 to F14), so you can match it to the audit
 | [F10](#f10-a-colon-or-hyphen-is-accepted-after-a-prefix) | A colon or hyphen is accepted where the prompt shows an em dash | By design | Keep; possibly a strict option later |
 | [F11](#f11-excluded-outcomes-and-other-template-differences) | Rows the template marks as excluded still need every Use Case column filled | Documented | Follow the prompt until NIST reconciles the two documents |
 | [F12](#f12-column-q-holds-citations-not-informative-references) | NIST informative references in Column Q are treated as citations | Documented | Follow the prompt; informative-reference checks (v1.5) |
-| [F14](#f14-outcomes-from-other-catalogs-are-errors) | Rows that are not CSF 2.0 outcomes are errors | Documented | Privacy Framework outcomes (v1.3) |
+| [F14](#f14-outcomes-from-other-catalogs-are-errors) | Rows that are not CSF 2.0 outcomes are errors | Fixed in 1.3.0 for Privacy Framework outcomes | Privacy Framework 1.0 outcomes are checked against their own Core; other catalogs' rows are still errors |
 
 ## F1: Combined Current and Target workbooks
 
@@ -127,10 +127,15 @@ informative references are on the roadmap for v1.5.
 ## F14: Outcomes from other catalogs are errors
 
 Community and organizational profiles may add outcomes that are not in the CSF 2.0 Core, such as
-NIST Privacy Framework outcomes (`ID.IM-P1`) or an organization's own. Each such row is reported as
-an error by the Core ID check, and in Use Case 3 by the row check, so the run fails
-`--fail-on error`.
+NIST Privacy Framework outcomes (`ID.IM-P1`) or an organization's own.
 
-**What to do.** Read those errors as expected for rows you added on purpose. **Plan.** NIST
-Privacy Framework outcomes are on the roadmap for v1.3 (see
-[community profiles](community-profiles.md)).
+- **What happens now (since 1.3.0).** NIST Privacy Framework 1.0 outcomes, which the Genomic Data
+  community profile selects, are checked against the bundled Privacy Framework 1.0 Core: the ID
+  must exist and the text must match, as for CSF outcomes, and a community profile's Privacy
+  Framework outcomes count in the coverage check. They are no longer CSF Core ID errors (see
+  [community profiles](community-profiles.md#privacy-framework-outcomes)). Any other row that is
+  not a CSF 2.0 outcome is still an error from the Core ID check (and, for an ID shaped like a
+  CSF Subcategory such as `PR.AA-99`, from the Use Case 3 row check), so the run fails
+  `--fail-on error`.
+- **What to do.** Read the errors for an organization's own rows as expected for rows you added
+  on purpose.

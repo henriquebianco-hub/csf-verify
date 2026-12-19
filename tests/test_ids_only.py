@@ -18,11 +18,11 @@ from csf_verify.core import load_core
 from csf_verify.engine import RunInputs, run
 from csf_verify.loaders import InputFile
 from csf_verify.loaders.scan import ScanError, load_scan
-from csf_verify.profiles import resolve
+from csf_verify.profiles import ALWAYS_ON, resolve
 from csf_verify.report.markdown import render_markdown
 
 runner = CliRunner()
-LAYOUT = resolve(["csf-2.0", "csf-ids.any"]).layout
+LAYOUT = resolve([*ALWAYS_ON, "csf-ids.any"]).layout
 
 PLAN = """# Gap analysis
 
@@ -30,7 +30,7 @@ PLAN = """# Gap analysis
 GV.OC-01 is in place. GV.XX-01 is planned.
 
 ## Protect
-- PR.AC-1 (old numbering), PR.AA-01 too, and ID.IM-P1.
+- PR.AC-1 (old numbering), PR.AA-01 too, ID.IM-P1 and CM.AW-P9.
 Not identifiers: XID.AM-01, ID.AM-01-b, PR.AA-01.5, GV alone.
 Twice in one line: PR.AC-1 and PR.AC-1.
 """
@@ -51,6 +51,7 @@ def test_text_scan_finds_whole_identifiers_only() -> None:
         "PR.AC-1",
         "PR.AA-01",
         "ID.IM-P1",
+        "CM.AW-P9",
         "PR.AC-1",
     ]
 
@@ -101,21 +102,28 @@ def test_unsupported_format_is_explained() -> None:
 def test_only_the_core_id_check_runs() -> None:
     result = run(RunInputs(analysis=_md(), use_case="ids"))
     report = result.report
-    assert set(report.rules) == {"csf-2.0.core.id-valid"}
+    assert set(report.rules) == {
+        "csf-2.0.core.id-valid",
+        "privacy-framework-1.0.core.id-valid",
+    }
     assert report.run.use_case == "ids"
     assert report.run.not_run == []
     by_id = {f.location.outcome_id: f for f in report.findings}
-    assert set(by_id) == {"GV.XX-01", "PR.AC-1", "ID.IM-P1"}
+    # ID.IM-P1 is a Privacy Framework 1.0 outcome; CM.AW-P9 has its shape but is not in it.
+    assert set(by_id) == {"GV.XX-01", "PR.AC-1", "CM.AW-P9"}
+    assert "not in the Privacy Framework 1.0 Core" in by_id["CM.AW-P9"].message
+    assert by_id["CM.AW-P9"].rule_id == "privacy-framework-1.0.core.id-valid"
     assert "withdrew" in by_id["PR.AC-1"].message
     assert by_id["GV.XX-01"].location.column == "text"
-    assert report.run.notices[0].startswith("CSF identifiers only: 6 mentions")
+    assert report.run.notices[0].startswith("CSF identifiers only: 7 mentions")
+    assert "Privacy Framework 1.0 identifiers against" in report.run.notices[0]
 
 
 def test_report_names_the_mode_and_counts_mentions() -> None:
     result = run(RunInputs(analysis=_md(), use_case="ids"))
     md = render_markdown(result.report, load_core())
     assert "| Use case | None: CSF identifiers only |" in md
-    assert "- Identifier mentions checked: 6" in md
+    assert "- Identifier mentions checked: 7" in md
     assert "Section “Govern”, line 4" in md or 'Section "Govern", line 4' in md
 
 
@@ -131,7 +139,7 @@ def test_cli_checks_any_file_and_refuses_other_inputs(tmp_path: Path) -> None:
     plan.write_text(PLAN, encoding="utf-8")
     r = runner.invoke(app, ["check", str(plan), "--use-case", "ids", "--out", str(tmp_path / "o")])
     assert r.exit_code == 1  # errors found
-    assert "Checked 6 identifier mentions" in r.output
+    assert "Checked 7 identifier mentions" in r.output
     findings = json.loads((tmp_path / "o" / "findings.json").read_text(encoding="utf-8"))
     assert len(findings["findings"]) == 4
     r = runner.invoke(app, ["check", str(plan), "--use-case", "ids", "--sources", str(tmp_path)])
