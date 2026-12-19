@@ -4,6 +4,7 @@
 - [Analysis](analysis.md) - The AI-generated analysis under review - a workbook (UC2, UC3) or a Word or Markdown report (UC1) - as rows. (verified)
 - [Assumption entry](assumption-entry.md) - One row of the analysis's Assumptions table, naming an outcome the AI could not settle. (verified)
 - [Citation](citation.md) - A reference to a source found in a cell, such as "POL-01 §7", parsed with the profile's patterns. (verified)
+- [Community profile](community-profile.md) - A community profile on NIST's draft Community Profile template (--community-profile), read as the outcomes it selects. (verified)
 - [Record](record.md) - A system-of-record row (inventory, requirements, risk register) that claims are compared against. (verified)
 - [Register entry](register-entry.md) - One source register line (ID, title, path) - from the AI's part 1 sheet or the organization's register.csv. (verified)
 - [Source](source.md) - One organization document passed with --sources, read to plain text for citation checks. (verified)

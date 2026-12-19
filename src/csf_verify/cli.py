@@ -273,6 +273,15 @@ def check(
             exists=True, dir_okay=False, help="The organization's risk register (CSV or XLSX)."
         ),
     ] = None,
+    community_profile: Annotated[
+        Path | None,
+        typer.Option(
+            exists=True,
+            dir_okay=False,
+            help="UC3: a community profile on NIST's CSF 2.0 Community Profile template (XLSX "
+            "or CSV); every outcome it selects should be in the Target Profile.",
+        ),
+    ] = None,
     org_config: Annotated[
         Path | None,
         typer.Option(
@@ -390,6 +399,7 @@ def check(
         sources=[f for p in sources for f in _files_or_folder(p)] if sources else None,
         records=[InputFile.from_path(p) for p in records or []],
         risk_register=InputFile.from_path(risk_register) if risk_register else None,
+        community_profile=(InputFile.from_path(community_profile) if community_profile else None),
         org_config=InputFile.from_path(org_config) if org_config else None,
         ai_register=InputFile.from_path(ai_register) if ai_register else None,
         assumptions=InputFile.from_path(assumptions) if assumptions else None,

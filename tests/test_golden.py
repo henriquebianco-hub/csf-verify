@@ -256,6 +256,7 @@ UC3_PLANTED = [
     (None, "assumptions-sections"),
     ("RC.CO-04", "assumptions-cover-not-addressed"),
     ("PR.PS-02", "records-agree"),
+    ("DE.CM-06", "community-coverage"),
 ]
 
 

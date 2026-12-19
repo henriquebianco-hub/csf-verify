@@ -57,6 +57,7 @@ class RunInputs:
     sources: list[InputFile] | None = None
     records: list[InputFile] = field(default_factory=list)
     risk_register: InputFile | None = None
+    community_profile: InputFile | None = None
     org_config: InputFile | None = None
     ai_register: InputFile | None = None
     assumptions: InputFile | None = None
@@ -211,6 +212,7 @@ def run(inputs: RunInputs) -> RunResult:
             if inputs.risk_register
             else None
         ),
+        community_profile=inputs.community_profile,
         judge=inputs.judge,
     )
 
@@ -235,6 +237,7 @@ def run(inputs: RunInputs) -> RunResult:
     for role, f in (
         ("source-register", inputs.register),
         ("risk-register", inputs.risk_register),
+        ("community-profile", inputs.community_profile),
         ("org-config", inputs.org_config),
         ("ai-register", inputs.ai_register),
         ("assumptions", inputs.assumptions),

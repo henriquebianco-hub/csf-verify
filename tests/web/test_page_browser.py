@@ -120,6 +120,10 @@ def test_missing_analysis_and_bad_input_are_explained(page: Page) -> None:
 
 def test_fields_follow_the_use_case(page: Page) -> None:
     expect(page.locator("#register")).to_be_visible()
+    expect(page.locator("#community_profile")).to_be_hidden()
+    page.check("input[value=uc3]")
+    expect(page.locator("#community_profile")).to_be_visible()
+    expect(page.locator("#register")).to_be_hidden()
     page.check("input[value=uc1]")
     expect(page.locator("#register")).to_be_hidden()
     expect(page.locator("#records")).to_be_hidden()

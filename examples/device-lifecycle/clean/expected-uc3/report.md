@@ -30,12 +30,13 @@ This does not show that every row is right, and it is not a compliance determina
 | Tool | csf-verify 1.1.0 |
 | Use case | uc3 (full prompt) |
 | Profile | csf-2.0 0.2.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc3 0.1.2 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc3 0.2.0 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |
 | --- | --- | --- |
-| analysis | analysis-uc3-clean.xlsx | `1567a03386915eeebb7c48c8d580f3080b76bf14cd53daebf76c3898ff2efa05` |
+| analysis | analysis-uc3-clean.xlsx | `ce9bac320af594b5bbf4c88439e18c1249054e734c91adcbf7fe50747751ff6e` |
+| community-profile | community-profile.xlsx | `3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c` |
 | org-config | csf-verify.org.yaml | `36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f` |
 | records | inventory.csv | `ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822` |
 | records | requirements.csv | `fb7737dab40cc5a73860d26704ed6feddf61bfd59ebb5605cafae914e1930818` |

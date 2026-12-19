@@ -49,6 +49,7 @@ def _uc3() -> RunInputs:
         use_case="uc3",
         prompt_variant="abbreviated",
         records=base.records,
+        community_profile=base.community_profile,
         org_config=base.org_config,
     )
 

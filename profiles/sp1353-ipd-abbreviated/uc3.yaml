@@ -6,7 +6,7 @@
 # The organization declares its citation keys under `citations` in csf-verify.org.yaml, using
 # the kind names requirement and risk ("requirement ID and/or risk ID").
 id: sp1353-ipd-abbreviated.uc3
-version: 0.1.1
+version: 0.2.0
 title: "SP 1353 IPD, Use Case 3: Target State Profile (abbreviated slide prompt)"
 layer: baseline
 use_case: uc3
@@ -152,3 +152,44 @@ rules:
       supports but does not come from. The comparison method is csf-verify's: the organization
       declares which claims map to which system-of-record fields (record_checks in
       csf-verify.org.yaml).
+
+  # --- Community profile --------------------------------------------------------------------
+  - id: sp1353-ipd-abbreviated.uc3.community-coverage
+    title: Every outcome the community profile selects is in the Target Profile (column C yes)
+    check: selection_covered
+    severity: warning
+    layer: extension
+    params:
+      column: C
+      values: ["yes"]
+      # NIST's draft CSF 2.0 Community Profile template
+      # (reference/nist-csf-2.0-community-profile/): sheet "Community Profile", one row per
+      # outcome, with the name on sheet "Profile Metadata" (row "Community Profile Name",
+      # column "Value"). A CSV with the same headers is read the same way.
+      sheet: "Community Profile"
+      id_headers: ["CSF 2.0 Core"]
+      priority_headers: ["Priority"]
+      rationale_headers: ["Rationale"]
+      not_selected: ["No", "Not included"]
+      name_sheet: "Profile Metadata"
+      name_label: "Community Profile Name"
+      name_header: "Value"
+      label: "the community profile"
+      target: "the Target Profile"
+      input: "--community-profile"
+    source:
+      document: "NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx"
+      locator: "Column Descriptions sheet, Priority"
+      quote: "Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…)."
+    notes: >-
+      Extension, not NIST guidance: NIST's prompts do not mention community profiles, and the
+      template does not say how a Target Profile must use one. The comparison is csf-verify's:
+      it reads a community profile on NIST's draft template (--community-profile) and reports
+      each outcome it selects that the Target Profile leaves out (no row, or column C not yes).
+      An outcome is selected when its Priority is filled and is not "No" (the template's
+      Yes/No example) or "Not included" (the Included/Not Included schema in NIST CSWP 32 ipd);
+      when no row has a Priority, the file is read as a plain list and every outcome on it is
+      selected. Outcome IDs that are not CSF 2.0 outcomes (for example Privacy Framework IDs)
+      are named in one finding and not checked. A warning, because an organization may leave
+      out a community outcome on purpose; column D should then say why. Nothing runs without
+      --community-profile.

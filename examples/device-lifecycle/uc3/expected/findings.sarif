@@ -5,7 +5,7 @@
       "artifacts": [
         {
           "hashes": {
-            "sha-256": "d6cb00370c2549511dc0000896383c386d63890f6ed6a951f9e24fcbe0cb4baf"
+            "sha-256": "46b8717ba2010f4cb5568e4d3703eeaff8174b4c622af751dfbcbec24640646f"
           },
           "location": {
             "uri": "analysis-uc3.xlsx"
@@ -15,6 +15,20 @@
           },
           "roles": [
             "analysisTarget"
+          ]
+        },
+        {
+          "hashes": {
+            "sha-256": "3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c"
+          },
+          "location": {
+            "uri": "community-profile.xlsx"
+          },
+          "properties": {
+            "role": "community-profile"
+          },
+          "roles": [
+            "referencedOnCommandLine"
           ]
         },
         {
@@ -85,7 +99,7 @@
             "id": "sp1353-ipd.uc3",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 3: Target State Profile (full prompt)",
-            "version": "0.1.2"
+            "version": "0.2.0"
           }
         ],
         "promptVariant": "full",
@@ -167,7 +181,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.untouched-columns",
-          "ruleIndex": 28
+          "ruleIndex": 29
         },
         {
           "level": "warning",
@@ -209,7 +223,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-imperative",
-          "ruleIndex": 15
+          "ruleIndex": 16
         },
         {
           "level": "error",
@@ -293,7 +307,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.q-citation-required",
-          "ruleIndex": 24
+          "ruleIndex": 25
         },
         {
           "level": "warning",
@@ -335,7 +349,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-word-limit",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "error",
@@ -377,7 +391,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-state",
-          "ruleIndex": 17
+          "ruleIndex": 18
         },
         {
           "level": "warning",
@@ -419,7 +433,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.p-role-titles",
-          "ruleIndex": 22
+          "ruleIndex": 23
         },
         {
           "level": "warning",
@@ -461,7 +475,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.p-role-titles",
-          "ruleIndex": 22
+          "ruleIndex": 23
         },
         {
           "level": "error",
@@ -500,7 +514,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.row-set",
-          "ruleIndex": 26
+          "ruleIndex": 27
         },
         {
           "level": "error",
@@ -542,7 +556,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-subcategory-blank",
-          "ruleIndex": 12
+          "ruleIndex": 13
         },
         {
           "level": "warning",
@@ -584,7 +598,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.q-citation-order",
-          "ruleIndex": 23
+          "ruleIndex": 24
         },
         {
           "level": "error",
@@ -626,7 +640,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.no-blank",
-          "ruleIndex": 19
+          "ruleIndex": 20
         },
         {
           "level": "error",
@@ -668,7 +682,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-no-citations",
-          "ruleIndex": 16
+          "ruleIndex": 17
         },
         {
           "level": "error",
@@ -710,7 +724,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.mandatory-floor",
-          "ruleIndex": 14
+          "ruleIndex": 15
         },
         {
           "level": "error",
@@ -752,7 +766,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.records-agree",
-          "ruleIndex": 25
+          "ruleIndex": 26
         },
         {
           "level": "warning",
@@ -794,7 +808,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.o-word-limit",
-          "ruleIndex": 21
+          "ruleIndex": 22
         },
         {
           "level": "error",
@@ -836,7 +850,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.d-when-excluded",
-          "ruleIndex": 9
+          "ruleIndex": 10
         },
         {
           "level": "error",
@@ -878,7 +892,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-values",
-          "ruleIndex": 13
+          "ruleIndex": 14
         },
         {
           "level": "error",
@@ -920,7 +934,49 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.not-addressed-best-practice",
-          "ruleIndex": 20
+          "ruleIndex": 21
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "kind": "csfOutcome",
+                  "name": "DE.CM-06"
+                },
+                {
+                  "kind": "cell",
+                  "name": "Current and Target Profile!C97"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "analysis-uc3.xlsx"
+                },
+                "region": {
+                  "startLine": 97
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "[Extension, not NIST guidance] The community profile 'Connected Transit Fleet Community Profile (fictional)' selects DE.CM-06 (priority High), but Column C says 'no', so the Target Profile does not include it."
+          },
+          "partialFingerprints": {
+            "csfVerifyFindingId/v1": "3a953cc072cd"
+          },
+          "properties": {
+            "cell": "C97",
+            "evidence": "no",
+            "findingId": "3a953cc072cd",
+            "layer": "extension",
+            "outcomeId": "DE.CM-06",
+            "sheet": "Current and Target Profile"
+          },
+          "ruleId": "sp1353-ipd.uc3.community-coverage",
+          "ruleIndex": 9
         },
         {
           "level": "error",
@@ -962,7 +1018,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.l-values",
-          "ruleIndex": 10
+          "ruleIndex": 11
         },
         {
           "level": "error",
@@ -1004,7 +1060,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-rollup-filled",
-          "ruleIndex": 11
+          "ruleIndex": 12
         },
         {
           "level": "warning",
@@ -1046,7 +1102,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.tone-terms",
-          "ruleIndex": 27
+          "ruleIndex": 28
         },
         {
           "level": "warning",
@@ -1430,6 +1486,39 @@
               },
               "shortDescription": {
                 "text": "The organization's citation keys are declared"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "[Extension, not NIST guidance] Every outcome the community profile selects is in the Target Profile (column C yes). Source: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority."
+              },
+              "help": {
+                "text": "Every outcome the community profile selects is in the Target Profile (column C yes).\nSource: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority.\nQuote: \"Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…).\"\nHow it is applied: Extension, not NIST guidance: NIST's prompts do not mention community profiles, and the template does not say how a Target Profile must use one. The comparison is csf-verify's: it reads a community profile on NIST's draft template (--community-profile) and reports each outcome it selects that the Target Profile leaves out (no row, or column C not yes). An outcome is selected when its Priority is filled and is not \"No\" (the template's Yes/No example) or \"Not included\" (the Included/Not Included schema in NIST CSWP 32 ipd); when no row has a Priority, the file is read as a plain list and every outcome on it is selected. Outcome IDs that are not CSF 2.0 outcomes (for example Privacy Framework IDs) are named in one finding and not checked. A warning, because an organization may leave out a community outcome on purpose; column D should then say why. Nothing runs without --community-profile."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3community-coverage",
+              "id": "sp1353-ipd.uc3.community-coverage",
+              "name": "sp1353-ipd.uc3.community-coverage",
+              "properties": {
+                "check": "selection_covered",
+                "layer": "extension",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx",
+                  "locator": "Column Descriptions sheet, Priority",
+                  "quote": "Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…).",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "csf-2.0",
+                  "extension",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "[Extension, not NIST guidance] Every outcome the community profile selects is in the Target Profile (column C yes)"
               }
             },
             {

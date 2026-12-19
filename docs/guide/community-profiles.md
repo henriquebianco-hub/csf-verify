@@ -7,8 +7,51 @@ on CSF 2.0 pick and prioritize outcomes from the same Core, with the same 106 su
 the same outcome text, and add sector guidance next to each one.
 
 So an analysis built from one of them is checked like any other: csf-verify's Core checks (valid
-IDs, matching outcome text) apply unchanged. csf-verify does not yet check that a Target Profile
-covers the outcomes a community profile selects; that is planned for v1.2 (see the roadmap below).
+IDs, matching outcome text) apply unchanged. With `--community-profile`, csf-verify also checks
+that a Use Case 3 Target Profile includes every outcome the community profile selects (below).
+
+## Checking a Target Profile against its community profile
+
+NIST publishes a
+[draft CSF 2.0 Community Profile template](https://www.nccoe.nist.gov/sites/default/files/2024-06/CSF_2-0_community_profile_template_draft.xlsx)
+(a supplement to [NIST CSWP 32](https://csrc.nist.gov/pubs/cswp/32/nist-csf-20-a-guide-to-creating-community-profiles/ipd),
+*A Guide to Creating Community Profiles*). A copy, with its SHA256, is pinned in
+[`reference/nist-csf-2.0-community-profile/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-csf-2.0-community-profile).
+Its "Community Profile" sheet lists all 134 CSF 2.0 outcomes; the community fills in a Priority
+(and a Rationale) for the ones it selects. The template allows "any possible value ... such as
+Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings".
+
+```bash
+csf-verify check target-profile.xlsx --use-case uc3 \
+  --community-profile community-profile.xlsx --org-config csf-verify.org.yaml --out report
+```
+
+How csf-verify reads it:
+
+- **Selected outcomes.** When any row has a Priority, an outcome is selected when its Priority is
+  filled and is not "No" (the template's Yes/No example) or "Not included" (the Included/Not
+  Included schema in CSWP 32). When no row has one, the file is read as a plain list and every
+  outcome on it is selected, so a CSV with a single "CSF 2.0 Core" column of outcome IDs works too.
+- **Covered.** A selected outcome is covered when the Target Profile has its row and column C
+  (Included in Profile?) says yes. Each one that is not is a warning, with the community priority:
+  "The community profile 'Connected Transit Fleet Community Profile (fictional)' selects DE.CM-06
+  (priority High), but Column C says 'no', so the Target Profile does not include it."
+- **Other catalogs.** Outcome IDs that are not CSF 2.0 outcomes (the Genomic Data profile's Privacy
+  Framework IDs, or CSF 1.1 IDs) are named in one finding and not checked.
+- **The name** comes from the template's Profile Metadata sheet ("Community Profile Name"), else
+  the file name.
+
+The rule is `sp1353-ipd.uc3.community-coverage` (and its abbreviated-prompt twin). It is labeled
+"Extension, not NIST guidance": NIST's SP 1353 prompts do not mention community profiles, and the
+template does not say how a Target Profile must use one. It is a warning, not an error, because an
+organization may leave out a community outcome on purpose; column D should then say why.
+
+Only the template's layout is read. Most published community profiles are PDFs or their own
+spreadsheets (see the review below); to check against one, copy its selected outcome IDs (and
+priorities) into the template or into a CSV with "CSF 2.0 Core" and "Priority" columns.
+
+The UC3 example (`csf-verify demo --use-case uc3`) includes a fictional community profile made from
+the template, and the planted mistake `DE.CM-06` shows the finding.
 
 ## Record of the review (2026-12-11)
 
@@ -88,7 +131,7 @@ cover more of the community profiles, so they are on the roadmap:
 | Version | Planned | Profiles it helps |
 | --- | --- | --- |
 | v1.0 | Core built from NIST's CSF 2.0 Reference Tool export; CSF 1.1 identifiers reported with where NIST moved them; this page and its dated record | The 9 profiles that use only the CSF Core work as they are |
-| v1.2 | A check that a Target Profile covers every outcome a community profile selects, from a list of outcome IDs (with an optional priority) that the user supplies | All 16, for their CSF outcomes |
+| v1.2 | A check that a Target Profile covers every outcome a community profile selects, read from NIST's Community Profile template or a list of outcome IDs (with an optional priority) that the user supplies; [above](#checking-a-target-profile-against-its-community-profile) | All 16, for their CSF outcomes |
 | v1.3 | NIST Privacy Framework outcomes, bundled and checked like the CSF Core | Genomic Data (when IR 8467 is final) |
 | Later | CSA Cloud Controls Matrix v4 and CRI diagnostic statements, if their terms of use allow redistribution; otherwise ID checks against a list the user supplies | CSA Cloud, CRI Profile, CRI Cloud Profile |
 

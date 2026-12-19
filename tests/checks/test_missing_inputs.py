@@ -34,6 +34,7 @@ def test_analysis_only_check_types_never_miss_anything() -> None:
         "record_consistency",
         "register_matches_sources",
         "risk_entry_as_evidence",
+        "selection_covered",
     }
     for name in sorted(set(REGISTRY) - needing):
         assert missing_inputs(name, ctx(A), {}) == [], name
@@ -102,3 +103,11 @@ def test_citation_checks_need_declared_keys() -> None:
     some = CitationsSpec(patterns={"requirement": r"(?P<id>FSR-\w+-\d+)"})
     assert missing_inputs("citation_order", ctx(A, citations=some), order) == []
     assert missing_inputs("citation_absent", ctx(A, citations=some), {"kinds": ["risk"]}) == missing
+
+
+def test_community_profile() -> None:
+    from csf_verify.loaders import InputFile
+
+    assert missing_inputs("selection_covered", ctx(A), {}) == [Missing(input="--community-profile")]
+    cp = InputFile("community.csv", b"CSF 2.0 Core\nGV.OC-01\n")
+    assert missing_inputs("selection_covered", ctx(A, community_profile=cp), {}) == []

@@ -150,6 +150,15 @@
           <input type="file" id="risk_register" name="risk_register" class="sr-only" accept=".csv,.xlsx" aria-describedby="risk-hint">
           <label for="risk_register" class="add" aria-hidden="true">Add file</label>
         </li>
+        <li class="drop opt" data-uc="uc3" data-role="community_profile">
+          <div class="opt-text">
+            <label for="community_profile" class="opt-name">Community profile</label>
+            <p class="hint" id="community-hint">Checks that the Target Profile includes every outcome the community profile selects (NIST's CSF 2.0 Community Profile template, filled in).</p>
+            <ul class="chosen" id="community_profile-chosen" aria-live="polite"></ul>
+          </div>
+          <input type="file" id="community_profile" name="community_profile" class="sr-only" accept=".csv,.xlsx" aria-describedby="community-hint">
+          <label for="community_profile" class="add" aria-hidden="true">Add file</label>
+        </li>
         <li class="drop opt" data-uc="uc2 uc3" data-role="records">
           <div class="opt-text">
             <label for="records" class="opt-name">System of record (inventory, requirements)</label>

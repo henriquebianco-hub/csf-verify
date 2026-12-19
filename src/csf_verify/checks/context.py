@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict
 from csf_verify.ai.judge import Judge
 from csf_verify.config import OrgConfig
 from csf_verify.core import Core, level_of
+from csf_verify.loaders import InputFile
 from csf_verify.models import (
     Analysis,
     Citation,
@@ -60,6 +61,7 @@ class CheckContext:
     sources: list[Source] | None = None
     records: dict[str, list[Record]] = field(default_factory=dict)
     risk_register: list[Record] | None = None
+    community_profile: InputFile | None = None  # the outcomes a community profile selects
     rule: ResolvedRule | None = None
     judge: Judge | None = None  # set only for a run with --ai
 

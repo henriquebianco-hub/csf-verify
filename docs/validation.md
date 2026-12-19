@@ -9,15 +9,15 @@ report.
 
 ## At a glance
 
-- **109 rules** in 11 profiles. 102 quote a pinned NIST
+- **111 rules** in 11 profiles. 102 quote a pinned NIST
   prompt file, and a test checks each of those quotes word for word against that file
   (`test_every_quote_appears_in_the_reference_file` in
   [test_profiles.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_profiles.py)), whose SHA-256 values are also
   checked; the test confirms the quote is in the file, not that it sits at the stated
-  locator. 4 quote the SP 1353 PDF, which is not pinned, so their quotes are not
+  locator. 6 quote the SP 1353 PDF, which is not pinned, so their quotes are not
   machine-checked. 3 (the CSF Core ID and text checks) have no quote, because
   they compare against the Core itself.
-- **4 rules are labeled extension** (Extension, not NIST guidance): their method
+- **6 rules are labeled extension** (Extension, not NIST guidance): their method
   is csf-verify's own, though they sit in a baseline profile.
 - **Planted-mistake examples** for Use Cases 1, 2 and 3: fictional analyses with known
   mistakes. Tests assert that every rule fires and that each planted mistake is caught
@@ -159,7 +159,7 @@ Profile `sp1353-ipd.uc2` 0.1.5.
 
 ### SP 1353 IPD, Use Case 3: Target State Profile (full prompt)
 
-Profile `sp1353-ipd.uc3` 0.1.2.
+Profile `sp1353-ipd.uc3` 0.2.0.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
@@ -189,6 +189,7 @@ Profile `sp1353-ipd.uc3` 0.1.2.
 | [`sp1353-ipd.uc3.assumptions-sections`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3assumptions-sections)<br>The Assumptions & Evidence Gaps sheet has sections (a) to (e) | error | Response 2: “**2. On that sheet and summarized in chat**, list:” | UC3 example, Assumptions & Evidence Gaps | [section_mentions unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_section_mentions.py) |
 | [`sp1353-ipd.uc3.assumptions-cover-not-addressed`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3assumptions-cover-not-addressed)<br>Every Not addressed row appears on the Assumptions & Evidence Gaps sheet | error | Response 2 (a): “**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied.” | UC3 example, RC.CO-04 | [cross_reference unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_cross_reference.py) |
 | [`sp1353-ipd.uc3.records-agree`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3records-agree)<br>Claims agree with the organization's system of record | error | pp. 3, 7: “AI-generated content should always be reviewed by qualified personnel.” | UC3 example, PR.PS-02 | [record_consistency unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_record_consistency.py) |
+| [`sp1353-ipd.uc3.community-coverage`](rules/sp1353-ipd.uc3.md#sp1353-ipduc3community-coverage)<br>Every outcome the community profile selects is in the Target Profile (column C yes) | warning | Column Descriptions sheet, Priority: “Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/…” | UC3 example, DE.CM-06 | [selection_covered unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_selection_covered.py) |
 
 ### SP 1353 IPD, Use Case 1: Governance Review (abbreviated slide prompt)
 
@@ -229,7 +230,7 @@ Profile `sp1353-ipd-abbreviated.uc2` 0.1.2.
 
 ### SP 1353 IPD, Use Case 3: Target State Profile (abbreviated slide prompt)
 
-Profile `sp1353-ipd-abbreviated.uc3` 0.1.1.
+Profile `sp1353-ipd-abbreviated.uc3` 0.2.0.
 
 | Rule | Severity | Source and quote | Where it fires | Tests |
 | --- | --- | --- | --- | --- |
@@ -241,6 +242,7 @@ Profile `sp1353-ipd-abbreviated.uc3` 0.1.1.
 | [`sp1353-ipd-abbreviated.uc3.assumptions-sections`](rules/sp1353-ipd-abbreviated.uc3.md#sp1353-ipd-abbreviateduc3assumptions-sections)<br>The Assumptions & Evidence Gaps note has parts (a) to (c) | error | Response: “(a) outcomes where the requirements/register defined no explicit target and you applied best practice, (b) targets that imply new tooling,…” | Fixture in [test_abbreviated.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_abbreviated.py) | [section_mentions unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_section_mentions.py) |
 | [`sp1353-ipd-abbreviated.uc3.assumptions-cover-best-practice`](rules/sp1353-ipd-abbreviated.uc3.md#sp1353-ipd-abbreviateduc3assumptions-cover-best-practice)<br>Rows that apply best practice appear in the Assumptions & Evidence Gaps note | warning | Response: “(a) outcomes where the requirements/register defined no explicit target and you applied best practice” | Fixture in [test_abbreviated.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_abbreviated.py) | [cross_reference unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_cross_reference.py) |
 | [`sp1353-ipd-abbreviated.uc3.records-agree`](rules/sp1353-ipd-abbreviated.uc3.md#sp1353-ipd-abbreviateduc3records-agree)<br>Claims agree with the organization's system of record | error | pp. 3, 7: “AI-generated content should always be reviewed by qualified personnel.” | Fixture in [test_abbreviated.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_abbreviated.py) | [record_consistency unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_record_consistency.py) |
+| [`sp1353-ipd-abbreviated.uc3.community-coverage`](rules/sp1353-ipd-abbreviated.uc3.md#sp1353-ipd-abbreviateduc3community-coverage)<br>Every outcome the community profile selects is in the Target Profile (column C yes) | warning | Column Descriptions sheet, Priority: “Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/…” | Fixture in [test_abbreviated.py](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/test_abbreviated.py) | [selection_covered unit tests](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/checks/test_selection_covered.py) |
 
 ## Report requirements
 

@@ -14,13 +14,13 @@ This report lists findings against the rules named in each finding. It is an aid
 
 - Rows checked: 133 (sheet "Current and Target Profile")
 - Rows with an error: 14
-- Findings: 25
+- Findings: 26
   - ✕ Error: 16
-  - ! Warning: 9
+  - ! Warning: 10
   - i Info: 0
 - By layer:
   - Baseline (NIST as written): 24
-  - Extension, not NIST guidance: 1
+  - Extension, not NIST guidance: 2
   - AI-assisted, advisory: 0
 
 ## Run
@@ -30,12 +30,13 @@ This report lists findings against the rules named in each finding. It is an aid
 | Tool | csf-verify 1.1.0 |
 | Use case | uc3 (full prompt) |
 | Profile | csf-2.0 0.2.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc3 0.1.2 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc3 0.2.0 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |
 | --- | --- | --- |
-| analysis | analysis-uc3.xlsx | `d6cb00370c2549511dc0000896383c386d63890f6ed6a951f9e24fcbe0cb4baf` |
+| analysis | analysis-uc3.xlsx | `46b8717ba2010f4cb5568e4d3703eeaff8174b4c622af751dfbcbec24640646f` |
+| community-profile | community-profile.xlsx | `3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c` |
 | org-config | csf-verify.org.yaml | `36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f` |
 | records | inventory.csv | `ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822` |
 | records | requirements.csv | `fb7737dab40cc5a73860d26704ed6feddf61bfd59ebb5605cafae914e1930818` |
@@ -47,7 +48,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | GV Govern | 31 | 2 | 3 | 0 | 26 |
 | ID Identify | 21 | 1 | 1 | 0 | 19 |
 | PR Protect | 22 | 5 | 2 | 0 | 15 |
-| DE Detect | 11 | 2 | 0 | 0 | 9 |
+| DE Detect | 11 | 2 | 1 | 0 | 8 |
 | RS Respond | 13 | 0 | 2 | 0 | 11 |
 | RC Recover | 8 | 1 | 0 | 0 | 7 |
 
@@ -77,11 +78,12 @@ Findings about the analysis as a whole (not one row): 1
 | 18 | PR.IR-02 | D89 | ✕ Error | Baseline | `sp1353-ipd.uc3.d-when-excluded` | Column D for PR.IR-02 does not give a rationale. Column C says the outcome is not in the profile. |
 | 19 | DE | M92 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-values` | Column M for DE does not start with one of: 1, 2, 3, 4. |
 | 20 | DE.CM-02 | N95 | ✕ Error | Baseline | `sp1353-ipd.uc3.not-addressed-best-practice` | Column N for DE.CM-02 does not label its target 'Best practice applied:'. A Not addressed row proposes a target only as a labeled best-practice extension. |
-| 21 | DE.CM-09 | L98 | ✕ Error | Baseline | `sp1353-ipd.uc3.l-values` | Column L for DE.CM-09 does not start with one of: Mandatory, High, Medium, Low. |
-| 22 | RS.MA | M107 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-rollup-filled` | Column M (Target CSF Tier) is blank for RS.MA. |
-| 23 | RS.MA-01 | N108 | ! Warning | Baseline | `sp1353-ipd.uc3.tone-terms` | Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out. |
-| 24 | RS.MI-02 | N123 | ! Warning | Baseline | `sp1353-ipd.uc3.best-practice-names-standard` | Column N for RS.MI-02 does not name the standard after 'Best practice applied:'. |
-| 25 | RC.CO-04 | N134 | ✕ Error | Baseline | `sp1353-ipd.uc3.assumptions-cover-not-addressed` | RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet. |
+| 21 | DE.CM-06 | C97 | ! Warning | Extension | `sp1353-ipd.uc3.community-coverage` | The community profile 'Connected Transit Fleet Community Profile (fictional)' selects DE.CM-06 (priority High), but Column C says 'no', so the Target Profile does not include it. |
+| 22 | DE.CM-09 | L98 | ✕ Error | Baseline | `sp1353-ipd.uc3.l-values` | Column L for DE.CM-09 does not start with one of: Mandatory, High, Medium, Low. |
+| 23 | RS.MA | M107 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-rollup-filled` | Column M (Target CSF Tier) is blank for RS.MA. |
+| 24 | RS.MA-01 | N108 | ! Warning | Baseline | `sp1353-ipd.uc3.tone-terms` | Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out. |
+| 25 | RS.MI-02 | N123 | ! Warning | Baseline | `sp1353-ipd.uc3.best-practice-names-standard` | Column N for RS.MI-02 does not name the standard after 'Best practice applied:'. |
+| 26 | RC.CO-04 | N134 | ✕ Error | Baseline | `sp1353-ipd.uc3.assumptions-cover-not-addressed` | RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet. |
 
 ## Finding details
 
@@ -332,7 +334,20 @@ Findings about the analysis as a whole (not one row): 1
 
 > Not addressed — the sources set no target. Install camera coverage at every depot.
 
-### 21. ✕ Error: Column L for DE.CM-09 does not start with one of: Mandatory, High, Medium, Low.
+### 21. ! Warning: The community profile 'Connected Transit Fleet Community Profile (fictional)' selects DE.CM-06 (priority High), but Column C says 'no', so the Target Profile does not include it.
+
+- Finding ID: `3a953cc072cd`
+- Layer: Extension, not NIST guidance
+- Location: sheet "Current and Target Profile", column C, row 97
+- Outcome: DE.CM-06 — External service provider activities and services are monitored to find potentially adverse events
+- Rule: `sp1353-ipd.uc3.community-coverage` — Every outcome the community profile selects is in the Target Profile (column C yes)
+- Source: NIST CSF 2.0 Community Profile template (draft), CSF_2-0_community_profile_template_draft.xlsx, Column Descriptions sheet, Priority
+- Quote: "Recommended; the relative priority of the CSF outcome within the context of this Profile. Any possible value can be specified, such as Yes/No, Low/Moderate/High, 1/2/3/4/5, or rankings (1, 2, 3…)."
+- Cell text:
+
+> no
+
+### 22. ✕ Error: Column L for DE.CM-09 does not start with one of: Mandatory, High, Medium, Low.
 
 - Finding ID: `e829111fb17f`
 - Layer: Baseline (NIST as written)
@@ -345,7 +360,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Critical
 
-### 22. ✕ Error: Column M (Target CSF Tier) is blank for RS.MA.
+### 23. ✕ Error: Column M (Target CSF Tier) is blank for RS.MA.
 
 - Finding ID: `65fc1468c55b`
 - Layer: Baseline (NIST as written)
@@ -355,7 +370,7 @@ Findings about the analysis as a whole (not one row): 1
 - Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Function and Category rows)
 - Quote: "Set Target CSF Tier here."
 
-### 23. ! Warning: Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out.
+### 24. ! Warning: Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out.
 
 - Finding ID: `ee258ee4c987`
 - Layer: Baseline (NIST as written)
@@ -368,7 +383,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Addressed — Activate the incident response plan for every P1 or P2 incident and strive to name an incident commander within 30 minutes.
 
-### 24. ! Warning: Column N for RS.MI-02 does not name the standard after 'Best practice applied:'.
+### 25. ! Warning: Column N for RS.MI-02 does not name the standard after 'Best practice applied:'.
 
 - Finding ID: `0f68bc9bb96c`
 - Layer: Baseline (NIST as written)
@@ -381,7 +396,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Not addressed — the sources set no eradication target. Best practice applied: Reimage affected gateways from a known-good firmware image.
 
-### 25. ✕ Error: RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet.
+### 26. ✕ Error: RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet.
 
 - Finding ID: `6d6999780ca0`
 - Layer: Baseline (NIST as written)

@@ -22,7 +22,15 @@ from csf_verify.loaders import InputFile
 from csf_verify.outputs import FORMATS, render_outputs
 from csf_verify.profiles import IDS_ONLY
 
-SINGLE = ("analysis", "register", "risk_register", "org_config", "ai_register", "assumptions")
+SINGLE = (
+    "analysis",
+    "register",
+    "risk_register",
+    "community_profile",
+    "org_config",
+    "ai_register",
+    "assumptions",
+)
 MULTI = ("sources", "records")
 USE_CASES = ("uc1", "uc2", "uc3", IDS_ONLY)
 VARIANTS = ("full", "abbreviated")
@@ -62,6 +70,7 @@ def inputs_from(request: dict[str, Any]) -> RunInputs:
         prompt_variant=variant,
         register=single.get("register"),
         risk_register=single.get("risk_register"),
+        community_profile=single.get("community_profile"),
         org_config=single.get("org_config"),
         ai_register=single.get("ai_register"),
         assumptions=single.get("assumptions"),

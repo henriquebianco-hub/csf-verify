@@ -651,6 +651,22 @@
           "if": {
             "properties": {
               "check": {
+                "const": "selection_covered"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_selection_covered"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
                 "const": "text_pattern"
               }
             }
@@ -709,6 +725,7 @@
             "row_set",
             "section_mentions",
             "section_present",
+            "selection_covered",
             "text_pattern",
             "word_limit"
           ],
@@ -1766,6 +1783,98 @@
       "required": [
         "section",
         "label"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_selection_covered": {
+      "additionalProperties": false,
+      "description": "``column`` and ``values``: the analysis column, and the values one of which it must start with, for an outcome to count as included. ``id_headers``, ``priority_headers``, ``rationale_headers``, ``sheet``, ``not_selected`` and ``name_*``: where to read the selection file (see ``SelectionLayout``). ``label``: what messages call the selection file; ``target``: what they call the analysis. ``input``: the option that supplies the file, named when it is missing. ``max_listed``: how many unknown outcome IDs a message names.",
+      "properties": {
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "id_headers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Id Headers",
+          "type": "array"
+        },
+        "input": {
+          "default": "--community-profile",
+          "title": "Input",
+          "type": "string"
+        },
+        "label": {
+          "default": "the selection",
+          "title": "Label",
+          "type": "string"
+        },
+        "max_listed": {
+          "default": 10,
+          "title": "Max Listed",
+          "type": "integer"
+        },
+        "name_header": {
+          "default": "",
+          "title": "Name Header",
+          "type": "string"
+        },
+        "name_label": {
+          "default": "",
+          "title": "Name Label",
+          "type": "string"
+        },
+        "name_sheet": {
+          "default": "",
+          "title": "Name Sheet",
+          "type": "string"
+        },
+        "not_selected": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Not Selected",
+          "type": "array"
+        },
+        "priority_headers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Priority Headers",
+          "type": "array"
+        },
+        "rationale_headers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rationale Headers",
+          "type": "array"
+        },
+        "sheet": {
+          "default": "",
+          "title": "Sheet",
+          "type": "string"
+        },
+        "target": {
+          "default": "the analysis",
+          "title": "Target",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "column",
+        "values",
+        "id_headers"
       ],
       "title": "P",
       "type": "object"

@@ -8,9 +8,9 @@ is the summary; this page is the working list. Tick an item in the PR that ships
 
 ### v1.2: Target Profiles against their community profile
 
-- [ ] Read NIST's Community Profile template: which outcomes a community profile selects.
-- [ ] Check that a Use Case 3 Target Profile covers every outcome its community profile selects.
-- [ ] Rule docs, validation page and golden files regenerated; user guide
+- [x] Read NIST's Community Profile template: which outcomes a community profile selects.
+- [x] Check that a Use Case 3 Target Profile covers every outcome its community profile selects.
+- [x] Rule docs, validation page and golden files regenerated; user guide
   ([community profiles](guide/community-profiles.md)) updated.
 
 ### v1.3: NIST Privacy Framework outcomes
