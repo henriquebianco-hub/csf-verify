@@ -66,6 +66,10 @@ build-backend = "hatchling.build"
 # scripts/bump_version.py, which also updates the other files that name the release.
 path = "src/csf_verify/__init__.py"
 
+[tool.uv]
+# Reinstall the editable package when the version changes, so its metadata follows.
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/csf_verify/__init__.py" }]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/csf_verify"]
 
