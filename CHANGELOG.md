@@ -5,6 +5,22 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Browser page after an upgrade.** A browser that had the previous release's page cached could
+  show the new page with the old styles, script and checker: the old version number, the cards
+  of step 1 run together as one paragraph, each step number shown twice, and **Check another
+  analysis** doing nothing. Every file the page loads is now named with its content hash, so a
+  new release is always loaded whole, and the version is written into the page itself.
+- **Check another analysis** now also clears the results, the status line and the bug-report
+  link.
+
+### Changed
+
+- **The browser page opens the report in a tab of its own** (**Open the report in a new tab**)
+  instead of showing it in a box on the page, so a long report is easy to scroll through and to
+  print.
+
 ## [1.2.0] - 2026-12-19
 
 ### Added

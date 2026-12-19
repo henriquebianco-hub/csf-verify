@@ -160,7 +160,9 @@ function showResult(result, files) {
   }
   const htmlItem = [...list.children].find((li) => li.firstChild.href === html);
   if (htmlItem) list.prepend(htmlItem); // the HTML report first: it is the one to read
-  if (html) $("#report").src = html;
+  // The report opens in a tab of its own, which scrolls and prints like any page.
+  $("#open-report").href = html || "#";
+  $("#open-report").parentElement.hidden = !html;
   $("#results").hidden = false;
   $("#results-h").focus();
 }
@@ -230,10 +232,16 @@ $("#clear").addEventListener("click", () => {
 });
 
 $("#again").addEventListener("click", () => {
+  // Back to an empty form. A report already open in its own tab stays open.
   for (const role of [...SINGLE, ...MULTI]) setFiles(document.getElementById(role), []);
   $("#results").hidden = true;
-  $("#step1-h").scrollIntoView({ behavior: "smooth" });
-  document.querySelector('input[name="use_case"]:checked').focus();
+  $("#summary").textContent = "";
+  $("#downloads").replaceChildren();
+  $("#open-report").href = "#";
+  offerBugReport(null);
+  setStatus("Ready for another analysis. Pick its use case, then add its files.", "ok");
+  $("#main").scrollIntoView({ behavior: "smooth" });
+  document.querySelector('input[name="use_case"]:checked').focus({ preventScroll: true });
 });
 
 $("#form").addEventListener("submit", async (e) => {

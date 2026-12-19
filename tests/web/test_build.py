@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import shutil
@@ -44,10 +45,12 @@ def test_site_has_the_page_bundle_config_and_licenses(tmp_path: Path) -> None:
     for name in ("index.html", "app.js", "app.css", "worker.js", "csf-verify-bundle.zip"):
         assert (site / name).is_file(), name
     config = json.loads((site / "config.json").read_text("utf-8"))
+    bundle = (site / "csf-verify-bundle.zip").read_bytes()
     assert config == {
         "pyodideIndexURL": PYODIDE_CDN,
         "packages": list(PYODIDE_PACKAGES),
         "version": __version__,
+        "bundle": f"csf-verify-bundle.zip?v={hashlib.sha256(bundle).hexdigest()[:12]}",
     }
     page = (site / "index.html").read_text("utf-8")
     js = (ROOT / "src/csf_verify/report/html/report.js").read_text("utf-8")
@@ -61,6 +64,22 @@ def test_site_has_the_page_bundle_config_and_licenses(tmp_path: Path) -> None:
         "python-docx.txt",
     ]
     assert all("Copyright" in (site / "licenses" / n).read_text("utf-8") for n in licenses[:1])
+
+
+def test_every_file_the_page_loads_is_named_with_its_content_hash(tmp_path: Path) -> None:
+    """A browser that cached an earlier release's files must not mix them with this page: the
+    styles, script, worker and checker are loaded by URLs that change with their content."""
+
+    def stamp(name: str) -> str:
+        return f"{name}?v={hashlib.sha256((site / name).read_bytes()).hexdigest()[:12]}"
+
+    site = build_site(tmp_path / "site")
+    page = (site / "index.html").read_text("utf-8")
+    assert f'href="{stamp("app.css")}"' in page and f'src="{stamp("app.js")}"' in page
+    assert f'new Worker("{stamp("worker.js")}"' in (site / "app.js").read_text("utf-8")
+    assert f'<span id="version">{__version__}</span>' in page and "__VERSION__" not in page
+    worker = (site / "worker.js").read_text("utf-8")
+    assert 'fetch("config.json", { cache: "no-cache" })' in worker and "config.bundle" in worker
 
 
 def test_page_makes_no_third_party_requests_of_its_own() -> None:

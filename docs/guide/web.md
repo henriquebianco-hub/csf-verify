@@ -45,9 +45,12 @@ while the launcher installs csf-verify into a `.venv-ui` folder inside the csf-v
    run and which file it needed. [Prepare your inputs](inputs.md) describes each one.
 3. Select **Run the checks**. The line beside the button says what will be checked.
 
-The report appears below the form, with buttons to download it as HTML or Markdown, the findings
-as JSON or SARIF, and for a workbook the annotated copy. They are the same files the command line
-writes. **Check another analysis** clears the files and takes you back to step 1. If a result
+The results appear below the form: a one-line summary, **Open the report in a new tab**, and
+buttons to download the report as HTML or Markdown, the findings as JSON or SARIF, and for a
+workbook the annotated copy. They are the same files the command line writes. The report opens in
+a browser tab of its own, where it scrolls and prints (Ctrl+P, or Cmd+P on a Mac) like any page,
+and it stays open while you go on. **Check another analysis** clears the files and the results
+and takes you back to step 1. If a result
 looks wrong, or the check stops with an error, **Download a bug report** under the status line
 gives a summary to attach to an issue, with no text from your files (see
 [Reporting a problem](reporting-a-problem.md)).

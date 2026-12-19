@@ -8,6 +8,7 @@ Pyodide is loaded from. The files you check never leave the browser tab.
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import shutil
@@ -98,28 +99,50 @@ def worker_csp(pyodide_url: str = PYODIDE_CDN) -> str:
     )
 
 
+def _stamp(data: bytes) -> str:
+    """A short content hash, added to a file's URL so a browser never mixes a cached file
+    from an earlier release with the files of this one."""
+    return hashlib.sha256(data).hexdigest()[:12]
+
+
 def build_site(out: Path, pyodide_url: str = PYODIDE_CDN) -> Path:
     """Write the page into ``out`` and return it."""
+    from csf_verify import __version__
+
     out.mkdir(parents=True, exist_ok=True)
     static = _package_dir("csf_verify.web") / "static"
     for path in sorted(static.iterdir()):
         if path.is_file():
             shutil.copyfile(path, out / path.name)
-    # The report is shown in a frame of this page, and a frame made from the report's bytes
-    # takes this page's policy: allow the report's one script by its hash, as the report does.
-    page = out / "index.html"
-    report_js = (_package_dir("csf_verify.report.html") / "report.js").read_text("utf-8")
-    page.write_text(
-        page.read_text("utf-8").replace("__REPORT_SCRIPT_HASH__", script_hash(report_js)),
+    # Every file the page loads is named with its content hash (app.css?v=...), so a browser
+    # that kept the files of an earlier release in its cache fetches the new ones instead of
+    # mixing old styles, script or checker with the new page. GitHub Pages lets browsers
+    # cache each file for 10 minutes.
+    worker = f"worker.js?v={_stamp((out / 'worker.js').read_bytes())}"
+    app_js = out / "app.js"
+    app_js.write_text(
+        app_js.read_text("utf-8").replace('new Worker("worker.js"', f'new Worker("{worker}"'),
         encoding="utf-8",
     )
-    (out / "csf-verify-bundle.zip").write_bytes(bundle_zip())
-    from csf_verify import __version__
-
+    # The report opens in a tab made from its bytes, and such a tab takes this page's policy:
+    # allow the report's one script by its hash, as the report does.
+    page = out / "index.html"
+    report_js = (_package_dir("csf_verify.report.html") / "report.js").read_text("utf-8")
+    html = (
+        page.read_text("utf-8")
+        .replace("__REPORT_SCRIPT_HASH__", script_hash(report_js))
+        .replace("__VERSION__", __version__)
+        .replace('href="app.css"', f'href="app.css?v={_stamp((out / "app.css").read_bytes())}"')
+        .replace('src="app.js"', f'src="app.js?v={_stamp(app_js.read_bytes())}"')
+    )
+    page.write_text(html, encoding="utf-8")
+    bundle = bundle_zip()
+    (out / "csf-verify-bundle.zip").write_bytes(bundle)
     config = {
         "pyodideIndexURL": pyodide_url,
         "packages": list(PYODIDE_PACKAGES),
         "version": __version__,
+        "bundle": f"csf-verify-bundle.zip?v={_stamp(bundle)}",
     }
     (out / "config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
     lic = out / "licenses"

@@ -408,13 +408,20 @@ package, not a rewrite, so the CLI's tests and golden files cover it too.
   writes them into Pyodide's in-memory file system and calls `csf_verify.browser.check(request)`.
   That builds `RunInputs`, calls `engine.run`, and renders every output with
   `outputs.render_outputs`, the same function `csf-verify check` writes files with. Outputs come
-  back as bytes; the page offers each as a Blob download and shows `report.html` in a sandboxed
-  frame (`sandbox="allow-scripts"`, no same-origin access).
+  back as bytes; the page offers each as a Blob download and opens `report.html` from its Blob in
+  a tab of its own (since 1.2.1; before, a sandboxed frame), so a long report scrolls and prints
+  like any page. That tab holds the same file a user who downloads the report opens, under the
+  same policy: autoescaped text and no script but the report's own, allowed by its hash.
+- **Caching.** `build_site` names each file the page loads with its content hash
+  (`app.css?v=...`, `app.js?v=...`, `worker.js?v=...`, and the bundle through `config.json`, which
+  the worker always revalidates). GitHub Pages lets browsers keep files for 10 minutes; without
+  the hashes, a browser that had the previous release cached ran its old styles, script and
+  checker under the new page (1.2.0).
 - **Same results.** Unit tests run `browser.check` in CPython and the end-to-end test runs it in
   Chromium under Pyodide; both reproduce the examples' `expected/` files byte for byte.
 - **Privacy and policy.** The page's Content Security Policy allows only its own origin
-  (`connect-src 'self'`), plus the report's script by hash because the report frame inherits the
-  page's policy. The worker's policy (sent by `csf-verify ui` as a header) allows scripts and
+  (`connect-src 'self'`), plus the report's script by hash because the report tab, opened from a Blob,
+  inherits the page's policy. The worker's policy (sent by `csf-verify ui` as a header) allows scripts and
   fetches only from the page and Pyodide's location, and `'wasm-unsafe-eval'`. The end-to-end test
   checks that every request goes to those two hosts and is a GET.
 - **Serving.** `csf-verify ui` builds the site into a temporary folder (`web.build_site`) and
