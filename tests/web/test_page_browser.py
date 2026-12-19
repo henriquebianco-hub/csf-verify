@@ -91,7 +91,7 @@ def test_chosen_files_are_checked_and_never_sent(page: Page, requests: list[Any]
     page.set_input_files("#records", EXAMPLE / "inventory.csv")
     page.set_input_files("#org_config", EXAMPLE / "csf-verify.org.yaml")
     page.click("#run")
-    expect(page.locator("#summary")).to_contain_text("analysis-uc2.xlsx: 30 findings")
+    expect(page.locator("#summary")).to_contain_text("analysis-uc2.xlsx: 32 findings")
     expect(page.get_by_role("link", name="Download annotated workbook")).to_be_visible()
     hosts = {r.url.split("/")[2] for r in requests if r.url.startswith("http")}
     assert hosts <= {page.url.split("/")[2], "cdn.jsdelivr.net"}, hosts
