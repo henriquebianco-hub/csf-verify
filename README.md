@@ -171,6 +171,8 @@ To open the browser page locally, double-click `csf-verify-ui.cmd` (Windows), ru
 `./csf-verify-ui.sh` (macOS, Linux) or `uv run csf-verify ui`. See
 [Use the browser page](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/guide/web.md).
 
+![The browser page's Report tab after checking the example: the summary, download buttons and the report](https://raw.githubusercontent.com/henriquebianco-hub/csf-verify/main/docs/images/app-report.png)
+
 ### Check your own analysis
 
 A Use Case 2 analysis (an XLSX on NIST's Organizational Profile template, with "Source register"
