@@ -35,6 +35,12 @@
     (it holds the rule IDs, cells and shape of your files, never their text: open it to check)
     and attach it to an issue as described under "Reporting a problem" in the csf-verify user guide.</p>
 
+  <div class="tabs" role="tablist" aria-label="Check and report">
+    <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">Check an analysis</button>
+    <button type="button" role="tab" id="tab-report" aria-controls="panel-report" aria-selected="false" tabindex="-1" disabled>Report</button>
+  </div>
+
+  <div id="panel-check" role="tabpanel" aria-labelledby="tab-check">
   <form id="form" novalidate>
     <section class="step" aria-labelledby="step1-h">
       <h2 id="step1-h"><span class="num" aria-hidden="true">1</span> Which SP 1353 use case does your analysis follow?</h2>
@@ -204,19 +210,24 @@
       </div>
     </section>
   </form>
+  </div>
 
-  <section id="results" class="step" aria-labelledby="results-h" hidden>
-    <h2 id="results-h" tabindex="-1">Results</h2>
-    <p id="summary" class="summary"></p>
-    <div class="open-report">
-      <a id="open-report" class="button" href="#" target="_blank" rel="noopener">Open the report in a new tab</a>
-      <p class="hint">The report opens in its own browser tab, where it is easier to scroll through
-        and to print (Ctrl+P, or Cmd+P on a Mac). It stays open while you check another analysis here.</p>
+  <div id="panel-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+  <section id="results" class="results" aria-labelledby="results-h">
+    <div class="results-bar">
+      <div class="results-head">
+        <h2 id="results-h" tabindex="-1">Report</h2>
+        <p id="summary" class="summary"></p>
+      </div>
+      <div class="results-actions">
+        <a id="open-report" class="button" href="#" target="_blank" rel="noopener">Open in a new tab to print</a>
+        <button type="button" id="again" class="secondary">Check another analysis</button>
+      </div>
     </div>
-    <h3 class="opt-h">Download</h3>
     <ul id="downloads" class="downloads" aria-label="Download the reports"></ul>
-    <p><button type="button" id="again" class="secondary">Check another analysis</button></p>
+    <iframe id="report" title="Review report" sandbox="allow-scripts"></iframe>
   </section>
+  </div>
 </main>
 
 <footer>

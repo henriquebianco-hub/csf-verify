@@ -60,9 +60,19 @@ def test_example_runs_and_its_report_shows(page: Page) -> None:
     page.click("#run")
     expect(page.locator("#summary")).to_contain_text("analysis-uc1.docx: 13 findings")
     expect(page.locator("#results-h")).to_be_focused()
-    # The report opens in a tab of its own, where it scrolls and prints like any page.
+    # The results take the page's Report tab, with the report filling it ...
+    expect(page.get_by_role("tab", name="Report")).to_have_attribute("aria-selected", "true")
+    expect(page.locator("#form")).to_be_hidden()
+    frame = page.frame_locator("#report")
+    expect(frame.locator("h1")).to_be_visible()
+    expect(frame.locator("#findings-table tbody tr").first).to_be_visible()
+    page.get_by_role("tab", name="Check an analysis").click()
+    expect(page.locator("#form")).to_be_visible()
+    expect(page.locator("#report")).to_be_hidden()
+    page.get_by_role("tab", name="Report").click()
+    # ... and opens in a browser tab of its own, which prints like any page.
     with page.expect_popup() as popup:
-        page.get_by_role("link", name="Open the report in a new tab").click()
+        page.get_by_role("link", name="Open in a new tab to print").click()
     report_tab = popup.value
     expect(report_tab.locator("h1")).to_be_visible()
     expect(report_tab.locator("#findings-table tbody tr").first).to_be_visible()
@@ -165,6 +175,8 @@ def test_check_another_analysis_starts_over(page: Page) -> None:
     expect(page.locator("#summary")).to_contain_text("findings")
     page.get_by_role("button", name="Check another analysis").click()
     expect(page.locator("#results")).to_be_hidden()
+    expect(page.locator("#form")).to_be_visible()
+    expect(page.get_by_role("tab", name="Report")).to_be_disabled()
     expect(page.locator("#bug")).to_be_hidden()
     expect(page.locator("#status")).to_have_text(
         "Ready for another analysis. Pick its use case, then add its files."
