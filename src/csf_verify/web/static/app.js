@@ -34,7 +34,7 @@ function showRelevant() {
   for (const el of document.querySelectorAll("[data-uc]")) {
     el.hidden = !el.dataset.uc.split(" ").includes(uc);
   }
-  exampleButton.textContent = `Fill in example files for Use Case ${uc.slice(2)}`;
+  if (uc.startsWith("uc")) exampleButton.textContent = `Fill in example files for Use Case ${uc.slice(2)}`;
   updateReady();
 }
 
@@ -79,13 +79,19 @@ function updateReady() {
   }
   const analysis = $("#analysis").files[0];
   if (!analysis) {
-    note.textContent = "Add the AI-generated analysis in step 2 to run the checks.";
+    note.textContent = useCase() === "ids"
+      ? "Add the file to check in step 2 to run the checks."
+      : "Add the AI-generated analysis in step 2 to run the checks.";
     return;
   }
   let extra = 0;
   for (const role of [...SINGLE, ...MULTI]) {
     const input = document.getElementById(role);
     if (role !== "analysis" && input && !input.closest("[hidden]")) extra += input.files.length;
+  }
+  if (useCase() === "ids") {
+    note.textContent = `Ready to check the CSF identifiers in ${analysis.name}.`;
+    return;
   }
   note.textContent = `Ready to check ${analysis.name}` +
     (extra ? ` with ${plural(extra, "more file")}.` : " on its own (add more files for more checks).");

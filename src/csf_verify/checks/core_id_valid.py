@@ -15,10 +15,12 @@ class P(Params):
 
 def check(ctx: CheckContext, params: dict[str, Any]) -> list[Finding]:
     P.model_validate(params)
-    col = ctx.layout.outcome_id_column
+    scan = ctx.layout.format == "scan"
     out: list[Finding] = []
     for row in ctx.analysis.rows:
         oid = row.outcome_id
+        # A scanned file ("CSF identifiers only") has one cell per row: where the ID was found.
+        col = next(iter(row.cells), "") if scan else ctx.layout.outcome_id_column
         if ctx.core.get(oid) is not None:
             continue
         version = ctx.core.version

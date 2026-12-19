@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#findings">Skip to findings</a>
 <header class="page-header">
-  <p class="eyebrow">csf-verify {{ run.tool_version }} · Use case {{ run.use_case | upper }} · {{ run.prompt_variant }} prompt{% if run.analysis_variant %} · variant: {{ run.analysis_variant }}{% endif %}</p>
+  <p class="eyebrow">csf-verify {{ run.tool_version }} · {% if run.use_case == "ids" %}CSF identifiers only{% else %}Use case {{ run.use_case | upper }} · {{ run.prompt_variant }} prompt{% endif %}{% if run.analysis_variant %} · variant: {{ run.analysis_variant }}{% endif %}</p>
   <h1>Review report: {{ analysis_name }}</h1>
   <p class="theme js-only" hidden><button type="button" id="theme-toggle" aria-describedby="theme-hint">Theme: system</button> <span id="theme-hint" class="hint">Switches between the system setting, light and dark.</span></p>
   {% for notice in run.notices %}
@@ -37,7 +37,7 @@
 <section id="summary" aria-labelledby="h-summary">
   <h2 id="h-summary">Summary</h2>
   <ul class="tiles">
-    <li class="tile"><span class="tile-n">{{ run.analysis.rows_checked }}</span> <span class="tile-l">{{ "Categories checked" if view.document else "rows checked" }}</span></li>
+    <li class="tile"><span class="tile-n">{{ run.analysis.rows_checked }}</span> <span class="tile-l">{{ "identifier mentions checked" if view.ids_only else "Categories checked" if view.document else "rows checked" }}</span></li>
     <li class="tile{{ ' sev-error' if error_rows else '' }}"><span class="tile-n">{{ error_rows }}</span> <span class="tile-l">{{ "Categories" if view.document else "rows" }} with an error</span></li>
     <li class="tile"><span class="tile-n">{{ summary.total }}</span> <span class="tile-l">findings</span></li>
     {% for sev in severities %}
@@ -214,7 +214,7 @@
   <table class="meta">
     <tbody>
       <tr><th scope="row">Tool</th><td>{{ run.tool }} {{ run.tool_version }}</td></tr>
-      <tr><th scope="row">Use case</th><td>{{ run.use_case | upper }} ({{ run.prompt_variant }} prompt)</td></tr>
+      <tr><th scope="row">Use case</th><td>{% if run.use_case == "ids" %}None: CSF identifiers only{% else %}{{ run.use_case | upper }} ({{ run.prompt_variant }} prompt){% endif %}</td></tr>
       {%- if run.analysis_variant %}
       <tr><th scope="row">Prompt variant</th><td>{{ run.analysis_variant }} (not the published prompt)</td></tr>
       {%- endif %}

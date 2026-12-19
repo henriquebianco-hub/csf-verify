@@ -8,7 +8,8 @@ personnel." csf-verify helps that reviewer. It runs checks derived from SP 1353'
 and the CSF 2.0 Core, plus checks against your own records, and produces a report that shows every
 problem, the check behind it and the NIST text that check is derived from. It reads the three
 outputs SP 1353 describes (a governance report, and current and target profiles on NIST's
-Organizational Profile template); other CSF formats are not supported yet.
+Organizational Profile template). For any other file, such as a gap analysis or an
+implementation plan, it can [check only the CSF identifiers](guide/identifiers-only.md).
 
 It runs on your computer, needs no AI or internet connection, and never uploads your documents.
 

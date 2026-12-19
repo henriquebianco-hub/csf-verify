@@ -50,7 +50,8 @@
           "default": "workbook",
           "enum": [
             "workbook",
-            "document"
+            "document",
+            "scan"
           ],
           "title": "Format",
           "type": "string"
@@ -80,6 +81,11 @@
         "outcome_text_column": {
           "default": "B",
           "title": "Outcome Text Column",
+          "type": "string"
+        },
+        "scan_pattern": {
+          "default": "",
+          "title": "Scan Pattern",
           "type": "string"
         },
         "sections": {
