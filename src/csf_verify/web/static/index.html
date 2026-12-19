@@ -23,7 +23,7 @@
     Check it here against those prompts, the CSF 2.0 Core and your own documents, and get a report
     for the person who reviews it. Nothing is uploaded: the checks run inside this tab.</p>
   <ol class="howto" aria-label="How it works">
-    <li><span class="num" aria-hidden="true">1</span> Pick the SP 1353 use case</li>
+    <li><span class="num" aria-hidden="true">1</span> Pick the SP 1353 use case, or "CSF identifiers only"</li>
     <li><span class="num" aria-hidden="true">2</span> Add your own files</li>
     <li><span class="num" aria-hidden="true">3</span> Run the checks and read the report</li>
   </ol>
@@ -38,11 +38,12 @@
   <form id="form" novalidate>
     <section class="step" aria-labelledby="step1-h">
       <h2 id="step1-h"><span class="num" aria-hidden="true">1</span> Which SP 1353 use case does your analysis follow?</h2>
-      <p class="hint">These are the three kinds of analysis NIST's draft SP 1353 describes, not demos:
-        you add your own files in step 2. Other CSF formats, such as a free-form gap analysis, are
-        not supported yet.</p>
+      <p class="hint">The first three are the kinds of analysis NIST's draft SP 1353 describes, not demos:
+        you add your own files in step 2. For any other CSF file, such as a gap analysis or an
+        implementation plan, pick <strong>CSF identifiers only</strong>: it checks just the CSF
+        identifiers in the file.</p>
       <fieldset class="cards">
-        <legend class="sr-only">SP 1353 use case</legend>
+        <legend class="sr-only">SP 1353 use case, or CSF identifiers only</legend>
         <label class="card">
           <input type="radio" name="use_case" value="uc1">
           <span class="card-tag">Use Case 1</span>
@@ -64,8 +65,15 @@
           <span class="card-text">The outcomes your organization aims for, with priorities and the requirements behind them.</span>
           <span class="card-format">Workbook on NIST's Profile template</span>
         </label>
+        <label class="card">
+          <input type="radio" name="use_case" value="ids">
+          <span class="card-tag">Any other CSF file</span>
+          <span class="card-title">CSF identifiers only</span>
+          <span class="card-text">Checks that every CSF identifier in the file, such as PR.AA-01, is real in CSF 2.0: made-up, CSF 1.1 or other-catalog IDs are flagged. Nothing else in the file is checked.</span>
+          <span class="card-format">Excel, CSV, Word, Markdown, text or JSON</span>
+        </label>
       </fieldset>
-      <div class="variant">
+      <div class="variant" data-uc="uc1 uc2 uc3">
         <label for="prompt_variant">Prompt the AI was given</label>
         <select id="prompt_variant" name="prompt_variant" aria-describedby="variant-hint">
           <option value="full" selected>NIST's full prompt (the "Full Prompt.txt" files)</option>
@@ -81,7 +89,7 @@
           <h2 id="step2-h"><span class="num" aria-hidden="true">2</span> Add your files</h2>
           <p class="hint">Pick your own files here. Only the analysis is required. Your files are opened in this browser tab and never uploaded.</p>
         </div>
-        <div class="demo">
+        <div class="demo" data-uc="uc1 uc2 uc3">
           <p>No files at hand? See how it works first.</p>
           <button type="button" id="example" class="secondary" disabled>Fill in example files</button>
           <p class="demo-note">A fictional analysis with mistakes planted on purpose, for the use case picked above.</p>
@@ -89,17 +97,19 @@
       </div>
 
       <div class="drop main-drop" data-role="analysis">
-        <input type="file" id="analysis" name="analysis" class="sr-only" accept=".xlsx,.xlsm,.csv,.docx,.md,.markdown,.txt" aria-describedby="analysis-hint analysis-hint-table analysis-chosen" required>
+        <input type="file" id="analysis" name="analysis" class="sr-only" accept=".xlsx,.xlsm,.csv,.tsv,.docx,.md,.markdown,.txt,.json" aria-describedby="analysis-hint analysis-hint-table analysis-hint-ids analysis-chosen" required>
         <label for="analysis" class="drop-label">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 13h8v2H8v-2zm0 4h8v2H8v-2z" fill="currentColor"/></svg>
-          <span class="drop-title">The AI-generated analysis <span class="req">(required)</span></span>
+          <span class="drop-title"><span data-uc="uc1 uc2 uc3">The AI-generated analysis</span><span data-uc="ids">The file to check</span> <span class="req">(required)</span></span>
           <span class="drop-cta">Drop the file here, or <span class="fake-link">choose a file</span></span>
           <span class="hint" id="analysis-hint" data-uc="uc1">Use Case 1: the report as .docx or .md.</span>
           <span class="hint" id="analysis-hint-table" data-uc="uc2 uc3">An .xlsx (or .csv) on NIST's Organizational Profile template.</span>
+          <span class="hint" id="analysis-hint-ids" data-uc="ids">Any .xlsx, .csv, .docx, .md, .txt or .json file that mentions CSF identifiers.</span>
         </label>
         <ul class="chosen" id="analysis-chosen" aria-live="polite"></ul>
       </div>
 
+      <div class="more" data-uc="uc1 uc2 uc3">
       <h3 class="opt-h">Optional: more files, more checks</h3>
       <p class="hint">Each file you add turns on more checks. Leave any out: the report lists the checks that could not run and the file each one needs.</p>
       <ul class="opts">
@@ -172,6 +182,8 @@
           </li>
         </ul>
       </details>
+      </div>
+      <p class="hint" data-uc="ids">No other files are used in this mode: it only reads the CSF identifiers in the file above.</p>
     </section>
 
     <section class="step run-step" aria-labelledby="step3-h">

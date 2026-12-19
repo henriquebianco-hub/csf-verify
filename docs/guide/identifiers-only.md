@@ -37,5 +37,5 @@ csf-verify says so if you pass them.
 
 ## In the browser page
 
-The page offers the same mode as a choice next to the three SP 1353 use cases. Only the file to
-check is needed.
+In step 1, pick the fourth card, **CSF identifiers only**, then add the file to check in step 2.
+The page hides the other inputs, because this mode doesn't use them.
