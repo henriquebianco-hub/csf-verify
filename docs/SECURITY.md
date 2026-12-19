@@ -5,7 +5,7 @@ reports of security problems seriously.
 
 ## Supported versions
 
-Only the latest release receives security fixes. Before v1.0, that means the newest 0.x version.
+Only the latest release receives security fixes.
 
 ## Reporting a vulnerability
 

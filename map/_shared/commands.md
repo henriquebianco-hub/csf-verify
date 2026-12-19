@@ -21,7 +21,9 @@ uv pip install mutmut && .venv/bin/mutmut run --max-children 2  # optional mutat
 uv run csf-verify ui                      # open the browser page (served on 127.0.0.1)
 uv run python scripts/fetch_pyodide.py    # download Pyodide for `csf-verify ui --pyodide-dir pyodide`
                                           # (CSFV_CHROMIUM=/path/to/chrome uses a local Chromium)
+uv run python scripts/bump_version.py X.Y.Z   # release PR: version, changelog, citation, goldens, screenshots
 uv run python scripts/update_golden.py    # rewrite every example's expected/ (deliberate changes only)
+uv run python scripts/make_screenshots.py # retake docs/images/ and its stamp (CSFV_CHROMIUM=/path/to/chrome)
 uv run python scripts/build_core.py       # rebuild the Core snapshot from reference/nist-csf-2.0/
 uv run python scripts/make_device_lifecycle_uc3.py   # regenerate the UC3 example workbook
 uv run python scripts/make_device_lifecycle_uc1.py   # regenerate the UC1 example report (--clean too)

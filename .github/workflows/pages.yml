@@ -1,12 +1,22 @@
 name: Docs site
 
 # Publishes the documentation site, with the browser page at /app/, to GitHub Pages.
-# It runs only when started by hand (Actions > Docs site > Run workflow) or on a published
-# release, and it is skipped while the repository is private (until v1.0). Before the first run,
-# set Settings > Pages > Source to "GitHub Actions".
+# It runs on a published release, or when started by hand (Actions > Docs site > Run workflow),
+# and it is skipped while the repository is private. Before the first run, set Settings > Pages >
+# Source to "GitHub Actions".
+#
+# The site always shows a release, never unreleased work on main: a run started by hand builds
+# the latest release unless it is given another tag. The build stops if the tag is not the
+# package's version, and after deploying, the run checks that the live page reports that version
+# and fails loudly if it does not.
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (empty: the latest release)"
+        required: false
+        default: ""
   release:
     types: [published]
 
@@ -21,8 +31,32 @@ jobs:
   build:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
     steps:
+      - name: Choose the release to publish
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          tag="${RELEASE_TAG:-$INPUT_TAG}"
+          if [ -z "$tag" ]; then
+            tag=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+          echo "Publishing $tag"
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+      - name: Check the tag matches the package version
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/csf_verify/__init__.py)
+          test "v${version}" = "$TAG" || { echo "::error::tag $TAG is not v${version}"; exit 1; }
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.13"
@@ -45,3 +79,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  verify:
+    # GitHub Pages lets browsers and its CDN keep a file for up to 10 minutes, so wait up to 15.
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: The live page reports the released version
+        env:
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          WANT: ${{ needs.build.outputs.version }}
+        run: |
+          for i in $(seq 1 30); do
+            got=$(curl -fsS -H 'Cache-Control: no-cache' "$SITE/app/config.json?t=$(date +%s)" \
+              | python3 -c 'import json,sys; print(json.load(sys.stdin).get("version",""))' || true)
+            if [ "$got" = "$WANT" ]; then echo "The live page is csf-verify $got"; exit 0; fi
+            echo "live page: '${got}', want $WANT; retrying in 30 s"
+            sleep 30
+          done
+          echo "::error::$SITE/app/ still reports '${got}', not $WANT"
+          exit 1
