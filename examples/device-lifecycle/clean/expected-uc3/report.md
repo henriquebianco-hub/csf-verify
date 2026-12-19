@@ -35,7 +35,7 @@ This does not show that every row is right, and it is not a compliance determina
 
 | Input | File | SHA256 |
 | --- | --- | --- |
-| analysis | analysis-uc3-clean.xlsx | `ce9bac320af594b5bbf4c88439e18c1249054e734c91adcbf7fe50747751ff6e` |
+| analysis | analysis-uc3-clean.xlsx | `023e78c3d9f228c6be072899fc56951efdcee295d6c18707f3d41639f6c505f9` |
 | community-profile | community-profile.xlsx | `3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c` |
 | org-config | csf-verify.org.yaml | `36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f` |
 | records | inventory.csv | `ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822` |

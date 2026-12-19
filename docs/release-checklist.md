@@ -12,6 +12,10 @@ is the summary; this page is the working list. Tick an item in the PR that ships
 - [x] Check that a Use Case 3 Target Profile covers every outcome its community profile selects.
 - [x] Rule docs, validation page and golden files regenerated; user guide
   ([community profiles](guide/community-profiles.md)) updated.
+- [x] Known limitations planned for v1.2: [F3](guide/known-limitations.md#f3-absence-statements-and-the-citation-check)
+  (mixed absence cells are warnings), [F5](guide/known-limitations.md#f5-note-a-is-read-differently-by-the-two-use-case-3-profiles)
+  (one reading of note (a)) and [F8](guide/known-limitations.md#f8-prompt-requirements-with-no-check)
+  (sentence count, Column Q separator, Low priority; policy sections stay with the reviewer).
 
 ### v1.3: NIST Privacy Framework outcomes
 

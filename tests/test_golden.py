@@ -254,9 +254,11 @@ UC3_PLANTED = [
     ("GV.RR-02", "q-citation-required"),
     ("PR.AA-03", "q-citation-order"),
     (None, "assumptions-sections"),
-    ("RC.CO-04", "assumptions-cover-not-addressed"),
+    ("RC.CO-04", "assumptions-cover-best-practice"),
     ("PR.PS-02", "records-agree"),
     ("DE.CM-06", "community-coverage"),
+    ("PR.DS-11", "q-citation-separator"),
+    ("GV.OC-01", "l-low-when-unsourced"),
 ]
 
 

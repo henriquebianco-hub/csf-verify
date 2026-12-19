@@ -61,7 +61,9 @@ no other findings.
 | `GV.RR-02` column Q names a document with no citation key | `q-citation-required` |
 | `PR.AA-03` column Q lists the risk entry before the requirement | `q-citation-order` |
 | The Assumptions & Evidence Gaps sheet has no section (e), source fitness | `assumptions-sections` |
-| `RC.CO-04` is Not addressed but missing from the Assumptions & Evidence Gaps sheet | `assumptions-cover-not-addressed` |
+| `RC.CO-04` applies best practice (Not addressed) but is missing from the Assumptions & Evidence Gaps sheet | `assumptions-cover-best-practice` |
+| `PR.DS-11` column Q separates `FSR-BK-01` and `ISP 7.2` with a comma | `q-citation-separator` |
+| `GV.OC-01` targets Medium on a policy citation alone, with no reason in column S | `l-low-when-unsourced` |
 | `PR.PS-02` Considerations claim all devices run vendor-supported firmware; five LX-200 gateways passed end of support on 2026-06-30 | `records-agree` |
 | `DE.CM-06` excluded from the profile (C = no), but the community profile selects it at High priority | `community-coverage` |
 

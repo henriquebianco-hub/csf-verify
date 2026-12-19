@@ -14,12 +14,12 @@ This report lists findings against the rules named in each finding. It is an aid
 
 - Rows checked: 133 (sheet "Current and Target Profile")
 - Rows with an error: 14
-- Findings: 26
+- Findings: 28
   - ✕ Error: 16
-  - ! Warning: 10
+  - ! Warning: 12
   - i Info: 0
 - By layer:
-  - Baseline (NIST as written): 24
+  - Baseline (NIST as written): 26
   - Extension, not NIST guidance: 2
   - AI-assisted, advisory: 0
 
@@ -35,7 +35,7 @@ This report lists findings against the rules named in each finding. It is an aid
 
 | Input | File | SHA256 |
 | --- | --- | --- |
-| analysis | analysis-uc3.xlsx | `46b8717ba2010f4cb5568e4d3703eeaff8174b4c622af751dfbcbec24640646f` |
+| analysis | analysis-uc3.xlsx | `9879d9fda00843a6ef15037365cf06d3a1ee59d0c3cd950d9b4bfdea2cdb73a3` |
 | community-profile | community-profile.xlsx | `3d17d28257058dbac689779383d0ce964234d7dd20c41f3f3b1b5811e2f9920c` |
 | org-config | csf-verify.org.yaml | `36cd94ec8a1eb86230f4d68e7816978ff6ab2dd616e04ff7456af0a3037dda2f` |
 | records | inventory.csv | `ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822` |
@@ -47,7 +47,7 @@ This report lists findings against the rules named in each finding. It is an aid
 | --- | --- | --- | --- | --- | --- |
 | GV Govern | 31 | 2 | 3 | 0 | 26 |
 | ID Identify | 21 | 1 | 1 | 0 | 19 |
-| PR Protect | 22 | 5 | 2 | 0 | 15 |
+| PR Protect | 22 | 5 | 3 | 0 | 14 |
 | DE Detect | 11 | 2 | 1 | 0 | 8 |
 | RS Respond | 13 | 0 | 2 | 0 | 11 |
 | RC Recover | 8 | 1 | 0 | 0 | 7 |
@@ -59,31 +59,33 @@ Findings about the analysis as a whole (not one row): 1
 | # | Outcome | Cell | Severity | Layer | Rule | Message |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | — | — | ✕ Error | Baseline | `sp1353-ipd.uc3.assumptions-sections` | The Assumptions & Evidence Gaps sheet does not have section (e), source fitness. |
-| 2 | GV.OC-01 | H4 | ! Warning | Baseline | `sp1353-ipd.uc3.untouched-columns` | Column H (Current Internal Practices) has content for GV.OC-01; this use case leaves it empty. |
-| 3 | GV.OC-02 | N5 | ! Warning | Baseline | `sp1353-ipd.uc3.n-imperative` | Column N for GV.OC-02 does not start with an imperative verb ('The'). |
-| 4 | GV.OC-04 | C7 | ✕ Error | Baseline | `sp1353-ipd.uc3.c-values` | Column C for GV.OC-04 does not start with one of: yes, no. |
-| 5 | GV.RR-02 | Q19 | ✕ Error | Baseline | `sp1353-ipd.uc3.q-citation-required` | Column Q for GV.RR-02 makes a claim with no citation ID. |
-| 6 | GV.PO-01 | N23 | ! Warning | Baseline | `sp1353-ipd.uc3.n-word-limit` | Column N for GV.PO-01 has 59 words; the limit is 55. |
-| 7 | ID.AM-02 | N43 | ✕ Error | Baseline | `sp1353-ipd.uc3.n-state` | Column N for ID.AM-02 does not start with one of: Addressed, Partially addressed, Not addressed. |
-| 8 | ID.RA-01 | P50 | ! Warning | Baseline | `sp1353-ipd.uc3.p-role-titles` | Column P for ID.RA-01 has a role title of 15 words ('The SOC lead runs the scans every month…'); expected short role titles separated by ','. |
-| 9 | ID.RA-01 | P50 | ! Warning | Baseline | `sp1353-ipd.uc3.p-role-titles` | Column P for ID.RA-01 has a role title that contains sentence punctuation. |
-| 10 | ID.IM | — | ✕ Error | Baseline | `sp1353-ipd.uc3.row-set` | ID.IM is missing; the table must list all 134 outcome rows. |
-| 11 | PR.AA-01 | M66 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-subcategory-blank` | Column M (Target CSF Tier) has content for PR.AA-01; this use case leaves it empty. |
-| 12 | PR.AA-03 | Q68 | ! Warning | Baseline | `sp1353-ipd.uc3.q-citation-order` | Column Q for PR.AA-03 lists FSR-AC-01 (requirement) after R-03 (risk); the order is requirement, handbook, risk. |
-| 13 | PR.AT-02 | P74 | ✕ Error | Baseline | `sp1353-ipd.uc3.no-blank` | Column P (Target Roles and Responsibilities) is blank for PR.AT-02. |
-| 14 | PR.DS-02 | N77 | ✕ Error | Baseline | `sp1353-ipd.uc3.n-no-citations` | Column N for PR.DS-02 contains citations (FSR-DT-01). All citations go in column Q. |
-| 15 | PR.PS-02 | L82 | ✕ Error | Baseline | `sp1353-ipd.uc3.mandatory-floor` | PR.PS-02 cites FSR-VM-01 (priority Mandatory), but column L is 'High'. A Mandatory requirement cannot be targeted below Mandatory. |
-| 16 | PR.PS-02 | S82 | ✕ Error | Extension | `sp1353-ipd.uc3.records-agree` | PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005). |
-| 17 | PR.PS-04 | O84 | ! Warning | Baseline | `sp1353-ipd.uc3.o-word-limit` | Column O for PR.PS-04 has 41 words; the limit is 40. |
-| 18 | PR.IR-02 | D89 | ✕ Error | Baseline | `sp1353-ipd.uc3.d-when-excluded` | Column D for PR.IR-02 does not give a rationale. Column C says the outcome is not in the profile. |
-| 19 | DE | M92 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-values` | Column M for DE does not start with one of: 1, 2, 3, 4. |
-| 20 | DE.CM-02 | N95 | ✕ Error | Baseline | `sp1353-ipd.uc3.not-addressed-best-practice` | Column N for DE.CM-02 does not label its target 'Best practice applied:'. A Not addressed row proposes a target only as a labeled best-practice extension. |
-| 21 | DE.CM-06 | C97 | ! Warning | Extension | `sp1353-ipd.uc3.community-coverage` | The community profile 'Connected Transit Fleet Community Profile (fictional)' selects DE.CM-06 (priority High), but Column C says 'no', so the Target Profile does not include it. |
-| 22 | DE.CM-09 | L98 | ✕ Error | Baseline | `sp1353-ipd.uc3.l-values` | Column L for DE.CM-09 does not start with one of: Mandatory, High, Medium, Low. |
-| 23 | RS.MA | M107 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-rollup-filled` | Column M (Target CSF Tier) is blank for RS.MA. |
-| 24 | RS.MA-01 | N108 | ! Warning | Baseline | `sp1353-ipd.uc3.tone-terms` | Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out. |
-| 25 | RS.MI-02 | N123 | ! Warning | Baseline | `sp1353-ipd.uc3.best-practice-names-standard` | Column N for RS.MI-02 does not name the standard after 'Best practice applied:'. |
-| 26 | RC.CO-04 | N134 | ✕ Error | Baseline | `sp1353-ipd.uc3.assumptions-cover-not-addressed` | RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet. |
+| 2 | GV.OC-01 | L4 | ! Warning | Baseline | `sp1353-ipd.uc3.l-low-when-unsourced` | Column L for GV.OC-01 is Medium, but no requirement or risk register entry is cited in Column Q and Column S is blank; it is Low unless Column S justifies another value. |
+| 3 | GV.OC-01 | H4 | ! Warning | Baseline | `sp1353-ipd.uc3.untouched-columns` | Column H (Current Internal Practices) has content for GV.OC-01; this use case leaves it empty. |
+| 4 | GV.OC-02 | N5 | ! Warning | Baseline | `sp1353-ipd.uc3.n-imperative` | Column N for GV.OC-02 does not start with an imperative verb ('The'). |
+| 5 | GV.OC-04 | C7 | ✕ Error | Baseline | `sp1353-ipd.uc3.c-values` | Column C for GV.OC-04 does not start with one of: yes, no. |
+| 6 | GV.RR-02 | Q19 | ✕ Error | Baseline | `sp1353-ipd.uc3.q-citation-required` | Column Q for GV.RR-02 makes a claim with no citation ID. |
+| 7 | GV.PO-01 | N23 | ! Warning | Baseline | `sp1353-ipd.uc3.n-word-limit` | Column N for GV.PO-01 has 59 words; the limit is 55. |
+| 8 | ID.AM-02 | N43 | ✕ Error | Baseline | `sp1353-ipd.uc3.n-state` | Column N for ID.AM-02 does not start with one of: Addressed, Partially addressed, Not addressed. |
+| 9 | ID.RA-01 | P50 | ! Warning | Baseline | `sp1353-ipd.uc3.p-role-titles` | Column P for ID.RA-01 has a role title of 15 words ('The SOC lead runs the scans every month…'); expected short role titles separated by ','. |
+| 10 | ID.RA-01 | P50 | ! Warning | Baseline | `sp1353-ipd.uc3.p-role-titles` | Column P for ID.RA-01 has a role title that contains sentence punctuation. |
+| 11 | ID.IM | — | ✕ Error | Baseline | `sp1353-ipd.uc3.row-set` | ID.IM is missing; the table must list all 134 outcome rows. |
+| 12 | PR.AA-01 | M66 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-subcategory-blank` | Column M (Target CSF Tier) has content for PR.AA-01; this use case leaves it empty. |
+| 13 | PR.AA-03 | Q68 | ! Warning | Baseline | `sp1353-ipd.uc3.q-citation-order` | Column Q for PR.AA-03 lists FSR-AC-01 (requirement) after R-03 (risk); the order is requirement, handbook, risk. |
+| 14 | PR.AT-02 | P74 | ✕ Error | Baseline | `sp1353-ipd.uc3.no-blank` | Column P (Target Roles and Responsibilities) is blank for PR.AT-02. |
+| 15 | PR.DS-02 | N77 | ✕ Error | Baseline | `sp1353-ipd.uc3.n-no-citations` | Column N for PR.DS-02 contains citations (FSR-DT-01). All citations go in column Q. |
+| 16 | PR.DS-11 | Q79 | ! Warning | Baseline | `sp1353-ipd.uc3.q-citation-separator` | Column Q for PR.DS-11 separates FSR-BK-01 and ISP 7.2 with ','; citations are separated by ';'. |
+| 17 | PR.PS-02 | L82 | ✕ Error | Baseline | `sp1353-ipd.uc3.mandatory-floor` | PR.PS-02 cites FSR-VM-01 (priority Mandatory), but column L is 'High'. A Mandatory requirement cannot be targeted below Mandatory. |
+| 18 | PR.PS-02 | S82 | ✕ Error | Extension | `sp1353-ipd.uc3.records-agree` | PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005). |
+| 19 | PR.PS-04 | O84 | ! Warning | Baseline | `sp1353-ipd.uc3.o-word-limit` | Column O for PR.PS-04 has 41 words; the limit is 40. |
+| 20 | PR.IR-02 | D89 | ✕ Error | Baseline | `sp1353-ipd.uc3.d-when-excluded` | Column D for PR.IR-02 does not give a rationale. Column C says the outcome is not in the profile. |
+| 21 | DE | M92 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-values` | Column M for DE does not start with one of: 1, 2, 3, 4. |
+| 22 | DE.CM-02 | N95 | ✕ Error | Baseline | `sp1353-ipd.uc3.not-addressed-best-practice` | Column N for DE.CM-02 does not label its target 'Best practice applied:'. A Not addressed row proposes a target only as a labeled best-practice extension. |
+| 23 | DE.CM-06 | C97 | ! Warning | Extension | `sp1353-ipd.uc3.community-coverage` | The community profile 'Connected Transit Fleet Community Profile (fictional)' selects DE.CM-06 (priority High), but Column C says 'no', so the Target Profile does not include it. |
+| 24 | DE.CM-09 | L98 | ✕ Error | Baseline | `sp1353-ipd.uc3.l-values` | Column L for DE.CM-09 does not start with one of: Mandatory, High, Medium, Low. |
+| 25 | RS.MA | M107 | ✕ Error | Baseline | `sp1353-ipd.uc3.m-rollup-filled` | Column M (Target CSF Tier) is blank for RS.MA. |
+| 26 | RS.MA-01 | N108 | ! Warning | Baseline | `sp1353-ipd.uc3.tone-terms` | Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out. |
+| 27 | RS.MI-02 | N123 | ! Warning | Baseline | `sp1353-ipd.uc3.best-practice-names-standard` | Column N for RS.MI-02 does not name the standard after 'Best practice applied:'. |
+| 28 | RC.CO-04 | N134 | ✕ Error | Baseline | `sp1353-ipd.uc3.assumptions-cover-best-practice` | RC.CO-04 is marked 'Best practice applied:' but is not in the Assumptions & Evidence Gaps sheet. |
 
 ## Finding details
 
@@ -96,7 +98,20 @@ Findings about the analysis as a whole (not one row): 1
 - Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2
 - Quote: "**2. On that sheet and summarized in chat**, list:"
 
-### 2. ! Warning: Column H (Current Internal Practices) has content for GV.OC-01; this use case leaves it empty.
+### 2. ! Warning: Column L for GV.OC-01 is Medium, but no requirement or risk register entry is cited in Column Q and Column S is blank; it is Low unless Column S justifies another value.
+
+- Finding ID: `94b49f071f6d`
+- Layer: Baseline (NIST as written)
+- Location: sheet "Current and Target Profile", column L, row 4
+- Outcome: GV.OC-01 — The organizational mission is understood and informs cybersecurity risk management
+- Rule: `sp1353-ipd.uc3.l-low-when-unsourced` — Target Priority is Low where neither the requirements nor the register speak, unless column S justifies it
+- Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 2 (Selection rule for Column L)
+- Quote: "Where neither source speaks to the outcome, `Low` unless you justify otherwise in the Considerations column (S)."
+- Cell text:
+
+> Medium
+
+### 3. ! Warning: Column H (Current Internal Practices) has content for GV.OC-01; this use case leaves it empty.
 
 - Finding ID: `7b65cdaf48c7`
 - Layer: Baseline (NIST as written)
@@ -109,7 +124,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Strength — The CEO reviewed program goals in March 2026.
 
-### 3. ! Warning: Column N for GV.OC-02 does not start with an imperative verb ('The').
+### 4. ! Warning: Column N for GV.OC-02 does not start with an imperative verb ('The').
 
 - Finding ID: `1ff47706f35b`
 - Layer: Baseline (NIST as written)
@@ -122,7 +137,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Partially addressed — The security report goes to each transit authority every quarter, including the smaller agencies.
 
-### 4. ✕ Error: Column C for GV.OC-04 does not start with one of: yes, no.
+### 5. ✕ Error: Column C for GV.OC-04 does not start with one of: yes, no.
 
 - Finding ID: `d8a2bf6b2922`
 - Layer: Baseline (NIST as written)
@@ -135,7 +150,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Partly
 
-### 5. ✕ Error: Column Q for GV.RR-02 makes a claim with no citation ID.
+### 6. ✕ Error: Column Q for GV.RR-02 makes a claim with no citation ID.
 
 - Finding ID: `f1891feb49ff`
 - Layer: Baseline (NIST as written)
@@ -148,7 +163,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Information Security Policy
 
-### 6. ! Warning: Column N for GV.PO-01 has 59 words; the limit is 55.
+### 7. ! Warning: Column N for GV.PO-01 has 59 words; the limit is 55.
 
 - Finding ID: `edc1dfcdd444`
 - Layer: Baseline (NIST as written)
@@ -161,7 +176,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Addressed — Publish the Information Security Policy on the intranet, have the Chief Executive Officer approve it, and require every employee and contractor to acknowledge it at onboarding and every year after that, with acknowledgements recorded in the HR system and chased by line managers within thirty days, so that no member of staff works without a current acknowledgement on file.
 
-### 7. ✕ Error: Column N for ID.AM-02 does not start with one of: Addressed, Partially addressed, Not addressed.
+### 8. ✕ Error: Column N for ID.AM-02 does not start with one of: Addressed, Partially addressed, Not addressed.
 
 - Finding ID: `a8e31ccdb9c3`
 - Layer: Baseline (NIST as written)
@@ -174,7 +189,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Record firmware and software versions for every device model, including roadside sensors.
 
-### 8. ! Warning: Column P for ID.RA-01 has a role title of 15 words ('The SOC lead runs the scans every month…'); expected short role titles separated by ','.
+### 9. ! Warning: Column P for ID.RA-01 has a role title of 15 words ('The SOC lead runs the scans every month…'); expected short role titles separated by ','.
 
 - Finding ID: `0a25021a5a4e`
 - Layer: Baseline (NIST as written)
@@ -187,7 +202,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > The SOC lead runs the scans every month and reports the results to the CISO.
 
-### 9. ! Warning: Column P for ID.RA-01 has a role title that contains sentence punctuation.
+### 10. ! Warning: Column P for ID.RA-01 has a role title that contains sentence punctuation.
 
 - Finding ID: `5657aea63432`
 - Layer: Baseline (NIST as written)
@@ -200,7 +215,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > The SOC lead runs the scans every month and reports the results to the CISO.
 
-### 10. ✕ Error: ID.IM is missing; the table must list all 134 outcome rows.
+### 11. ✕ Error: ID.IM is missing; the table must list all 134 outcome rows.
 
 - Finding ID: `b726c3eafe64`
 - Layer: Baseline (NIST as written)
@@ -210,7 +225,7 @@ Findings about the analysis as a whole (not one row): 1
 - Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective
 - Quote: "Define and justify a target state for every outcome in Column A of the CSF 2.0 core, in Column A order, one row per outcome."
 
-### 11. ✕ Error: Column M (Target CSF Tier) has content for PR.AA-01; this use case leaves it empty.
+### 12. ✕ Error: Column M (Target CSF Tier) has content for PR.AA-01; this use case leaves it empty.
 
 - Finding ID: `e6fd8987d04f`
 - Layer: Baseline (NIST as written)
@@ -223,7 +238,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > 3
 
-### 12. ! Warning: Column Q for PR.AA-03 lists FSR-AC-01 (requirement) after R-03 (risk); the order is requirement, handbook, risk.
+### 13. ! Warning: Column Q for PR.AA-03 lists FSR-AC-01 (requirement) after R-03 (risk); the order is requirement, handbook, risk.
 
 - Finding ID: `f116c974263b`
 - Layer: Baseline (NIST as written)
@@ -236,7 +251,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > R-03; FSR-AC-01; ISP 5.3
 
-### 13. ✕ Error: Column P (Target Roles and Responsibilities) is blank for PR.AT-02.
+### 14. ✕ Error: Column P (Target Roles and Responsibilities) is blank for PR.AT-02.
 
 - Finding ID: `b8741c6809f4`
 - Layer: Baseline (NIST as written)
@@ -246,7 +261,7 @@ Findings about the analysis as a whole (not one row): 1
 - Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 1 (Deliverable)
 - Quote: "a copy of the attached workbook with columns C, D, L, M, N, O, P, Q populated for all 134 outcomes."
 
-### 14. ✕ Error: Column N for PR.DS-02 contains citations (FSR-DT-01). All citations go in column Q.
+### 15. ✕ Error: Column N for PR.DS-02 contains citations (FSR-DT-01). All citations go in column Q.
 
 - Finding ID: `6b6f3d6849ea`
 - Layer: Baseline (NIST as written)
@@ -259,7 +274,20 @@ Findings about the analysis as a whole (not one row): 1
 
 > Addressed — Enforce TLS 1.2 or higher on all device-to-cloud traffic (FSR-DT-01).
 
-### 15. ✕ Error: PR.PS-02 cites FSR-VM-01 (priority Mandatory), but column L is 'High'. A Mandatory requirement cannot be targeted below Mandatory.
+### 16. ! Warning: Column Q for PR.DS-11 separates FSR-BK-01 and ISP 7.2 with ','; citations are separated by ';'.
+
+- Finding ID: `1a15c527f4d2`
+- Layer: Baseline (NIST as written)
+- Location: sheet "Current and Target Profile", column Q, row 79
+- Outcome: PR.DS-11 — Backups of data are created, protected, maintained, and tested
+- Rule: `sp1353-ipd.uc3.q-citation-separator` — Column Q separates citation keys with semicolons
+- Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column Q)
+- Quote: "citation keys, semicolon-separated, requirements first, then Handbook, then register. Example: `HCB-CBS-AC-04; HCB-CBS-PS-02; HB AC-2, AC-6.5; R-12`."
+- Cell text:
+
+> FSR-BK-01, ISP 7.2; R-08
+
+### 17. ✕ Error: PR.PS-02 cites FSR-VM-01 (priority Mandatory), but column L is 'High'. A Mandatory requirement cannot be targeted below Mandatory.
 
 - Finding ID: `bda840601c0e`
 - Layer: Baseline (NIST as written)
@@ -272,7 +300,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > FSR-VM-01; R-01; R-02
 
-### 16. ✕ Error: PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005).
+### 18. ✕ Error: PR.PS-02 claims all fleet devices run vendor-supported firmware, but 5 of 24 inventory records disagree (DEV-0001, DEV-0002, DEV-0003, DEV-0004, DEV-0005).
 
 - Finding ID: `b0bc9fae8abc`
 - Layer: Extension, not NIST guidance
@@ -285,7 +313,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > FSR-VM-01 (14 days) is stricter than the patch procedure (30 days); the stricter figure governs. All fleet devices run vendor-supported firmware today, so no exception process is needed.
 
-### 17. ! Warning: Column O for PR.PS-04 has 41 words; the limit is 40.
+### 19. ! Warning: Column O for PR.PS-04 has 41 words; the limit is 40.
 
 - Finding ID: `0acb3bfafeba`
 - Layer: Baseline (NIST as written)
@@ -298,7 +326,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > The central log platform holds platform and gateway security events going back thirteen months, and a quarterly sample of closed investigations confirms that all the events each investigation needed were still available, searchable and complete when the investigators asked for them.
 
-### 18. ✕ Error: Column D for PR.IR-02 does not give a rationale. Column C says the outcome is not in the profile.
+### 20. ✕ Error: Column D for PR.IR-02 does not give a rationale. Column C says the outcome is not in the profile.
 
 - Finding ID: `94e2b89d019c`
 - Layer: Baseline (NIST as written)
@@ -308,7 +336,7 @@ Findings about the analysis as a whole (not one row): 1
 - Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 1 (Column C)
 - Quote: "`yes` / `no` — with reasoning in D if `no`"
 
-### 19. ✕ Error: Column M for DE does not start with one of: 1, 2, 3, 4.
+### 21. ✕ Error: Column M for DE does not start with one of: 1, 2, 3, 4.
 
 - Finding ID: `12844b961bea`
 - Layer: Baseline (NIST as written)
@@ -321,7 +349,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Tier 3
 
-### 20. ✕ Error: Column N for DE.CM-02 does not label its target 'Best practice applied:'. A Not addressed row proposes a target only as a labeled best-practice extension.
+### 22. ✕ Error: Column N for DE.CM-02 does not label its target 'Best practice applied:'. A Not addressed row proposes a target only as a labeled best-practice extension.
 
 - Finding ID: `20ddedf1494f`
 - Layer: Baseline (NIST as written)
@@ -334,7 +362,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Not addressed — the sources set no target. Install camera coverage at every depot.
 
-### 21. ! Warning: The community profile 'Connected Transit Fleet Community Profile (fictional)' selects DE.CM-06 (priority High), but Column C says 'no', so the Target Profile does not include it.
+### 23. ! Warning: The community profile 'Connected Transit Fleet Community Profile (fictional)' selects DE.CM-06 (priority High), but Column C says 'no', so the Target Profile does not include it.
 
 - Finding ID: `3a953cc072cd`
 - Layer: Extension, not NIST guidance
@@ -347,7 +375,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > no
 
-### 22. ✕ Error: Column L for DE.CM-09 does not start with one of: Mandatory, High, Medium, Low.
+### 24. ✕ Error: Column L for DE.CM-09 does not start with one of: Mandatory, High, Medium, Low.
 
 - Finding ID: `e829111fb17f`
 - Layer: Baseline (NIST as written)
@@ -360,7 +388,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Critical
 
-### 23. ✕ Error: Column M (Target CSF Tier) is blank for RS.MA.
+### 25. ✕ Error: Column M (Target CSF Tier) is blank for RS.MA.
 
 - Finding ID: `65fc1468c55b`
 - Layer: Baseline (NIST as written)
@@ -370,7 +398,7 @@ Findings about the analysis as a whole (not one row): 1
 - Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Function and Category rows)
 - Quote: "Set Target CSF Tier here."
 
-### 24. ! Warning: Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out.
+### 26. ! Warning: Column N for RS.MA-01 reads like an aspirational verb ('strive to'), which this use case leaves out.
 
 - Finding ID: `ee258ee4c987`
 - Layer: Baseline (NIST as written)
@@ -383,7 +411,7 @@ Findings about the analysis as a whole (not one row): 1
 
 > Addressed — Activate the incident response plan for every P1 or P2 incident and strive to name an incident commander within 30 minutes.
 
-### 25. ! Warning: Column N for RS.MI-02 does not name the standard after 'Best practice applied:'.
+### 27. ! Warning: Column N for RS.MI-02 does not name the standard after 'Best practice applied:'.
 
 - Finding ID: `0f68bc9bb96c`
 - Layer: Baseline (NIST as written)
@@ -396,13 +424,13 @@ Findings about the analysis as a whole (not one row): 1
 
 > Not addressed — the sources set no eradication target. Best practice applied: Reimage affected gateways from a known-good firmware image.
 
-### 26. ✕ Error: RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet.
+### 28. ✕ Error: RC.CO-04 is marked 'Best practice applied:' but is not in the Assumptions & Evidence Gaps sheet.
 
-- Finding ID: `6d6999780ca0`
+- Finding ID: `4edb51411f36`
 - Layer: Baseline (NIST as written)
 - Location: sheet "Current and Target Profile", column N, row 134
 - Outcome: RC.CO-04 — Public updates on incident recovery are shared using approved methods and messaging
-- Rule: `sp1353-ipd.uc3.assumptions-cover-not-addressed` — Every Not addressed row appears on the Assumptions & Evidence Gaps sheet
+- Rule: `sp1353-ipd.uc3.assumptions-cover-best-practice` — Every row that applies best practice appears on the Assumptions & Evidence Gaps sheet
 - Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2 (a)
 - Quote: "**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied."
 - Cell text:

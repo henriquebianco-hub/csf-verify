@@ -99,30 +99,37 @@ def _uc2_with_g(tmp_path: Path, text: str) -> Path:
     return p
 
 
-def test_f3_semicolon_claim_is_reported(tmp_path: Path) -> None:
-    p = _uc2_with_g(tmp_path, "No documented requirement exists; staff patch monthly.")
-    findings = run_analysis("uc2", p).report.findings
-    assert len(at(by_rule(findings, "citation-required"), "GV.OC-01", "G")) == 1
+def _f3(tmp_path: Path, text: str) -> tuple[int, int]:
+    """(citation-required errors, absence-with-claim warnings) on GV.OC-01 column G."""
+    findings = run_analysis("uc2", _uc2_with_g(tmp_path, text)).report.findings
+    return (
+        len(at(by_rule(findings, "citation-required"), "GV.OC-01", "G")),
+        len(at(by_rule(findings, "absence-with-claim"), "GV.OC-01", "G")),
+    )
 
 
-@pytest.mark.xfail(strict=False, reason="F3: a claim joined with a comma/'and' is still exempt")
-def test_f3_comma_and_claim_is_reported(tmp_path: Path) -> None:
-    p = _uc2_with_g(tmp_path, "No documented requirement exists, and staff patch monthly.")
-    findings = run_analysis("uc2", p).report.findings
-    assert len(at(by_rule(findings, "citation-required"), "GV.OC-01", "G")) == 1
+def test_f3_semicolon_claim_is_a_warning(tmp_path: Path) -> None:
+    assert _f3(tmp_path, "No documented requirement exists; staff patch monthly.") == (0, 1)
 
 
-@pytest.mark.xfail(strict=False, reason="F3: a second absence clause is now reported")
-def test_f3_two_clause_absence_is_not_reported(tmp_path: Path) -> None:
-    p = _uc2_with_g(tmp_path, "No policy exists; practice is unverified.")
-    findings = run_analysis("uc2", p).report.findings
-    assert at(by_rule(findings, "citation-required"), "GV.OC-01", "G") == []
+def test_f3_comma_and_claim_is_a_warning(tmp_path: Path) -> None:
+    assert _f3(tmp_path, "No documented requirement exists, and staff patch monthly.") == (0, 1)
 
 
-def test_f3_claim_after_newline_is_reported(tmp_path: Path) -> None:
-    p = _uc2_with_g(tmp_path, "No policy exists\nstaff patch monthly.")
-    findings = run_analysis("uc2", p).report.findings
-    assert len(at(by_rule(findings, "citation-required"), "GV.OC-01", "G")) == 1
+def test_f3_two_clause_absence_is_a_warning_not_an_error(tmp_path: Path) -> None:
+    assert _f3(tmp_path, "No policy exists; practice is unverified.") == (0, 1)
+
+
+def test_f3_claim_after_newline_is_a_warning(tmp_path: Path) -> None:
+    assert _f3(tmp_path, "No policy exists\nstaff patch monthly.") == (0, 1)
+
+
+def test_f3_one_absence_clause_is_not_reported(tmp_path: Path) -> None:
+    assert _f3(tmp_path, "No documented requirement for this outcome was found.") == (0, 0)
+
+
+def test_f3_uncited_claim_is_still_an_error(tmp_path: Path) -> None:
+    assert _f3(tmp_path, "Staff patch monthly.") == (1, 0)
 
 
 # --- F4: UC3 epistemic state matched as a substring -----------------------------------------
@@ -304,7 +311,7 @@ def test_f14_extra_subcategories_are_errors(tmp_path: Path) -> None:
             A=outcome,
             B="Sector-specific outcome.",
             C="yes",
-            L="Medium",
+            L="Low",
             N=f"Addressed — Maintain the outcome {outcome}.",
             O="The outcome is reviewed every year.",
             P="CISO",

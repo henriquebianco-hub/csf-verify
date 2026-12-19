@@ -233,7 +233,7 @@ ROWS: dict[str, dict[str, str]] = {
         "N": "Addressed — Run nightly backups and test restores of device services every quarter.",
         "O": "Backup logs show nightly runs; restore test reports exist for every quarter.",
         "P": "Fleet Operations Manager",
-        "Q": "FSR-BK-01; ISP 7.2; R-08",
+        "Q": "FSR-BK-01, ISP 7.2; R-08",
         "L": "Medium",
     },
     "PR.IR-02": {
@@ -315,6 +315,24 @@ ROWS: dict[str, dict[str, str]] = {
     },
 }
 
+# Rows whose only source is the policy (ISP, the handbook kind) but which target Medium: column S
+# says why, since the selection rule's default for them is Low. GV.OC-01 is planted without it.
+POLICY_ONLY_JUSTIFIED = {
+    "GV.OC-03",
+    "GV.RR-02",
+    "GV.PO-01",
+    "GV.PO-02",
+    "ID.RA-05",
+    "PR.AA-01",
+    "PR.DS-01",
+    "DE.CM-01",
+    "DE.CM-09",
+}
+POLICY_ONLY_S = (
+    "No requirement or register entry speaks to this outcome; Medium because the Information "
+    "Security Policy makes it a standing obligation."
+)
+
 DROPPED = {"ID.IM"}  # Category row left out
 ROLLUP_TIER = {"DE": "Tier 3", "RS.MA": ""}  # planted; other roll-ups get 3 (Function) or 2
 LEFT_OUT_OF_ASSUMPTIONS = {"RC.CO-04"}
@@ -344,12 +362,16 @@ PLANTED = {
     "PR.AA-03 column Q lists the risk entry first": "q-citation-order",
     "Assumptions sheet has no section (e), source fitness": "assumptions-sections",
     "RC.CO-04 Not addressed but missing from the Assumptions sheet": (
-        "assumptions-cover-not-addressed"
+        "assumptions-cover-best-practice"
     ),
     "PR.PS-02 claims all devices run supported firmware; 5 LX-200 gateways do not": (
         "records-agree"
     ),
     "DE.CM-06 excluded (C = no), but the community profile selects it": "community-coverage",
+    "PR.DS-11 column Q separates FSR-BK-01 and ISP 7.2 with a comma": "q-citation-separator",
+    "GV.OC-01 targets Medium on a policy citation alone, with no reason in column S": (
+        "l-low-when-unsourced"
+    ),
 }
 
 
@@ -357,7 +379,7 @@ PLANTED = {
 # string clears a cell the planted version filled).
 CLEAN_ROWS: dict[str, dict[str, str]] = {
     "DE.CM-06": {"C": "yes", "D": ""},
-    "GV.OC-01": {"H": ""},
+    "GV.OC-01": {"H": "", "S": POLICY_ONLY_S},
     "GV.OC-02": {
         "N": "Partially addressed — Send the security report to each transit authority every "
         "quarter, including the smaller agencies."
@@ -376,6 +398,7 @@ CLEAN_ROWS: dict[str, dict[str, str]] = {
     "ID.RA-01": {"P": "Security Operations Lead, CISO"},
     "PR.AA-01": {"M": ""},
     "PR.AA-03": {"Q": "FSR-AC-01; ISP 5.3; R-03"},
+    "PR.DS-11": {"Q": "FSR-BK-01; ISP 7.2; R-08"},
     "PR.AT-02": {"P": "CISO, HR Manager"},
     "PR.DS-02": {"N": "Addressed — Enforce TLS 1.2 or higher on all device-to-cloud traffic."},
     "PR.IR-02": {"D": "The cloud provider operates the hosting facilities under contract."},
@@ -419,6 +442,8 @@ def subcategory_cells(oid: str, clean: bool = False) -> dict[str, str]:
     cells.update(ROWS.get(oid, {}))
     if clean:
         cells.update(CLEAN_ROWS.get(oid, {}))
+    if oid in POLICY_ONLY_JUSTIFIED:
+        cells.setdefault("S", POLICY_ONLY_S)
     return cells
 
 
@@ -491,7 +516,7 @@ def build(clean: bool = False) -> openpyxl.Workbook:
     asm.append(["(a) No explicit target in the sources", "", ""])
     for e in core.elements:
         n = cells_by_id[e.id]["N"]
-        if e.id in dropped or e.id in left_out or "Not addressed" not in n:
+        if e.id in dropped or e.id in left_out or "Best practice applied:" not in n:
             continue
         standard = "NIST CSF 2.0" if e.level != "subcategory" else "named in column N"
         asm.append(["(a)", e.id, f"Best practice applied; standard {standard}."])

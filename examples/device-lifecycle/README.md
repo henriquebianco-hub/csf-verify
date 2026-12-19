@@ -59,6 +59,8 @@ The analysis contains these mistakes on purpose. Each is caught by the rule show
 | `DE.AE-07` (Undetermined) and `PR.PS-01` (not observed) missing from the assumptions table | `sp1353-ipd.uc2.assumptions-cover-flagged-rows` |
 | Source register lists `POL-BCP`, a document the organization never supplied | `sp1353-ipd.uc2.register-matches-sources` |
 | `PR.PS-02` claims all devices run vendor-supported firmware; five LX-200 gateways passed end of support on 2026-06-30, the vendor patch policy was not applied, and the AI missed it | `sp1353-ipd.uc2.records-agree` |
+| `ID.AM-04` column G states an absence and goes on to an uncited claim | `sp1353-ipd.uc2.absence-with-claim` |
+| `ID.AM-05` column H is three sentences | `sp1353-ipd.uc2.gh-sentence-limit` |
 
 The verification sheet claims every check passed. csf-verify runs those checks itself, which is
 the point: the AI's self-report is not evidence.

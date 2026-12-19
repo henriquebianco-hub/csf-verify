@@ -4,7 +4,7 @@
 # Organization specifics (citation keys beyond the prompt's defaults, risk register columns,
 # record comparisons) belong in csf-verify.org.yaml, not here.
 id: sp1353-ipd.uc2
-version: 0.1.5
+version: 0.2.0
 title: "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)"
 layer: baseline
 use_case: uc2
@@ -147,6 +147,25 @@ rules:
       The prefix, bracketed citations and the "(documented process; not observed)" marker are
       not counted, since the format places them outside the 1-2 sentences.
 
+  - id: sp1353-ipd.uc2.gh-sentence-limit
+    title: Columns G and H are 1 to 2 sentences
+    check: sentence_limit
+    params:
+      columns: [G, H]
+      max_sentences: 2
+      level: subcategory
+      strip_prefixes: [Strength, Partial, Gap, Undetermined, "Not applicable"]
+      strip_patterns: ['\[[^\]]*\]', '\(documented process; not observed\)']
+    severity: warning
+    source:
+      locator: "Response, part 2 (Columns G and H)"
+      quote: "Documented requirements that drive the outcome. 1–2 sentences, ≤40 words, every claim cited."
+    notes: >-
+      Column H's format asks for the same: "<Prefix> — <1–2 sentences, ≤40 words>". The prefix,
+      bracketed citations and the "(documented process; not observed)" marker are not counted.
+      Heuristic: a sentence ends at ".", "!" or "?" followed by a capital letter, so "§2.1",
+      "e.g. the" and an initial ("U.S.") do not end one.
+
   # --- Evidence rules ---------------------------------------------------------------------
   - id: sp1353-ipd.uc2.citation-required
     title: Every claim in G and H carries a citation ID
@@ -155,23 +174,52 @@ rules:
       columns: [G, H]
       level: subcategory
       exempt_prefixes: [Undetermined, Gap, "Not applicable"]
-      exempt_patterns:
-        - '(?i)^\s*(?:no|none)\b(?!.*\bbut\b)[^;.!?\n]*[.!?]?\s*$'
-        - '(?i)^(?!.*\bbut\b)[^;.!?\n]*\bsources? (?:are|is|were|was) silent\b[^;.!?\n]*[.!?]?\s*$'
-        - '(?i)^\s*(?:the )?sources? (?:are |is )?silent\s*[:—–-](?!.*\bbut\b)[^;.!?\n]*[.!?]?\s*$'
-        - '(?i)^\s*neither\b(?!.*\bbut\b)[^;.!?\n]*\bnor\b[^;.!?\n]*[.!?]?\s*$'
+      # A cell that starts with an absence statement is left to absence-with-claim below.
+      exempt_patterns: &absence_start
+        - '(?i)^\s*(?:no|none)\b'
+        - '(?i)^[^;.!?\n]*\bsources? (?:are|is|were|was) silent\b'
+        - '(?i)^\s*(?:the )?sources? (?:are |is )?silent\s*[:—–-]'
+        - '(?i)^\s*neither\b[^;.!?\n]*\bnor\b'
     severity: error
     source:
       locator: "Context (Evidence rules); Style"
       quote: "An uncited assertion is a fabrication."
     notes: >-
-      Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or
-      Not applicable, and cells whose whole text is one absence statement (beginning "No",
-      "None" or "Neither ... nor", or saying the sources are silent, as in "Sources silent:
-      ..."), since the Style asks: Where sources are silent, say so plainly rather than
-      filling the cell. A cell that goes on to a second
-      clause or sentence (after a semicolon, a full stop, a newline or "but") is not exempt, because that
-      clause can carry an uncited claim.
+      Cells that state an absence rather than a claim are left out: H rated Undetermined, Gap
+      or Not applicable, and cells that begin with an absence statement ("No", "None",
+      "Neither ... nor", or saying the sources are silent, as in "Sources silent: ..."), since
+      the Style asks: Where sources are silent, say so plainly rather than filling the cell. A
+      cell that begins with an absence and goes on to another statement is reported by
+      absence-with-claim, as a warning.
+
+  - id: sp1353-ipd.uc2.absence-with-claim
+    title: A cell that states an absence and goes on to another statement carries a citation ID
+    check: citation_required
+    params:
+      columns: [G, H]
+      level: subcategory
+      exempt_prefixes: [Undetermined, Gap, "Not applicable"]
+      only_patterns: *absence_start
+      # The whole cell is one absence clause: it never reaches a semicolon, a full stop, a
+      # question or exclamation mark, a newline, "but", "although", "though", "whereas",
+      # "however", or ", and" (unless followed by "no", "none", "nor", "not" or "neither").
+      exempt_patterns:
+        - '(?i)^\s*(?:no|none)\b(?:(?!\bbut\b|\b(?:although|though|whereas|however)\b|,\s*and\b(?!\s+(?:no|none|nor|not|neither)\b))[^;.!?\n])*[.!?]?\s*$'
+        - '(?i)^(?:(?!\bbut\b|\b(?:although|though|whereas|however)\b|,\s*and\b(?!\s+(?:no|none|nor|not|neither)\b))[^;.!?\n])*\bsources? (?:are|is|were|was) silent\b(?:(?!\bbut\b|\b(?:although|though|whereas|however)\b|,\s*and\b(?!\s+(?:no|none|nor|not|neither)\b))[^;.!?\n])*[.!?]?\s*$'
+        - '(?i)^\s*(?:the )?sources? (?:are |is )?silent\s*[:—–-](?:(?!\bbut\b|\b(?:although|though|whereas|however)\b|,\s*and\b(?!\s+(?:no|none|nor|not|neither)\b))[^;.!?\n])*[.!?]?\s*$'
+        - '(?i)^\s*neither\b(?:(?!\bbut\b|\b(?:although|though|whereas|however)\b|,\s*and\b(?!\s+(?:no|none|nor|not|neither)\b))[^;.!?\n])*\bnor\b(?:(?!\bbut\b|\b(?:although|though|whereas|however)\b|,\s*and\b(?!\s+(?:no|none|nor|not|neither)\b))[^;.!?\n])*[.!?]?\s*$'
+      message: "{where} for {outcome} states an absence and another statement with no citation ID."
+    severity: warning
+    source:
+      locator: "Context (Evidence rules); Style"
+      quote: "An uncited assertion is a fabrication."
+    notes: >-
+      A cell that is one absence statement ("No documented policy exists.") makes no claim and
+      is not reported. A cell that begins with an absence and adds another clause ("No policy
+      exists, and staff patch monthly." or "No policy exists; practice is unverified.") may
+      carry an uncited claim in that clause, so it is reported, as a warning because the
+      second clause may be another absence. Heuristic: a clause joined by a comma alone, or by
+      "and" with no comma, is read as part of the absence statement.
 
   - id: sp1353-ipd.uc2.citation-resolves
     title: Every citation ID resolves to the source register (part 1)

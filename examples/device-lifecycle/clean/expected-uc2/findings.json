@@ -43,6 +43,20 @@
       },
       "title": "Outcome text is the CSF 2.0 Core text word for word"
     },
+    "sp1353-ipd.uc2.absence-with-claim": {
+      "check": "citation_required",
+      "layer": "baseline",
+      "notes": "A cell that is one absence statement (\"No documented policy exists.\") makes no claim and is not reported. A cell that begins with an absence and adds another clause (\"No policy exists, and staff patch monthly.\" or \"No policy exists; practice is unverified.\") may carry an uncited claim in that clause, so it is reported, as a warning because the second clause may be another absence. Heuristic: a clause joined by a comma alone, or by \"and\" with no comma, is read as part of the absence statement.",
+      "profile": "sp1353-ipd.uc2",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+        "locator": "Context (Evidence rules); Style",
+        "quote": "An uncited assertion is a fabrication.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "A cell that states an absence and goes on to another statement carries a citation ID"
+    },
     "sp1353-ipd.uc2.assumptions-cover-flagged-rows": {
       "check": "cross_reference",
       "layer": "baseline",
@@ -74,7 +88,7 @@
     "sp1353-ipd.uc2.citation-required": {
       "check": "citation_required",
       "layer": "baseline",
-      "notes": "Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells whose whole text is one absence statement (beginning \"No\", \"None\" or \"Neither ... nor\", or saying the sources are silent, as in \"Sources silent: ...\"), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that goes on to a second clause or sentence (after a semicolon, a full stop, a newline or \"but\") is not exempt, because that clause can carry an uncited claim.",
+      "notes": "Cells that state an absence rather than a claim are left out: H rated Undetermined, Gap or Not applicable, and cells that begin with an absence statement (\"No\", \"None\", \"Neither ... nor\", or saying the sources are silent, as in \"Sources silent: ...\"), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that begins with an absence and goes on to another statement is reported by absence-with-claim, as a warning.",
       "profile": "sp1353-ipd.uc2",
       "severity": "error",
       "source": {
@@ -154,6 +168,20 @@
         "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
       },
       "title": "Silent or thin sources are rated Undetermined, not Gap"
+    },
+    "sp1353-ipd.uc2.gh-sentence-limit": {
+      "check": "sentence_limit",
+      "layer": "baseline",
+      "notes": "Column H's format asks for the same: \"<Prefix> — <1–2 sentences, ≤40 words>\". The prefix, bracketed citations and the \"(documented process; not observed)\" marker are not counted. Heuristic: a sentence ends at \".\", \"!\" or \"?\" followed by a capital letter, so \"§2.1\", \"e.g. the\" and an initial (\"U.S.\") do not end one.",
+      "profile": "sp1353-ipd.uc2",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+        "locator": "Response, part 2 (Columns G and H)",
+        "quote": "Documented requirements that drive the outcome. 1–2 sentences, ≤40 words, every claim cited.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Columns G and H are 1 to 2 sentences"
     },
     "sp1353-ipd.uc2.h-prefix": {
       "check": "allowed_prefix",
@@ -503,7 +531,7 @@
       {
         "name": "analysis-uc2-clean.xlsx",
         "role": "analysis",
-        "sha256": "083cd79abe2ffed8f43889f576dee59218885359ad4f00b0a920268dba992b06"
+        "sha256": "69112195f966925411c5e1cff41f5b82b71dbc1036c8e4aa1b22b120493c9bb5"
       },
       {
         "name": "csf-verify.org.yaml",
@@ -574,7 +602,7 @@
         "id": "sp1353-ipd.uc2",
         "layer": "baseline",
         "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-        "version": "0.1.5"
+        "version": "0.2.0"
       }
     ],
     "prompt_variant": "full",

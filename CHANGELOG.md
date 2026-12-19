@@ -28,6 +28,17 @@ versioning. Profiles carry their own versions, recorded in every report.
   when the file has no identifier at all. No SP 1353 rule runs in this mode. New profile
   `csf-ids.any`; new guide page "Check CSF identifiers in any file".
 
+- **Three more checks from the full prompts (known limitation F8).** `sp1353-ipd.uc2`
+  (now 0.2.0) warns when column G or H is more than 2 sentences (`gh-sentence-limit`; the
+  prompt asks for "1–2 sentences"). `sp1353-ipd.uc3` warns when column Q separates two citation
+  keys with anything but a semicolon (`q-citation-separator`; a comma between two keys of the same
+  kind, as in the prompt's "HB AC-2, AC-6.5", is accepted), and when a Subcategory row targets
+  more than `Low` although column Q cites no requirement or risk register entry and column S gives
+  no reason (`l-low-when-unsourced`). New generic check types `sentence_limit`,
+  `citation_separator` and `default_when_uncited`. Both examples gain a planted mistake for each.
+  A check that policy citations name a section (`POL-xx §n`) was tried and left out: the three real
+  Claude answers define one register key per section or name it in words, and it reported them.
+
 ### Changed
 
 - **A friendlier browser page.** The three SP 1353 use cases are now cards that say what each
@@ -37,6 +48,17 @@ versioning. Profiles carry their own versions, recorded in every report.
   take it out. The example files sit in their own box marked as a demo. A line beside **Run the
   checks** says what will be checked, the HTML report is the first download, and **Check another
   analysis** starts again. Same checks, same outputs.
+- **Absence statements that go on to a claim are warnings (known limitation F3).** In Use Case 2,
+  a cell that begins with an absence ("No policy exists") and adds another clause with no
+  citation was either an error (after a semicolon or full stop) or passed (after ", and"). Both
+  are now reported by the new rule `absence-with-claim` as a warning; a cell that is one absence
+  statement still needs no citation, and `citation-required` stays an error for other uncited
+  claims.
+- **Both Use Case 3 profiles read Assumptions note (a) the same way (known limitation F5).** The
+  full profile now expects every row whose column N says "Best practice applied:", in any state,
+  on the Assumptions & Evidence Gaps sheet, as the abbreviated profile already did. The rule is
+  renamed `assumptions-cover-best-practice` (it was `assumptions-cover-not-addressed`), and the UC3
+  example lists its Partially addressed best-practice rows there.
 - **Headlines say SP 1353.** The README, docs home, CITATION title and browser page heading now
   say the full checks are for analyses made with SP 1353's use-case prompts.
 - **The system map now covers movements and change impact.** `map/processes/` has a card each
@@ -47,8 +69,6 @@ versioning. Profiles carry their own versions, recorded in every report.
   object cards were re-checked against 1.1.0.
 - **A release checklist (`docs/release-checklist.md`).** The README roadmap, item by item, for
   v1.2 to later, plus the steps every release follows. `publish.yml` already pointed to it.
-- **Known limitations F3, F5 and F8 move to a later release.** They were planned for v1.2,
-  which shipped the community profile check instead; their status is unchanged.
 
 ## [1.1.0] - 2026-12-18
 

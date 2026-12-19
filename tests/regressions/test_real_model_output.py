@@ -58,8 +58,9 @@ def test_advice_is_still_flagged(text: str) -> None:
 
 
 def _exempt(text: str) -> bool:
+    """Neither citation rule reports the cell: it is one absence statement (audit F3)."""
     return any(
-        re.search(p, text) for p in _rule("sp1353-ipd.uc2.citation-required")["exempt_patterns"]
+        re.search(p, text) for p in _rule("sp1353-ipd.uc2.absence-with-claim")["exempt_patterns"]
     )
 
 
