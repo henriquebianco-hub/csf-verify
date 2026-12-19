@@ -5,7 +5,7 @@
       "artifacts": [
         {
           "hashes": {
-            "sha-256": "46b8717ba2010f4cb5568e4d3703eeaff8174b4c622af751dfbcbec24640646f"
+            "sha-256": "9879d9fda00843a6ef15037365cf06d3a1ee59d0c3cd950d9b4bfdea2cdb73a3"
           },
           "location": {
             "uri": "analysis-uc3.xlsx"
@@ -152,6 +152,48 @@
                 },
                 {
                   "kind": "cell",
+                  "name": "Current and Target Profile!L4"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "analysis-uc3.xlsx"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Column L for GV.OC-01 is Medium, but no requirement or risk register entry is cited in Column Q and Column S is blank; it is Low unless Column S justifies another value."
+          },
+          "partialFingerprints": {
+            "csfVerifyFindingId/v1": "94b49f071f6d"
+          },
+          "properties": {
+            "cell": "L4",
+            "evidence": "Medium",
+            "findingId": "94b49f071f6d",
+            "layer": "baseline",
+            "outcomeId": "GV.OC-01",
+            "sheet": "Current and Target Profile"
+          },
+          "ruleId": "sp1353-ipd.uc3.l-low-when-unsourced",
+          "ruleIndex": 11
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "kind": "csfOutcome",
+                  "name": "GV.OC-01"
+                },
+                {
+                  "kind": "cell",
                   "name": "Current and Target Profile!H4"
                 }
               ],
@@ -181,7 +223,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.untouched-columns",
-          "ruleIndex": 29
+          "ruleIndex": 31
         },
         {
           "level": "warning",
@@ -223,7 +265,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-imperative",
-          "ruleIndex": 16
+          "ruleIndex": 17
         },
         {
           "level": "error",
@@ -307,7 +349,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.q-citation-required",
-          "ruleIndex": 25
+          "ruleIndex": 26
         },
         {
           "level": "warning",
@@ -349,7 +391,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-word-limit",
-          "ruleIndex": 19
+          "ruleIndex": 20
         },
         {
           "level": "error",
@@ -391,7 +433,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-state",
-          "ruleIndex": 18
+          "ruleIndex": 19
         },
         {
           "level": "warning",
@@ -433,7 +475,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.p-role-titles",
-          "ruleIndex": 23
+          "ruleIndex": 24
         },
         {
           "level": "warning",
@@ -475,7 +517,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.p-role-titles",
-          "ruleIndex": 23
+          "ruleIndex": 24
         },
         {
           "level": "error",
@@ -514,7 +556,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.row-set",
-          "ruleIndex": 27
+          "ruleIndex": 29
         },
         {
           "level": "error",
@@ -556,7 +598,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-subcategory-blank",
-          "ruleIndex": 13
+          "ruleIndex": 14
         },
         {
           "level": "warning",
@@ -598,7 +640,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.q-citation-order",
-          "ruleIndex": 24
+          "ruleIndex": 25
         },
         {
           "level": "error",
@@ -640,7 +682,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.no-blank",
-          "ruleIndex": 20
+          "ruleIndex": 21
         },
         {
           "level": "error",
@@ -682,7 +724,49 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.n-no-citations",
-          "ruleIndex": 17
+          "ruleIndex": 18
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "kind": "csfOutcome",
+                  "name": "PR.DS-11"
+                },
+                {
+                  "kind": "cell",
+                  "name": "Current and Target Profile!Q79"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "analysis-uc3.xlsx"
+                },
+                "region": {
+                  "startLine": 79
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Column Q for PR.DS-11 separates FSR-BK-01 and ISP 7.2 with ','; citations are separated by ';'."
+          },
+          "partialFingerprints": {
+            "csfVerifyFindingId/v1": "1a15c527f4d2"
+          },
+          "properties": {
+            "cell": "Q79",
+            "evidence": "FSR-BK-01, ISP 7.2; R-08",
+            "findingId": "1a15c527f4d2",
+            "layer": "baseline",
+            "outcomeId": "PR.DS-11",
+            "sheet": "Current and Target Profile"
+          },
+          "ruleId": "sp1353-ipd.uc3.q-citation-separator",
+          "ruleIndex": 27
         },
         {
           "level": "error",
@@ -724,7 +808,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.mandatory-floor",
-          "ruleIndex": 15
+          "ruleIndex": 16
         },
         {
           "level": "error",
@@ -766,7 +850,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.records-agree",
-          "ruleIndex": 26
+          "ruleIndex": 28
         },
         {
           "level": "warning",
@@ -808,7 +892,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.o-word-limit",
-          "ruleIndex": 22
+          "ruleIndex": 23
         },
         {
           "level": "error",
@@ -892,7 +976,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-values",
-          "ruleIndex": 14
+          "ruleIndex": 15
         },
         {
           "level": "error",
@@ -934,7 +1018,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.not-addressed-best-practice",
-          "ruleIndex": 21
+          "ruleIndex": 22
         },
         {
           "level": "warning",
@@ -1018,7 +1102,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.l-values",
-          "ruleIndex": 11
+          "ruleIndex": 12
         },
         {
           "level": "error",
@@ -1060,7 +1144,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.m-rollup-filled",
-          "ruleIndex": 12
+          "ruleIndex": 13
         },
         {
           "level": "warning",
@@ -1102,7 +1186,7 @@
             "sheet": "Current and Target Profile"
           },
           "ruleId": "sp1353-ipd.uc3.tone-terms",
-          "ruleIndex": 28
+          "ruleIndex": 30
         },
         {
           "level": "warning",
@@ -1172,20 +1256,20 @@
             }
           ],
           "message": {
-            "text": "RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet."
+            "text": "RC.CO-04 is marked 'Best practice applied:' but is not in the Assumptions & Evidence Gaps sheet."
           },
           "partialFingerprints": {
-            "csfVerifyFindingId/v1": "6d6999780ca0"
+            "csfVerifyFindingId/v1": "4edb51411f36"
           },
           "properties": {
             "cell": "N134",
             "evidence": "Not addressed — the sources set no target for this outcome. Best practice applied: Define, approve and document a target for this outcome under NIST CSF 2.0 and NIST SP 800-53 Rev. 5.",
-            "findingId": "6d6999780ca0",
+            "findingId": "4edb51411f36",
             "layer": "baseline",
             "outcomeId": "RC.CO-04",
             "sheet": "Current and Target Profile"
           },
-          "ruleId": "sp1353-ipd.uc3.assumptions-cover-not-addressed",
+          "ruleId": "sp1353-ipd.uc3.assumptions-cover-best-practice",
           "ruleIndex": 3
         }
       ],
@@ -1295,14 +1379,14 @@
                 "level": "error"
               },
               "fullDescription": {
-                "text": "Every Not addressed row appears on the Assumptions & Evidence Gaps sheet. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2 (a)."
+                "text": "Every row that applies best practice appears on the Assumptions & Evidence Gaps sheet. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2 (a)."
               },
               "help": {
-                "text": "Every Not addressed row appears on the Assumptions & Evidence Gaps sheet.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2 (a).\nQuote: \"**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied.\"\nHow it is applied: The outcome ID may appear anywhere on the sheet. A row counts as Not addressed when column N says so."
+                "text": "Every row that applies best practice appears on the Assumptions & Evidence Gaps sheet.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2 (a).\nQuote: \"**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied.\"\nHow it is applied: The outcome ID may appear anywhere on the sheet. A row applies best practice when column N says \"Best practice applied:\", in any state: a Not addressed row must (see not-addressed-best-practice), and a Partially addressed row does when it extends the sources. The abbreviated profile reads note (a) the same way. Until 1.2.0 this rule (then assumptions-cover-not-addressed) looked only at Not addressed rows."
               },
-              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3assumptions-cover-not-addressed",
-              "id": "sp1353-ipd.uc3.assumptions-cover-not-addressed",
-              "name": "sp1353-ipd.uc3.assumptions-cover-not-addressed",
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3assumptions-cover-best-practice",
+              "id": "sp1353-ipd.uc3.assumptions-cover-best-practice",
+              "name": "sp1353-ipd.uc3.assumptions-cover-best-practice",
               "properties": {
                 "check": "cross_reference",
                 "layer": "baseline",
@@ -1320,7 +1404,7 @@
                 ]
               },
               "shortDescription": {
-                "text": "Every Not addressed row appears on the Assumptions & Evidence Gaps sheet"
+                "text": "Every row that applies best practice appears on the Assumptions & Evidence Gaps sheet"
               }
             },
             {
@@ -1552,6 +1636,39 @@
               },
               "shortDescription": {
                 "text": "A row excluded from the profile gives its reasoning in column D"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Target Priority is Low where neither the requirements nor the register speak, unless column S justifies it. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 2 (Selection rule for Column L)."
+              },
+              "help": {
+                "text": "Target Priority is Low where neither the requirements nor the register speak, unless column S justifies it.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 2 (Selection rule for Column L).\nQuote: \"Where neither source speaks to the outcome, `Low` unless you justify otherwise in the Considerations column (S).\"\nHow it is applied: Heuristic: a source speaks to the outcome when column Q cites it, since all citations go in column Q. A Handbook citation alone does not count, because the selection rule derives priority from requirement priority and register exposure. Function and Category rows, whose priority rolls up from their children, are not checked."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3l-low-when-unsourced",
+              "id": "sp1353-ipd.uc3.l-low-when-unsourced",
+              "name": "sp1353-ipd.uc3.l-low-when-unsourced",
+              "properties": {
+                "check": "default_when_uncited",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Objective 2 (Selection rule for Column L)",
+                  "quote": "Where neither source speaks to the outcome, `Low` unless you justify otherwise in the Considerations column (S).",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Target Priority is Low where neither the requirements nor the register speak, unless column S justifies it"
               }
             },
             {
@@ -2051,6 +2168,39 @@
             },
             {
               "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Column Q separates citation keys with semicolons. Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column Q)."
+              },
+              "help": {
+                "text": "Column Q separates citation keys with semicolons.\nSource: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column Q).\nQuote: \"citation keys, semicolon-separated, requirements first, then Handbook, then register. Example: `HCB-CBS-AC-04; HCB-CBS-PS-02; HB AC-2, AC-6.5; R-12`.\"\nHow it is applied: A comma is accepted between two keys of the same kind, as in the prompt's example \"HB AC-2, AC-6.5\". One finding per cell."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc3.md#sp1353-ipduc3q-citation-separator",
+              "id": "sp1353-ipd.uc3.q-citation-separator",
+              "name": "sp1353-ipd.uc3.q-citation-separator",
+              "properties": {
+                "check": "citation_separator",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc3",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+                  "locator": "Style (Column Q)",
+                  "quote": "citation keys, semicolon-separated, requirements first, then Handbook, then register. Example: `HCB-CBS-AC-04; HCB-CBS-PS-02; HB AC-2, AC-6.5; R-12`.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc3"
+                ]
+              },
+              "shortDescription": {
+                "text": "Column Q separates citation keys with semicolons"
+              }
+            },
+            {
+              "defaultConfiguration": {
                 "level": "error"
               },
               "fullDescription": {
@@ -2182,8 +2332,8 @@
               }
             }
           ],
-          "semanticVersion": "1.1.0",
-          "version": "1.1.0"
+          "semanticVersion": "1.2.0",
+          "version": "1.2.0"
         }
       }
     }

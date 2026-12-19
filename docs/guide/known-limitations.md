@@ -14,9 +14,9 @@ Each item keeps the audit's number (F1 to F14), so you can match it to the audit
 | # | What happens | Status | Plan |
 | --- | --- | --- | --- |
 | [F1](#f1-combined-current-and-target-workbooks) | A workbook that holds both the Current and the Target Profile gets one warning about the other half | Mitigated | Optional input workbook to compare against (v1.4) |
-| [F3](#f3-absence-statements-and-the-citation-check) | Some uncited claims after "No ..." pass; some two-part absence statements are flagged | Partly fixed | Report mixed cells as warnings instead of passing them (v1.2) |
-| [F5](#f5-note-a-is-read-differently-by-the-two-use-case-3-profiles) | The full and abbreviated Use Case 3 profiles read note (a) differently | Open | Use one reading in both profiles (v1.2) |
-| [F8](#f8-prompt-requirements-with-no-check) | Some prompt requirements have no check | Open | Add the deterministic ones (v1.2); the rest stay with the reviewer |
+| [F3](#f3-absence-statements-and-the-citation-check) | A cell that states an absence and adds another clause is a warning, not an error or a pass | Fixed in 1.2.0 | Keep; a clause joined by a comma alone is still read as part of the absence |
+| [F5](#f5-note-a-is-read-differently-by-the-two-use-case-3-profiles) | The two Use Case 3 profiles read note (a) differently (now the same way) | Fixed in 1.2.0 | Both list every row that applies best practice |
+| [F8](#f8-prompt-requirements-with-no-check) | Some prompt requirements have no check | Partly fixed in 1.2.0 | Three deterministic checks added; policy section granularity and the rest stay with the reviewer |
 | [F10](#f10-a-colon-or-hyphen-is-accepted-after-a-prefix) | A colon or hyphen is accepted where the prompt shows an em dash | By design | Keep; possibly a strict option later |
 | [F11](#f11-excluded-outcomes-and-other-template-differences) | Rows the template marks as excluded still need every Use Case column filled | Documented | Follow the prompt until NIST reconciles the two documents |
 | [F12](#f12-column-q-holds-citations-not-informative-references) | NIST informative references in Column Q are treated as citations | Documented | Follow the prompt; informative-reference checks (v1.5) |
@@ -41,27 +41,29 @@ content that was already there from content the AI added.
 The Use Case 2 prompt says "An uncited assertion is a fabrication." A cell that only says the
 sources are silent ("No documented policy exists.") makes no claim, so it needs no citation.
 
-- **What happens now.** The exemption stops at a semicolon, a full stop, a question or exclamation
-  mark, "but", or a newline. It does not stop at "and" or a comma. So "No policy exists, and staff
-  patch monthly." passes without a citation, and "No policy exists; practice is unverified." is
-  flagged.
-- **What to do.** Read cells that start with "No", "None" or "The sources are silent" in full.
-- **Plan (v1.2).** Exempt only a cell that is one absence clause. Report a cell that adds another
-  clause as a warning ("states an absence and another statement without a citation"), so neither
-  case passes silently and neither fails a pipeline.
+- **What happens now (since 1.2.0).** A cell that is one absence clause needs no citation. A cell
+  that starts with an absence and goes on to another clause (after a semicolon, a full stop, a
+  question or exclamation mark, a newline, "but", "although", "though", "whereas", "however", or
+  ", and" not followed by "no", "none", "nor", "not" or "neither") and cites nothing is reported by
+  `absence-with-claim` as a warning: "states an absence and another statement with no citation
+  ID". So "No policy exists, and staff patch monthly." and "No policy exists; practice is
+  unverified." are both warnings, and neither passes silently nor fails a pipeline.
+- **What is left.** A clause joined by a comma alone, or by "and" with no comma ("No policy exists
+  and staff patch monthly."), is read as part of the absence statement, so that lists such as "No
+  policy, standard or procedure covers asset discovery and inventory." are not reported.
+- **What to do.** Read the warnings; the second clause may be another absence.
 
 ## F5: Note (a) is read differently by the two Use Case 3 profiles
 
 Both Use Case 3 prompts say the Assumptions note (a) lists outcomes where the sources defined no
 target "and best practice was applied".
 
-- **What happens now.** The full profile expects every Not addressed row in note (a). The
-  abbreviated profile expects every row that applies best practice, whatever its state. A
-  Partially addressed row that applies best practice is reported by one profile and not the other.
-- **What to do.** List in note (a) every Not addressed row and every row that applies best
-  practice. That satisfies both profiles.
-- **Plan (v1.2).** Use one reading in both profiles: a row belongs in note (a) when Column N says
-  "Best practice applied:", in any state. The Use Case 3 example will be updated to match.
+- **What happens now (since 1.2.0).** Both profiles expect every row that applies best practice,
+  in any state. In the full profile a row applies best practice when column N says "Best practice
+  applied:" (`assumptions-cover-best-practice`, which replaces `assumptions-cover-not-addressed`);
+  the abbreviated prompt has no such label, so there a row that mentions "best practice" counts.
+  A Not addressed row must carry the label anyway (`not-addressed-best-practice`).
+- **What to do.** List in note (a) every row that applies best practice.
 
 ## F8: Prompt requirements with no check
 
@@ -69,10 +71,10 @@ csf-verify's checks are derived from the prompts. They do not cover every requir
 
 | Requirement | Plan |
 | --- | --- |
-| Use Case 2, columns G and H: 1 to 2 sentences | Add a sentence-count check (v1.2) |
-| Use Case 3, Column Q: citation keys separated by semicolons | Add a separator check (v1.2) |
-| Use Case 3: `Low` priority where no source speaks, unless Column S justifies it | Add a check (v1.2) |
-| Use Case 2: policy citations to section granularity (`POL-xx §n`) | Make the section required in the citation pattern (v1.2) |
+| Use Case 2, columns G and H: 1 to 2 sentences | Checked since 1.2.0 (`gh-sentence-limit`, warning) |
+| Use Case 3, Column Q: citation keys separated by semicolons | Checked since 1.2.0 (`q-citation-separator`, warning) |
+| Use Case 3: `Low` priority where no source speaks, unless Column S justifies it | Checked since 1.2.0 (`l-low-when-unsourced`, warning): a row whose column Q cites no requirement or risk register entry |
+| Use Case 2: policy citations to section granularity (`POL-xx §n`) | Reviewer judgment: the three real Claude answers define one register key per section ("POL-36" for "§5 Roles and Responsibilities") or name the section in words, so requiring "§n" raised up to 30 findings on one answer, most of them false alarms |
 | Use Case 2: do not infer a control from adjacent controls; state both when sources conflict | Reviewer judgment; candidate for the optional AI checks |
 | Use Case 3: do not restate the requirement as the target; record rejected alternatives in Column S | Reviewer judgment; candidate for the optional AI checks |
 | Use Case 3, Assumptions (d) and (e): content, not only headings | Reviewer judgment |

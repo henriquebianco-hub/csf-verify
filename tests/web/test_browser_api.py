@@ -66,7 +66,7 @@ def test_example_files_are_the_command_lines(tmp_path: Path) -> None:
     request = _example_request("uc2", tmp_path)
     result = _check(request, tmp_path / "out")
     assert result["ok"], result
-    assert result["summary"]["total"] == 30  # type: ignore[index]
+    assert result["summary"]["total"] == 32  # type: ignore[index]
     assert _findings(tmp_path / "out" / "findings.json") == _findings(_expected("uc2"))
 
 

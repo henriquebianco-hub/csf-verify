@@ -5,7 +5,7 @@
       "artifacts": [
         {
           "hashes": {
-            "sha-256": "083cd79abe2ffed8f43889f576dee59218885359ad4f00b0a920268dba992b06"
+            "sha-256": "69112195f966925411c5e1cff41f5b82b71dbc1036c8e4aa1b22b120493c9bb5"
           },
           "location": {
             "uri": "analysis-uc2-clean.xlsx"
@@ -197,7 +197,7 @@
             "id": "sp1353-ipd.uc2",
             "layer": "baseline",
             "title": "SP 1353 IPD, Use Case 2: Current State Profile (full prompt)",
-            "version": "0.1.5"
+            "version": "0.2.0"
           }
         ],
         "promptVariant": "full",
@@ -307,6 +307,39 @@
             },
             {
               "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A cell that states an absence and goes on to another statement carries a citation ID. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style."
+              },
+              "help": {
+                "text": "A cell that states an absence and goes on to another statement carries a citation ID.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style.\nQuote: \"An uncited assertion is a fabrication.\"\nHow it is applied: A cell that is one absence statement (\"No documented policy exists.\") makes no claim and is not reported. A cell that begins with an absence and adds another clause (\"No policy exists, and staff patch monthly.\" or \"No policy exists; practice is unverified.\") may carry an uncited claim in that clause, so it is reported, as a warning because the second clause may be another absence. Heuristic: a clause joined by a comma alone, or by \"and\" with no comma, is read as part of the absence statement."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2absence-with-claim",
+              "id": "sp1353-ipd.uc2.absence-with-claim",
+              "name": "sp1353-ipd.uc2.absence-with-claim",
+              "properties": {
+                "check": "citation_required",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Context (Evidence rules); Style",
+                  "quote": "An uncited assertion is a fabrication.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "A cell that states an absence and goes on to another statement carries a citation ID"
+              }
+            },
+            {
+              "defaultConfiguration": {
                 "level": "error"
               },
               "fullDescription": {
@@ -379,7 +412,7 @@
                 "text": "Every claim in G and H carries a citation ID. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style."
               },
               "help": {
-                "text": "Every claim in G and H carries a citation ID.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style.\nQuote: \"An uncited assertion is a fabrication.\"\nHow it is applied: Cells that state an absence rather than a claim are exempt: H rated Undetermined, Gap or Not applicable, and cells whose whole text is one absence statement (beginning \"No\", \"None\" or \"Neither ... nor\", or saying the sources are silent, as in \"Sources silent: ...\"), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that goes on to a second clause or sentence (after a semicolon, a full stop, a newline or \"but\") is not exempt, because that clause can carry an uncited claim."
+                "text": "Every claim in G and H carries a citation ID.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Context (Evidence rules); Style.\nQuote: \"An uncited assertion is a fabrication.\"\nHow it is applied: Cells that state an absence rather than a claim are left out: H rated Undetermined, Gap or Not applicable, and cells that begin with an absence statement (\"No\", \"None\", \"Neither ... nor\", or saying the sources are silent, as in \"Sources silent: ...\"), since the Style asks: Where sources are silent, say so plainly rather than filling the cell. A cell that begins with an absence and goes on to another statement is reported by absence-with-claim, as a warning."
               },
               "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2citation-required",
               "id": "sp1353-ipd.uc2.citation-required",
@@ -567,6 +600,39 @@
               },
               "shortDescription": {
                 "text": "Silent or thin sources are rated Undetermined, not Gap"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Columns G and H are 1 to 2 sentences. Source: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Columns G and H)."
+              },
+              "help": {
+                "text": "Columns G and H are 1 to 2 sentences.\nSource: NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt, Response, part 2 (Columns G and H).\nQuote: \"Documented requirements that drive the outcome. 1–2 sentences, ≤40 words, every claim cited.\"\nHow it is applied: Column H's format asks for the same: \"<Prefix> — <1–2 sentences, ≤40 words>\". The prefix, bracketed citations and the \"(documented process; not observed)\" marker are not counted. Heuristic: a sentence ends at \".\", \"!\" or \"?\" followed by a capital letter, so \"§2.1\", \"e.g. the\" and an initial (\"U.S.\") do not end one."
+              },
+              "helpUri": "https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/rules/sp1353-ipd.uc2.md#sp1353-ipduc2gh-sentence-limit",
+              "id": "sp1353-ipd.uc2.gh-sentence-limit",
+              "name": "sp1353-ipd.uc2.gh-sentence-limit",
+              "properties": {
+                "check": "sentence_limit",
+                "layer": "baseline",
+                "profile": "sp1353-ipd.uc2",
+                "source": {
+                  "document": "NIST SP 1353 ipd, Use Case 2 - Full Prompt.txt",
+                  "locator": "Response, part 2 (Columns G and H)",
+                  "quote": "Documented requirements that drive the outcome. 1–2 sentences, ≤40 words, every claim cited.",
+                  "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+                },
+                "tags": [
+                  "baseline",
+                  "csf-2.0",
+                  "sp1353-ipd.uc2"
+                ]
+              },
+              "shortDescription": {
+                "text": "Columns G and H are 1 to 2 sentences"
               }
             },
             {
@@ -1032,8 +1098,8 @@
               }
             }
           ],
-          "semanticVersion": "1.1.0",
-          "version": "1.1.0"
+          "semanticVersion": "1.2.0",
+          "version": "1.2.0"
         }
       }
     }

@@ -353,6 +353,39 @@ rules:
       locator: "Style (Column Q)"
       quote: "citation keys, semicolon-separated, requirements first, then Handbook, then register."
 
+  - id: sp1353-ipd.uc3.q-citation-separator
+    title: Column Q separates citation keys with semicolons
+    check: citation_separator
+    params: {column: Q, level: all, separator: ";", same_kind_separators: [","]}
+    severity: warning
+    source:
+      locator: "Style (Column Q)"
+      quote: "citation keys, semicolon-separated, requirements first, then Handbook, then register. Example: `HCB-CBS-AC-04; HCB-CBS-PS-02; HB AC-2, AC-6.5; R-12`."
+    notes: >-
+      A comma is accepted between two keys of the same kind, as in the prompt's example "HB
+      AC-2, AC-6.5". One finding per cell.
+
+  - id: sp1353-ipd.uc3.l-low-when-unsourced
+    title: Target Priority is Low where neither the requirements nor the register speak, unless column S justifies it
+    check: default_when_uncited
+    params:
+      column: L
+      default: Low
+      cite_column: Q
+      kinds: [requirement, risk]
+      justify_column: S
+      label: "requirement or risk register entry"
+      level: subcategory
+    severity: warning
+    source:
+      locator: "Objective 2 (Selection rule for Column L)"
+      quote: "Where neither source speaks to the outcome, `Low` unless you justify otherwise in the Considerations column (S)."
+    notes: >-
+      Heuristic: a source speaks to the outcome when column Q cites it, since all citations go
+      in column Q. A Handbook citation alone does not count, because the selection rule derives
+      priority from requirement priority and register exposure. Function and Category rows,
+      whose priority rolls up from their children, are not checked.
+
   # --- Assumptions & Evidence Gaps sheet ---------------------------------------------------
   - id: sp1353-ipd.uc3.assumptions-present
     title: The Assumptions & Evidence Gaps sheet is present
@@ -382,14 +415,13 @@ rules:
     notes: >-
       A section is recognized by its letter in parentheses or by its heading words.
 
-  - id: sp1353-ipd.uc3.assumptions-cover-not-addressed
-    title: Every Not addressed row appears on the Assumptions & Evidence Gaps sheet
+  - id: sp1353-ipd.uc3.assumptions-cover-best-practice
+    title: Every row that applies best practice appears on the Assumptions & Evidence Gaps sheet
     check: cross_reference
     params:
       column: N
       level: all
-      prefixes: ["Not addressed"]
-      all_prefixes: [Addressed, Partially addressed, Not addressed]
+      markers: ["Best practice applied:"]
       section: assumptions
       label: "Assumptions & Evidence Gaps sheet"
       match: text
@@ -398,8 +430,11 @@ rules:
       locator: "Response 2 (a)"
       quote: "**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied."
     notes: >-
-      The outcome ID may appear anywhere on the sheet. A row counts as Not addressed when
-      column N says so.
+      The outcome ID may appear anywhere on the sheet. A row applies best practice when column
+      N says "Best practice applied:", in any state: a Not addressed row must (see
+      not-addressed-best-practice), and a Partially addressed row does when it extends the
+      sources. The abbreviated profile reads note (a) the same way. Until 1.2.0 this rule
+      (then assumptions-cover-not-addressed) looked only at Not addressed rows.
 
   # --- System of record -------------------------------------------------------------------
   - id: sp1353-ipd.uc3.records-agree

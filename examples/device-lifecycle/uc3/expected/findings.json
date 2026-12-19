@@ -21,6 +21,26 @@
       "severity": "error"
     },
     {
+      "evidence": "Medium",
+      "id": "94b49f071f6d",
+      "layer": "baseline",
+      "location": {
+        "column": "L",
+        "outcome_id": "GV.OC-01",
+        "row": 4,
+        "sheet": "Current and Target Profile"
+      },
+      "message": "Column L for GV.OC-01 is Medium, but no requirement or risk register entry is cited in Column Q and Column S is blank; it is Low unless Column S justifies another value.",
+      "rule_id": "sp1353-ipd.uc3.l-low-when-unsourced",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+        "locator": "Objective 2 (Selection rule for Column L)",
+        "quote": "Where neither source speaks to the outcome, `Low` unless you justify otherwise in the Considerations column (S).",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "warning"
+    },
+    {
       "evidence": "Strength — The CEO reviewed program goals in March 2026.",
       "id": "7b65cdaf48c7",
       "layer": "baseline",
@@ -281,6 +301,26 @@
       "severity": "error"
     },
     {
+      "evidence": "FSR-BK-01, ISP 7.2; R-08",
+      "id": "1a15c527f4d2",
+      "layer": "baseline",
+      "location": {
+        "column": "Q",
+        "outcome_id": "PR.DS-11",
+        "row": 79,
+        "sheet": "Current and Target Profile"
+      },
+      "message": "Column Q for PR.DS-11 separates FSR-BK-01 and ISP 7.2 with ','; citations are separated by ';'.",
+      "rule_id": "sp1353-ipd.uc3.q-citation-separator",
+      "rule_source": {
+        "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+        "locator": "Style (Column Q)",
+        "quote": "citation keys, semicolon-separated, requirements first, then Handbook, then register. Example: `HCB-CBS-AC-04; HCB-CBS-PS-02; HB AC-2, AC-6.5; R-12`.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "severity": "warning"
+    },
+    {
       "evidence": "FSR-VM-01; R-01; R-02",
       "id": "bda840601c0e",
       "layer": "baseline",
@@ -502,7 +542,7 @@
     },
     {
       "evidence": "Not addressed — the sources set no target for this outcome. Best practice applied: Define, approve and document a target for this outcome under NIST CSF 2.0 and NIST SP 800-53 Rev. 5.",
-      "id": "6d6999780ca0",
+      "id": "4edb51411f36",
       "layer": "baseline",
       "location": {
         "column": "N",
@@ -510,8 +550,8 @@
         "row": 134,
         "sheet": "Current and Target Profile"
       },
-      "message": "RC.CO-04 is rated Not addressed but is not in the Assumptions & Evidence Gaps sheet.",
-      "rule_id": "sp1353-ipd.uc3.assumptions-cover-not-addressed",
+      "message": "RC.CO-04 is marked 'Best practice applied:' but is not in the Assumptions & Evidence Gaps sheet.",
+      "rule_id": "sp1353-ipd.uc3.assumptions-cover-best-practice",
       "rule_source": {
         "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
         "locator": "Response 2 (a)",
@@ -564,10 +604,10 @@
       },
       "title": "Outcome text is the CSF 2.0 Core text word for word"
     },
-    "sp1353-ipd.uc3.assumptions-cover-not-addressed": {
+    "sp1353-ipd.uc3.assumptions-cover-best-practice": {
       "check": "cross_reference",
       "layer": "baseline",
-      "notes": "The outcome ID may appear anywhere on the sheet. A row counts as Not addressed when column N says so.",
+      "notes": "The outcome ID may appear anywhere on the sheet. A row applies best practice when column N says \"Best practice applied:\", in any state: a Not addressed row must (see not-addressed-best-practice), and a Partially addressed row does when it extends the sources. The abbreviated profile reads note (a) the same way. Until 1.2.0 this rule (then assumptions-cover-not-addressed) looked only at Not addressed rows.",
       "profile": "sp1353-ipd.uc3",
       "severity": "error",
       "source": {
@@ -576,7 +616,7 @@
         "quote": "**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied.",
         "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
       },
-      "title": "Every Not addressed row appears on the Assumptions & Evidence Gaps sheet"
+      "title": "Every row that applies best practice appears on the Assumptions & Evidence Gaps sheet"
     },
     "sp1353-ipd.uc3.assumptions-present": {
       "check": "section_present",
@@ -675,6 +715,20 @@
         "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
       },
       "title": "A row excluded from the profile gives its reasoning in column D"
+    },
+    "sp1353-ipd.uc3.l-low-when-unsourced": {
+      "check": "default_when_uncited",
+      "layer": "baseline",
+      "notes": "Heuristic: a source speaks to the outcome when column Q cites it, since all citations go in column Q. A Handbook citation alone does not count, because the selection rule derives priority from requirement priority and register exposure. Function and Category rows, whose priority rolls up from their children, are not checked.",
+      "profile": "sp1353-ipd.uc3",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+        "locator": "Objective 2 (Selection rule for Column L)",
+        "quote": "Where neither source speaks to the outcome, `Low` unless you justify otherwise in the Considerations column (S).",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Target Priority is Low where neither the requirements nor the register speak, unless column S justifies it"
     },
     "sp1353-ipd.uc3.l-values": {
       "check": "allowed_prefix",
@@ -886,6 +940,20 @@
       },
       "title": "Column Q carries citation keys"
     },
+    "sp1353-ipd.uc3.q-citation-separator": {
+      "check": "citation_separator",
+      "layer": "baseline",
+      "notes": "A comma is accepted between two keys of the same kind, as in the prompt's example \"HB AC-2, AC-6.5\". One finding per cell.",
+      "profile": "sp1353-ipd.uc3",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+        "locator": "Style (Column Q)",
+        "quote": "citation keys, semicolon-separated, requirements first, then Handbook, then register. Example: `HCB-CBS-AC-04; HCB-CBS-PS-02; HB AC-2, AC-6.5; R-12`.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Column Q separates citation keys with semicolons"
+    },
     "sp1353-ipd.uc3.records-agree": {
       "check": "record_consistency",
       "layer": "extension",
@@ -1093,7 +1161,7 @@
       {
         "name": "analysis-uc3.xlsx",
         "role": "analysis",
-        "sha256": "46b8717ba2010f4cb5568e4d3703eeaff8174b4c622af751dfbcbec24640646f"
+        "sha256": "9879d9fda00843a6ef15037365cf06d3a1ee59d0c3cd950d9b4bfdea2cdb73a3"
       },
       {
         "name": "community-profile.xlsx",
@@ -1135,21 +1203,21 @@
     "prompt_variant": "full",
     "source_date_epoch": null,
     "tool": "csf-verify",
-    "tool_version": "1.1.0",
+    "tool_version": "1.2.0",
     "use_case": "uc3"
   },
   "schema_version": "0.1",
   "summary": {
     "by_layer": {
       "ai-advisory": 0,
-      "baseline": 24,
+      "baseline": 26,
       "extension": 2
     },
     "by_severity": {
       "error": 16,
       "info": 0,
-      "warning": 10
+      "warning": 12
     },
-    "total": 26
+    "total": 28
   }
 }

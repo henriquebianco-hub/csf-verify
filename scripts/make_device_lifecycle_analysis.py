@@ -128,6 +128,16 @@ ROWS: dict[str, tuple[str, str]] = {
         "Partial — Firmware versions are tracked for gateways but not for roadside sensors "
         "[INT-FLEETOPS].",
     ),
+    "ID.AM-04": (
+        "No documented requirement covers external services, and the platform team keeps the "
+        "list of cloud providers by hand.",
+        "Undetermined — Sources are silent on this outcome.",
+    ),
+    "ID.AM-05": (
+        "Device Lifecycle Standard requires an inventory of all fleet hardware [POL-DLC §3.1].",
+        "Partial — Gateways are ranked by the routes they serve. Servers are ranked by service. "
+        "Roadside sensors are not ranked [INT-FLEETOPS].",
+    ),
     "ID.AM-08": (
         "Device Lifecycle Standard governs devices from procurement to decommissioning, including "
         "secure wipe [POL-DLC §4.1; POL-DLC §7.1].",
@@ -298,10 +308,18 @@ PLANTED = {
     "PR.PS-02 claims all devices supported; 5 LX-200 gateways are past end of support": (
         "records-agree"
     ),
+    "ID.AM-04 G states an absence, then an uncited claim": "absence-with-claim",
+    "ID.AM-05 H is three sentences": "gh-sentence-limit",
 }
 
 # The clean variant: each planted mistake in ROWS, corrected.
 CLEAN_ROWS: dict[str, tuple[str, str]] = {
+    "ID.AM-04": (DEFAULT_G, DEFAULT_H),
+    "ID.AM-05": (
+        ROWS["ID.AM-05"][0],
+        "Partial — Gateways and servers are ranked by the service they support; roadside sensors "
+        "are not ranked [INT-FLEETOPS].",
+    ),
     "GV.OC-03": (
         ROWS["GV.OC-03"][0],
         "Partial — The register exists but legal review of new state privacy laws is pending "

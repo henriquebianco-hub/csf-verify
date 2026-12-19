@@ -43,10 +43,10 @@
       },
       "title": "Outcome text is the CSF 2.0 Core text word for word"
     },
-    "sp1353-ipd.uc3.assumptions-cover-not-addressed": {
+    "sp1353-ipd.uc3.assumptions-cover-best-practice": {
       "check": "cross_reference",
       "layer": "baseline",
-      "notes": "The outcome ID may appear anywhere on the sheet. A row counts as Not addressed when column N says so.",
+      "notes": "The outcome ID may appear anywhere on the sheet. A row applies best practice when column N says \"Best practice applied:\", in any state: a Not addressed row must (see not-addressed-best-practice), and a Partially addressed row does when it extends the sources. The abbreviated profile reads note (a) the same way. Until 1.2.0 this rule (then assumptions-cover-not-addressed) looked only at Not addressed rows.",
       "profile": "sp1353-ipd.uc3",
       "severity": "error",
       "source": {
@@ -55,7 +55,7 @@
         "quote": "**(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied.",
         "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
       },
-      "title": "Every Not addressed row appears on the Assumptions & Evidence Gaps sheet"
+      "title": "Every row that applies best practice appears on the Assumptions & Evidence Gaps sheet"
     },
     "sp1353-ipd.uc3.assumptions-present": {
       "check": "section_present",
@@ -154,6 +154,20 @@
         "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
       },
       "title": "A row excluded from the profile gives its reasoning in column D"
+    },
+    "sp1353-ipd.uc3.l-low-when-unsourced": {
+      "check": "default_when_uncited",
+      "layer": "baseline",
+      "notes": "Heuristic: a source speaks to the outcome when column Q cites it, since all citations go in column Q. A Handbook citation alone does not count, because the selection rule derives priority from requirement priority and register exposure. Function and Category rows, whose priority rolls up from their children, are not checked.",
+      "profile": "sp1353-ipd.uc3",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+        "locator": "Objective 2 (Selection rule for Column L)",
+        "quote": "Where neither source speaks to the outcome, `Low` unless you justify otherwise in the Considerations column (S).",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Target Priority is Low where neither the requirements nor the register speak, unless column S justifies it"
     },
     "sp1353-ipd.uc3.l-values": {
       "check": "allowed_prefix",
@@ -365,6 +379,20 @@
       },
       "title": "Column Q carries citation keys"
     },
+    "sp1353-ipd.uc3.q-citation-separator": {
+      "check": "citation_separator",
+      "layer": "baseline",
+      "notes": "A comma is accepted between two keys of the same kind, as in the prompt's example \"HB AC-2, AC-6.5\". One finding per cell.",
+      "profile": "sp1353-ipd.uc3",
+      "severity": "warning",
+      "source": {
+        "document": "NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt",
+        "locator": "Style (Column Q)",
+        "quote": "citation keys, semicolon-separated, requirements first, then Handbook, then register. Example: `HCB-CBS-AC-04; HCB-CBS-PS-02; HB AC-2, AC-6.5; R-12`.",
+        "url": "https://csrc.nist.gov/pubs/sp/1353/ipd"
+      },
+      "title": "Column Q separates citation keys with semicolons"
+    },
     "sp1353-ipd.uc3.records-agree": {
       "check": "record_consistency",
       "layer": "extension",
@@ -573,7 +601,7 @@
       {
         "name": "analysis-uc3-clean.xlsx",
         "role": "analysis",
-        "sha256": "ce9bac320af594b5bbf4c88439e18c1249054e734c91adcbf7fe50747751ff6e"
+        "sha256": "023e78c3d9f228c6be072899fc56951efdcee295d6c18707f3d41639f6c505f9"
       },
       {
         "name": "community-profile.xlsx",
@@ -615,7 +643,7 @@
     "prompt_variant": "full",
     "source_date_epoch": null,
     "tool": "csf-verify",
-    "tool_version": "1.1.0",
+    "tool_version": "1.2.0",
     "use_case": "uc3"
   },
   "schema_version": "0.1",

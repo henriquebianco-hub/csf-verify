@@ -395,6 +395,22 @@
           "if": {
             "properties": {
               "check": {
+                "const": "citation_separator"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_citation_separator"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
                 "const": "citation_support"
               }
             }
@@ -467,6 +483,22 @@
             "properties": {
               "params": {
                 "$ref": "#/$defs/params_cross_reference"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "default_when_uncited"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_default_when_uncited"
               }
             }
           }
@@ -667,6 +699,22 @@
           "if": {
             "properties": {
               "check": {
+                "const": "sentence_limit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_sentence_limit"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
                 "const": "text_pattern"
               }
             }
@@ -709,11 +757,13 @@
             "citation_required",
             "citation_resolves",
             "citation_scheme",
+            "citation_separator",
             "citation_support",
             "cited_record_value",
             "core_id_valid",
             "core_text_matches",
             "cross_reference",
+            "default_when_uncited",
             "forbidden_terms",
             "list_items",
             "marker_required",
@@ -726,6 +776,7 @@
             "section_mentions",
             "section_present",
             "selection_covered",
+            "sentence_limit",
             "text_pattern",
             "word_limit"
           ],
@@ -1074,7 +1125,7 @@
     },
     "params_citation_required": {
       "additionalProperties": false,
-      "description": "``columns``: cells that must cite. ``exempt_prefixes``: cells starting with these make no claim to cite (for example a rating meaning \"sources silent\"). ``exempt_patterns``: regular expressions marking a cell that states an absence rather than a claim. ``exempt_column`` with ``exempt_column_prefixes``: rows whose other column starts with one of these (for example a status meaning \"absent from the artifacts\") need no citation.",
+      "description": "``columns``: cells that must cite. ``exempt_prefixes``: cells starting with these make no claim to cite (for example a rating meaning \"sources silent\"). ``exempt_patterns``: regular expressions marking a cell that states an absence rather than a claim. ``exempt_column`` with ``exempt_column_prefixes``: rows whose other column starts with one of these (for example a status meaning \"absent from the artifacts\") need no citation. ``only_patterns``: when set, only cells matching one of these regular expressions are checked (for example cells that start with an absence statement and go on). ``message``: the finding's text, with ``{where}`` (the column) and ``{outcome}`` filled in.",
       "properties": {
         "columns": {
           "items": {
@@ -1113,6 +1164,18 @@
           "default": "subcategory",
           "title": "Level",
           "type": "string"
+        },
+        "message": {
+          "default": "{where} for {outcome} makes a claim with no citation ID.",
+          "title": "Message",
+          "type": "string"
+        },
+        "only_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Only Patterns",
+          "type": "array"
         }
       },
       "required": [
@@ -1168,6 +1231,38 @@
       "required": [
         "columns",
         "scheme"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_citation_separator": {
+      "additionalProperties": false,
+      "description": "``column``: the cell to read. ``separator``: the character between two citations. ``same_kind_separators``: also accepted between two citations of the same kind (for example the comma in \"HB AC-2, AC-6.5\").",
+      "properties": {
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "same_kind_separators": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Same Kind Separators",
+          "type": "array"
+        },
+        "separator": {
+          "default": ";",
+          "title": "Separator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column"
       ],
       "title": "P",
       "type": "object"
@@ -1385,6 +1480,54 @@
       },
       "required": [
         "column"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_default_when_uncited": {
+      "additionalProperties": false,
+      "description": "``column``: the cell holding the value. ``default``: the value expected when no citation of ``kinds`` is found in ``cite_column``. ``justify_column``: a cell that, when filled, justifies another value. ``label``: how the message names the kinds (for example \"requirement or risk register entry\").",
+      "properties": {
+        "cite_column": {
+          "title": "Cite Column",
+          "type": "string"
+        },
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "default": {
+          "title": "Default",
+          "type": "string"
+        },
+        "justify_column": {
+          "title": "Justify Column",
+          "type": "string"
+        },
+        "kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kinds",
+          "type": "array"
+        },
+        "label": {
+          "default": "",
+          "title": "Label",
+          "type": "string"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column",
+        "default",
+        "cite_column",
+        "kinds",
+        "justify_column"
       ],
       "title": "P",
       "type": "object"
@@ -1875,6 +2018,48 @@
         "column",
         "values",
         "id_headers"
+      ],
+      "title": "P",
+      "type": "object"
+    },
+    "params_sentence_limit": {
+      "additionalProperties": false,
+      "description": "``columns`` and ``max_sentences``. ``strip_prefixes``: a leading prefix not counted. ``strip_patterns``: regular expressions removed before counting (for example bracketed citations or a fixed marker).",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "level": {
+          "default": "subcategory",
+          "title": "Level",
+          "type": "string"
+        },
+        "max_sentences": {
+          "title": "Max Sentences",
+          "type": "integer"
+        },
+        "strip_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Strip Patterns",
+          "type": "array"
+        },
+        "strip_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Strip Prefixes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "max_sentences"
       ],
       "title": "P",
       "type": "object"

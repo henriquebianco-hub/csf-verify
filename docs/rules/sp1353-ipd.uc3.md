@@ -32,9 +32,11 @@
 | [`sp1353-ipd.uc3.citation-keys-declared`](#sp1353-ipduc3citation-keys-declared) | warning | The organization's citation keys are declared |
 | [`sp1353-ipd.uc3.q-citation-required`](#sp1353-ipduc3q-citation-required) | error | Column Q carries citation keys |
 | [`sp1353-ipd.uc3.q-citation-order`](#sp1353-ipduc3q-citation-order) | warning | Column Q lists requirements first, then the handbook, then the risk register |
+| [`sp1353-ipd.uc3.q-citation-separator`](#sp1353-ipduc3q-citation-separator) | warning | Column Q separates citation keys with semicolons |
+| [`sp1353-ipd.uc3.l-low-when-unsourced`](#sp1353-ipduc3l-low-when-unsourced) | warning | Target Priority is Low where neither the requirements nor the register speak, unless column S justifies it |
 | [`sp1353-ipd.uc3.assumptions-present`](#sp1353-ipduc3assumptions-present) | error | The Assumptions & Evidence Gaps sheet is present |
 | [`sp1353-ipd.uc3.assumptions-sections`](#sp1353-ipduc3assumptions-sections) | error | The Assumptions & Evidence Gaps sheet has sections (a) to (e) |
-| [`sp1353-ipd.uc3.assumptions-cover-not-addressed`](#sp1353-ipduc3assumptions-cover-not-addressed) | error | Every Not addressed row appears on the Assumptions & Evidence Gaps sheet |
+| [`sp1353-ipd.uc3.assumptions-cover-best-practice`](#sp1353-ipduc3assumptions-cover-best-practice) | error | Every row that applies best practice appears on the Assumptions & Evidence Gaps sheet |
 | [`sp1353-ipd.uc3.records-agree`](#sp1353-ipduc3records-agree) | error | Claims agree with the organization's system of record |
 | [`sp1353-ipd.uc3.community-coverage`](#sp1353-ipduc3community-coverage) | warning | Every outcome the community profile selects is in the Target Profile (column C yes) |
 
@@ -236,6 +238,26 @@ Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column Q).
 
 > citation keys, semicolon-separated, requirements first, then Handbook, then register.
 
+## sp1353-ipd.uc3.q-citation-separator
+
+**Column Q separates citation keys with semicolons.** Severity: warning. Check type: `citation_separator`.
+
+Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Style (Column Q).
+
+> citation keys, semicolon-separated, requirements first, then Handbook, then register. Example: `HCB-CBS-AC-04; HCB-CBS-PS-02; HB AC-2, AC-6.5; R-12`.
+
+How it is applied: A comma is accepted between two keys of the same kind, as in the prompt's example "HB AC-2, AC-6.5". One finding per cell.
+
+## sp1353-ipd.uc3.l-low-when-unsourced
+
+**Target Priority is Low where neither the requirements nor the register speak, unless column S justifies it.** Severity: warning. Check type: `default_when_uncited`.
+
+Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Objective 2 (Selection rule for Column L).
+
+> Where neither source speaks to the outcome, `Low` unless you justify otherwise in the Considerations column (S).
+
+How it is applied: Heuristic: a source speaks to the outcome when column Q cites it, since all citations go in column Q. A Handbook citation alone does not count, because the selection rule derives priority from requirement priority and register exposure. Function and Category rows, whose priority rolls up from their children, are not checked.
+
 ## sp1353-ipd.uc3.assumptions-present
 
 **The Assumptions & Evidence Gaps sheet is present.** Severity: error. Check type: `section_present`.
@@ -254,15 +276,15 @@ Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2.
 
 How it is applied: A section is recognized by its letter in parentheses or by its heading words.
 
-## sp1353-ipd.uc3.assumptions-cover-not-addressed
+## sp1353-ipd.uc3.assumptions-cover-best-practice
 
-**Every Not addressed row appears on the Assumptions & Evidence Gaps sheet.** Severity: error. Check type: `cross_reference`.
+**Every row that applies best practice appears on the Assumptions & Evidence Gaps sheet.** Severity: error. Check type: `cross_reference`.
 
 Source: NIST SP 1353 ipd, Use Case 3 - Full Prompt.txt, Response 2 (a).
 
 > **(a) No explicit target in the sources** — outcomes where the requirements/register defined nothing and best practice was applied.
 
-How it is applied: The outcome ID may appear anywhere on the sheet. A row counts as Not addressed when column N says so.
+How it is applied: The outcome ID may appear anywhere on the sheet. A row applies best practice when column N says "Best practice applied:", in any state: a Not addressed row must (see not-addressed-best-practice), and a Partially addressed row does when it extends the sources. The abbreviated profile reads note (a) the same way. Until 1.2.0 this rule (then assumptions-cover-not-addressed) looked only at Not addressed rows.
 
 ## sp1353-ipd.uc3.records-agree
 

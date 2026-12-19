@@ -27,15 +27,15 @@ This does not show that every row is right, and it is not a compliance determina
 
 | Item | Value |
 | --- | --- |
-| Tool | csf-verify 1.1.0 |
+| Tool | csf-verify 1.2.0 |
 | Use case | uc2 (full prompt) |
 | Profile | csf-2.0 0.2.0 (Baseline (NIST as written)) |
-| Profile | sp1353-ipd.uc2 0.1.5 (Baseline (NIST as written)) |
+| Profile | sp1353-ipd.uc2 0.2.0 (Baseline (NIST as written)) |
 | CSF Core | 2.0, SHA256 `ce09eff1d6b56e6a47ccb68da52140cf3338ae33f10a28c5ae4df6bfc8c4ac9f` |
 
 | Input | File | SHA256 |
 | --- | --- | --- |
-| analysis | analysis-uc2-clean.xlsx | `083cd79abe2ffed8f43889f576dee59218885359ad4f00b0a920268dba992b06` |
+| analysis | analysis-uc2-clean.xlsx | `69112195f966925411c5e1cff41f5b82b71dbc1036c8e4aa1b22b120493c9bb5` |
 | org-config | csf-verify.org.yaml | `8b6ed12d7e541f25e5b66adf8efd60d1a3fb6aaa9beff23d8950bd6b06b37c2b` |
 | records | inventory.csv | `ec24bddf91f8a71146f4347f305251e1dba819a7e3188d363c53afcb7593b822` |
 | risk-register | risk-register.csv | `f8d8a0afb2465163f391429f6e826a53fea4af6cb24576f6e10fd23c19f0b214` |
