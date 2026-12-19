@@ -79,10 +79,27 @@ class LayoutSpec(_Strict):
     # A written report (Use Case 1) instead of a workbook. ``sheet`` then names the section
     # holding the per-category subsections, ``sections`` the report's headings and ``matrix``
     # the section holding the summary status table.
-    format: Literal["workbook", "document"] = "workbook"
+    format: Literal["workbook", "document", "scan"] = "workbook"
     sections: dict[str, SheetSpec] = Field(default_factory=dict)
     matrix: str | None = None
     status_label: str = "Status"
+    # ``format: scan`` ("CSF identifiers only"): the regular expression that finds outcome
+    # identifiers anywhere in a file. Every match becomes one row of the analysis.
+    scan_pattern: str = ""
+
+    @field_validator("scan_pattern")
+    @classmethod
+    def _scan_pattern_compiles(cls, v: str) -> str:
+        if not v:
+            return v
+        issue = regex_problem(v)
+        if issue is not None:
+            raise ValueError(f"scan_pattern {issue}")
+        try:
+            re.compile(v)
+        except re.error as exc:
+            raise ValueError(f"scan_pattern is not a valid regular expression: {exc}") from exc
+        return v
 
 
 class RegisterKeysSpec(_Strict):
@@ -188,7 +205,12 @@ def load_profile(profile_id: str) -> Profile:
     return load_profile_text(paths[profile_id].read_text(encoding="utf-8"))
 
 
+IDS_ONLY = "ids"
+
+
 def baseline_profile_id(use_case: str, prompt_variant: str = "full") -> str:
+    if use_case == IDS_ONLY:  # CSF identifiers only: no prompt, so no prompt variant
+        return "csf-ids.any"
     family = "sp1353-ipd" if prompt_variant == "full" else "sp1353-ipd-abbreviated"
     return f"{family}.{use_case}"
 

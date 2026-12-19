@@ -28,7 +28,7 @@ from csf_verify.examples import (
 from csf_verify.loaders import InputFile
 from csf_verify.models import SEVERITY_RANK, FindingsReport
 from csf_verify.outputs import FORMATS, render_outputs
-from csf_verify.profiles import available_profiles, load_profile
+from csf_verify.profiles import IDS_ONLY, available_profiles, load_profile
 from csf_verify.report.json import from_json
 
 app = typer.Typer(
@@ -65,7 +65,7 @@ def _main(
     cases, the CSF 2.0 Core and your own records."""
 
 
-USE_CASES = ("uc1", "uc2", "uc3")
+USE_CASES = ("uc1", "uc2", "uc3", IDS_ONLY)
 PROMPT_VARIANTS = ("full", "abbreviated")
 DOCS = "https://henriquebianco-hub.github.io/csf-verify"
 TROUBLESHOOTING = f"{DOCS}/guide/troubleshooting/"
@@ -195,8 +195,9 @@ def _exit_code(report: FindingsReport, fail_on: str) -> int:
 
 def _summary(report: FindingsReport, written: list[Path]) -> None:
     s = report.summary
+    units = "identifier mentions" if report.run.use_case == IDS_ONLY else "rows"
     typer.echo(
-        f"Checked {report.run.analysis.rows_checked} rows: {s.total} findings "
+        f"Checked {report.run.analysis.rows_checked} {units}: {s.total} findings "
         f"({s.by_severity['error']} errors, {s.by_severity['warning']} warnings, "
         f"{s.by_severity['info']} info)."
     )
@@ -232,7 +233,14 @@ def check(
             help="The AI-generated analysis: .xlsx or .csv (UC2, UC3), .docx or .md (UC1).",
         ),
     ],
-    use_case: Annotated[str, typer.Option(help="SP 1353 use case: uc1, uc2 or uc3.")] = "uc2",
+    use_case: Annotated[
+        str,
+        typer.Option(
+            help="SP 1353 use case: uc1, uc2 or uc3. Or ids: check only the CSF outcome "
+            "identifiers in any file (.xlsx, .csv, .docx, .md, .txt, .json), such as a gap "
+            "analysis that did not come from an SP 1353 prompt."
+        ),
+    ] = "uc2",
     prompt_variant: Annotated[
         str, typer.Option(help="full (NIST's full prompt) or abbreviated.")
     ] = "full",
@@ -361,6 +369,27 @@ def check(
         raise typer.BadParameter(
             f"use {' or '.join(PROMPT_VARIANTS)}", param_hint="--prompt-variant"
         )
+    if use_case == IDS_ONLY:
+        extra = [
+            name
+            for name, given in (
+                ("--sources", sources),
+                ("--register", register),
+                ("--records", records),
+                ("--risk-register", risk_register),
+                ("--org-config", org_config),
+                ("--ai-register", ai_register),
+                ("--assumptions", assumptions),
+                ("--ai", ai),
+            )
+            if given
+        ]
+        if extra:
+            raise typer.BadParameter(
+                f"--use-case ids checks only the CSF identifiers in the file; it does not use "
+                f"{', '.join(extra)}",
+                param_hint="--use-case",
+            )
     inputs = RunInputs(
         analysis=InputFile.from_path(analysis),
         use_case=use_case,

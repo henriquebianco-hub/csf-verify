@@ -130,6 +130,29 @@ def test_fields_follow_the_use_case(page: Page) -> None:
     expect(page.locator("#sources")).to_be_visible()
 
 
+def test_identifiers_only_hides_the_other_inputs_and_runs(page: Page, tmp_path: Path) -> None:
+    page.check("input[value=ids]")
+    for hidden in (
+        "#sources",
+        "#register",
+        "#records",
+        "#org_config",
+        "#prompt_variant",
+        "#example",
+    ):
+        expect(page.locator(hidden)).to_be_hidden()
+    plan = tmp_path / "plan.md"
+    plan.write_text(
+        "# Plan\n\nGV.OC-01 is done; PR.AC-1 and GV.XX-01 are next.\n", encoding="utf-8"
+    )
+    page.set_input_files("#analysis", plan)
+    expect(page.locator("#ready")).to_have_text("Ready to check the CSF identifiers in plan.md.")
+    page.click("#run")
+    expect(page.locator("#summary")).to_contain_text("plan.md: 2 findings")
+    frame = page.frame_locator("#report")
+    expect(frame.locator("body")).to_contain_text("CSF identifiers only")
+
+
 def test_chosen_files_are_listed_and_can_be_taken_out(page: Page) -> None:
     expect(page.locator("#ready")).to_contain_text("Add the AI-generated analysis")
     page.set_input_files("#analysis", EXAMPLE / "analysis-uc2.xlsx")

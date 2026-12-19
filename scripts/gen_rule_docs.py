@@ -32,6 +32,12 @@ def profile_page(p: Profile) -> str:
         lines.append(f"- Source archive SHA256: `{p.source.sha256}`")
     if p.source.file_sha256:
         lines.append(f"- Source file SHA256: `{p.source.file_sha256}`")
+    if p.disable:
+        turned_off = ", ".join(f"`{rule_id}`" for rule_id in p.disable)
+        lines += ["", f"Turns off: {turned_off}."]
+    if not p.rules:
+        lines += ["", "This profile adds no rules of its own."]
+        return "\n".join(lines) + "\n"
     lines += ["", "| Rule | Severity | What it checks |", "| --- | --- | --- |"]
     for r in p.rules:
         anchor = r.id.replace(".", "")

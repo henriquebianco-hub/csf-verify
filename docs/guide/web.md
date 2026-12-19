@@ -33,7 +33,10 @@ while the launcher installs csf-verify into a `.venv-ui` folder inside the csf-v
 1. **Pick the SP 1353 use case** your analysis follows: Governance Review (Use Case 1),
    Current State Profile (Use Case 2) or Target State Profile (Use Case 3). Each card says what
    kind of file the analysis is. Below the cards, choose the NIST prompt the AI was given (keep
-   the full prompt if you are not sure).
+   the full prompt if you are not sure). For a file that did not come from an SP 1353 prompt,
+   such as a gap analysis, pick the fourth card, **CSF identifiers only**: it checks only the CSF
+   identifiers in the file, and takes no other files
+   ([more](identifiers-only.md)).
 2. **Add your own files.** Drop the AI-generated analysis on the large box, or select
    **choose a file**. It is the only required file. Under **Optional: more files, more checks**,
    each row says which checks a file turns on; select **Add file** or drop the file on the row.

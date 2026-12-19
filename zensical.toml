@@ -18,6 +18,7 @@ nav = [
     "guide/web.md",
     "guide/inputs.md",
     "guide/community-profiles.md",
+    "guide/identifiers-only.md",
     "guide/reading-the-report.md",
     "guide/ai.md",
     "guide/troubleshooting.md",
@@ -30,6 +31,7 @@ nav = [
   { "Rule reference" = [
     "rules/index.md",
     "rules/csf-2.0.md",
+    "rules/csf-ids.any.md",
     "rules/sp1353-ipd.uc1.md",
     "rules/sp1353-ipd.uc2.md",
     "rules/sp1353-ipd.uc3.md",

@@ -28,6 +28,18 @@ versioning. Profiles carry their own versions, recorded in every report.
   pinned with its SHA256 in `reference/nist-csf-2.0-community-profile/`. The browser page has a
   "Community profile" file picker for Use Case 3, and the UC3 example has a fictional community
   profile and one more planted mistake (`DE.CM-06` excluded although the community selects it).
+- **Check the CSF identifiers in any file (`--use-case ids`).** For CSF work that did not come
+  from an SP 1353 prompt, such as a gap analysis, an implementation plan or a vendor's template,
+  csf-verify now checks only that every CSF outcome identifier in the file is in the CSF 2.0
+  Core: made-up IDs, CSF 1.1 IDs (with where NIST moved them) and IDs from other catalogs. It
+  reads .xlsx, .csv, .docx, .md, .txt and .json, reports the cell, line or paragraph, and says so
+  when the file has no identifier at all. No SP 1353 rule runs in this mode. New profile
+  `csf-ids.any`; new guide page "Check CSF identifiers in any file".
+
+### Changed
+
+- **Headlines say SP 1353.** The README, docs home, CITATION title and browser page heading now
+  say the full checks are for analyses made with SP 1353's use-case prompts.
 
 - **The system map now covers movements and change impact.** `map/processes/` has a card each
   for a check run, the browser run, the AI pass, regenerating generated files and a release.

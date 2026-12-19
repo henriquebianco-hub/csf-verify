@@ -17,7 +17,8 @@ have.
 
 ## The analysis
 
-The analysis is what the AI produced by following an SP 1353 prompt.
+The analysis is what the AI produced by following an SP 1353 prompt. For a file that did not
+come from one, see [Check CSF identifiers in any file](identifiers-only.md).
 
 - **Format:** Excel (`.xlsx`) or CSV.
 - **Layout:** NIST's

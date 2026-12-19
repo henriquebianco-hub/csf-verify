@@ -20,6 +20,7 @@ from csf_verify.engine import RunInputs, RunResult, run
 from csf_verify.examples import browser_example
 from csf_verify.loaders import InputFile
 from csf_verify.outputs import FORMATS, render_outputs
+from csf_verify.profiles import IDS_ONLY
 
 SINGLE = (
     "analysis",
@@ -31,7 +32,7 @@ SINGLE = (
     "assumptions",
 )
 MULTI = ("sources", "records")
-USE_CASES = ("uc1", "uc2", "uc3")
+USE_CASES = ("uc1", "uc2", "uc3", IDS_ONLY)
 VARIANTS = ("full", "abbreviated")
 MIME = {
     ".html": "text/html",
@@ -53,12 +54,14 @@ def inputs_from(request: dict[str, Any]) -> RunInputs:
     use_case = request.get("use_case", "uc2")
     variant = request.get("prompt_variant", "full")
     if use_case not in USE_CASES:
-        raise ValueError(f"unknown use case {use_case!r}; use uc1, uc2 or uc3")
+        raise ValueError(f"unknown use case {use_case!r}; use uc1, uc2, uc3 or ids")
     if variant not in VARIANTS:
         raise ValueError(f"unknown prompt variant {variant!r}; use full or abbreviated")
     files: dict[str, list[dict[str, str]]] = request.get("files", {})
     if not files.get("analysis"):
         raise ValueError("choose the AI-generated analysis to check")
+    if use_case == IDS_ONLY:  # only the analysis is read; the page hides the other pickers
+        files = {"analysis": files["analysis"]}
     single = {role: _file(files[role][0]) for role in SINGLE if files.get(role)}
     sources = [_file(f) for f in files.get("sources", [])]
     return RunInputs(

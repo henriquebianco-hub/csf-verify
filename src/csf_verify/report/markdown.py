@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from csf_verify.core import Core
 from csf_verify.models import FindingsReport
+from csf_verify.profiles import IDS_ONLY
 from csf_verify.report.view import (
     DISCLAIMER,
     LAYER_LABEL,
@@ -56,8 +57,15 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
         "",
         "## Summary",
         "",
-        f'- Rows checked: {run.analysis.rows_checked} (sheet "{_cell(run.analysis.sheet)}")',
-        f"- Rows with an error: {rows_with_error(report)}",
+        *(
+            [f"- Identifier mentions checked: {run.analysis.rows_checked}"]
+            if view.ids_only
+            else [
+                f"- Rows checked: {run.analysis.rows_checked} "
+                f'(sheet "{_cell(run.analysis.sheet)}")',
+                f"- Rows with an error: {rows_with_error(report)}",
+            ]
+        ),
         f"- Findings: {report.summary.total}",
     ]
     for sev in SEVERITIES:
@@ -74,7 +82,10 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
             out.append(f"- `{item.rule_id}` {_cell(title)}: {not_run_text(item)}")
     out += ["", "## Run", "", "| Item | Value |", "| --- | --- |"]
     out.append(f"| Tool | {run.tool} {run.tool_version} |")
-    out.append(f"| Use case | {run.use_case} ({run.prompt_variant} prompt) |")
+    if run.use_case == IDS_ONLY:
+        out.append("| Use case | None: CSF identifiers only |")
+    else:
+        out.append(f"| Use case | {run.use_case} ({run.prompt_variant} prompt) |")
     if run.analysis_variant:
         out.append(f"| Prompt variant | {_cell(run.analysis_variant)} (not the published prompt) |")
     for p in run.profiles:
@@ -91,7 +102,9 @@ def render_markdown(report: FindingsReport, core: Core) -> str:
     for i in run.inputs:
         out.append(f"| {i.role} | {_cell(i.name)} | `{i.sha256}` |")
 
-    if view.document:  # a written report: Categories, not a table of Function rows
+    if view.ids_only:
+        pass  # the summary already counts the identifier mentions
+    elif view.document:  # a written report: Categories, not a table of Function rows
         out += ["", f"Categories checked: {run.analysis.rows_checked}"]
         if view.analysis_level:
             out += [f"Findings about the report as a whole: {view.analysis_level}"]

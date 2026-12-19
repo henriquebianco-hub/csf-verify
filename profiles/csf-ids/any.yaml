@@ -1,0 +1,30 @@
+# "CSF identifiers only": check the CSF outcome identifiers in any file, such as a gap analysis,
+# an implementation plan or a vendor template, against the CSF 2.0 Core. No SP 1353 prompt
+# rules run, because the file did not come from an SP 1353 prompt. Only the Core ID check from
+# the always-on csf-2.0 profile runs; the outcome text checks are turned off, because a free-form
+# file has no column that holds the outcome's text.
+id: csf-ids.any
+version: 0.1.0
+title: "CSF identifiers only (any file)"
+layer: baseline
+use_case: ids
+prompt_variant: "none"  # no SP 1353 prompt is involved
+source:
+  document: "NIST Cybersecurity Framework (CSF) 2.0 Core"
+  url: "https://doi.org/10.6028/NIST.CSWP.29"
+
+layout:
+  template: any
+  sheet: ""
+  format: scan
+  # What counts as a CSF outcome identifier in free text: one of the six CSF 2.0 Function codes,
+  # a Category code and, optionally, a Subcategory number ("PR.AA", "PR.AA-01", "PR.AC-1").
+  # Function codes alone ("GV") are not looked for: as words they are too common. The ID must
+  # stand alone, so "XID.AM-01" and "ID.AM-01-b" are not read, and a full stop ends it unless a
+  # digit follows ("PR.AA-01." is PR.AA-01). An identifier from another catalog that starts like
+  # a CSF one ("ID.IM-P1") is read whole and reported.
+  scan_pattern: '(?<![A-Za-z0-9.\-])(?:GV|ID|PR|DE|RS|RC)\.[A-Z]{2}(?:-[A-Za-z0-9]+)?(?![A-Za-z0-9\-]|\.\d)'
+
+disable:
+  - csf-2.0.core.text-matches
+  - csf-2.0.core.text-verbatim
