@@ -285,7 +285,7 @@ lists each one, what to do about it when you review a report, and the plan.
 | v0.1 to v0.6 | Use Cases 1 to 3, CSF Core checks, interactive HTML report, annotated workbook, SARIF, user guide, browser page, optional AI-assisted checks |
 | v1.0 | Core from NIST's CSF 2.0 Reference Tool export, CSF 1.1 identifier messages, community profiles review; public repository and documentation site |
 | v1.1 | Hardening on real AI output from Claude and local models: fewer false alarms, a check that cited policy sections exist, citation keys from the answer's own register, the split-by-Function prompt variant labelled in every report (not NIST's method), and a result line, summary tiles and chart tables in the report |
-| v1.2 | Check that a Target Profile covers the outcomes its community profile selects (from NIST's Community Profile template) |
+| v1.2 | Check that a Target Profile covers the outcomes its community profile selects (from NIST's Community Profile template); check only the CSF identifiers in any file (`--use-case ids`); a friendlier browser page |
 | v1.3 | NIST Privacy Framework outcomes, for the Genomic Data community profile |
 | v1.4 | Easier reports for reviewers: findings grouped by CSF Function, a printer-friendly report to file as PDF stamped with the date and version |
 | v1.5 | Informative references: each cited control (such as SP 800-53 AC-2) exists and maps to its outcome in NIST's published mappings |

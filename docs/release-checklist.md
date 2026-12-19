@@ -6,7 +6,7 @@ is the summary; this page is the working list. Tick an item in the PR that ships
 
 ## Planned releases
 
-### v1.2: Target Profiles against their community profile
+### v1.2: Target Profiles against their community profile (1.2.0)
 
 - [x] Read NIST's Community Profile template: which outcomes a community profile selects.
 - [x] Check that a Use Case 3 Target Profile covers every outcome its community profile selects.

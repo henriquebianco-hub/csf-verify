@@ -5,15 +5,7 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
-### Changed
-
-- **A friendlier browser page.** The three SP 1353 use cases are now cards that say what each
-  analysis is and what file it comes in, with a note that they are kinds of analysis, not demos.
-  Step 2 says plainly that it takes your own files: the analysis has a large drop box, each
-  optional file says which checks it turns on, and every picked file is listed with a button to
-  take it out. The example files sit in their own box marked as a demo. A line beside **Run the
-  checks** says what will be checked, the HTML report is the first download, and **Check another
-  analysis** starts again. Same checks, same outputs.
+## [1.2.0] - 2026-12-19
 
 ### Added
 
@@ -38,9 +30,15 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Changed
 
+- **A friendlier browser page.** The three SP 1353 use cases are now cards that say what each
+  analysis is and what file it comes in, with a note that they are kinds of analysis, not demos.
+  Step 2 says plainly that it takes your own files: the analysis has a large drop box, each
+  optional file says which checks it turns on, and every picked file is listed with a button to
+  take it out. The example files sit in their own box marked as a demo. A line beside **Run the
+  checks** says what will be checked, the HTML report is the first download, and **Check another
+  analysis** starts again. Same checks, same outputs.
 - **Headlines say SP 1353.** The README, docs home, CITATION title and browser page heading now
   say the full checks are for analyses made with SP 1353's use-case prompts.
-
 - **The system map now covers movements and change impact.** `map/processes/` has a card each
   for a check run, the browser run, the AI pass, regenerating generated files and a release.
   `map/effects/CONTEXT.md` lists which cards to open for each kind of change, and what outside
@@ -49,6 +47,8 @@ versioning. Profiles carry their own versions, recorded in every report.
   object cards were re-checked against 1.1.0.
 - **A release checklist (`docs/release-checklist.md`).** The README roadmap, item by item, for
   v1.2 to later, plus the steps every release follows. `publish.yml` already pointed to it.
+- **Known limitations F3, F5 and F8 move to a later release.** They were planned for v1.2,
+  which shipped the community profile check instead; their status is unchanged.
 
 ## [1.1.0] - 2026-12-18
 
