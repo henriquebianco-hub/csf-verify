@@ -12,7 +12,7 @@
 <a class="skip" href="#main">Skip to the form</a>
 
 <div class="topbar">
-  <p class="brand">csf-verify <span id="version"></span></p>
+  <p class="brand">csf-verify <span id="version">__VERSION__</span></p>
   <p class="pill"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z" fill="currentColor"/></svg>
     Your files never leave this browser tab</p>
 </div>
@@ -23,9 +23,9 @@
     Check it here against those prompts, the CSF 2.0 Core and your own documents, and get a report
     for the person who reviews it. Nothing is uploaded: the checks run inside this tab.</p>
   <ol class="howto" aria-label="How it works">
-    <li><span class="num" aria-hidden="true">1</span> Pick the SP 1353 use case, or "CSF identifiers only"</li>
-    <li><span class="num" aria-hidden="true">2</span> Add your own files</li>
-    <li><span class="num" aria-hidden="true">3</span> Run the checks and read the report</li>
+    <li>Pick the SP 1353 use case, or "CSF identifiers only"</li>
+    <li>Add your own files</li>
+    <li>Run the checks and read the report</li>
   </ol>
 </header>
 
@@ -208,8 +208,13 @@
   <section id="results" class="step" aria-labelledby="results-h" hidden>
     <h2 id="results-h" tabindex="-1">Results</h2>
     <p id="summary" class="summary"></p>
+    <div class="open-report">
+      <a id="open-report" class="button" href="#" target="_blank" rel="noopener">Open the report in a new tab</a>
+      <p class="hint">The report opens in its own browser tab, where it is easier to scroll through
+        and to print (Ctrl+P, or Cmd+P on a Mac). It stays open while you check another analysis here.</p>
+    </div>
+    <h3 class="opt-h">Download</h3>
     <ul id="downloads" class="downloads" aria-label="Download the reports"></ul>
-    <iframe id="report" title="Review report" sandbox="allow-scripts"></iframe>
     <p><button type="button" id="again" class="secondary">Check another analysis</button></p>
   </section>
 </main>

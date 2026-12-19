@@ -6,14 +6,15 @@
 let pyodide = null;
 
 async function start() {
-  const config = await (await fetch("config.json")).json();
+  // config.json is checked with the server every time: it names this release's bundle.
+  const config = await (await fetch("config.json", { cache: "no-cache" })).json();
   postMessage({ type: "status", text: "Loading Python…" });
   const indexURL = new URL(config.pyodideIndexURL, self.location.href).href;
   const { loadPyodide } = await import(indexURL + "pyodide.mjs");
   pyodide = await loadPyodide({ indexURL });
   postMessage({ type: "status", text: "Loading libraries…" });
   await pyodide.loadPackage(config.packages);
-  const bundle = await (await fetch("csf-verify-bundle.zip")).arrayBuffer();
+  const bundle = await (await fetch(config.bundle || "csf-verify-bundle.zip")).arrayBuffer();
   pyodide.unpackArchive(bundle, "zip", { extractDir: "/csfv/lib" });
   pyodide.runPython("import sys; sys.path.insert(0, '/csfv/lib'); import csf_verify.browser");
   const version = pyodide.runPython("import csf_verify; csf_verify.__version__");

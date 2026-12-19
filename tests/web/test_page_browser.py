@@ -60,9 +60,13 @@ def test_example_runs_and_its_report_shows(page: Page) -> None:
     page.click("#run")
     expect(page.locator("#summary")).to_contain_text("analysis-uc1.docx: 13 findings")
     expect(page.locator("#results-h")).to_be_focused()
-    frame = page.frame_locator("#report")
-    expect(frame.locator("h1")).to_be_visible()
-    expect(frame.locator("#findings-table tbody tr").first).to_be_visible()
+    # The report opens in a tab of its own, where it scrolls and prints like any page.
+    with page.expect_popup() as popup:
+        page.get_by_role("link", name="Open the report in a new tab").click()
+    report_tab = popup.value
+    expect(report_tab.locator("h1")).to_be_visible()
+    expect(report_tab.locator("#findings-table tbody tr").first).to_be_visible()
+    report_tab.close()
     for link, name in (("Findings (JSON)", "findings.json"), ("Report (HTML)", "report.html")):
         with page.expect_download() as info:
             page.get_by_role("link", name=f"Download {link}").click()
@@ -149,8 +153,28 @@ def test_identifiers_only_hides_the_other_inputs_and_runs(page: Page, tmp_path: 
     expect(page.locator("#ready")).to_have_text("Ready to check the CSF identifiers in plan.md.")
     page.click("#run")
     expect(page.locator("#summary")).to_contain_text("plan.md: 2 findings")
-    frame = page.frame_locator("#report")
-    expect(frame.locator("body")).to_contain_text("CSF identifiers only")
+    with page.expect_popup() as popup:
+        page.click("#open-report")
+    expect(popup.value.locator("body")).to_contain_text("CSF identifiers only")
+
+
+def test_check_another_analysis_starts_over(page: Page) -> None:
+    page.click("#example")
+    expect(page.locator("#status")).to_contain_text("Run the checks")
+    page.click("#run")
+    expect(page.locator("#summary")).to_contain_text("findings")
+    page.get_by_role("button", name="Check another analysis").click()
+    expect(page.locator("#results")).to_be_hidden()
+    expect(page.locator("#bug")).to_be_hidden()
+    expect(page.locator("#status")).to_have_text(
+        "Ready for another analysis. Pick its use case, then add its files."
+    )
+    expect(page.locator("#analysis-chosen li")).to_have_count(0)
+    expect(page.locator("input[value=uc2]")).to_be_focused()
+    page.click("#example")
+    expect(page.locator("#status")).to_contain_text("Run the checks")
+    page.click("#run")
+    expect(page.locator("#summary")).to_contain_text("analysis-uc2.xlsx: ")
 
 
 def test_chosen_files_are_listed_and_can_be_taken_out(page: Page) -> None:
