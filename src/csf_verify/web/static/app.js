@@ -160,11 +160,39 @@ function showResult(result, files) {
   }
   const htmlItem = [...list.children].find((li) => li.firstChild.href === html);
   if (htmlItem) list.prepend(htmlItem); // the HTML report first: it is the one to read
-  // The report opens in a tab of its own, which scrolls and prints like any page.
+  // The report fills the Report tab; "Open in a new tab" gives it a browser tab of its own,
+  // which prints like any page.
+  $("#report").src = html || "about:blank";
   $("#open-report").href = html || "#";
-  $("#open-report").parentElement.hidden = !html;
-  $("#results").hidden = false;
-  $("#results-h").focus();
+  $("#open-report").hidden = !html;
+  $("#tab-report").disabled = false;
+  showTab("report");
+  $("#results-h").focus({ preventScroll: true });
+}
+
+function showTab(name) {
+  // Two tabs: the form ("check") and the results ("report"). Each has the page to itself.
+  for (const tab of document.querySelectorAll('[role="tab"]')) {
+    const on = tab.id === `tab-${name}`;
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
+  }
+  const bar = $(".tabs");
+  if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView();
+}
+
+for (const tab of document.querySelectorAll('[role="tab"]')) {
+  tab.addEventListener("click", () => showTab(tab.id.slice(4)));
+  tab.addEventListener("keydown", (e) => {
+    // Arrow keys move between the tabs, as in any tab list.
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const tabs = [...document.querySelectorAll('[role="tab"]:not(:disabled)')];
+    const next = tabs[(tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    e.preventDefault();
+    next.focus();
+    showTab(next.id.slice(4));
+  });
 }
 
 worker.onmessage = (event) => {
@@ -234,9 +262,11 @@ $("#clear").addEventListener("click", () => {
 $("#again").addEventListener("click", () => {
   // Back to an empty form. A report already open in its own tab stays open.
   for (const role of [...SINGLE, ...MULTI]) setFiles(document.getElementById(role), []);
-  $("#results").hidden = true;
+  showTab("check");
+  $("#tab-report").disabled = true;
   $("#summary").textContent = "";
   $("#downloads").replaceChildren();
+  $("#report").src = "about:blank";
   $("#open-report").href = "#";
   offerBugReport(null);
   setStatus("Ready for another analysis. Pick its use case, then add its files.", "ok");

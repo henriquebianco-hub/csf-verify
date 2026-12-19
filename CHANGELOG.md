@@ -17,9 +17,10 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ### Changed
 
-- **The browser page opens the report in a tab of its own** (**Open the report in a new tab**)
-  instead of showing it in a box on the page, so a long report is easy to scroll through and to
-  print.
+- **The browser page has two tabs: Check an analysis and Report.** When the checks finish, the
+  page switches to the Report tab, where the report fills the window instead of sitting in a box
+  under the form. **Open in a new tab to print** gives the report a browser tab of its own, which
+  prints like any page.
 
 ## [1.2.0] - 2026-12-19
 

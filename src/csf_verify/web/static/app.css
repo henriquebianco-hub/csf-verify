@@ -125,16 +125,31 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 
 /* Results */
 .summary { font-size: 1.1rem; font-weight: 600; }
-.downloads { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: .5rem 0 1rem; list-style: none; }
+.downloads { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: .6rem 0; list-style: none; }
 .downloads a { display: inline-block; text-decoration: none; font-weight: 600; font-size: .92rem;
   border: 1px solid var(--accent); border-radius: 6px; padding: .35rem .8rem; }
 .downloads a:hover { background: var(--accent-soft); }
-.open-report { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .6rem 0 1.2rem; }
-.open-report .hint { flex: 1 1 18rem; margin: 0; }
-a.button { display: inline-block; font-weight: 600; font-size: 1.05rem; padding: .7rem 1.6rem;
+/* Tabs: the form and the report each get the page to themselves */
+.tabs { display: flex; gap: .25rem; border-bottom: 2px solid var(--line); margin: 0 0 1rem; }
+.tabs [role="tab"] { background: none; color: var(--muted); border: 2px solid transparent;
+  border-bottom: 0; border-radius: 8px 8px 0 0; margin-bottom: -2px; padding: .6rem 1.2rem; }
+.tabs [role="tab"][aria-selected="true"] { color: var(--fg); background: var(--card);
+  border-color: var(--line); border-bottom: 2px solid var(--card); }
+.tabs [role="tab"]:not([aria-selected="true"]):not(:disabled):hover { color: var(--accent); }
+
+/* Report tab */
+.results-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: .6rem 1rem; }
+.results-head h2 { margin: 0; font-size: 1.25rem; }
+.results-head .summary { margin: .2rem 0 0; }
+.results-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+a.button { display: inline-block; font-weight: 600; padding: .6rem 1.2rem;
   border-radius: 6px; border: 2px solid var(--accent); background: var(--accent);
   color: var(--on-accent); text-decoration: none; }
 a.button:hover { filter: brightness(1.1); }
+/* The report fills the window below the tabs, so there is one thing to scroll. */
+#report { display: block; width: 100%; height: calc(100vh - 12rem); min-height: 24rem;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 2rem; }
 [hidden] { display: none !important; }
 @media (max-width: 40rem) {
