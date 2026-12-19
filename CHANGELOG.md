@@ -5,6 +5,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-19
+
 ### Fixed
 
 - **Browser page after an upgrade.** A browser that had the previous release's page cached could
