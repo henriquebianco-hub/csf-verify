@@ -27,7 +27,7 @@ This does not show that every row is right, and it is not a compliance determina
 
 | Item | Value |
 | --- | --- |
-| Tool | csf-verify 1.2.1 |
+| Tool | csf-verify 1.3.0 |
 | Use case | uc3 (full prompt) |
 | Profile | csf-2.0 0.3.0 (Baseline (NIST as written)) |
 | Profile | privacy-framework-1.0 0.1.0 (Baseline (NIST as written)) |

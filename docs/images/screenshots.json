@@ -1,5 +1,5 @@
 {
-  "version": "1.2.1",
+  "version": "1.3.0",
   "inputs": [
     "src/csf_verify/web/static/index.html",
     "src/csf_verify/web/static/app.css",
@@ -7,5 +7,5 @@
     "examples/device-lifecycle/expected/report.html",
     "scripts/make_screenshots.py"
   ],
-  "sha256": "48de9c9847d42c2b78850f0d78118c07fa0551d622cdb56c4b33e8be77547583"
+  "sha256": "5b2317681f0450915efe986a4e672973a80defae139520ebf5d6c299cfbe5fe3"
 }
