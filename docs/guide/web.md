@@ -8,6 +8,8 @@ and gives the same findings.
 browser tab, using [Pyodide](https://pyodide.org) (Python for web browsers). The files you pick
 are read by the tab and stay in its memory until you close it.
 
+![The browser page as it opens: the version, the three steps, and the Check an analysis tab with the four use-case cards](../images/app-check.png)
+
 ## Open the page
 
 **On the website, nothing to install:** [https://henriquebianco-hub.github.io/csf-verify/app/](https://henriquebianco-hub.github.io/csf-verify/app/). The page and Python run in your
@@ -50,11 +52,13 @@ switches to **Report**, where the report fills the window, with a one-line summa
 download the report as HTML or Markdown, the findings as JSON or SARIF, and for a workbook the
 annotated copy. They are the same files the command line writes. Switch between the tabs at any
 time. **Open in a new tab to print** opens the report in a browser tab of its own, which prints
-(Ctrl+P, or Cmd+P on a Mac) like any page and stays open while you go on. **Check another analysis** clears the files and the results
-and takes you back to the form. If a result
-looks wrong, or the check stops with an error, **Download a bug report** under the status line
-gives a summary to attach to an issue, with no text from your files (see
+(Ctrl+P, or Cmd+P on a Mac) like any page and stays open while you go on. **Check another
+analysis** clears the files and the results and takes you back to the form. If a result looks
+wrong, or the check stops with an error, **Download a bug report** under the status line gives a
+summary to attach to an issue, with no text from your files (see
 [Reporting a problem](reporting-a-problem.md)).
+
+![The Report tab after checking the Use Case 2 example: the summary line, Open in a new tab to print, Check another analysis, the download buttons, and the report below them](../images/app-report.png)
 
 **No files at hand?** In step 2, **Fill in example files** puts the fictional example's files for
 the chosen use case in the boxes, so you can see what goes where. It is only a demo: **Run the
