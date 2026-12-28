@@ -292,8 +292,9 @@ lists each one, what to do about it when you review a report, and the plan.
 | v1.1 | Hardening on real AI output from Claude and local models: fewer false alarms, a check that cited policy sections exist, citation keys from the answer's own register, the split-by-Function prompt variant labelled in every report (not NIST's method), and a result line, summary tiles and chart tables in the report |
 | v1.2 | Check that a Target Profile covers the outcomes its community profile selects (from NIST's Community Profile template); check only the CSF identifiers in any file (`--use-case ids`); a friendlier browser page; three more prompt checks and fixes for known limitations F3 and F5 |
 | v1.3 | NIST Privacy Framework outcomes, for the Genomic Data community profile |
-| v1.4 | Easier reports for reviewers: findings grouped by CSF Function, a printer-friendly report to file as PDF stamped with the date and version |
+| v1.4 | Easier reports for reviewers: findings grouped by CSF Function, a printer-friendly report to file as PDF stamped with the date and version, and a list of the prompt requirements csf-verify does not check, from a map of every sentence in NIST's prompts |
 | v1.5 | Informative references: each cited control (such as SP 800-53 AC-2) exists and maps to its outcome in NIST's published mappings |
+| v1.6 | Checkable quotes, if a test on real models supports it: the AI quotes the sentence behind each citation, and csf-verify confirms the quote is in the cited document. Opt-in and labelled as a variant of NIST's prompt |
 | Later | Official CSF 2.0 translations; more measured results (models, use cases, repeat runs) |
 
 What each release must ship, item by item: the [release checklist](https://github.com/henriquebianco-hub/csf-verify/blob/main/docs/release-checklist.md).
