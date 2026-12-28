@@ -5,6 +5,8 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-28
+
 ### Changed
 
 - The README and the measured results page say who judged the findings on real AI output: Claude
