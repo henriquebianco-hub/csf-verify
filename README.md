@@ -94,7 +94,8 @@ and the prompt version. See [Optional AI-assisted checks](https://github.com/hen
 
 csf-verify is tested on real AI output, not only on examples with planted mistakes. Each model was
 given NIST's Use Case 2 full prompt, unmodified, with NIST's fictional Halverston Community Bank
-files as attachments, and its workbook was checked by csf-verify and then by hand.
+files as attachments, and its workbook was checked by csf-verify. Claude judged each finding first,
+and the maintainer confirmed each one.
 
 **Cloud models (Claude, December 16, 2026).** The workbooks are in
 [`tests/fixtures/real-model-output/`](https://github.com/henriquebianco-hub/csf-verify/blob/main/tests/fixtures/real-model-output/README.md),
@@ -133,9 +134,10 @@ citation resolves when two did not, and rows lost when the answer was cut off. T
 were checked before 1.1.0, at commit `189061e`. Every run, what was caught and what was missed is
 on the [measured results](https://henriquebianco-hub.github.io/csf-verify/measured-results/) page.
 
-**What these numbers don't show yet.** One person labeled the findings, on one fictional bank,
-for one use case. Each model ran once. More models, the other two use cases, repeat runs and a
-second reviewer are planned. Anyone can repeat the test: the prompt is in
+**What these numbers don't show yet.** Claude judged the findings first and one person, the
+maintainer, confirmed each one, on one fictional bank, for one use case. Each model ran once. More
+models, the other two use cases, repeat runs and a second human reviewer are planned. Anyone can repeat
+the test: the prompt is in
 [`reference/nist-sp1353-ipd/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/reference/nist-sp1353-ipd)
 and the bank's files are in
 [`examples/nist-sp1353-halverston/`](https://github.com/henriquebianco-hub/csf-verify/tree/main/examples/nist-sp1353-halverston).

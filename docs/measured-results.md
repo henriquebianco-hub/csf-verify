@@ -1,10 +1,10 @@
 # Measured results on real AI output
 
 csf-verify is tested on real AI answers, not only on examples with planted mistakes. This page
-records every measured run so far: what each model was given, what csf-verify reported, and how
-each finding was judged by hand. The runs are small (one person labelled the findings, on one
-fictional bank, for one use case, one run per setting), so read the numbers as a first
-measurement, not a benchmark.
+records every measured run so far: what each model was given, what csf-verify reported, and
+how each finding was judged. Claude judged the findings first, and one person, the maintainer,
+confirmed each one. The runs are small (one fictional bank, one use case, one run per setting), so
+read the numbers as a first measurement, not a benchmark.
 
 ## How the runs were made
 
@@ -19,9 +19,9 @@ measurement, not a benchmark.
 - **Check:** csf-verify with the handbook, requirements and interview notes as `--sources` and
   NIST's risk register. Two checks cannot run on Halverston, because it has no inventory and no
   register of source files: `records-agree` and `register-matches-sources`.
-- **Hand check:** every finding was judged against the Halverston files as **true** (a real
-  error the prompt forbids), **debatable** (worth a reviewer's look; reasonable people could
-  differ) or **false alarm**.
+- **Hand check:** Claude judged every finding against the Halverston files, and the maintainer
+  then confirmed each verdict. A finding is **true** (a real error the prompt forbids),
+  **debatable** (worth a reviewer's look; reasonable people could differ) or **false alarm**.
 
 ## Cloud models: Claude (December 16, 2026)
 
@@ -137,10 +137,10 @@ then reduces the review to a short list of concrete items.
 
 ## What these numbers don't show
 
-- One reviewer labelled the findings, on one fictional bank, for one use case. Each setting ran
-  once (twice for the Qwen4 split).
+- Claude judged the findings first and one person, the maintainer, confirmed each one, on one
+  fictional bank, for one use case. Each setting ran once (twice for the Qwen4 split).
 - The local runs were checked with csf-verify before 1.1.0; their numbers are not re-measured.
 - A local run's wall-clock time depends on the machine; these are one CPU-only desktop's times.
-- More models, the other two use cases, repeat runs and a second reviewer are planned.
+- More models, the other two use cases, repeat runs and a second human reviewer are planned.
 
 Anyone can repeat the test: the prompt and the bank's files are in the repository, unmodified.
