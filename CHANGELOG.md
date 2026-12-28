@@ -5,6 +5,11 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Changed
+
+- The README and the measured results page say who judged the findings on real AI output: Claude
+  first, then the maintainer confirmed each one. They said "one person" before.
+
 ## [1.3.0] - 2026-12-19
 
 ### Added
