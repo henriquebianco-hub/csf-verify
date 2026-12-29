@@ -27,6 +27,8 @@ examples/device-lifecycle/   synthetic org, sources, register, inventory, AI ana
   uc1/                       UC1 report (.docx), org config (citation keys), expected/
   uc3/                       UC3 analysis, requirements, org config (citation keys), expected/
   clean/                     every example with its mistakes corrected (zero findings)
+reproducibility/    saved real AI answers (runs/), scripts to repeat and re-check them, recorded
+                    findings per version (results/), the prompt for an independent check
 tests/              unit tests per check type, profile tests, golden tests on examples
 docs/               docs site (Zensical, zensical.toml); docs/rules/ and docs/validation.md are
                     generated, do not hand-edit. Links to files outside docs/ use GitHub URLs

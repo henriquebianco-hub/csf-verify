@@ -1,0 +1,61 @@
+{
+  "model": "qwen4-35b-a3b-gq4km",
+  "base_url": "http://127.0.0.1:8080/v1",
+  "think": true,
+  "seconds": 2503,
+  "prompt_variant": "split-by-function",
+  "parts": [
+    {
+      "part": "GV",
+      "seconds": 657,
+      "prompt_tokens": 122763,
+      "reply_tokens": 5631,
+      "cached_tokens": 122698,
+      "cut_off": false
+    },
+    {
+      "part": "ID",
+      "seconds": 477,
+      "prompt_tokens": 123424,
+      "reply_tokens": 3834,
+      "cached_tokens": 122698,
+      "cut_off": false
+    },
+    {
+      "part": "PR",
+      "seconds": 514,
+      "prompt_tokens": 123424,
+      "reply_tokens": 4246,
+      "cached_tokens": 122698,
+      "cut_off": false
+    },
+    {
+      "part": "DE",
+      "seconds": 359,
+      "prompt_tokens": 123424,
+      "reply_tokens": 2982,
+      "cached_tokens": 122698,
+      "cut_off": false
+    },
+    {
+      "part": "RS",
+      "seconds": 274,
+      "prompt_tokens": 123424,
+      "reply_tokens": 2264,
+      "cached_tokens": 122698,
+      "cut_off": false
+    },
+    {
+      "part": "RC",
+      "seconds": 221,
+      "prompt_tokens": 123424,
+      "reply_tokens": 1740,
+      "cached_tokens": 122698,
+      "cut_off": false
+    },
+    {
+      "part": "verification",
+      "skipped": "would not fit the context"
+    }
+  ]
+}

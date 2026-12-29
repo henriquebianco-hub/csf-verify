@@ -61,7 +61,8 @@ is the summary; this page is the working list. Tick an item in the PR that ships
 ### Later
 
 - [ ] Official CSF 2.0 translations.
-- [ ] More [measured results](measured-results.md): models, use cases, repeat runs.
+- [ ] More [measured results](measured-results.md): models, use cases, repeat runs, following the
+  [test plan](test-plan.md).
 
 ## Every release
 
@@ -72,6 +73,8 @@ Steps that cannot be undone are marked **(irreversible)**.
    the milestone row in the technical design, and regenerates the golden files and screenshots.
    Then update the README roadmap and this page by hand. CI fails if any of these still names
    the previous release (`tests/regressions/test_release_metadata.py`).
+   Run `uv run python reproducibility/recheck.py --write` to record the new version's findings on
+   the saved AI answers, and explain any difference from the previous version in the changelog.
 2. [ ] CI green on the release PR: Linux on Python 3.11 to 3.13, macOS, Windows, browser, docs,
    and the release job (wheel smoke test and the sdist's own tests).
 3. [ ] Merge, then `gh release create vX.Y.Z --notes-file <notes>` from the CHANGELOG section.

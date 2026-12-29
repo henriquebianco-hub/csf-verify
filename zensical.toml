@@ -28,6 +28,7 @@ nav = [
   ] },
   { "Validation" = "validation.md" },
   { "Measured results" = "measured-results.md" },
+  { "Test plan" = "test-plan.md" },
   { "Rule reference" = [
     "rules/index.md",
     "rules/csf-2.0.md",

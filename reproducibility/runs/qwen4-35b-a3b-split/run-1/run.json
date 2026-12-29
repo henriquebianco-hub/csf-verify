@@ -1,0 +1,99 @@
+{
+  "model": "qwen4-35b-a3b-gq4km",
+  "calls": {
+    "documents": {
+      "prompt_eval_count": 122703,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 2194819728500,
+      "eval_count": 1,
+      "eval_duration": 200792263,
+      "total_duration": 2197240935733,
+      "done_reason": "length",
+      "seconds": 2197.2,
+      "cut_off": true
+    },
+    "probe": {
+      "prompt_eval_count": 122712,
+      "prompt_eval_cached_count": 122698,
+      "prompt_eval_duration": 500848732,
+      "eval_count": 1,
+      "eval_duration": 632209003,
+      "total_duration": 6183445972,
+      "done_reason": "stop",
+      "seconds": 6.2,
+      "cut_off": false
+    },
+    "GV": {
+      "prompt_eval_count": 122763,
+      "prompt_eval_cached_count": 122698,
+      "prompt_eval_duration": 2353485243,
+      "eval_count": 5631,
+      "eval_duration": 709797225346,
+      "total_duration": 716481286001,
+      "done_reason": "stop",
+      "seconds": 716.5,
+      "cut_off": false,
+      "rows": 0
+    },
+    "ID": {
+      "prompt_eval_count": 123422,
+      "prompt_eval_cached_count": 122698,
+      "prompt_eval_duration": 13976110588,
+      "eval_count": 3118,
+      "eval_duration": 390265721624,
+      "total_duration": 407329204152,
+      "done_reason": "stop",
+      "seconds": 407.3,
+      "cut_off": false,
+      "rows": 21
+    },
+    "PR": {
+      "prompt_eval_count": 123422,
+      "prompt_eval_cached_count": 122698,
+      "prompt_eval_duration": 13996191636,
+      "eval_count": 3982,
+      "eval_duration": 489665850103,
+      "total_duration": 506892584359,
+      "done_reason": "stop",
+      "seconds": 506.9,
+      "cut_off": false,
+      "rows": 22
+    },
+    "DE": {
+      "prompt_eval_count": 123422,
+      "prompt_eval_cached_count": 122698,
+      "prompt_eval_duration": 13627377506,
+      "eval_count": 2443,
+      "eval_duration": 296426225133,
+      "total_duration": 313024332232,
+      "done_reason": "stop",
+      "seconds": 313.0,
+      "cut_off": false,
+      "rows": 11
+    },
+    "RS": {
+      "prompt_eval_count": 123422,
+      "prompt_eval_cached_count": 122698,
+      "prompt_eval_duration": 13286805991,
+      "eval_count": 2169,
+      "eval_duration": 256187015473,
+      "total_duration": 272304108850,
+      "done_reason": "stop",
+      "seconds": 272.3,
+      "cut_off": false,
+      "rows": 13
+    },
+    "RC": {
+      "prompt_eval_count": 123422,
+      "prompt_eval_cached_count": 122698,
+      "prompt_eval_duration": 13274142147,
+      "eval_count": 1641,
+      "eval_duration": 202835124720,
+      "total_duration": 218982461342,
+      "done_reason": "stop",
+      "seconds": 219.0,
+      "cut_off": false,
+      "rows": 8
+    }
+  }
+}
