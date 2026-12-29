@@ -5,6 +5,14 @@ versioning. Profiles carry their own versions, recorded in every report.
 
 ## [Unreleased]
 
+### Added
+
+- **Reproducible results (`reproducibility/`).** The seven saved answers from local models, a script
+  that re-checks every saved AI answer and compares it with the findings recorded for each release,
+  scripts to repeat the model runs, and a prompt for another AI to validate the results on its own.
+  A [test plan](docs/test-plan.md) sets the claims, the number of runs and the pass conditions
+  before the new runs start. The measured results page has the re-check of all ten answers.
+
 ## [1.3.1] - 2026-12-28
 
 ### Changed

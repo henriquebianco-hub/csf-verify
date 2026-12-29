@@ -16,6 +16,7 @@ offline report, the browser page runs the same code, data hygiene).
 | `profiles/` | the rules, as YAML: `csf-2.0/`, `sp1353-ipd/`, `sp1353-ipd-abbreviated/`, `ai-advisory/` |
 | `reference/` | pinned NIST source files with SHA256; check rules against these |
 | `examples/` | synthetic example pack with golden `expected/` reports; NIST's Halverston files |
+| `reproducibility/` | saved AI answers, repeat-run scripts, recorded findings, the prompt for an independent check |
 | `tests/` | unit, property, adversarial, regression, golden and browser tests |
 | `docs/` | docs site; `docs/rules/` and `docs/validation.md` are generated |
 | `schemas/` | JSON schemas, generated from the models |

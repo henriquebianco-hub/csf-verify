@@ -1,0 +1,5 @@
+{
+  "model": "qwen3.5:4b",
+  "base_url": "http://localhost:11434/v1",
+  "seconds": 11744
+}

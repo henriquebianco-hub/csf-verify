@@ -135,11 +135,57 @@ answers. csf-verify 1.1.0 labels such a run as a variant in every output
 A capable local model on a desktop can complete Use Case 2 when the task is split, and csf-verify
 then reduces the review to a short list of concrete items.
 
+## Re-check on every release (December 29, 2026)
+
+The runs above were each checked with the csf-verify version of their day. All ten saved answers
+have now been checked again, three times each, with every release from 1.0.2 to 1.3.1. No model ran
+again: this measures csf-verify, not the models. Counts are findings per answer.
+
+| Answer | 1.0.2 | 1.1.0 | 1.2.0 to 1.3.1 |
+| --- | --- | --- | --- |
+| Claude Opus 5.5 | 16 | 1 | 1 |
+| Claude Sonnet 5.5 | 7 | 0 | 0 |
+| Claude Haiku 5.5 | 8 | 0 | 0 |
+| qwen3.5:4b, thinking on | 112 | 206 | 206 |
+| qwen3.5:4b, thinking off | 117 | 106 | 107 |
+| gemma4:e4b | 32 | 103 | 103 |
+| qwen3.5:9b | 65 | 105 | 105 |
+| Qwen4-35B-A3B, single prompt | 29 | 22 | 23 |
+| Qwen4-35B-A3B, split, run 1 | 43 | 33 | 54 |
+| Qwen4-35B-A3B, split, run 2 | 70 | 59 | 93 |
+
+- **Same answer, same findings.** Every repeat gave identical findings, whatever the order of the
+  source files. Versions 1.2.0, 1.2.1, 1.3.0 and 1.3.1 give identical findings on all ten answers.
+  Version 1.3.1 also gave them on Python 3.11, 3.12, 3.13 and 3.14.
+- **The published Claude counts hold.** 16, 7 and 8 findings on 1.0.2, and 1, 0 and 0 on 1.1.0,
+  come out again.
+- **Why counts rise after 1.0.2.** 1.1.0 added the check for section numbers that don't exist
+  (`cited-section-exists`): 98 more findings on qwen3.5:4b with thinking on, 76 on gemma4:e4b and
+  47 on qwen3.5:9b. 1.2.0 added the two-sentence limit, which explains the Qwen4 split runs. These
+  added findings have not been hand checked yet.
+- **Planted mistakes.** The 16 kinds of mistake were also planted in the three complete local
+  answers. All 46 that could be tested were caught; in the other 2 the model had already made that
+  mistake in that row.
+- **A miss this turned up.** qwen3.5:4b with thinking off cites "POL-IS §2" or "§5" of the Policy
+  Handbook on 105 rows. The Handbook's sections are not numbered, but csf-verify accepts the
+  citation because numbered list items in the Handbook start with "2." and "5.".
+
+**Two runs of the same model.** The two Qwen4 split runs give 98 of 106 rows the same rating
+(Cohen's kappa 0.84). GOVERN, 31 of those rows, came out word for word the same; in the other 75
+rows, 67 ratings match. Only 15 of the 132 findings either run has are in both; two thirds are
+sentence and word limits, which depend on the exact text. So far, the ratings repeat and the list of findings
+does not. The runs used slightly different scripts, and one pair is too few to generalize from.
+
+The answers, scripts and recorded findings are in
+[`reproducibility/`](https://github.com/henriquebianco-hub/csf-verify/blob/main/reproducibility/README.md).
+The [test plan](test-plan.md) says what will be run next, and how it will be judged.
+
 ## What these numbers don't show
 
 - Claude judged the findings first and one person, the maintainer, confirmed each one, on one
   fictional bank, for one use case. Each setting ran once (twice for the Qwen4 split).
-- The local runs were checked with csf-verify before 1.1.0; their numbers are not re-measured.
+- The hand-check verdicts on the local runs cover the findings of csf-verify before 1.1.0. The
+  findings later versions add have not been judged.
 - A local run's wall-clock time depends on the machine; these are one CPU-only desktop's times.
 - More models, the other two use cases, repeat runs and a second human reviewer are planned.
 
