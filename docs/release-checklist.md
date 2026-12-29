@@ -28,6 +28,14 @@ is the summary; this page is the working list. Tick an item in the PR that ships
 
 - [ ] Findings grouped by CSF Function in the report.
 - [ ] A printer-friendly report to file as PDF, stamped with the date and version.
+- [ ] Prompt coverage map: every sentence of the pinned NIST prompts is mapped to rule IDs or marked
+  checked in part, reviewer judgment or context, and a test fails on an unmapped sentence. Start
+  with the Use Case 2 full prompt.
+- [ ] The report lists the prompt requirements csf-verify does not check, from that map, and
+  [F8](guide/known-limitations.md#f8-prompt-requirements-with-no-check) agrees with it.
+- [ ] Property tests of the whole check: the order of the source files changes no finding, and a
+  mistake planted in one row never removes another row's finding, except for the rules that report
+  once per sheet.
 - [ ] Report acceptance criteria in the [product spec](product-spec.md) still met; browser tests
   pass.
 
@@ -37,6 +45,18 @@ is the summary; this page is the working list. Tick an item in the PR that ships
   published mappings.
 - [ ] Close [F12](guide/known-limitations.md#f12-column-q-holds-citations-not-informative-references)
   in the known limitations.
+
+### v1.6: Checkable quotes
+
+- [ ] First, a test on real models, small local ones included, with repeat runs on the Halverston
+  files. It compares NIST's prompt as published, the prompt asking for an exact source reference
+  for each claim, and the prompt asking for the exact sentence. It measures how many quotes are
+  word for word, whether the citations get more accurate, and whether rows are lost to the longer
+  answer. The items below go ahead only if the results support them.
+- [ ] An opt-in prompt variant asks for the sentence behind each citation, on a sheet of its own,
+  and every report labels it as a variant, not NIST's method.
+- [ ] csf-verify confirms each quote is in the cited document; section matching comes later. The
+  docs say that a quote that is found does not prove it supports the claim.
 
 ### Later
 
